@@ -1,0 +1,21 @@
+name: Idea or improvement
+description: Suggest something for ZZF, including accessibility improvements.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like ZZF to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: What problem does it solve, or what would it make better?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Weapons, Monsters, Maps, Mezeporta, Progression, Online, Accessibility, Documents, Other]
