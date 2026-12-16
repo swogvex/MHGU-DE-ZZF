@@ -1,0 +1,73 @@
+<div align="center">
+
+# Contributing to ZZF
+
+<img src="assets/readme/divider.svg" width="100%" alt="">
+
+**Thank you for helping.** ZZF is made by one person, so every report, test run and fix counts.
+
+</div>
+
+## Ways to help
+
+| You can | Start here | Skills needed |
+|---|---|---|
+| Report a bug | [Bug report form](https://github.com/swogvex/MHGU-DE-ZZF/issues/new?template=bug_report.yml) | Play the game, attach `log.txt` |
+| Test a version | [Tester guide](docs/testing/TESTERS.md) | Follow a short script at 30 and 60 FPS |
+| Suggest an idea | [Feature form](https://github.com/swogvex/MHGU-DE-ZZF/issues/new?template=feature_request.yml) | Describe what you want and why |
+| Translate | An issue first, then the text tables | Fluent English plus the language |
+| Write code | This page | C17 or Python 3.12 |
+
+## Golden rules
+
+> [!CAUTION]
+> **No game data, ever.** No dumps, models, textures, sounds, text tables, saves, keys, executables or decompiled code from any Capcom game, Frontier included. The repository ships code, our own data tables and converters that run on each player's own files. CI refuses anything that looks like game data.
+
+1. **Add, don't replace.** Never overwrite base-game or Definitive Edition content when adding is possible.
+2. **Every ID is reserved first** in ZZF's allocation file, clear of Definitive Edition and Magnet Spike.
+3. **Saves are sacred.** Anything that changes the save format comes with a migration and a test.
+4. **30 and 60 FPS.** Timers, combo windows and effects are time-based, never "N frames at 30".
+5. **Respect licences.** Keep the notices of reused GPL code; code without a licence is reference only.
+
+## Set up
+
+```bash
+git clone https://github.com/swogvex/MHGU-DE-ZZF.git
+cd MHGU-DE-ZZF
+python -m venv .venv
+.venv\Scripts\activate            # Windows (on Linux: source .venv/bin/activate)
+python -m pip install -r requirements-dev.txt
+```
+
+Before every commit, run the same checks as CI:
+
+```bash
+python tools/check_no_game_data.py
+ruff check . && ruff format --check .
+mypy
+pytest -q
+```
+
+## Code style
+
+| Area | Rules |
+|---|---|
+| In-game code | C17, `-Wall -Wextra -Werror`, SEI CERT C as reference; a Forge plugin that follows [MHGU Recomp's mod guidance](https://github.com/morerokk/MHGURecomp/blob/master/modmaker-guidance.md): offsets from `forge_mem_getMainTextAddr()`, check the code before hooking, small memory |
+| Tools | Python 3.12+, fully typed, `ruff` and `mypy --strict` clean, tested with `pytest` |
+| Data | TOML or JSON tables; every string in the text tables, never in code |
+| Always | No dead code, no duplicated code, no `TODO` without an issue |
+
+## Commits and pull requests
+
+- One idea per commit. Plain English, imperative, about 60 characters: `Add the safe uninstall guide`, `Fix a crash when selling a Magnet Spike`.
+- No milestone names, no `WIP`, no `misc fixes`, no tool or assistant signatures.
+- One branch and one pull request per change. Fill in the [pull request template](.github/PULL_REQUEST_TEMPLATE.md), including the in-game test at 30 and 60 FPS.
+- `main` always builds and passes CI.
+
+## Project memory
+
+The maintainer keeps working notes (decisions, unknowns, test logs) outside this repository. Everything a contributor needs is in the public documents.
+
+## Licence
+
+By contributing you agree that your work is released under [GPL-3.0-or-later](LICENSE), like the rest of ZZF.
