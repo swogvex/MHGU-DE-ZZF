@@ -1,0 +1,23 @@
+[project]
+name = "zzf-tools"
+version = "0.0.0"
+description = "Tools for MHGU DE ZZF: checks and converters that run on the player's own files."
+requires-python = ">=3.12"
+license = "GPL-3.0-or-later"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "PL", "RUF"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["tools", "tests"]
+mypy_path = "tools"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools"]
