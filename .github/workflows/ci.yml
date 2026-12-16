@@ -31,6 +31,26 @@ jobs:
       - name: Tests
         run: pytest -q
 
+  plugin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install LLVM 18 (Ubuntu's packages)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang-18 lld-18 clang-tidy-18
+      - name: Build the plugin (warnings are errors)
+        run: python tools/build_plugin.py --llvm-bin /usr/lib/llvm-18/bin
+      - name: clang-tidy
+        run: >
+          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c --
+          --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -nostdlib
+          -DZZF_VERSION='"ci"'
+
   secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 10
