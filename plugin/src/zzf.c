@@ -87,6 +87,10 @@ void forge_onLoad(ForgePluginInitParam *param) {
 
 void forge_onInit(void) {
     const uint32_t text = forge_mem_getMainTextAddr();
+    if (text == 0U) {
+        forge_log(FORGE_LOG_WARN, "zzf: %s off: Forge gave no address for the game's code", ZZF_VERSION);
+        return;
+    }
     const uint32_t n = sizeof ZZF_DE_VERSIONS / sizeof ZZF_DE_VERSIONS[0];
     const ZzfDeVersion *best = &ZZF_DE_VERSIONS[0];
     DeCheck best_check = check_version(text, best);

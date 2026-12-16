@@ -11,8 +11,9 @@ may load elsewhere (Recomp 0.22.4 moves all of them by 0x440000). The table mark
 plugin lets only those words differ, and only all by the same page-aligned distance.
 
 The table holds DE's own patch words (DE is GPL-3.0-or-later, by Scrimas), never the game's: an IPS
-lists only what DE writes. Run it on the ``.ips`` from each tested DE release and commit the header
-it writes::
+lists only what DE writes (checked for 5.0.0 on the bench: with no DE installed, none of its words
+equals the game's code). Run it on the ``.ips`` from each tested DE release and commit the
+header it writes::
 
     python tools/make_de_table.py plugin/src/de_versions.h 5.0.0=PATH/TO/FB08F1D2...869B.ips [...]
 """
@@ -29,6 +30,8 @@ IPS_END = b"EEOF"
 NSO_HEADER = 0x100
 WORD = 4
 MAX_IPS_BYTES = 4 * 1024 * 1024
+# main's code is about 16 MiB: a word past this is not in it, and the plugin would read outside it.
+MAX_TEXT_BYTES = 64 * 1024 * 1024
 CONDITION_SHIFT = 28  # an ARM instruction's condition field: bits 28-31
 VERSION = re.compile(r"\d{1,3}\.\d{1,3}\.\d{1,3}")
 
@@ -49,6 +52,8 @@ def ips_words(data: bytes) -> dict[int, int]:
             raise ValueError(f"bad record at {offset:#x}")
         if offset < NSO_HEADER or offset % WORD or size % WORD:
             raise ValueError(f"record at {offset:#x} is not whole words in the code")
+        if offset - NSO_HEADER + size > MAX_TEXT_BYTES:
+            raise ValueError(f"record at {offset:#x} lies past main's code")
         for k in range(0, size, WORD):
             words[offset - NSO_HEADER + k] = int.from_bytes(data[i + k : i + k + WORD], "little")
         i += size

@@ -115,10 +115,13 @@ def imports(elf: bytes) -> list[str]:
     if dynsym.offset + dynsym.size > len(elf) or dynstr.offset + dynstr.size > len(elf):
         raise ValueError("dynamic symbols run past the end of the file")
     names = []
-    for at in range(dynsym.offset + SYM_SIZE, dynsym.offset + dynsym.size, SYM_SIZE):  # 0: null
-        name, _, _, _, _, shndx = struct.unpack_from("<IIIBBH", elf, at)
-        if shndx == SHN_UNDEF:
-            names.append(c_string(elf, dynstr.offset + name))
+    try:
+        for at in range(dynsym.offset + SYM_SIZE, dynsym.offset + dynsym.size, SYM_SIZE):  # 0: null
+            name, _, _, _, _, shndx = struct.unpack_from("<IIIBBH", elf, at)
+            if shndx == SHN_UNDEF:
+                names.append(c_string(elf, dynstr.offset + name))
+    except (struct.error, UnicodeDecodeError) as e:
+        raise ValueError(f"malformed dynamic symbols: {e}") from e
     return names
 
 
@@ -146,6 +149,8 @@ def _build_nro(elf: bytes) -> bytes:
     if total > MAX_ELF_BYTES:
         raise ValueError("the image is too big to be a plugin")
     bss_size = max(0, align(data.vaddr + data.memsz) - total)
+    if total + bss_size > MAX_ELF_BYTES:
+        raise ValueError("the image and its bss are too big to be a plugin")
 
     image = bytearray(total)
     for seg in segments:
