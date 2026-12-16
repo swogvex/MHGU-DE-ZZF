@@ -2,8 +2,6 @@
 
 # Compatibility
 
-<img src="assets/readme/divider.svg" width="100%" alt="">
-
 </div>
 
 ZZF adds to the game and never replaces a base-game or Definitive Edition file. Clashes come from two mods taking the same free spot: the same ID, table row, stage folder, menu row or code bytes. This page lists what ZZF needs and what it stays clear of.

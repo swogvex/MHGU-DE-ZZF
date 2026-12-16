@@ -2,8 +2,6 @@
 
 # Tester guide
 
-<img src="../../assets/readme/divider.svg" width="100%" alt="">
-
 **Thank you for testing ZZF.** A good report is worth more than a long one.
 
 </div>

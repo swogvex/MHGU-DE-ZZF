@@ -2,8 +2,6 @@
 
 # Uninstall safely
 
-<img src="assets/readme/divider.svg" width="100%" alt="">
-
 </div>
 
 > [!CAUTION]

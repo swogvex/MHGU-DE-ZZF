@@ -2,8 +2,6 @@
 
 # Contributing to ZZF
 
-<img src="assets/readme/divider.svg" width="100%" alt="">
-
 **Thank you for helping.** ZZF is made by one person, so every report, test run and fix counts.
 
 </div>

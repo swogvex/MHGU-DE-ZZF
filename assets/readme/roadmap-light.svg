@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" role="img" aria-label="Roadmap: Phase 0 done, 0.0.x FPS baseline in progress, then 0.1.0 Tonfa and Magnet Spike, 0.2.0 Spanish, 0.3.0 progression, 0.4.0 Accel Axe, a Frontier tools gate, 0.5.0 first monster, 0.6.0 first map, 0.7.0 Mezeporta, 0.8.0 and later monster packs, 1.0.0 full loop">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#1f2328}
+.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace}
+.t{font-size:16px;font-weight:600}
+.s{font-size:14px;fill:#59636e}
+.lane{font-size:12px;font-weight:600;letter-spacing:.08em;fill:#59636e}
+.card{fill:#f6f8fa;stroke:#d1d9e0;stroke-width:1}
+.acc{fill:#fbefff;stroke:#8250df;stroke-width:1.5}
+.dat{fill:#fff8c5;stroke:#9a6700;stroke-width:1}
+.arrow{stroke:#59636e;stroke-width:1.5;fill:none}
+.flow{stroke:#8250df;stroke-width:1.5;fill:none;stroke-dasharray:4 4;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.pulse{fill:none;stroke:#9a6700;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}.prog{stroke:#1a7f37;stroke-width:3;stroke-dasharray:160;stroke-dashoffset:160;animation:draw 1.2s .3s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<path d="M80 80H880C960 80 960 220 880 220H80" stroke="#d1d9e0" stroke-width="3" fill="none"/>
+<path class="prog" d="M80 80H240" fill="none"/>
+<circle cx="80" cy="80" r="9" fill="#1a7f37"/><path d="M76 80l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="t mono" x="80" y="58" text-anchor="middle">Phase 0</text><text class="s" x="80" y="112" text-anchor="middle">Test bench</text>
+<circle class="pulse" cx="240" cy="80" r="9"/><circle cx="240" cy="80" r="9" fill="#9a6700"/>
+<text class="t mono" x="240" y="58" text-anchor="middle">0.0.x</text><text class="s" x="240" y="112" text-anchor="middle">FPS baseline</text>
+<circle cx="400" cy="80" r="8" fill="#f6f8fa" stroke="#59636e" stroke-width="2"/>
+<text class="t mono" x="400" y="58" text-anchor="middle">0.1.0</text><text class="s" x="400" y="112" text-anchor="middle">Tonfa + Magnet Spike</text>
+<circle cx="560" cy="80" r="8" fill="#f6f8fa" stroke="#59636e" stroke-width="2"/>
+<text class="t mono" x="560" y="58" text-anchor="middle">0.2.0</text><text class="s" x="560" y="112" text-anchor="middle">Spanish</text>
+<circle cx="720" cy="80" r="8" fill="#f6f8fa" stroke="#59636e" stroke-width="2"/>
+<text class="t mono" x="720" y="58" text-anchor="middle">0.3.0</text><text class="s" x="720" y="112" text-anchor="middle">Progression</text>
+<circle cx="880" cy="80" r="8" fill="#f6f8fa" stroke="#59636e" stroke-width="2"/>
+<text class="t mono" x="880" y="58" text-anchor="middle">0.4.0</text><text class="s" x="880" y="112" text-anchor="middle">Accel Axe</text>
+<circle cx="880" cy="220" r="8" fill="#f6f8fa" stroke="#59636e" stroke-width="2"/>
+<text class="t mono" x="880" y="198" text-anchor="middle">Gate</text><text class="s" x="880" y="252" text-anchor="middle">Frontier tools ready</text>
+<circle cx="720" cy="220" r="8" fill="#f6f8fa" stroke="#59636e" stroke-width="2"/>
+<text class="t mono" x="720" y="198" text-anchor="middle">0.5.0</text><text class="s" x="720" y="252" text-anchor="middle">First monster</text>
+<circle cx="560" cy="220" r="8" fill="#f6f8fa" stroke="#59636e" stroke-width="2"/>
+<text class="t mono" x="560" y="198" text-anchor="middle">0.6.0</text><text class="s" x="560" y="252" text-anchor="middle">First map</text>
+<circle cx="400" cy="220" r="8" fill="#f6f8fa" stroke="#59636e" stroke-width="2"/>
+<text class="t mono" x="400" y="198" text-anchor="middle">0.7.0</text><text class="s" x="400" y="252" text-anchor="middle">Mezeporta</text>
+<circle cx="240" cy="220" r="8" fill="#f6f8fa" stroke="#59636e" stroke-width="2"/>
+<text class="t mono" x="240" y="198" text-anchor="middle">0.8.0+</text><text class="s" x="240" y="252" text-anchor="middle">Monster packs</text>
+<circle cx="80" cy="220" r="8" fill="#f6f8fa" stroke="#59636e" stroke-width="2"/>
+<text class="t mono" x="80" y="198" text-anchor="middle">1.0.0</text><text class="s" x="80" y="252" text-anchor="middle">Full loop</text>
+<circle cx="6" cy="296" r="5" fill="#1a7f37"/><text class="s" x="16" y="300">Done</text><circle cx="72" cy="296" r="5" fill="#9a6700"/><text class="s" x="82" y="300">In progress</text><circle cx="170" cy="296" r="4.5" fill="none" stroke="#59636e" stroke-width="1.5"/><text class="s" x="180" y="300">Planned</text>
+</svg>

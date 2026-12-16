@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="292" viewBox="0 0 960 292" role="img" aria-label="How ZZF fits: your MHGU 1.4.0, then Definitive Edition, Magnet Spike and Tonfa, and ZZF in load order; Frontier files from your own copy are converted on your PC into local data for ZZF; each mod keeps its own save file">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#1f2328}
+.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace}
+.t{font-size:16px;font-weight:600}
+.s{font-size:14px;fill:#59636e}
+.lane{font-size:12px;font-weight:600;letter-spacing:.08em;fill:#59636e}
+.card{fill:#f6f8fa;stroke:#d1d9e0;stroke-width:1}
+.acc{fill:#fbefff;stroke:#8250df;stroke-width:1.5}
+.dat{fill:#fff8c5;stroke:#9a6700;stroke-width:1}
+.arrow{stroke:#59636e;stroke-width:1.5;fill:none}
+.flow{stroke:#8250df;stroke-width:1.5;fill:none;stroke-dasharray:4 4;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59636e"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8250df"/></marker></defs>
+<text class="lane" x="0" y="16">ON TOP OF YOUR GAME, IN LOAD ORDER</text>
+<rect class="dat" x="0" y="28" width="210" height="64" rx="8"/><text class="t" x="105.0" y="57.0" text-anchor="middle">MHGU 1.4.0</text><text class="s" x="105.0" y="75.0" text-anchor="middle">your own dump</text>
+<rect class="card" x="250" y="28" width="210" height="64" rx="8"/><text class="t" x="355.0" y="57.0" text-anchor="middle">Definitive Edition</text><text class="s" x="355.0" y="75.0" text-anchor="middle">loads 1st</text>
+<rect class="card" x="500" y="28" width="210" height="64" rx="8"/><text class="t" x="605.0" y="57.0" text-anchor="middle">Magnet Spike + Tonfa</text><text class="s" x="605.0" y="75.0" text-anchor="middle">by 403JT · loads 2nd</text>
+<rect class="acc" x="750" y="28" width="210" height="64" rx="8"/><text class="t" x="855.0" y="57.0" text-anchor="middle">ZZF</text><text class="s" x="855.0" y="75.0" text-anchor="middle">Forge plugin · loads 3rd</text>
+<text class="lane" x="0" y="146">BUILT ON YOUR PC, NEVER SHIPPED</text>
+<rect class="dat" x="0" y="158" width="210" height="64" rx="8"/><text class="t" x="105.0" y="187.0" text-anchor="middle">Your Frontier files</text><text class="s" x="105.0" y="205.0" text-anchor="middle">on your PC</text>
+<rect class="card" x="250" y="158" width="210" height="64" rx="8"/><text class="t" x="355.0" y="187.0" text-anchor="middle">ReFrontier</text><text class="s" x="355.0" y="205.0" text-anchor="middle">unpacks the files</text>
+<rect class="card" x="500" y="158" width="210" height="64" rx="8"/><text class="t" x="605.0" y="187.0" text-anchor="middle">Blender add-on</text><text class="s" x="605.0" y="205.0" text-anchor="middle">models and motions</text>
+<rect class="acc" x="750" y="158" width="210" height="64" rx="8"/><text class="t" x="855.0" y="187.0" text-anchor="middle">ZZF converters</text><text class="s" x="855.0" y="205.0" text-anchor="middle">write local data</text>
+<path class="arrow" d="M214 60H246" marker-end="url(#a)"/>
+<path class="arrow" d="M214 190H246" marker-end="url(#a)"/>
+<path class="arrow" d="M464 60H496" marker-end="url(#a)"/>
+<path class="arrow" d="M464 190H496" marker-end="url(#a)"/>
+<path class="arrow" d="M714 60H746" marker-end="url(#a)"/>
+<path class="arrow" d="M714 190H746" marker-end="url(#a)"/>
+<path class="flow" d="M855 156V96" marker-end="url(#b)"/><text class="s" x="864" y="131">local data</text>
+<text class="s" x="0" y="262">Saves: <tspan class="mono">system</tspan> stays vanilla · DE keeps <tspan class="mono">mhgu_de_&lt;slot&gt;.bin</tspan> · ZZF keeps <tspan class="mono">zzf_&lt;slot&gt;.bin</tspan></text><text class="s" x="0" y="284">This repository holds code only: no game files, keys or saves.</text>
+</svg>
