@@ -23,9 +23,11 @@ Measure the same way every time, so results can be compared.
 |---|---|---|
 | A · Village | Walk the main village for one minute | Average and lowest FPS |
 | B · One large monster | A short hunt against one large monster | Average and lowest FPS, stutters |
-| C · Two monsters and effects | A hunt with two large monsters and lots of effects | Average and lowest FPS, stutters |
+| C · A monster with heavy effects | A hunt against a monster with many explosions, such as Brachydios | Average and lowest FPS, stutters |
 
 Do each scene at **FPS = 30** and again at **FPS = 60**.
+
+These hand-played scenes are close to, but not the same as, the automatic ones in [FPS-BASELINE.md](FPS-BASELINE.md), so compare your numbers with your own earlier runs, not with that table.
 
 ## The feature test
 
