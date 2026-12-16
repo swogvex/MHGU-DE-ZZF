@@ -37,6 +37,21 @@ python -m venv .venv
 python -m pip install -r requirements-dev.txt
 ```
 
+To build the Forge plugin you also need [LLVM](https://llvm.org/) (Clang and LLD; tested with 23.1.7, on Windows
+`winget install LLVM.LLVM`):
+
+```bash
+python tools/build_plugin.py                  # writes build/plugin/zzf.nro
+clang-tidy plugin/src/zzf.c -- --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -DZZF_VERSION='"dev"'
+```
+
+Copy `zzf.nro` to `mods/MHGU-DE-ZZF/romfs/nativeNX/plugins/` and add `MHGU-DE-ZZF` as the last line of
+`mods/load_order.txt`. When a new Definitive Edition release is tested, add its patch to the version table:
+
+```bash
+python tools/make_de_table.py plugin/src/de_versions.h 5.0.0=<old patch> <new version>=<its exefs .ips>
+```
+
 Before every commit, run the same checks as CI:
 
 ```bash
