@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import struct
+import zipfile
 from pathlib import Path
 
+import build_plugin
 import elf2nro
 import make_de_table
 import pytest
@@ -36,6 +38,7 @@ def test_ips_words_are_text_offsets_and_little_endian() -> None:
         + bytes(4)
         + b"EEOF",  # cut short
         ips(),  # empty
+        ips((0xFFFF_FFF0, bytes(4))),  # past main's code
     ],
 )
 def test_bad_patches_are_refused(patch: bytes) -> None:
@@ -183,6 +186,14 @@ def test_huge_image_is_refused() -> None:
         elf2nro.build_nro(elf)
 
 
+def test_huge_bss_is_refused() -> None:
+    elf = fake_elf(
+        [(0, text_segment(), 0x90), (0x1000, ro_segment(), 0x2C), (0x2000, b"D", 0xFFFF_0000)]
+    )
+    with pytest.raises(ValueError, match="bss are too big"):
+        elf2nro.build_nro(elf)
+
+
 def test_truncated_headers_give_a_clear_error() -> None:
     elf = fake_elf([(0, text_segment(), 0x90), (0x1000, ro_segment(), 0x2C), (0x2000, b"D", 1)])
     with pytest.raises(ValueError):
@@ -196,3 +207,16 @@ def test_segment_past_the_file_is_refused() -> None:
     struct.pack_into("<I", elf, 0x34 + 0x10, 0x10_0000)  # first segment's file size
     with pytest.raises(ValueError, match="past the end"):
         elf2nro.build_nro(bytes(elf))
+
+
+def test_release_zip_holds_only_the_plugin_in_the_install_folder(tmp_path: Path) -> None:
+    nro = tmp_path / "zzf.nro"
+    nro.write_bytes(b"NRO0 test bytes")
+    first = build_plugin.package(nro, tmp_path, "9.9.9")
+    assert first.name == "MHGU-DE-ZZF-9.9.9.zip"
+    with zipfile.ZipFile(first) as z:
+        assert z.namelist() == ["MHGU-DE-ZZF/romfs/nativeNX/plugins/zzf.nro"]
+        assert z.read(z.namelist()[0]) == nro.read_bytes()
+    again = first.read_bytes()
+    build_plugin.package(nro, tmp_path, "9.9.9")
+    assert first.read_bytes() == again

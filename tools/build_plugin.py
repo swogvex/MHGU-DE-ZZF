@@ -5,17 +5,21 @@ MHGU Recomp ``runtime/forge.c``), turned into an NRO by ``tools/elf2nro.py``. Wa
 
 Usage::
 
-    python tools/build_plugin.py [--llvm-bin DIR] [--out DIR]
+    python tools/build_plugin.py [--llvm-bin DIR] [--out DIR] [--package]
 
-LLVM is looked for on PATH, then in its default Windows folder."""
+LLVM is looked for on PATH, then in its default Windows folder. ``--package`` also writes the
+release zip, ``MHGU-DE-ZZF-<version>.zip``, with the folder INSTALL.md tells players to extract
+into ``mods``, and prints its SHA-256."""
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
 import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import elf2nro
@@ -48,6 +52,11 @@ CFLAGS = [
 # memcpy the compiler adds or a misspelt name, would only fail when the game loads the plugin: the
 # build refuses it instead.
 ALLOWED_IMPORTS = frozenset({"forge_log", "forge_mem_getMainTextAddr"})
+# The release folder and where the plugin sits in it (INSTALL.md, section 4).
+MOD_FOLDER = "MHGU-DE-ZZF"
+PLUGIN_PATH = "romfs/nativeNX/plugins/zzf.nro"
+# A fixed date makes the zip depend on its files only.
+ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 LDFLAGS = ["-shared", "--hash-style=sysv", "-z", "max-page-size=0x1000", "--no-undefined-version"]
 
 
@@ -106,12 +115,28 @@ def build(llvm_bin: Path | None, out: Path) -> Path:
     return nro
 
 
+def package(nro: Path, out: Path, ver: str) -> Path:
+    """Write the release zip: ``MHGU-DE-ZZF/romfs/nativeNX/plugins/zzf.nro`` and nothing else."""
+    archive = out / f"{MOD_FOLDER}-{ver}.zip"
+    entry = zipfile.ZipInfo(f"{MOD_FOLDER}/{PLUGIN_PATH}", date_time=ZIP_DATE)
+    entry.compress_type = zipfile.ZIP_DEFLATED
+    entry.external_attr = 0o644 << 16
+    with zipfile.ZipFile(archive, "w") as z:
+        z.writestr(entry, nro.read_bytes())
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    print(f"{archive}: SHA-256 {digest}")
+    return archive
+
+
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     p.add_argument("--llvm-bin", type=Path, help="the folder holding clang and ld.lld")
     p.add_argument("--out", type=Path, default=ROOT / "build" / "plugin")
+    p.add_argument("--package", action="store_true", help="also write the release zip")
     args = p.parse_args(argv)
-    build(args.llvm_bin, args.out)
+    nro = build(args.llvm_bin, args.out)
+    if args.package:
+        package(nro, args.out, version())
     return 0
 
 
