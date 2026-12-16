@@ -17,7 +17,7 @@ ZZF adds to the game and never replaces a base-game or Definitive Edition file. 
 
 **Definitive Edition updates.** ZZF follows Definitive Edition. When a new Definitive Edition comes out, ZZF stays off (and says so in `log.txt`) until a matching ZZF update is tested and released. ZZF recognises each tested release by the code it patches. In `log.txt`, look for:
 
-- `zzf: <version> on, beside Definitive Edition 5.0.0`: all is well.
+- `zzf: <version> on, beside Definitive Edition 5.0.0`: ZZF found the Definitive Edition version it was tested with. It checks only Definitive Edition, so the Recomp and Magnet Spike versions are still up to you: use the ones in the table above.
 - `zzf: <version> off: no tested Definitive Edition found`: Definitive Edition is missing or is a version ZZF was not tested with. ZZF changes nothing until you install the matching versions.
 
 ZZF can only notice a Definitive Edition update that changes the code Definitive Edition patches into the game. An update that changes only its other files looks the same to ZZF, so always use the versions in the table above.

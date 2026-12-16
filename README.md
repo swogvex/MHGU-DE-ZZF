@@ -15,7 +15,7 @@ ZZF (Zenith Zone Frontier) is an unofficial, free expansion for [MHGU Definitive
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/roadmap-dark.svg">
-  <img src="assets/readme/roadmap-light.svg" width="100%" alt="Roadmap: Phase 0 and the 0.0.x FPS baseline done, next 0.1.0 Tonfa and Magnet Spike, 0.2.0 Spanish, 0.3.0 progression, 0.4.0 Accel Axe, a Frontier tools gate, 0.5.0 first monster, 0.6.0 first map, 0.7.0 Mezeporta, 0.8.0 and later monster packs, 1.0.0 full loop">
+  <img src="assets/readme/roadmap-light.svg" width="100%" alt="Roadmap: Phase 0, the 0.0.x FPS baseline and 0.1.0 Tonfa and Magnet Spike done, next 0.2.0 Spanish, 0.3.0 progression, 0.4.0 Accel Axe, a Frontier tools gate, 0.5.0 first monster, 0.6.0 first map, 0.7.0 Mezeporta, 0.8.0 and later monster packs, 1.0.0 full loop">
 </picture>
 
 Each version is small and ships only after it passes the in-game test at **30 and 60 FPS**, the automatic checks and a review that tries to break it.
@@ -49,7 +49,7 @@ credited in THIRD_PARTY_NOTICES.md, never icons taken from a Capcom game:
 
 ## Install
 
-There is no build yet. When there is:
+ZZF 0.1.0 adds no content yet: it checks that it runs beside a tested Definitive Edition and says so in `log.txt`. The Frontier content comes in later versions.
 
 1. Install **MHGU Recomp** with your own dump of MHGU 1.4.0.
 2. Install **[Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition#install)**, then **[Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md)** by 403JT.

@@ -5,11 +5,11 @@
 </div>
 
 > [!NOTE]
-> There is no ZZF build yet. This guide sets up everything ZZF will sit on, so you can play Definitive Edition and the Frontier weapons today and add ZZF when it comes out.
+> ZZF 0.1.0 adds no content yet. It checks that it runs beside a Definitive Edition version it was tested with and writes one line to `log.txt`. This guide sets up everything ZZF sits on, so you can play Definitive Edition and the Frontier weapons today; later versions add the Frontier content on top.
 
 ```mermaid
 flowchart LR
-  A["1 · Your MHGU 1.4.0"] --> B["2 · MHGU Recomp"] --> C["3 · Definitive Edition"] --> D["4 · Magnet Spike + Tonfa"] --> E["5 · ZZF"]
+  A["Your MHGU 1.4.0"] --> B["1 · MHGU Recomp"] --> C["2 · Definitive Edition"] --> D["3 · Magnet Spike + Tonfa"] --> E["4 · ZZF"]
   classDef next fill:#2a1238,stroke:#c13cff,color:#fff
   class E next
 ```
@@ -43,21 +43,27 @@ Follow [403JT's INSTALL.md](https://github.com/403JT/MHGURecomp-Magnet-Spike/blo
 
 ## 4. ZZF
 
-*Available from version 0.1.0.* Extract the ZZF folder into `mods\` and make sure `mods\load_order.txt` lists, in this order:
+Extract the `MHGU-DE-ZZF` folder from the release into `mods\`. It holds one file, `romfs\nativeNX\plugins\zzf.nro`. Then make sure `mods\load_order.txt` lists, in this order:
 
 ```text
 MHGU Definitive Edition
 Magnet-Spike
-ZZF
+MHGU-DE-ZZF
 ```
 
-Start the game once, close it and open `log.txt`. Each mod writes a line when it is ready; the release notes list the exact lines.
+Start the game once, close it and open `log.txt`. Look for this line:
+
+```text
+[forge] [INFO] zzf: 0.1.0 on, beside Definitive Edition 5.0.0 (...)
+```
+
+If it says `off` instead, see [COMPATIBILITY.md](COMPATIBILITY.md): ZZF found no Definitive Edition version it was tested with, and it changes nothing. If there is no `zzf:` line at all, ZZF did not load: check the folder name and its line in `load_order.txt`.
 
 ## Update
 
 1. Back up your save.
 2. Read the release notes: they say which Definitive Edition and Recomp versions the update needs.
-3. Delete the old `ZZF` folder, then extract the new one. Never copy a new version over an old one.
+3. Delete the old `MHGU-DE-ZZF` folder, then extract the new one. Never copy a new version over an old one.
 
 ## Something went wrong?
 
