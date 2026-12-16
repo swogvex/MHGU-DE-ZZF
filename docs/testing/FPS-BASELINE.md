@@ -59,6 +59,34 @@ What this tells us:
 - At 30 FPS the game holds its cap. A few single slow 2-s samples (16–20 FPS) happened once each, in different installs, and did not repeat.
 - At 60 FPS this laptop does not reach the cap in a fight: about 49–51 FPS. ZZF's budget is to stay within this noise of the baseline, not to reach 60 on this hardware.
 
+## ZZF 0.1.0
+
+Install 2 with ZZF 0.1.0 added, same laptop, measured in the evening after a long play session. The runs used the `0.1.0-dev` build, which differs from 0.1.0 only in the version text it logs. These six runs were made back to back, with less cool-down than the method asks for.
+
+| Scene | Cap | Install 2 + ZZF |
+|---|---|---|
+| A | 30 | 29.8 / 26.2 |
+| B | 30 | 30.0 / 29.9 |
+| C | 30 | 30.0 / 29.8 |
+| A | 60 | 46.5 / 22.4 |
+| B | 60 | 37.8 / 17.7 |
+| C | 60 | 42.1 / 34.8 |
+
+The 60 FPS runs came out lower than the baseline, so scene B at 60 was measured again, alternating with and without ZZF (its line removed from `load_order.txt`) and letting the laptop cool for 2 minutes between runs:
+
+| Run | ZZF | Mean / lowest |
+|---|---|---|
+| 1 | no | 38.3 / 22.3 |
+| 2 | yes | 41.0 / 29.8 |
+| 3 | no | 39.9 / 18.1 |
+| 4 | yes | 43.5 / 31.9 |
+
+What this tells us:
+
+- ZZF 0.1.0 costs nothing we can measure in scene B at 60 FPS, the only scene compared with and without it in the same session. The runs with ZZF even came out a little faster; that is noise, as the numbers also rose run after run. It fits what ZZF 0.1.0 does: one check when the game starts, then nothing.
+- At 30 FPS the game holds its cap with ZZF.
+- The whole laptop ran slower that evening, with or without ZZF. When results move like this, compare against runs made in the same session, not against an older table.
+
 ## Running it
 
 Python 3.12 or newer, no extra packages.
