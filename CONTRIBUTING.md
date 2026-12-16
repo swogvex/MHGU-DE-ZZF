@@ -14,7 +14,7 @@
 | Test a version | [Tester guide](docs/testing/TESTERS.md) | Follow a short script at 30 and 60 FPS |
 | Suggest an idea | [Feature form](https://github.com/swogvex/MHGU-DE-ZZF/issues/new?template=feature_request.yml) | Describe what you want and why |
 | Translate | An issue first, then the text tables | Fluent English plus the language |
-| Write code | This page | C17 or Python 3.12 |
+| Write code | This page | C17 and Python 3.12, other languages when a task needs them |
 
 ## Golden rules
 
@@ -52,6 +52,7 @@ pytest -q
 |---|---|
 | In-game code | C17, `-Wall -Wextra -Werror`, SEI CERT C as reference; a Forge plugin that follows [MHGU Recomp's mod guidance](https://github.com/morerokk/MHGURecomp/blob/master/modmaker-guidance.md): offsets from `forge_mem_getMainTextAddr()`, check the code before hooking, small memory |
 | Tools | Python 3.12+, fully typed, `ruff` and `mypy --strict` clean, tested with `pytest` |
+| Other languages | Rust, HTML, Slint, ARM32 assembly or others only where a task needs them; each with its usual formatter and linter clean, warnings as errors, and tests. A new toolchain or library is a new dependency: ask first, pin its version, and its licence must fit GPL-3.0-or-later. In-game code still loads as a Forge plugin with a C interface |
 | Data | TOML or JSON tables; every string in the text tables, never in code |
 | Always | No dead code, no duplicated code, no `TODO` without an issue |
 

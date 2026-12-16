@@ -41,3 +41,6 @@ desktop.ini
 
 # Setup files waiting to be moved into .claude/ and .github/ (first VS Code session)
 _setup/
+
+# FPS measurements (tools/measure_fps.py)
+results.csv
