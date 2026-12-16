@@ -38,10 +38,11 @@ python -m pip install -r requirements-dev.txt
 ```
 
 To build the Forge plugin you also need [LLVM](https://llvm.org/) (Clang and LLD; tested with 23.1.7, on Windows
-`winget install LLVM.LLVM`):
+`winget install LLVM.LLVM`) and [cppcheck](https://cppcheck.sourceforge.io/) (2.22.0, `winget install Cppcheck.Cppcheck`):
 
 ```bash
 python tools/build_plugin.py                  # writes build/plugin/zzf.nro
+cppcheck --enable=warning,style,performance,portability --std=c11 --platform=unix32 --inline-suppr --error-exitcode=1 --suppress=missingIncludeSystem -DZZF_VERSION='"dev"' -I plugin/src plugin/src/zzf.c
 clang-tidy plugin/src/zzf.c -- --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -DZZF_VERSION='"dev"'
 ```
 

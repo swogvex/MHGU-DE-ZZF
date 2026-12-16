@@ -90,6 +90,8 @@ void forge_onInit(void) {
     const uint32_t n = sizeof ZZF_DE_VERSIONS / sizeof ZZF_DE_VERSIONS[0];
     const ZzfDeVersion *best = &ZZF_DE_VERSIONS[0];
     DeCheck best_check = check_version(text, best);
+    // (one tested DE version today: the loop matters once the table holds more)
+    // cppcheck-suppress knownConditionTrueFalse
     for (uint32_t i = 1; i < n; i++) {
         const DeCheck c = check_version(text, &ZZF_DE_VERSIONS[i]);
         if (better(c, best_check)) {
