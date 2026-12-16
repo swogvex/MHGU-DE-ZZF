@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/branding/logo.png" width="560" alt="Monster Hunter Generations Ultimate ZZF Hunting Legacy"></p>
 <p align="center"><b>Monster Hunter Frontier, brought into Generations Ultimate</b></p>
-<p align="center"><img src="https://img.shields.io/badge/status-pre--alpha-orange" alt="Status: pre-alpha"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="License: GPL-3.0-or-later"></a> <img src="https://img.shields.io/badge/MHGU-Switch%20v1.4-c0392b" alt="MHGU v1.4"> <a href="https://github.com/Scrimas/MHGU-Definitive-Edition"><img src="https://img.shields.io/badge/requires-Definitive%20Edition%205.0.0-8e44ad" alt="Requires Definitive Edition 5.0.0"></a> <img src="https://img.shields.io/badge/runs%20on-MHGU%20PC%20Recomp-555" alt="Runs on MHGU PC Recomp"> <a href="https://github.com/swogvex/MHGU-DE-ZZF/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/swogvex/MHGU-DE-ZZF/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a></p>
+<p align="center"><img src="https://img.shields.io/badge/status-pre--alpha-orange" alt="Status: pre-alpha"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="License: GPL-3.0-or-later"></a> <img src="https://img.shields.io/badge/MHGU-1.4.0-c0392b" alt="MHGU 1.4.0"> <a href="https://github.com/Scrimas/MHGU-Definitive-Edition"><img src="https://img.shields.io/badge/requires-Definitive%20Edition%205.0.0-8e44ad" alt="Requires Definitive Edition 5.0.0"></a> <img src="https://img.shields.io/badge/runs%20on-MHGU%20PC%20Recomp-555" alt="Runs on MHGU PC Recomp"> <a href="https://github.com/swogvex/MHGU-DE-ZZF/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/swogvex/MHGU-DE-ZZF/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a></p>
 <p align="center"><a href="#roadmap">Roadmap</a> · <a href="#how-it-works">How it works</a> · <a href="#monsters">Monsters</a> · <a href="#install">Install</a> · <a href="COMPATIBILITY.md">Compatibility</a> · <a href="#contributing">Contributing</a></p>
 
 ZZF (Zenith Zone Frontier) is an unofficial, free expansion for [MHGU Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition) that adds the content of Monster Hunter Frontier: its weapon types, its monsters (whole, with their moves, quests, gear and Hunter's Notes), its maps and Mezeporta. It adds, never replaces: the base game and Definitive Edition stay intact.
@@ -38,7 +38,8 @@ Frontier runs as a second track next to the base game: it opens after the villag
 
 None yet: the first Frontier monster arrives in 0.5.0. Each one appears here when its version ships.
 
-<!-- Add one cell per released monster, five per row:
+<!-- Add one cell per released monster, five per row. Icons are fan art used with the artist's permission and
+credited in THIRD_PARTY_NOTICES.md, never icons taken from a Capcom game:
 <table>
 <tr>
 <td align="center"><img src="assets/monsters/Name.png" width="72" alt=""><br>Name</td>
@@ -57,7 +58,7 @@ There is no build yet. When there is:
 Full steps in [INSTALL.md](INSTALL.md).
 
 > [!WARNING]
-> - **Back up your save first.** Remove ZZF only with [UNINSTALL.md](UNINSTALL.md): deleting the folder while wearing ZZF gear makes the game crash.
+> - **Back up your save first.** Remove ZZF only with [UNINSTALL.md](UNINSTALL.md): deleting the folder while you wear, store or keep ZZF gear in an equipment set makes the game crash or the hunter fail to load.
 > - **Online:** everyone in the group needs the same versions of Recomp, Definitive Edition, Magnet Spike and ZZF.
 
 ## Contributing

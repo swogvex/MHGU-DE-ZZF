@@ -29,7 +29,7 @@ def test_refuses_game_data(path: str, head: bytes, reason: str) -> None:
 
 @pytest.mark.parametrize(
     "path",
-    ["tools/convert.py", "data/weapons/tonfa.toml", "README.md", "assets/readme/roadmap.svg"],
+    ["tools/convert.py", "data/weapons/tonfa.toml", "README.md", "assets/readme/roadmap-light.svg"],
 )
 def test_accepts_project_files(path: str) -> None:
     assert check_file(PurePosixPath(path), b"# text", 100) is None
