@@ -1,0 +1,12 @@
+# Checks for ZZF's Forge plugin (CONTRIBUTING.md: C17, warnings as errors, SEI CERT C as reference).
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  misc-*,
+  readability-*,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -misc-include-cleaner
+WarningsAsErrors: '*'

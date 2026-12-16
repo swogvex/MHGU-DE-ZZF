@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" role="img" aria-label="Roadmap: Phase 0 and the 0.0.x FPS baseline done, next 0.1.0 Tonfa and Magnet Spike, 0.2.0 Spanish, 0.3.0 progression, 0.4.0 Accel Axe, a Frontier tools gate, 0.5.0 first monster, 0.6.0 first map, 0.7.0 Mezeporta, 0.8.0 and later monster packs, 1.0.0 full loop">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="310" viewBox="0 0 960 310" role="img" aria-label="Roadmap: Phase 0, the 0.0.x FPS baseline and 0.1.0 Tonfa and Magnet Spike done, next 0.2.0 Spanish, 0.3.0 progression, 0.4.0 Accel Axe, a Frontier tools gate, 0.5.0 first monster, 0.6.0 first map, 0.7.0 Mezeporta, 0.8.0 and later monster packs, 1.0.0 full loop">
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#e6edf3}
 .mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace}
@@ -11,16 +11,16 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helveti
 .arrow{stroke:#9198a1;stroke-width:1.5;fill:none}
 .flow{stroke:#c297ff;stroke-width:1.5;fill:none;stroke-dasharray:4 4;animation:flow 1.2s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-16}}
-.pulse{fill:none;stroke:#e3b341;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}.prog{stroke:#3fb950;stroke-width:3;stroke-dasharray:160;stroke-dashoffset:160;animation:draw 1.2s .3s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.pulse{fill:none;stroke:#e3b341;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}.prog{stroke:#3fb950;stroke-width:3;stroke-dasharray:320;stroke-dashoffset:320;animation:draw 1.2s .3s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.prog{stroke-dashoffset:0}}
 </style>
 <path d="M80 80H880C960 80 960 220 880 220H80" stroke="#3d444d" stroke-width="3" fill="none"/>
-<path class="prog" d="M80 80H240" fill="none"/>
+<path class="prog" d="M80 80H400" fill="none"/>
 <circle cx="80" cy="80" r="9" fill="#3fb950"/><path d="M76 80l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text class="t mono" x="80" y="58" text-anchor="middle">Phase 0</text><text class="s" x="80" y="112" text-anchor="middle">Test bench</text>
 <circle cx="240" cy="80" r="9" fill="#3fb950"/><path d="M236 80l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text class="t mono" x="240" y="58" text-anchor="middle">0.0.x</text><text class="s" x="240" y="112" text-anchor="middle">FPS baseline</text>
-<circle cx="400" cy="80" r="8" fill="#151b23" stroke="#9198a1" stroke-width="2"/>
+<circle cx="400" cy="80" r="9" fill="#3fb950"/><path d="M396 80l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text class="t mono" x="400" y="58" text-anchor="middle">0.1.0</text><text class="s" x="400" y="112" text-anchor="middle">Tonfa + Magnet Spike</text>
 <circle cx="560" cy="80" r="8" fill="#151b23" stroke="#9198a1" stroke-width="2"/>
 <text class="t mono" x="560" y="58" text-anchor="middle">0.2.0</text><text class="s" x="560" y="112" text-anchor="middle">Spanish</text>

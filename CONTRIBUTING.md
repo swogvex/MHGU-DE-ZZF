@@ -37,6 +37,27 @@ python -m venv .venv
 python -m pip install -r requirements-dev.txt
 ```
 
+To build the Forge plugin you also need [LLVM](https://llvm.org/) (Clang and LLD; tested with 23.1.7, on Windows
+`winget install LLVM.LLVM`) and [cppcheck](https://cppcheck.sourceforge.io/) (2.22.0, `winget install Cppcheck.Cppcheck`):
+
+```bash
+python tools/build_plugin.py                  # writes build/plugin/zzf.nro
+cppcheck --enable=warning,style,performance,portability --std=c11 --platform=unix32 --inline-suppr --error-exitcode=1 --suppress=missingIncludeSystem -DZZF_VERSION='"dev"' -I plugin/src plugin/src/zzf.c
+clang-tidy plugin/src/zzf.c -- --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -DZZF_VERSION='"dev"'
+```
+
+Copy `zzf.nro` to `mods/MHGU-DE-ZZF/romfs/nativeNX/plugins/` and add `MHGU-DE-ZZF` as the last line of
+`mods/load_order.txt`. When a new Definitive Edition release is tested, add its patch to the version table:
+
+```bash
+python tools/make_de_table.py plugin/src/de_versions.h 5.0.0=<old patch> <new version>=<its exefs .ips>
+```
+
+A release ships the exact `zzf.nro` that was tested in game. `python tools/build_plugin.py --package` builds it and
+writes `build/plugin/MHGU-DE-ZZF-<version>.zip` (the `MHGU-DE-ZZF` folder of [INSTALL.md](INSTALL.md)), then prints
+its SHA-256 for the release notes. Check that the `zzf.nro` hash matches the one on the test bench. CI builds the plugin
+with Ubuntu's LLVM 18 only to check it; that file differs byte for byte and is never released.
+
 Before every commit, run the same checks as CI:
 
 ```bash
