@@ -1,0 +1,39 @@
+<div align="center">
+
+# Compatibility
+
+<img src="assets/readme/divider.svg" width="100%" alt="">
+
+</div>
+
+ZZF adds to the game and never replaces a base-game or Definitive Edition file. Clashes come from two mods taking the same free spot: the same ID, table row, stage folder, menu row or code bytes. This page lists what ZZF needs and what it stays clear of.
+
+## Tested versions
+
+| Piece | Version | Status |
+|---|---|:-:|
+| MHGU | 1.4.0, build `FB08F1D20FD1204FE7070672777F869B` | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+| MHGU Recomp | 0.22.4 | ![tested](https://img.shields.io/badge/-test%20bench-f5b93a?style=flat-square) |
+| MHGU Definitive Edition | 5.0.0 | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+| Magnet Spike + Tonfa (403JT) | v0.5.2 | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+
+**Definitive Edition updates.** ZZF follows Definitive Edition. When a new Definitive Edition comes out, ZZF stays off (and says so in `log.txt`) until a matching ZZF update is tested and released.
+
+**Online.** Everyone in a lobby needs the same Recomp, Definitive Edition, Magnet Spike and ZZF versions.
+
+## Spots ZZF stays clear of
+
+| What | Taken by | ZZF |
+|---|---|---|
+| Stage folders `m28`–`m99` | Definitive Edition | Not used; ZZF's folders are chosen and published before the first map |
+| File IDs `0x10700`–`0x13fff` | Definitive Edition | Not used; ZZF's range comes from the space Definitive Edition leaves free (`0x14000` and up), away from Magnet Spike's |
+| File IDs `0x1f000`–`0x1f6ff` | Magnet Spike + Tonfa | Not used |
+| Equipment types 12 and 25 | Magnet Spike and Tonfa | Not used |
+| Records appended to the item, armour and weapon tables | Definitive Edition | Appended **after** Definitive Edition's, for the tested version only |
+| Item Box menu rows | Definitive Edition and other mods | Checked before adding any row |
+
+ZZF's exact ID ranges are published here with the first version that takes them, and never move afterwards.
+
+## Not tested
+
+Emulators, a real Switch, and mods other than the ones above. Reports are welcome: [open an issue](https://github.com/swogvex/MHGU-DE-ZZF/issues/new?template=bug_report.yml) with your full mod list and `log.txt`.
