@@ -15,7 +15,7 @@ ZZF (Zenith Zone Frontier) is an unofficial, free expansion for [MHGU Definitive
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/roadmap-dark.svg">
-  <img src="assets/readme/roadmap-light.svg" width="100%" alt="Roadmap: Phase 0 done, 0.0.x FPS baseline in progress, then 0.1.0 Tonfa and Magnet Spike, 0.2.0 Spanish, 0.3.0 progression, 0.4.0 Accel Axe, a Frontier tools gate, 0.5.0 first monster, 0.6.0 first map, 0.7.0 Mezeporta, 0.8.0 and later monster packs, 1.0.0 full loop">
+  <img src="assets/readme/roadmap-light.svg" width="100%" alt="Roadmap: Phase 0 and the 0.0.x FPS baseline done, next 0.1.0 Tonfa and Magnet Spike, 0.2.0 Spanish, 0.3.0 progression, 0.4.0 Accel Axe, a Frontier tools gate, 0.5.0 first monster, 0.6.0 first map, 0.7.0 Mezeporta, 0.8.0 and later monster packs, 1.0.0 full loop">
 </picture>
 
 Each version is small and ships only after it passes the in-game test at **30 and 60 FPS**, the automatic checks and a review that tries to break it.
