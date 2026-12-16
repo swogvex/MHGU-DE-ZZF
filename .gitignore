@@ -1,0 +1,43 @@
+# AI working files live in the private backup repository (see CONTRIBUTING.md, "Project memory").
+CLAUDE.md
+AGENTS.md
+.claude/
+docs/ai/
+.git-private/
+
+# Game files never enter the repository: they stay on each player's PC.
+dump/
+romfs/
+exefs/
+*.arc
+*.nso
+*.keys
+system
+system_backup
+mhgu_de_*.bin
+zzf_*.bin
+
+# Build outputs
+build/
+out/
+*.o
+*.elf
+*.nro
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Editors and OS
+.vscode/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Setup files waiting to be moved into .claude/ and .github/ (first VS Code session)
+_setup/
