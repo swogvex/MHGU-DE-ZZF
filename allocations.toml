@@ -1,0 +1,398 @@
+# ZZF's ID registry: every kind of ID in MHGU 1.4.0, who holds which numbers, and the ones ZZF takes.
+# Checked by `python tools/check_allocations.py` (CI), together with Definitive Edition's own allocations.toml.
+#
+# Rules (CONTRIBUTING.md, "IDs"):
+#   - A number is written here only with its source. Nothing is guessed: a space whose limit or game range is not
+#     known yet has status "research", and ZZF takes nothing in it until it becomes "ready".
+#   - ZZF takes numbers only in [[zzf]] entries; the check refuses overlaps with the game (GU), Definitive Edition
+#     (DE, read from its allocations.toml: pools and every entry), Magnet Spike + Tonfa (MS) and other ZZF entries.
+#   - An entry with released = true never changes or disappears: players' saves keep its numbers.
+#   - DE grows with every release: rerun the check on each new DE allocations.toml before ZZF supports that release.
+#
+# Sources: [GU-dump] the owner's own MHGU 1.4.0 dump, listed locally (never committed);
+# [DE] Definitive Edition 5.0.0 (tag commit 5c5f062e), file named; [MS] Magnet Spike + Tonfa v0.5.2 docs.
+
+format = 1
+
+# ----------------------------------------------------------------------------------------------------------------
+# Spaces. limit = the numbers the engine can hold at all ([] = not known yet).
+
+[spaces.item]
+status = "research"
+limit = [0, 4095]
+source = "[DE] notes/items-append.md: Item Box slots store 12-bit IDs (<= 4095); the save stream's bit width at 0x3df1b8 is 'probably' 12 there"
+note = "DE appends from 2991 and grows every release: a ZZF block needs a fixed base above DE with a margin, proven by the bench spike"
+
+[spaces.registry_index]
+status = "research"
+limit = [0, 255]
+source = "[DE] allocations.toml pools: 'no code limit below 256' (8-bit compare in DE's build)"
+note = "Consecutive from 137 (DE's registry tables grow by one per monster): a fixed ZZF index needs a study"
+
+[spaces.em_id]
+status = "research"
+limit = []
+source = "[DE] COMPATIBILITY.md: em 1..88 GU, 89..255 DE, plus GU-em variants (variant << 8 | em)"
+note = "Every plain em number is taken; ZZF needs variant IDs, whose GU use is not listed yet"
+
+[spaces.file_id]
+status = "research"
+limit = []
+source = "[DE] allocations.toml: GU's file-ID table ends at 0x106d0 (file_id hook 0x152960)"
+note = "Upper limit not researched yet"
+
+[spaces.stage_folder]
+status = "research"
+limit = []
+source = "[GU-dump] arc/stage holds m00..m27"
+note = "Whether a folder past m99 loads is unknown"
+
+[spaces.bgm_id]
+status = "research"
+limit = []
+source = "[DE] allocations.toml pools: 0x900..0x9ff absent from GU's bgm_bt"
+
+[spaces.ui_icon]
+status = "research"
+limit = []
+source = "[DE] allocations.toml pools: GU's micon00/01 end at 195; 196 + cell = DE's atlas"
+
+[spaces.notes_entry]
+status = "research"
+limit = []
+source = "[DE] allocations.toml pools: DE starts at 123 (123..127 have save bits, 128.. none)"
+
+[spaces.monster_name_entry]
+status = "research"
+limit = []
+source = "[DE] allocations.toml pools: monsterName GMD has 268 entries (dummies 105..111, 221..227, 249)"
+
+[spaces.save_index]
+status = "research"
+limit = []
+source = "[DE] allocations.toml pools: unused registry slots dummy1..7 = 105..111, all taken by DE"
+
+[spaces.quest_id]
+status = "research"
+limit = []
+source = "[DE] allocations.toml pools: each free ID checked by hand (no q%07d.arc, no quest_group entry, not in the event catalog 0x1595e98)"
+
+[spaces.armor_series]
+status = "research"
+limit = []
+source = "[DE] notes/mod-save-format.md: added armor is ID 1287 and up"
+
+[spaces.armor_model]
+status = "research"
+limit = []
+source = "[DE] allocations.toml: DE uses model numbers unused in GU; GU's used set is not listed"
+
+[spaces.equipment_type]
+status = "research"
+limit = []
+source = "[DE] notes/mod-save-format.md: box types 1..5 armor, 7..21 weapon classes 0..14; [MS] INSTALL.md: 12 and 25"
+note = "Types 0, 6 and 22..24 are not described by any source yet (6 is probably talismans [S])"
+
+[spaces]
+# Weapon tables, one per class (box type = class + 7). GU's counts: [DE] COMPATIBILITY.md "IDs".
+"weapon.w00" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 137" }
+"weapon.w01" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 129" }
+"weapon.w02" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 132" }
+"weapon.w03" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 127" }
+"weapon.w04" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 109" }
+"weapon.w05" = { status = "blocked", limit = [], source = "[DE] GU count 0 (unused class); [MS] INSTALL.md: Magnet Spike is equipment type 12 = this class", note = "Magnet Spike's class: ZZF never takes IDs here" }
+"weapon.w06" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 110" }
+"weapon.w07" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 127" }
+"weapon.w08" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 110" }
+"weapon.w09" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 115" }
+"weapon.w10" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 108" }
+"weapon.w11" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 126" }
+"weapon.w12" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 112" }
+"weapon.w13" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 83" }
+"weapon.w14" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 81" }
+
+# Weapon models, per class ([DE] allocations.toml weapon_models: wNN / gNN = class NN; GU's used set not listed).
+"weapon_model.w00" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w01" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w02" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w03" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w04" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w05" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w06" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w07" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w08" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w09" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w10" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w11" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w12" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w13" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+"weapon_model.w14" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
+
+[spaces.area_moves]
+status = "research"
+limit = []
+source = "[DE] main allocations.toml append tables"
+[spaces.armor_create_head]
+status = "research"
+limit = []
+source = "[DE] main allocations.toml append tables"
+[spaces.ot_armor_create]
+status = "research"
+limit = []
+source = "[DE] main allocations.toml append tables (Palico armor recipes)"
+[spaces.ot_weapon_create]
+status = "research"
+limit = []
+source = "[DE] main allocations.toml append tables (Palico weapon recipes)"
+
+# Tables DE appends to whose GU count is not listed anywhere yet: ZZF needs each count before taking a record.
+# Names as in DE's [monster.append] blocks.
+[spaces.armor_create]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables"
+[spaces.armor_process]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables"
+[spaces.decoration]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables; decorations are also item IDs (GU DUMMY decorations 2889..2899)"
+[spaces.item_categories]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables"
+[spaces.kireaji]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables (sharpness)"
+[spaces.notes_text]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables"
+[spaces.ot_armor]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables (Palico armor)"
+[spaces.ot_weapon]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables (Palico weapons)"
+[spaces.rapidshot]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables"
+[spaces.skill]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables"
+[spaces.skill_tree]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables"
+[spaces.stage_name]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables"
+[spaces.weapon_create]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables (per class)"
+[spaces.weapon_lines]
+status = "research"
+limit = []
+source = "[DE] allocations.toml append tables (per class: upgrade trees)"
+
+# Kinds of ID Frontier content will need that no source has described yet (owner, 2026-12-17).
+[spaces.sound_effect]
+status = "research"
+limit = []
+source = "none yet"
+[spaces.cutscene]
+status = "research"
+limit = []
+source = "none yet"
+[spaces.npc]
+status = "research"
+limit = []
+source = "none yet"
+[spaces.gathering_point]
+status = "research"
+limit = []
+source = "none yet"
+
+# ----------------------------------------------------------------------------------------------------------------
+# Numbers held by the game and by Magnet Spike + Tonfa. DE's come from its own file at check time.
+
+[[taken]]
+space = "item"
+by = "GU"
+range = [0, 2990]
+source = "[DE] notes/items-append.md: rItemData holds 2991 records (2977..2990 DUMMY, now DE's)"
+
+[[taken]]
+space = "registry_index"
+by = "GU"
+range = [0, 136]
+source = "[DE] allocations.toml pools"
+
+[[taken]]
+space = "em_id"
+by = "GU"
+range = [1, 88]
+source = "[DE] COMPATIBILITY.md"
+
+[[taken]]
+space = "file_id"
+by = "GU"
+range = [0, 0x106d0]
+source = "[DE] allocations.toml pools"
+
+[[taken]]
+space = "file_id"
+by = "MS"
+range = [0x1f000, 0x1f7ff]
+source = "[MS] COMPATIBILITY.md / DETAILS.md PINNED_RANGES (highest assigned 0x1f653)"
+
+[[taken]]
+space = "stage_folder"
+by = "GU"
+range = [0, 27]
+source = "[GU-dump] arc/stage m00..m27"
+
+[[taken]]
+space = "ui_icon"
+by = "GU"
+range = [0, 195]
+source = "[DE] allocations.toml pools"
+
+[[taken]]
+space = "ui_icon"
+by = "DE"
+range = [196, 196]
+source = "[DE] allocations.toml pools: atlas cell 0 (4U's '?') = UI index 196, shown on DE's quest boards"
+
+[[taken]]
+space = "notes_entry"
+by = "GU"
+range = [0, 122]
+source = "[DE] allocations.toml pools: DE starts at 123"
+
+[[taken]]
+space = "monster_name_entry"
+by = "GU"
+range = [0, 267]
+source = "[DE] allocations.toml pools (the dummies inside are DE's)"
+
+[[taken]]
+space = "armor_series"
+by = "GU"
+range = [0, 1286]
+source = "[DE] notes/mod-save-format.md: added armor is ID 1287 and up, so GU's are below"
+
+[[taken]]
+space = "equipment_type"
+by = "GU"
+range = [1, 5]
+source = "[DE] notes/mod-save-format.md: armor box types"
+
+[[taken]]
+space = "equipment_type"
+by = "GU"
+range = [7, 21]
+source = "[DE] notes/mod-save-format.md: weapon classes 0..14"
+
+[[taken]]
+space = "equipment_type"
+by = "MS"
+range = [25, 25]
+source = "[MS] INSTALL.md: Tonfa is equipment type 25 (Magnet Spike is 12, inside GU's weapon types)"
+
+[[taken]]
+space = "weapon.w05"
+by = "MS"
+range = [0, 137]
+source = "[MS] INSTALL.md: Magnet Spike is equipment type 12 (class 5); IDs reach at least 137 (prototype 'Faial Vishna (12, 137)')"
+note = "The class is blocked for ZZF; its full count is not published"
+
+# GU weapon counts per class: IDs 0..count-1 ([DE] COMPATIBILITY.md).
+[[taken]]
+space = "weapon.w00"
+by = "GU"
+range = [0, 136]
+source = "[DE] COMPATIBILITY.md"
+[[taken]]
+space = "weapon.w01"
+by = "GU"
+range = [0, 128]
+source = "[DE] COMPATIBILITY.md"
+[[taken]]
+space = "weapon.w02"
+by = "GU"
+range = [0, 131]
+source = "[DE] COMPATIBILITY.md"
+[[taken]]
+space = "weapon.w03"
+by = "GU"
+range = [0, 126]
+source = "[DE] COMPATIBILITY.md"
+[[taken]]
+space = "weapon.w04"
+by = "GU"
+range = [0, 108]
+source = "[DE] COMPATIBILITY.md"
+[[taken]]
+space = "weapon.w06"
+by = "GU"
+range = [0, 109]
+source = "[DE] COMPATIBILITY.md"
+[[taken]]
+space = "weapon.w07"
+by = "GU"
+range = [0, 126]
+source = "[DE] COMPATIBILITY.md"
+[[taken]]
+space = "weapon.w08"
+by = "GU"
+range = [0, 109]
+source = "[DE] COMPATIBILITY.md"
+[[taken]]
+space = "weapon.w09"
+by = "GU"
+range = [0, 114]
+source = "[DE] COMPATIBILITY.md"
+[[taken]]
+space = "weapon.w10"
+by = "GU"
+range = [0, 107]
+source = "[DE] COMPATIBILITY.md"
+[[taken]]
+space = "weapon.w11"
+by = "GU"
+range = [0, 125]
+source = "[DE] COMPATIBILITY.md"
+[[taken]]
+space = "weapon.w12"
+by = "GU"
+range = [0, 111]
+source = "[DE] COMPATIBILITY.md"
+[[taken]]
+space = "weapon.w13"
+by = "GU"
+range = [0, 82]
+source = "[DE] COMPATIBILITY.md"
+[[taken]]
+space = "weapon.w14"
+by = "GU"
+range = [0, 80]
+source = "[DE] COMPATIBILITY.md"
+
+# ----------------------------------------------------------------------------------------------------------------
+# ZZF's own numbers. None yet: each new entry needs the owner's approval (CLAUDE.md rule 7).
+# [[zzf]]
+# space = "item"
+# name = "what it is"
+# range = [first, last]
+# source = "why these numbers are free: the check and its date"
+# released = false
