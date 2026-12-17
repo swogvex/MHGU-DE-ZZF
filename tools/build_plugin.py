@@ -137,7 +137,9 @@ def main(argv: list[str]) -> int:
     p.add_argument("--llvm-bin", type=Path, help="the folder holding clang and ld.lld")
     p.add_argument("--out", type=Path, default=ROOT / "build" / "plugin")
     p.add_argument("--package", action="store_true", help="also write the release zip")
-    p.add_argument("--item-spike", action="store_true", help="bench only: grow the item table to ID 4000 (D59)")
+    p.add_argument(
+        "--item-spike", action="store_true", help="bench only: grow the item table to ID 4000 (D59)"
+    )
     args = p.parse_args(argv)
     if args.item_spike and args.package:
         p.error("--item-spike builds are for the bench only and are never packaged")
