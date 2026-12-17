@@ -4,6 +4,8 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-16
+
 ### Added
 
 - ZZF's Forge plugin, `zzf.nro`: it writes one line to `log.txt` and stays off unless it runs beside a Definitive Edition version ZZF was tested with (5.0.0). Built with LLVM by `tools/build_plugin.py`. Tested in game with Recomp 0.22.4, Definitive Edition 5.0.0 and Magnet Spike + Tonfa v0.5.2 at 30 and 60 FPS, with no measurable FPS cost ([FPS-BASELINE.md](docs/testing/FPS-BASELINE.md)). `python tools/build_plugin.py --package` writes the release zip.

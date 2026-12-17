@@ -39,8 +39,5 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
-# Setup files waiting to be moved into .claude/ and .github/ (first VS Code session)
-_setup/
-
 # FPS measurements (tools/measure_fps.py)
 results.csv

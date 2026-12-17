@@ -94,9 +94,7 @@ def sections(elf: bytes) -> dict[str, Section]:
     """Section name -> where it is."""
     shoff = struct.unpack_from("<I", elf, 0x20)[0]
     shentsize, shnum, shstrndx = struct.unpack_from("<HHH", elf, 0x2E)
-    if shentsize < SHDR_SIZE or shnum == 0 or shoff + shnum * shentsize > len(elf):
-        raise ValueError("bad section headers")
-    if shstrndx >= shnum:
+    if shentsize < SHDR_SIZE or shstrndx >= shnum or shoff + shnum * shentsize > len(elf):
         raise ValueError("bad section headers")
     names_at = struct.unpack_from("<I", elf, shoff + shstrndx * shentsize + 0x10)[0]
     out = {}
@@ -146,8 +144,6 @@ def _build_nro(elf: bytes) -> bytes:
         raise ValueError("segments overlap")
     data_size = align(data.filesz)
     total = data.vaddr + data_size
-    if total > MAX_ELF_BYTES:
-        raise ValueError("the image is too big to be a plugin")
     bss_size = max(0, align(data.vaddr + data.memsz) - total)
     if total + bss_size > MAX_ELF_BYTES:
         raise ValueError("the image and its bss are too big to be a plugin")
