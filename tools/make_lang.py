@@ -30,6 +30,9 @@ NONE = 0xFFFF
 KEY = re.compile(r"tonfa\.(\d{3})\.(name|description)")
 HASH = re.compile(r"[0-9a-f]{8}")
 MAX_TEXT = 1024
+# The smithy's description box shows about 40 characters of a Spanish line
+# (bench, 2026-12-17): keep a margin.
+MAX_LINE = 38
 FIRST_PRINTABLE = 0x20
 PER_ROW = 10
 ESCAPES = {"r": "\r", "n": "\n", "t": "\t"}  # C escapes in Magnet Spike's strings
@@ -54,6 +57,8 @@ def load(table: Path) -> dict[tuple[int, str], tuple[str, str]]:
             raise ValueError(f"{table}: {key} es must be text of 1..{MAX_TEXT} characters")
         if any(ord(c) < FIRST_PRINTABLE and c != "\n" for c in es):
             raise ValueError(f"{table}: {key} has a control character")
+        if m[2] == "description" and max(map(len, es.split("\n"))) > MAX_LINE:
+            raise ValueError(f"{table}: {key} has a line over {MAX_LINE} characters")
         out[(int(m[1]), m[2])] = (en, es.replace("\n", "\r\n"))
     return out
 
