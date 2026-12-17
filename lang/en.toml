@@ -1,0 +1,413 @@
+# ZZF's own English text (CONTRIBUTING.md "Text and languages"). Keys are stable.
+# Magnet Spike: one description per weapon of Magnet Spike + Tonfa v0.5.2 by 403JT, keyed by the Great
+# Sword ID its weapon is built on (1..136). tools/make_lang.py turns this file into plugin/src/lang.h.
+
+format = 1
+
+[text."magnet_spike.001.description"]
+text = "Core: a Wycademy fossil.\nHeavy and dependable from the start.\nIt draws the earth into each blow."
+
+[text."magnet_spike.002.description"]
+text = "Core: a dark, polished fossil.\nBlack as a moonless night.\nIts magnet hums in the dark."
+
+[text."magnet_spike.003.description"]
+text = "Core: broad-bladed steel.\nA broad, simply forged blade.\nEvery blow lands firmly."
+
+[text."magnet_spike.004.description"]
+text = "Core: solid, noble steel.\nIts magnet passes sentence.\nA final blow, no appeal."
+
+[text."magnet_spike.005.description"]
+text = "Core: ore tempered in lava.\nHeat lives inside it.\nIts magnet leaves embers."
+
+[text."magnet_spike.006.description"]
+text = "Core: anti-wyvern steel.\nIts magnet pulls flyers down.\nMade for long hunts."
+
+[text."magnet_spike.007.description"]
+text = "Core: Khezu hide and glands.\nIt sparks as the magnet closes.\nMind the shocks."
+
+[text."magnet_spike.008.description"]
+text = "Core: steel as wide as a wall.\nIts magnet guards and strikes.\nFor hunters who stand firm."
+
+[text."magnet_spike.009.description"]
+text = "Core: steel with its own will.\nIts magnet asks no leave.\nIt rules whoever comes near."
+
+[text."magnet_spike.010.description"]
+text = "Core: a caged inferno.\nIt burns with each magnet turn.\nBestial and hard to tame."
+
+[text."magnet_spike.011.description"]
+text = "Core: plain iron.\nReliable from day one.\nMany hunters' first magnet."
+
+[text."magnet_spike.012.description"]
+text = "Core: Lagiacrus plates.\nIts magnet hums with power.\nIt tingles to the touch."
+
+[text."magnet_spike.013.description"]
+text = "Core: Lagiacrus spines.\nDeep blue, held-back fury.\nIt thunders as the magnet shuts."
+
+[text."magnet_spike.014.description"]
+text = "Core: a Plesioth fin.\nWater bursts from the magnet.\nIt cuts like a current."
+
+[text."magnet_spike.015.description"]
+text = "Core: a larger Plesioth fin.\nIts magnet drags like the sea.\nIt needs care, and repays it."
+
+[text."magnet_spike.016.description"]
+text = "Core: steel full of spikes.\nThe magnet drives them deeper.\nScary at a glance."
+
+[text."magnet_spike.017.description"]
+text = "Core: hand-honed spikes.\nIt slices again and again.\nIts magnet never lets go."
+
+[text."magnet_spike.018.description"]
+text = "Core: evenly set spikes.\nNeither too heavy nor too light.\nA weapon for tacticians."
+
+[text."magnet_spike.019.description"]
+text = "Core: Nargacuga spikes.\nIt moves in silence.\nIts magnet strikes at night."
+
+[text."magnet_spike.020.description"]
+text = "Core: practical steel.\nIts magnet forgives mistakes.\nLoved by beginners."
+
+[text."magnet_spike.021.description"]
+text = "Core: polished chrome.\nKeen as a razor.\nIt gleams before it bites."
+
+[text."magnet_spike.022.description"]
+text = "Core: hard golden brass.\nHeavier than it appears.\nIts magnet allows no doubt."
+
+[text."magnet_spike.023.description"]
+text = "Core: paralyzing fangs.\nIts magnet leaves foes stiff.\nOne blow, and they freeze."
+
+[text."magnet_spike.024.description"]
+text = "Core: Tetsucabra shell.\nIts spirals sharpen the magnet.\nThe more it turns, the better."
+
+[text."magnet_spike.025.description"]
+text = "Core: amphibian hide.\nA rather odd look.\nDon't judge it by its shape."
+
+[text."magnet_spike.026.description"]
+text = "Core: bones bound in leather.\nIts magnet is raw force.\nIt breaks before it cuts."
+
+[text."magnet_spike.027.description"]
+text = "Core: Rathalos wings.\nIts magnet trails fire.\nIt burns in every arc."
+
+[text."magnet_spike.028.description"]
+text = "Core: Rathalos scales.\nFire that dazzles the foe.\nIt shines like a sun."
+
+[text."magnet_spike.029.description"]
+text = "Core: Seregios spikes.\nRolling brings its edge back.\nIts magnet slices the air."
+
+[text."magnet_spike.030.description"]
+text = "Core: wild Seregios spikes.\nRoll, and the edge returns.\nIt obeys no one."
+
+[text."magnet_spike.031.description"]
+text = "Core: a wyvern jaw.\nClassic, sturdy bone.\nIts magnet chews through flesh."
+
+[text."magnet_spike.032.description"]
+text = "Core: a reinforced jaw.\nThe teeth bite for it.\nIts magnet cracks shells."
+
+[text."magnet_spike.033.description"]
+text = "Core: a perilous steel curve.\nIt whistles as the magnet shuts.\nIt cuts with grace."
+
+[text."magnet_spike.034.description"]
+text = "Core: a twice-tempered curve.\nIts curve is even tighter.\nIts magnet watches every step."
+
+[text."magnet_spike.035.description"]
+text = "Core: a colossal bone.\nIt weighs like a boulder.\nIts magnet moves mountains."
+
+[text."magnet_spike.036.description"]
+text = "Core: Rathian scraps on bone.\nIt can grow into splendor.\nIts magnet has a queen's poise."
+
+[text."magnet_spike.037.description"]
+text = "Core: a gladiator's red steel.\nRed as an arena's sand.\nIts magnet knows no fear."
+
+[text."magnet_spike.038.description"]
+text = "Core: a Tigrex fang.\nIts magnet roars on impact.\nIt cleaves in a single stroke."
+
+[text."magnet_spike.039.description"]
+text = "Core: Brachydios fists.\nSlime bursts in the magnet.\nEvery hit is an explosion."
+
+[text."magnet_spike.040.description"]
+text = "Core: blast slime.\nA magnet packed with blasts.\nFirst it cuts, then it bursts."
+
+[text."magnet_spike.041.description"]
+text = "Core: bone with a massive head.\nIt hits with all its weight.\nIts magnet pulls foes in."
+
+[text."magnet_spike.042.description"]
+text = "Core: Ludroth bone and hide.\nA sound base for later.\nIts magnet drips water."
+
+[text."magnet_spike.043.description"]
+text = "Core: a Royal Ludroth sponge.\nIts magnet fires water jets.\nIt breaks hard shells."
+
+[text."magnet_spike.044.description"]
+text = "Core: cold white hide.\nIts magnet chills foes.\nIts edge never fogs."
+
+[text."magnet_spike.045.description"]
+text = "Core: Daimyo Hermitaur shell.\nIts magnet helps to guard.\nFor skilled hunters."
+
+[text."magnet_spike.046.description"]
+text = "Core: Daimyo Hermitaur claws.\nIts magnet tears off scales.\nIt shreds without mercy."
+
+[text."magnet_spike.047.description"]
+text = "Core: Ceanataur shell.\nBlue and keen.\nIts magnet reaps like a scythe."
+
+[text."magnet_spike.048.description"]
+text = "Core: blue Velociprey hide.\nIt strikes fast, like a pack.\nIt bites by stealth."
+
+[text."magnet_spike.049.description"]
+text = "Core: Genprey hide.\nIt hisses as the magnet shuts.\nIt numbs with one bite."
+
+[text."magnet_spike.050.description"]
+text = "Core: Ioprey fangs.\nCold eyes, hot venom.\nThe magnet injects venom."
+
+[text."magnet_spike.051.description"]
+text = "Core: Remobra wings.\nIts blade drips venom.\nIts magnet holds its prey."
+
+[text."magnet_spike.052.description"]
+text = "Core: Giaprey hide.\nWhite as frost.\nIts magnet cuts the ice."
+
+[text."magnet_spike.053.description"]
+text = "Core: Yian Kut-Ku wings.\nA beak and big ears.\nTougher than it seems."
+
+[text."magnet_spike.054.description"]
+text = "Core: black Yian Garuga plumes.\nIts magnet cuts nearly all.\nLoud and merciless."
+
+[text."magnet_spike.055.description"]
+text = "Core: Yian Garuga beak and crest.\nForged to beat a rival.\nIts magnet shows no mercy."
+
+[text."magnet_spike.056.description"]
+text = "Core: Malfestio plumes.\nIt falls like a raptor.\nIts magnet lulls foes to sleep."
+
+[text."magnet_spike.057.description"]
+text = "Core: Astalos wing-cases.\nGreen and electric.\nIts magnet crackles."
+
+[text."magnet_spike.058.description"]
+text = "Core: giant-sized steel.\nIts weight shakes the ground.\nIts magnet does not budge."
+
+[text."magnet_spike.059.description"]
+text = "Core: Mizutsune fins.\nPetals and foam on impact.\nIts magnet is fair and deadly."
+
+[text."magnet_spike.060.description"]
+text = "Core: a Glavenus tail.\nIts magnet glows red-hot.\nIts slash leaves lava furrows."
+
+[text."magnet_spike.061.description"]
+text = "Core: Gore Magala scales.\nIts magnet spreads frenzy.\nWicked and deadly."
+
+[text."magnet_spike.062.description"]
+text = "Core: crystal of many colors.\nIts magnet mesmerizes foes.\nIt shines at dusk and dawn."
+
+[text."magnet_spike.063.description"]
+text = "Core: a Kirin horn.\nLightning lives in its magnet.\nIt discharges at a touch."
+
+[text."magnet_spike.064.description"]
+text = "Core: Chameleos hide.\nIts magnet breathes toxic mist.\nIt hunts unseen."
+
+[text."magnet_spike.065.description"]
+text = "Core: Rajang fur.\nIts magnet thunders on impact.\nIt splits all it touches."
+
+[text."magnet_spike.066.description"]
+text = "Core: golden Rajang horns.\nIts magnet calls storms.\nFury without control."
+
+[text."magnet_spike.067.description"]
+text = "Core: Deviljho fangs.\nVery heavy and greedy.\nIts magnet devours foes."
+
+[text."magnet_spike.068.description"]
+text = "Core: a Deviljho jaw.\nHunger made into a weapon.\nIts magnet is never full."
+
+[text."magnet_spike.069.description"]
+text = "Core: Nakarkos bones.\nIts echo stirs deep fear.\nIts magnet is relentless."
+
+[text."magnet_spike.070.description"]
+text = "Core: star-forged metal.\nIt follows a divine design.\nIts magnet follows the stars."
+
+[text."magnet_spike.071.description"]
+text = "Core: Akantor tusks.\nIt lays waste wherever it hits.\nIts magnet is dark and greedy."
+
+[text."magnet_spike.072.description"]
+text = "Core: Ukanlos ice.\nIt freezes all in reach.\nIts magnet heralds the end."
+
+[text."magnet_spike.073.description"]
+text = "Core: Alatreon horns.\nIt burns and freezes at once.\nIts magnet holds a dark glow."
+
+[text."magnet_spike.074.description"]
+text = "Core: Amatsu plumes.\nIt comes from beyond the clouds.\nIts magnet joins sky and earth."
+
+[text."magnet_spike.075.description"]
+text = "Core: rust-eaten metal.\nSomething waits under the crust.\nIts magnet still stirs."
+
+[text."magnet_spike.076.description"]
+text = "Core: metal from a lost age.\nAs heavy as its legend.\nIts magnet is a mystery."
+
+[text."magnet_spike.077.description"]
+text = "Core: Kushala Daora hide.\nSteel and icy wind.\nIts magnet blows like a gale."
+
+[text."magnet_spike.078.description"]
+text = "Core: badly worn metal.\nIt asks for patient hands.\nIts magnet still hums."
+
+[text."magnet_spike.079.description"]
+text = "Core: rune-carved stone.\nNo one knows where it came from.\nIts magnet keeps a secret."
+
+[text."magnet_spike.080.description"]
+text = "Core: Teostra mane.\nRefined, yet scorching.\nIts magnet sears the land."
+
+[text."magnet_spike.081.description"]
+text = "Core: odd, molten metal.\nA relic of another time?\nIts magnet burns and blasts."
+
+[text."magnet_spike.082.description"]
+text = "Core: Fatalis scales.\nBlack as its first owner.\nIts magnet leaves no hope."
+
+[text."magnet_spike.083.description"]
+text = "Core: Yukumo wood.\nSturdy, no surprises.\nIts magnet never fails."
+
+[text."magnet_spike.084.description"]
+text = "Core: fine Yukumo wood.\nPolished down to the essence.\nIts magnet is calm."
+
+[text."magnet_spike.085.description"]
+text = "Core: Larinoth parts.\nHeavy, but rewarding.\nIts magnet is slow but sure."
+
+[text."magnet_spike.086.description"]
+text = "Core: aged cheese and steel.\nIt brings the kitchen to battle.\nIts magnet melts foes."
+
+[text."magnet_spike.087.description"]
+text = "Core: cloth and ribs.\nYes, it opens like an umbrella.\nIts magnet weathers the rain."
+
+[text."magnet_spike.088.description"]
+text = "Core: a Speartuna, frozen.\nAn angler's proud trophy.\nIts magnet lures fish and ice."
+
+[text."magnet_spike.089.description"]
+text = "Core: a branch with toxic fungi.\nIt smells of damp forest.\nIts magnet sheds spores."
+
+[text."magnet_spike.090.description"]
+text = "Core: aloe leaves.\nIts sap heals as well.\nIts magnet smells of grass."
+
+[text."magnet_spike.091.description"]
+text = "Core: a wooden cat.\nA Felyne at heart.\nIts magnet purrs as it charges."
+
+[text."magnet_spike.092.description"]
+text = "Core: Felyne treasure finds.\nMore pretty than practical.\nIts magnet shines like gold."
+
+[text."magnet_spike.093.description"]
+text = "Core: an arena trophy.\nFor seasoned veterans.\nIts magnet celebrates victory."
+
+[text."magnet_spike.094.description"]
+text = "Core: a mastery award.\nFew hunters earn it.\nIts magnet honors your work."
+
+[text."magnet_spike.095.description"]
+text = "Core: Snowbaron Lagombi.\nA trophy from a rare beast.\nIts magnet falls like snow."
+
+[text."magnet_spike.096.description"]
+text = "Core: Stonefist Hermitaur.\nA trophy from a rare beast.\nIts magnet is hard as rock."
+
+[text."magnet_spike.097.description"]
+text = "Core: Dreadqueen Rathian.\nA trophy from a rare beast.\nIts magnet has thorns."
+
+[text."magnet_spike.098.description"]
+text = "Core: Drilltusk Tetsucabra.\nA trophy from a rare beast.\nIts magnet is demonic."
+
+[text."magnet_spike.099.description"]
+text = "Core: Silverwind Nargacuga.\nA trophy from a rare beast.\nIts magnet blinds like light."
+
+[text."magnet_spike.100.description"]
+text = "Core: Crystalbeard Uragaan.\nA trophy from a rare beast.\nIts magnet gleams like glass."
+
+[text."magnet_spike.101.description"]
+text = "Core: Deadeye Yian Garuga.\nA trophy from a rare beast.\nIts magnet sees what you miss."
+
+[text."magnet_spike.102.description"]
+text = "Core: Dreadking Rathalos.\nA trophy from a rare beast.\nIts magnet burns black."
+
+[text."magnet_spike.103.description"]
+text = "Core: Thunderlord Zinogre.\nA trophy from a rare beast.\nIts magnet draws lightning."
+
+[text."magnet_spike.104.description"]
+text = "Core: Grimclaw Tigrex.\nA trophy from a rare beast.\nIts magnet reaps without mercy."
+
+[text."magnet_spike.105.description"]
+text = "Core: Hellblade Glavenus.\nA trophy from a rare beast.\nIts magnet leaves ash."
+
+[text."magnet_spike.106.description"]
+text = "Core: a fox's spirit.\nNimble and hard to catch.\nIts magnet is cunning."
+
+[text."magnet_spike.107.description"]
+text = "Core: a pirate's loot.\nIt sails after the best treasure.\nIts magnet seeks gold."
+
+[text."magnet_spike.108.description"]
+text = "Core: a strange energy.\nIt glows an odd hue.\nIts magnet is not of this world."
+
+[text."magnet_spike.109.description"]
+text = "Core: a knight's armor.\nEach dent is an honor.\nIts magnet fights with honor."
+
+[text."magnet_spike.110.description"]
+text = "Core: an engraved G.\nBuilt never to stop.\nIts magnet holds nothing back."
+
+[text."magnet_spike.111.description"]
+text = "Core: gold from a lost people.\nIt whispers tales of souls.\nIts magnet draws the shadows."
+
+[text."magnet_spike.112.description"]
+text = "Core: Valstrax wings.\nIt crosses the sky like a star.\nIts magnet flies like a comet."
+
+[text."magnet_spike.113.description"]
+text = "Core: Boltreaver Astalos.\nA trophy from a rare beast.\nIts magnet is a lightning bolt."
+
+[text."magnet_spike.114.description"]
+text = "Core: Soulseer Mizutsune.\nA trophy from a rare beast.\nIts magnet makes bubbles."
+
+[text."magnet_spike.115.description"]
+text = "Core: Elderfrost Gammoth.\nA trophy from a rare beast.\nIts magnet is endless ice."
+
+[text."magnet_spike.116.description"]
+text = "Core: Bloodbath Diablos.\nA trophy from a rare beast.\nIts magnet craves blood."
+
+[text."magnet_spike.117.description"]
+text = "Core: Rustrazor Ceanataur.\nA trophy from a rare beast.\nIts magnet is pure steel."
+
+[text."magnet_spike.118.description"]
+text = "Core: Nightcloak Malfestio.\nA trophy from a rare beast.\nIts magnet brings sleep."
+
+[text."magnet_spike.119.description"]
+text = "Core: legendary steel.\nBorn to hunt dragons.\nIts magnet seeks them out."
+
+[text."magnet_spike.120.description"]
+text = "Core: red Fatalis scales.\nIts wrath never dies down.\nIts magnet burns endlessly."
+
+[text."magnet_spike.121.description"]
+text = "Core: White Fatalis.\nLight facing the dark.\nIts magnet is light and thunder."
+
+[text."magnet_spike.122.description"]
+text = "Core: very unstable energy.\nWhat it touches comes apart.\nIts magnet may burst."
+
+[text."magnet_spike.123.description"]
+text = "Core: a twisted blade.\nLight and shade in one edge.\nIt shifts as the fury fades."
+
+[text."magnet_spike.124.description"]
+text = "Core: Diablos horns.\nFierce to behold.\nIts magnet charges hard."
+
+[text."magnet_spike.125.description"]
+text = "Core: tundra ice.\nIt freezes whoever comes near.\nIts magnet is pure winter."
+
+[text."magnet_spike.126.description"]
+text = "Core: a Barroth head.\nTough as its first owner.\nIts magnet charges head-on."
+
+[text."magnet_spike.127.description"]
+text = "Core: Nerscylla legs.\nStrength beyond the usual.\nIts magnet weaves shadows."
+
+[text."magnet_spike.128.description"]
+text = "Core: Nerscylla legs.\nFine and keen as a thread.\nIts magnet traps like a web."
+
+[text."magnet_spike.129.description"]
+text = "Core: red armored steel.\nHeavy and full of rivets.\nIts magnet never backs down."
+
+[text."magnet_spike.130.description"]
+text = "Core: research ship parts.\nForged for exploring.\nIts magnet guides the expedition."
+
+[text."magnet_spike.131.description"]
+text = "Core: a Ceadeus horn.\nHeavy and very proud.\nIts magnet shines in battle."
+
+[text."magnet_spike.132.description"]
+text = "Core: a chef's knife.\nA new dish on the menu!\nIts magnet slices and seasons."
+
+[text."magnet_spike.133.description"]
+text = "Core: veterans' know-how.\nIt clears the way for others.\nIts magnet is wise and sharp."
+
+[text."magnet_spike.134.description"]
+text = "Core: Great Maccao parts.\nLight and bouncy.\nIts magnet leaps nimbly."
+
+[text."magnet_spike.135.description"]
+text = "Core: an aimless wanderer.\nIt has walked a thousand roads.\nIts magnet never rests."
+
+[text."magnet_spike.136.description"]
+text = "Core: a knight's steel.\nIts gleam is golden.\nIts magnet never fades."

@@ -38,7 +38,7 @@ In `mhgurecomp.ini`, `Updates = Off` stops automatic updates. ZZF says in [COMPA
 <details>
 <summary><b>Play in Spanish</b></summary>
 
-MHGU has no in-game language option: it uses the language Recomp gives it. To play in Spanish, start the game with `MHGU_LANG=es` (for example a `.bat` file next to `mhgurecomp.exe` with `set MHGU_LANG=es`, then `mhgurecomp.exe`). With Magnet Spike + Tonfa v0.5.2, Magnet Spike's shop text shows in Spanish, and ZZF shows the Tonfa names and descriptions in Spanish too.
+MHGU has no in-game language option: it uses the language Recomp gives it. To play in Spanish, start the game with `MHGU_LANG=es` (for example a `.bat` file next to `mhgurecomp.exe` with `set MHGU_LANG=es`, then `mhgurecomp.exe`). With Magnet Spike + Tonfa v0.5.2, Magnet Spike's shop text shows in Spanish, and ZZF shows the Tonfa names and descriptions, and a description of its own for each Magnet Spike weapon, in Spanish too.
 </details>
 
 ## 2. Definitive Edition
