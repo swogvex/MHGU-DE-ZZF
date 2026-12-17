@@ -124,6 +124,149 @@ static uint64_t item_load(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
     return r;
 }
 
+// ---- part 2: the items' text (itemData GMD: item k = name 2k, description 2k + 1) ----
+// DE gives every new rGUIMessage a copy of GU's vtable whose load (slot 11) runs GU's load, then DE's texts (DE
+// items.c): a hook on the load itself would put every text load in Recomp's interpreter. ZZF does the same one step
+// later: a hook in the factory 0xb83750 at 0xb837a4, after DE's vptr store at 0xb83798 (DE's trampoline replays
+// 0xb83798 and 0xb8379c and returns to 0xb837a0, so 0xb837a4 is the first word main runs again; it is not a DE site and
+// holds no pc-relative word). There the object's vptr is DE's copy: ZZF copies that vtable once and wraps slot 11.
+#define GUI_NEW_HOOK 0xb837a4U
+#define GUI_NEW_W0 0xe5840064U  // str r0, [r4, #0x64]
+#define GUI_NEW_W1 0xe5841068U  // str r1, [r4, #0x68]
+#define GUI_SLOTS 18U
+#define GUI_LOAD_SLOT 11U
+#define GUI_PATH 0x8U    // "spa\table\itemData_spa"
+#define GUI_NAME 0x8cU   // "itemData"
+#define GUI_COUNT 0x88U
+#define GUI_STRINGS 0x98U
+#define GUI_ALLOC_SLOT 16U  // vt+0x40: the resource's allocator (DE gear.c gmd_append)
+#define PATH_MAX_SCAN 64U
+
+typedef uint32_t (*GuiLoad)(void *self, uint32_t a1, uint32_t a2, uint32_t a3);
+typedef const char **(*GuiAlloc)(void *self, uint32_t size);
+
+static uint32_t s_vt[2U + GUI_SLOTS];  // offset-to-top, RTTI, the slots
+static uint32_t s_vt_from;             // the vtable it copies (DE's copy)
+static GuiLoad s_inner_load;
+// Forge's trampoline (the two displaced words, then 0xb837ac); read by gui_new_stub's asm
+uint32_t zzf_gui_new_original;  // NOLINT(misc-use-internal-linkage)
+
+static const char EMPTY[] = "";
+// plain arrays, no table of pointers: the plugin carries no data relocations
+static const char NAME_EN[] = "ZZF test item";
+static const char DESC_EN[] = "A bench test item of MHGU DE ZZF.\r\nNever in a release.";
+static const char NAME_ES[] = "Objeto de prueba ZZF";
+static const char DESC_ES[] = "Objeto de prueba del banco de ZZF.\r\nNunca se publica.";
+
+static uint32_t same(const char *a, const char *b) {
+    for (; *a != '\0' && *a == *b; a++, b++) {
+    }
+    return *a == *b ? 1U : 0U;
+}
+
+static uint32_t spanish(const char *path) {
+    const char *suffix = 0;
+    for (uint32_t i = 0U; i < PATH_MAX_SCAN && path[i] != '\0'; i++) {
+        if (path[i] == '_') {
+            suffix = path + i + 1U;
+        }
+    }
+    return suffix != 0 && same(suffix, "spa") != 0U ? 1U : 0U;
+}
+
+static void item_text(uint8_t *msg) {
+    const char *name = *(const char **)(msg + GUI_NAME);
+    const char **old = *(const char ***)(msg + GUI_STRINGS);
+    const uint32_t count = *(uint32_t *)(msg + GUI_COUNT);
+    if (name == 0 || old == 0 || same(name, "itemData") == 0U) {
+        return;
+    }
+    if (count != 2U * DE_COUNT) {
+        forge_log(FORGE_LOG_WARN, "zzf: items: item text has %u strings, expected %u: none added", (unsigned)count,
+                  (2U * DE_COUNT));
+        return;
+    }
+    const GuiAlloc alloc = (GuiAlloc)(uintptr_t)s_vt[2U + GUI_ALLOC_SLOT];
+    const char **arr = alloc(msg, 2U * ZZF_COUNT * (uint32_t)sizeof(char *));
+    if (arr == 0) {
+        return;
+    }
+    for (uint32_t i = 0U; i < count; i++) {
+        arr[i] = old[i];
+    }
+    for (uint32_t i = count; i < 2U * (ZZF_COUNT - 1U); i++) {
+        arr[i] = EMPTY;  // IDs 3112..3999: never obtainable
+    }
+    const uint32_t es = spanish((const char *)(msg + GUI_PATH));
+    arr[2U * (ZZF_COUNT - 1U)] = es != 0U ? NAME_ES : NAME_EN;
+    arr[(2U * (ZZF_COUNT - 1U)) + 1U] = es != 0U ? DESC_ES : DESC_EN;
+    *(const char ***)(msg + GUI_STRINGS) = arr;  // the old array stays allocated, as DE's (resident tables)
+    *(uint32_t *)(msg + GUI_COUNT) = 2U * ZZF_COUNT;
+    forge_log(FORGE_LOG_INFO, "zzf: items: item text %u -> %u strings (%s)", (unsigned)count,
+              (2U * ZZF_COUNT), es != 0U ? "Spanish" : "English");
+}
+
+static uint32_t gui_load(void *self, uint32_t a1, uint32_t a2, uint32_t a3) {
+    const uint32_t r = s_inner_load(self, a1, a2, a3);
+    item_text((uint8_t *)self);
+    return r;
+}
+
+// Called by the stub with the new rGUIMessage (r4). The first vtable seen is copied (boot: one loader thread); an
+// object with another vtable is left alone.
+__attribute__((used)) static void zzf_gui_new(uint32_t *obj) {
+    const uint32_t vt = obj[0];
+    if (s_vt_from == 0U) {
+        const uint32_t *src = (const uint32_t *)(uintptr_t)(vt - 8U);
+        for (uint32_t k = 0U; k < 2U + GUI_SLOTS; k++) {
+            s_vt[k] = src[k];
+        }
+        s_inner_load = (GuiLoad)(uintptr_t)s_vt[2U + GUI_LOAD_SLOT];
+        s_vt[2U + GUI_LOAD_SLOT] = (uint32_t)(uintptr_t)gui_load;
+        s_vt_from = vt;
+        forge_log(FORGE_LOG_INFO, "zzf: items: text loads wrapped (vtable %08x, load %08x)", (unsigned)vt,
+                  (unsigned)(uintptr_t)s_inner_load);
+    }
+    if (vt == s_vt_from) {
+        obj[0] = (uint32_t)(uintptr_t)&s_vt[2];
+    }
+}
+
+// Mid-function hook body: save what the factory may still use, call zzf_gui_new(r4), restore, then Forge's trampoline
+// (the two displaced stores, then 0xb837ac). The jump reads the trampoline pc-relatively (no absolute address to
+// relocate) and keeps every register.
+__attribute__((naked)) static void gui_new_stub(void) {
+    __asm__ volatile(
+        "push {r0-r3, r12, lr}\n"
+        "vpush {d0-d7}\n"
+        "mov r0, r4\n"
+        "bl zzf_gui_new\n"
+        "vpop {d0-d7}\n"
+        "pop {r0-r3, r12, lr}\n"
+        "sub sp, sp, #4\n"
+        "push {r0}\n"
+        "ldr r0, 2f\n"
+        "1: add r0, pc, r0\n"
+        "ldr r0, [r0]\n"
+        "str r0, [sp, #4]\n"
+        "pop {r0, pc}\n"
+        "2: .word zzf_gui_new_original - (1b + 8)\n");
+}
+
+static void text_init(void) {
+    if (*at(GUI_NEW_HOOK) != GUI_NEW_W0 || *at(GUI_NEW_HOOK + 4U) != GUI_NEW_W1) {
+        forge_log(FORGE_LOG_WARN, "zzf: items: no item text: the text factory is not GU 1.4.0's");
+        return;
+    }
+    void *original = 0;
+    (void)forge_hook_create((void *)(uintptr_t)(s_text + GUI_NEW_HOOK), (void *)gui_new_stub, &original);
+    if (original == 0) {
+        forge_log(FORGE_LOG_WARN, "zzf: items: no item text: Forge could not hook the text factory");
+        return;
+    }
+    zzf_gui_new_original = (uint32_t)(uintptr_t)original;
+}
+
 void items_init(uint32_t text) {
     s_text = text;
     for (uint32_t i = 0U; i < BOUNDS; i++) {
@@ -145,6 +288,7 @@ void items_init(uint32_t text) {
         return;
     }
     s_load = (LoadFn)original;
+    text_init();
     forge_log(FORGE_LOG_INFO, "zzf: items spike ready (bench only): table to ID %u once loaded",
               (ZZF_COUNT - 1U));
 }
