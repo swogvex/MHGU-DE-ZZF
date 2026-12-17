@@ -26,7 +26,7 @@ ZZF solo nota una actualización de Definitive Edition que cambie el código que
 
 **En línea.** Todos los jugadores de una sala necesitan las mismas versiones de Recomp, Definitive Edition, Magnet Spike y ZZF.
 
-**Idioma.** Los textos de ZZF dentro del juego seguirán el idioma del juego (la 0.1.0 no tiene ninguno; su línea en `log.txt` siempre sale en inglés). Con Magnet Spike + Tonfa v0.5.2 y el juego en español, los textos de Magnet Spike en la tienda salen en español y los de Tonfa en inglés.
+**Idioma.** Los textos de ZZF dentro del juego siguen el idioma del juego (sus líneas en `log.txt` siempre salen en inglés). Con Magnet Spike + Tonfa v0.5.2 y el juego en español, los textos de Magnet Spike en la tienda salen en español, y ZZF pone en español los nombres y descripciones de las Tonfa (algunos nombres de Frontier se quedan como están). ZZF reconoce la v0.5.2 palabra por palabra: con cualquier otra versión de Magnet Spike + Tonfa deja los textos de las Tonfa como están, en inglés, hasta que una actualización de ZZF se pruebe con ella.
 
 ## Huecos que ZZF deja libres
 

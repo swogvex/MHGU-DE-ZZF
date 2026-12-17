@@ -8,8 +8,9 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 - ZZF's ID registry, `allocations.toml`, and `tools/check_allocations.py`, which CI runs against Definitive Edition's own allocations: no ZZF ID may touch the game's, Definitive Edition's or Magnet Spike's, and a released ID never moves.
 - Spanish versions of the README and of the install, uninstall and compatibility guides, linked from the English ones.
-- How to play in another language (INSTALL), and a note on Magnet Spike + Tonfa's language: Magnet Spike's shop text shows in Spanish, Tonfa's in English (COMPATIBILITY).
+- How to play in another language (INSTALL), and a note on Magnet Spike + Tonfa's language: Magnet Spike's shop text shows in Spanish (COMPATIBILITY).
 - The rule for ZZF's in-game text: one table per language, the game picks the language (CONTRIBUTING).
+- Spanish names and descriptions for Magnet Spike + Tonfa's 204 Tonfa families, shown when the game runs in Spanish, beside Magnet Spike + Tonfa v0.5.2 only (`lang/es.toml`, `tools/make_lang.py`, `plugin/src/tonfa.c`). Nothing is saved: removing ZZF brings back the English text.
 
 ### Fixed
 

@@ -1,0 +1,1151 @@
+# ZZF's Spanish text (CONTRIBUTING.md "Text and languages"). Keys are stable; `en` is the first 8 hex digits
+# of the SHA-1 of the English text it translates (UTF-8, lines joined by CR LF), so a changed English string
+# shows a stale translation. tools/make_lang.py turns this file into plugin/src/lang_es.h.
+# Tonfa: Magnet Spike + Tonfa v0.5.2 by 403JT (GPL-3.0-or-later), families 1..204 of its catalogue
+# (porting/module/tf_catalog_strings.inc); a family with no name entry keeps its English name.
+
+format = 1
+
+[text."tonfa.001.description"]
+en = "96034891"
+es = "En la vieja forja nacen gemelas.\nEl oro brilla suave en cada curva.\nFiel compañera en los caminos largos."
+
+[text."tonfa.002.description"]
+en = "bb6eb9a5"
+es = "Los cazadores alaban el oficio paciente.\nCada giro revela la mano de un buen herrero.\nSu esmero se nota en cada curva."
+
+[text."tonfa.003.description"]
+en = "c93ce7a1"
+es = "Del acero forjado nacen gemelas.\nEl rayo destella en sus cabezas curvas.\nUn cazador veterano sabría su valor."
+
+[text."tonfa.004.description"]
+en = "1d88d56f"
+es = "Bajo cielos grises brillan gemelas.\nUn leve calor rodea la empuñadura.\nUna mano firme halla aquí una aliada paciente."
+
+[text."tonfa.005.description"]
+en = "94a6517a"
+es = "Escucha su tañido suave.\nLas curvas de hueso de Cranium reflejan la lluvia.\nSu acabado premia a una mano firme."
+
+[text."tonfa.006.description"]
+en = "a29dad85"
+es = "Por caminos pedregosos van cazadores.\nLa escarcha suaviza sus curvas plateadas.\nSu esmero se nota en cada curva."
+
+[text."tonfa.007.description"]
+en = "f7e1f7d3"
+es = "Cuando pasan vientos raudos, esperamos.\nLa empuñadura descansa cómoda en la mano.\nEs buena compañía más allá de la forja."
+
+[text."tonfa.008.name"]
+en = "51ad0eae"
+es = "Rosa"
+
+[text."tonfa.008.description"]
+en = "ba35bd02"
+es = "Pocos herreros hábiles perduran.\nPétalos de rosa suavizan las líneas gemelas.\nEl herrero no descuidó ninguna curva."
+
+[text."tonfa.009.description"]
+en = "f4dcfb6f"
+es = "Junto a la vieja forja nacen gemelas.\nSus curvas serenas recuerdan al herrero.\nFiel compañera en los caminos largos."
+
+[text."tonfa.010.description"]
+en = "252d7f87"
+es = "Los veteranos alaban el oficio paciente.\nCada giro revela la mano de un buen herrero.\nSu esmero se nota en cada curva."
+
+[text."tonfa.011.description"]
+en = "f96c31b7"
+es = "Del metal forjado surgen cabezas.\nCurvas rojo carmín guardan un silencio venenoso.\nUn cazador veterano sabría su valor."
+
+[text."tonfa.012.description"]
+en = "553a7e80"
+es = "A través de cielos grises brillan gemelas.\nLas cabezas gemelas guardan un calor suave.\nEl herrero no descuidó ninguna curva."
+
+[text."tonfa.013.description"]
+en = "54b4cd9b"
+es = "Tonfas que, según dicen, portaban\nlos guardianes de las sagradas tierras\ndel oeste, con aire solemne."
+
+[text."tonfa.014.description"]
+en = "73dde8a9"
+es = "Siente su empuñadura suave.\nColmillos de Burstwolf brillan como brasas.\nCada curva lleva la huella del oficio paciente."
+
+[text."tonfa.015.description"]
+en = "5a40c6a3"
+es = "Más allá de caminos pedregosos van cazadores.\nLa empuñadura descansa cómoda en la mano.\nEs buena compañía más allá de la forja."
+
+[text."tonfa.016.name"]
+en = "a47da4f0"
+es = "Pértiga del Trueno Imperial"
+
+[text."tonfa.016.description"]
+en = "bce3fdcb"
+es = "Mientras pasan vientos raudos, esperamos.\nSus cabezas gemelas guardan el equilibrio.\nEl herrero no descuidó ninguna curva."
+
+[text."tonfa.017.description"]
+en = "c13c09f4"
+es = "Hasta los herreros hábiles perduran.\nSus curvas serenas recuerdan al herrero.\nFiel compañera en los caminos largos."
+
+[text."tonfa.018.description"]
+en = "b72fe44d"
+es = "Al lado de la vieja forja nacen gemelas.\nCada giro revela la mano de un buen herrero.\nCada curva lleva la huella del oficio paciente."
+
+[text."tonfa.019.description"]
+en = "ef2848bf"
+es = "Los ancianos alaban el oficio paciente.\nLa empuñadura descansa cómoda en la mano.\nEs buena compañía más allá de la forja."
+
+[text."tonfa.020.description"]
+en = "570beedf"
+es = "Manos forjadoras dan forma a los mangos.\nJusticia presta a su nombre la calma de un río.\nUna mano firme halla aquí una aliada paciente."
+
+[text."tonfa.021.description"]
+en = "67b2e944"
+es = "Debajo de cielos grises brillan gemelas.\nCurvas pálidas atrapan el silencio del invierno.\nFiel compañera en los caminos largos."
+
+[text."tonfa.022.description"]
+en = "dad4de30"
+es = "Fíjate en sus curvas suaves.\nCada giro revela la mano de un buen herrero.\nSu esmero se nota en cada curva."
+
+[text."tonfa.023.description"]
+en = "0c5a639b"
+es = "Sobre caminos pedregosos van cazadores.\nLa gracia de un draco da forma a su brillo oscuro.\nUn cazador veterano sabría su valor."
+
+[text."tonfa.024.name"]
+en = "f0e4ccbf"
+es = "Puño Neko Blanco"
+
+[text."tonfa.024.description"]
+en = "ec16b509"
+es = "Al pasar vientos raudos, esperamos.\nUna sonrisa felina da encanto a la pareja.\nUna mano firme halla aquí una aliada paciente."
+
+[text."tonfa.025.description"]
+en = "c023c692"
+es = "Ningún herrero hábil lo olvida.\nCurvas plateadas atrapan una chispa repentina.\nFiel compañera en los caminos largos."
+
+[text."tonfa.026.description"]
+en = "8dcd0b0f"
+es = "Ante la vieja forja nacen gemelas.\nCada giro revela la mano de un buen herrero.\nSu esmero se nota en cada curva."
+
+[text."tonfa.027.description"]
+en = "ef258d09"
+es = "Los viajeros alaban el oficio paciente.\nLas cabezas gemelas guardan un calor suave.\nEs buena compañía más allá de la forja."
+
+[text."tonfa.028.description"]
+en = "eb11cb16"
+es = "Entre limaduras forjadas nacen gemelas.\nEl veneno da al acero un brillo astuto.\nSu equilibrio honraría un salón del gremio."
+
+[text."tonfa.029.description"]
+en = "84bcae97"
+es = "Más allá de cielos grises brillan gemelas.\nSus curvas serenas recuerdan al herrero.\nFiel compañera en los caminos largos."
+
+[text."tonfa.030.name"]
+en = "d79cc69b"
+es = "Pacto Carmesí"
+
+[text."tonfa.030.description"]
+en = "7c109e3f"
+es = "Percibe su equilibrio suave.\nCurvas carmesí guardan el brillo de una brasa.\nCada curva lleva la huella del oficio paciente."
+
+[text."tonfa.031.description"]
+en = "1e5dd7c2"
+es = "A través de caminos pedregosos van cazadores.\nEl nombre de Shershine brilla con luz de tormenta.\nUn cazador veterano sabría su valor."
+
+[text."tonfa.032.description"]
+en = "952e4247"
+es = "Pasados los vientos raudos, esperamos.\nSus cabezas gemelas guardan el equilibrio.\nUna mano firme halla aquí una aliada paciente."
+
+[text."tonfa.033.description"]
+en = "beabc1b3"
+es = "Solo las manos hábiles prevalecen.\nSus curvas serenas recuerdan al herrero.\nSu acabado premia a una mano firme."
+
+[text."tonfa.034.description"]
+en = "349d40f4"
+es = "En la forja serena nacen gemelas.\nCada giro revela la mano de un buen herrero.\nSu esmero se nota en cada curva."
+
+[text."tonfa.035.description"]
+en = "66b9603d"
+es = "Los cazadores alaban el oficio curtido.\nEl ala de Garuda da a la pareja una gracia feroz.\nEs buena compañía más allá de la forja."
+
+[text."tonfa.036.description"]
+en = "6556e8e2"
+es = "Del acero pulido nacen gemelas.\nEl agua fresca tiñe su brillo sereno.\nUna mano firme halla aquí una aliada paciente."
+
+[text."tonfa.037.description"]
+en = "4a14379d"
+es = "Bajo cielos brumosos brillan gemelas.\nSus curvas serenas recuerdan al herrero.\nFiel compañera en los caminos largos."
+
+[text."tonfa.038.name"]
+en = "943e41d4"
+es = "Tonfa Demonio Carmesí"
+
+[text."tonfa.038.description"]
+en = "3c1712a6"
+es = "Escucha su tañido hueco.\nLíneas carmesí guardan el brillo de una brasa.\nSu esmero se nota en cada curva."
+
+[text."tonfa.039.description"]
+en = "4fc218b7"
+es = "Por caminos del bosque van cazadores.\nEl agua fresca tiñe su brillo sereno.\nEs buena compañía más allá de la forja."
+
+[text."tonfa.040.name"]
+en = "9f5becb6"
+es = "Neko Negro Esponjoso"
+
+[text."tonfa.040.description"]
+en = "ca7e4e64"
+es = "Cuando pasan vientos suaves, esperamos.\nUn felino negro esconde un silencio paralizante.\nUna mano firme halla aquí una aliada paciente."
+
+[text."tonfa.041.description"]
+en = "c84bf8ee"
+es = "Pocos herreros valientes perduran.\nCurvas de bronce arden con calor de brasa.\nFiel compañera en los caminos largos."
+
+[text."tonfa.042.description"]
+en = "025d60ed"
+es = "Junto a la forja serena nacen gemelas.\nLas cabezas gemelas guardan un calor suave.\nCada curva lleva la huella del oficio paciente."
+
+[text."tonfa.043.description"]
+en = "f58496a5"
+es = "Los veteranos alaban el oficio curtido.\nUn leve calor rodea la empuñadura.\nEs buena compañía más allá de la forja."
+
+[text."tonfa.044.description"]
+en = "e346f8bc"
+es = "Del metal pulido surgen cabezas.\nSus cabezas gemelas guardan el equilibrio.\nUna mano firme halla aquí una aliada paciente."
+
+[text."tonfa.045.description"]
+en = "b6c2f15c"
+es = "A través de cielos brumosos brillan gemelas.\nEl rayo destella en sus cabezas curvas.\nFiel compañera en los caminos largos."
+
+[text."tonfa.046.description"]
+en = "e63fd80c"
+es = "Siente su empuñadura hueca.\nLa escarcha deja un brillo pálido en cada cabeza.\nCada curva lleva la huella del oficio paciente."
+
+[text."tonfa.047.description"]
+en = "cabd4001"
+es = "Más allá de caminos del bosque van cazadores.\nBrasas suaves brillan a lo largo del acero.\nUn cazador veterano sabría su valor."
+
+[text."tonfa.048.description"]
+en = "56856888"
+es = "Mientras pasan vientos suaves, esperamos.\nEl rayo destella en sus cabezas curvas.\nUna mano firme halla aquí una aliada paciente."
+
+[text."tonfa.049.name"]
+en = "7de39ed1"
+es = "Nudillo Neko Rojo"
+
+[text."tonfa.049.description"]
+en = "68225ebd"
+es = "Hasta los herreros valientes perduran.\nLa sonrisa de un felino rojo encanta a la pareja.\nFiel compañera en los caminos largos."
+
+[text."tonfa.050.name"]
+en = "62a41f1e"
+es = "Lobo Real \"Azuma\""
+
+[text."tonfa.050.description"]
+en = "b03233dc"
+es = "Al lado de la forja serena nacen gemelas.\nUn lobo real camina bajo el silencio invernal.\nCada curva lleva la huella del oficio paciente."
+
+[text."tonfa.051.name"]
+en = "5ee20419"
+es = "Bruma Helada"
+
+[text."tonfa.051.description"]
+en = "7f8faee8"
+es = "Los ancianos alaban el oficio curtido.\nDibujos de aguanieve suavizan el acero gemelo.\nEs buena compañía más allá de la forja."
+
+[text."tonfa.052.description"]
+en = "442dc183"
+es = "Manos pulidas dan forma a los mangos.\nEspirales de Ophion evocan a un viejo wyvern.\nUna mano firme halla aquí una aliada paciente."
+
+[text."tonfa.053.description"]
+en = "21a288da"
+es = "Debajo de cielos brumosos brillan gemelas.\nBrasas suaves brillan a lo largo del acero.\nFiel compañera en los caminos largos."
+
+[text."tonfa.054.description"]
+en = "c7a9d3d6"
+es = "Fíjate en sus curvas huecas.\nLa escarcha suaviza sus curvas plateadas.\nSu esmero se nota en cada curva."
+
+[text."tonfa.055.description"]
+en = "1700034d"
+es = "Sobre caminos del bosque van cazadores.\nEl aire se calma en torno a sus cabezas.\nEs buena compañía más allá de la forja."
+
+[text."tonfa.056.name"]
+en = "cd9dd7c1"
+es = "Victoria Neko Dorada"
+
+[text."tonfa.056.description"]
+en = "58240b51"
+es = "Al pasar vientos suaves, esperamos.\nUn felino dorado se encuentra con una chispa viva.\nUna mano firme halla aquí una aliada paciente."
+
+[text."tonfa.057.description"]
+en = "4a09b5d7"
+es = "Ningún trabajo pasa desapercibido.\nLuz de tormenta y veneno en el acero gemelo.\nFiel compañera en los caminos largos."
+
+[text."tonfa.058.description"]
+en = "a4ef9d36"
+es = "Ante la forja serena nacen gemelas.\nUna chispa viva descansa junto a cada mango.\nCada curva lleva la huella del oficio paciente."
+
+[text."tonfa.059.name"]
+en = "b8257b26"
+es = "Tonfa Furia \"Odd\""
+
+[text."tonfa.059.description"]
+en = "aae76be4"
+es = "Los viajeros alaban el oficio curtido.\nUn rastro de toxina ronda su brillo oscuro.\nUn cazador veterano sabría su valor."
+
+[text."tonfa.060.description"]
+en = "4544bc64"
+es = "Entre limaduras pulidas nacen gemelas.\nCurvas de diamante con un pálido brillo invernal.\nSu equilibrio honraría un salón del gremio."
+
+[text."tonfa.061.description"]
+en = "7d4eed37"
+es = "Más allá de cielos brumosos brillan gemelas.\nUna chispa viva descansa junto a cada mango.\nFiel compañera en los caminos largos."
+
+[text."tonfa.062.description"]
+en = "92dee468"
+es = "Percibe su equilibrio hueco.\nLa gracia de un draco da forma a su brillo oscuro.\nSu forja se contará en todo el salón."
+
+[text."tonfa.063.name"]
+en = "a18ab378"
+es = "Tonfa Croma"
+
+[text."tonfa.063.description"]
+en = "58328a3c"
+es = "A través de caminos del bosque van cazadores.\nEl color juega suave en las curvas de Chroma.\nUn oficio raro digno de la leyenda de un cazador."
+
+[text."tonfa.064.description"]
+en = "6e99684b"
+es = "Pasados los vientos suaves, esperamos.\nStormgear: un nombre a la altura de su tormenta.\nSu equilibrio honraría un salón del gremio."
+
+[text."tonfa.065.description"]
+en = "938e17fa"
+es = "Solo las manos valientes prevalecen.\nBrasas suaves brillan a lo largo del acero.\nEl gremio recordará este buen trabajo."
+
+[text."tonfa.066.description"]
+en = "99a30119"
+es = "En la forja gastada nacen gemelas.\nCada giro revela la mano de un buen herrero.\nCada curva lleva la huella del oficio paciente."
+
+[text."tonfa.067.description"]
+en = "b34f2913"
+es = "Los cazadores alaban el oficio constante.\nUna chispa viva descansa junto a cada mango.\nUn cazador veterano sabría su valor."
+
+[text."tonfa.068.name"]
+en = "386faa17"
+es = "Bufón"
+
+[text."tonfa.068.description"]
+en = "d13e4f73"
+es = "Del acero oscuro nacen gemelas.\nLa floritura de un bufón brilla como brasa.\nEl herrero no descuidó ninguna curva."
+
+[text."tonfa.069.description"]
+en = "54c289f6"
+es = "Bajo cielos altos brillan gemelas.\nEl moco de Brachydios guarda una explosión viva.\nFiel compañera en los caminos largos."
+
+[text."tonfa.070.description"]
+en = "ab823b7a"
+es = "Escucha su tañido claro.\nCada giro revela la mano de un buen herrero.\nSu esmero se nota en cada curva."
+
+[text."tonfa.071.description"]
+en = "9aba5484"
+es = "Por caminos remotos van cazadores.\nLa empuñadura descansa cómoda en la mano.\nEs buena compañía más allá de la forja."
+
+[text."tonfa.072.name"]
+en = "8f7a1890"
+es = "Palitos de Pez Oroplata"
+
+[text."tonfa.072.description"]
+en = "e4f72637"
+es = "Cuando pasan vientos calmos, esperamos.\nCurvas de escamas de pez lucen un brillo invernal.\nUna mano firme halla aquí una aliada paciente."
+
+[text."tonfa.073.description"]
+en = "b1b56a86"
+es = "Pocos herreros pacientes perduran.\nSus curvas serenas recuerdan al herrero.\nFiel compañera en los caminos largos."
+
+[text."tonfa.074.description"]
+en = "64ee8b92"
+es = "Junto a la forja gastada nacen gemelas.\nUn silencio invernal descansa sobre el acero.\nCada curva lleva la huella del oficio paciente."
+
+[text."tonfa.075.description"]
+en = "4620ac7a"
+es = "Los veteranos alaban el oficio constante.\nCurvas violeta llevan un brillo venenoso.\nEs buena compañía más allá de la forja."
+
+[text."tonfa.076.description"]
+en = "16cb9c79"
+es = "Del metal oscuro surgen cabezas.\nViejas leyendas de wyverns siguen en el acero.\nUna mano firme halla aquí una aliada paciente."
+
+[text."tonfa.077.description"]
+en = "db19b5a0"
+es = "A través de cielos altos brillan gemelas.\nSus curvas serenas recuerdan al herrero.\nFiel compañera en los caminos largos."
+
+[text."tonfa.078.description"]
+en = "f5fd7214"
+es = "Siente su empuñadura limpia.\nLas cabezas gemelas guardan un calor suave.\nCada curva lleva la huella del oficio paciente."
+
+[text."tonfa.079.description"]
+en = "201041c5"
+es = "Más allá de caminos remotos van cazadores.\nUna chispa viva descansa junto a cada mango.\nUn cazador veterano sabría su valor."
+
+[text."tonfa.080.name"]
+en = "3becf1ea"
+es = "Nudillo Neko Malvado"
+
+[text."tonfa.080.description"]
+en = "68862403"
+es = "Mientras pasan vientos calmos, esperamos.\nLa sonrisa astuta de un felino da encanto al par.\nUna mano firme halla aquí una aliada paciente."
+
+[text."tonfa.081.description"]
+en = "081a6438"
+es = "Hasta los herreros pacientes perduran.\nSus curvas serenas recuerdan al herrero.\nSu acabado premia a una mano firme."
+
+[text."tonfa.082.name"]
+en = "e19cb318"
+es = "Golpe Neko Plateado"
+
+[text."tonfa.082.description"]
+en = "07319b2d"
+es = "Al lado de la forja gastada nacen gemelas.\nUn felino plateado sigue el silencio invernal.\nSu esmero se nota en cada curva."
+
+[text."tonfa.083.description"]
+en = "52fe2e62"
+es = "Los ancianos alaban el oficio constante.\nLa marca de un guardián brilla como brasa.\nUn cazador veterano sabría su valor."
+
+[text."tonfa.084.description"]
+en = "4103bf80"
+es = "Manos oscuras dan forma a los mangos.\nInagami florece bajo un silencio de ensueño.\nEl herrero no descuidó ninguna curva."
+
+[text."tonfa.085.description"]
+en = "a68cc890"
+es = "Debajo de cielos altos brillan gemelas.\nSus curvas serenas recuerdan al herrero.\nSu acabado premia a una mano firme."
+
+[text."tonfa.086.description"]
+en = "70518aa5"
+es = "Fíjate en sus curvas limpias.\nCada giro revela la mano de un buen herrero.\nSu esmero se nota en cada curva."
+
+[text."tonfa.087.description"]
+en = "71bf05a7"
+es = "Sobre caminos remotos van cazadores.\nEl nombre de Oro brilla como oro batido.\nUn oficio raro digno de la leyenda de un cazador."
+
+[text."tonfa.088.description"]
+en = "59bd24e7"
+es = "Al pasar vientos calmos, esperamos.\nUn leve calor rodea la empuñadura.\nSu equilibrio honraría un salón del gremio."
+
+[text."tonfa.089.description"]
+en = "4acf441f"
+es = "Ningún herrero paciente lo olvida.\nEl acero recuerda una tormenta lejana.\nEl gremio recordará este buen trabajo."
+
+[text."tonfa.090.description"]
+en = "af0bf07c"
+es = "Ante la forja gastada nacen gemelas.\nLa escarcha suaviza sus curvas plateadas.\nSu forja se contará en todo el salón."
+
+[text."tonfa.091.description"]
+en = "92f158e2"
+es = "Los viajeros alaban el oficio constante.\nLa empuñadura descansa cómoda en la mano.\nUn oficio raro digno de la leyenda de un cazador."
+
+[text."tonfa.092.description"]
+en = "61dfa151"
+es = "Entre limaduras oscuras nacen gemelas.\nSus cabezas gemelas guardan el equilibrio.\nSu equilibrio honraría un salón del gremio."
+
+[text."tonfa.093.description"]
+en = "271902e2"
+es = "Más allá de cielos altos brillan gemelas.\nLíneas limpias dan a la pareja una gracia abierta.\nEl gremio recordará este buen trabajo."
+
+[text."tonfa.094.description"]
+en = "3698703f"
+es = "Percibe su equilibrio limpio.\nCada giro revela la mano de un buen herrero.\nSu forja se contará en todo el salón."
+
+[text."tonfa.095.description"]
+en = "ac322ef9"
+es = "A través de caminos remotos van cazadores.\nEl acero recuerda una tormenta lejana.\nUn oficio raro digno de la leyenda de un cazador."
+
+[text."tonfa.096.name"]
+en = "d2312536"
+es = "Rondo \"Rastrillo\""
+
+[text."tonfa.096.description"]
+en = "b8dec377"
+es = "Pasados los vientos calmos, esperamos.\nSus cabezas gemelas guardan el equilibrio.\nEl herrero no descuidó ninguna curva."
+
+[text."tonfa.097.name"]
+en = "bd16c12a"
+es = "Tonfa Poeta"
+
+[text."tonfa.097.description"]
+en = "64a1ceed"
+es = "Solo las manos pacientes prevalecen.\nEl verso de un poeta fluye como un río.\nSu acabado premia a una mano firme."
+
+[text."tonfa.098.name"]
+en = "148e2509"
+es = "Aventura de Lolo y Ray"
+
+[text."tonfa.098.description"]
+en = "31875c70"
+es = "En la forja antigua nacen gemelas.\nCada giro revela la mano de un buen herrero.\nCada curva lleva la huella del oficio paciente."
+
+[text."tonfa.099.description"]
+en = "7ec9f275"
+es = "Los cazadores alaban el oficio cauto.\nCurvas azul celeste siguen la calma de un río.\nUn cazador veterano sabría su valor."
+
+[text."tonfa.100.name"]
+en = "165d736f"
+es = "Gook Decorativo"
+
+[text."tonfa.100.description"]
+en = "e3952e3c"
+es = "Del acero cepillado nacen gemelas.\nSu nombre ornamental encaja con sus líneas.\nEl herrero no descuidó ninguna curva."
+
+[text."tonfa.101.name"]
+en = "8b0bd96c"
+es = "Aguijón Perverso"
+
+[text."tonfa.101.description"]
+en = "7ca58a00"
+es = "Bajo cielos lejanos brillan gemelas.\nSus curvas serenas recuerdan al herrero.\nEl gremio recordará este buen trabajo."
+
+[text."tonfa.102.description"]
+en = "cc2de760"
+es = "Escucha su tañido vivo.\nUn color prismático enmarca una explosión viva.\nSu forja se contará en todo el salón."
+
+[text."tonfa.103.description"]
+en = "39e2aa7b"
+es = "Por caminos estrechos van cazadores.\nLa escarcha deja un brillo pálido en cada cabeza.\nUn oficio raro digno de la leyenda de un cazador."
+
+[text."tonfa.104.description"]
+en = "3a129ea9"
+es = "Cuando pasan vientos breves, esperamos.\nBrasas suaves brillan a lo largo del acero.\nSu equilibrio honraría un salón del gremio."
+
+[text."tonfa.105.name"]
+en = "d356e48a"
+es = "Golpe de Caravana"
+
+[text."tonfa.105.description"]
+en = "4868d3e4"
+es = "Pocos herreros probados perduran.\nLas rutas de caravana dejan el aire quieto.\nEl gremio recordará este buen trabajo."
+
+[text."tonfa.106.name"]
+en = "34309679"
+es = "Tonfa Vendaval de Oro"
+
+[text."tonfa.106.description"]
+en = "6de94fac"
+es = "Junto a la forja antigua nacen gemelas.\nCada giro revela la mano de un buen herrero.\nSu forja se contará en todo el salón."
+
+[text."tonfa.107.name"]
+en = "0e63de56"
+es = "Tonfa Fortaleza Oceánica"
+
+[text."tonfa.107.description"]
+en = "8d1ead08"
+es = "Los veteranos alaban el oficio cauto.\nLa empuñadura descansa cómoda en la mano.\nUn oficio raro digno de la leyenda de un cazador."
+
+[text."tonfa.108.name"]
+en = "aa34e6e9"
+es = "Melynx Emocionado"
+
+[text."tonfa.108.description"]
+en = "2ff17ce0"
+es = "Del metal cepillado surgen cabezas.\nLa picardía de un Melynx deja el aire quieto.\nSu equilibrio honraría un salón del gremio."
+
+[text."tonfa.109.description"]
+en = "e6612c5e"
+es = "A través de cielos lejanos brillan gemelas.\nSus curvas serenas recuerdan al herrero.\nEl gremio recordará este buen trabajo."
+
+[text."tonfa.110.name"]
+en = "b1092c81"
+es = "Felyne Emocionado"
+
+[text."tonfa.110.description"]
+en = "ad6e0896"
+es = "Siente su empuñadura viva.\nEl aire alegre de un Felyne acaba en explosión.\nSu forja se contará en todo el salón."
+
+[text."tonfa.111.description"]
+en = "8b4e23ed"
+es = "Más allá de caminos estrechos van cazadores.\nEl agua fresca tiñe su brillo sereno.\nUn oficio raro digno de la leyenda de un cazador."
+
+[text."tonfa.112.description"]
+en = "7556f8e2"
+es = "Mientras pasan vientos breves, esperamos.\nUna chispa viva descansa junto a cada mango.\nSu equilibrio honraría un salón del gremio."
+
+[text."tonfa.113.name"]
+en = "87470a40"
+es = "Tonfa Sain sin Sangre"
+
+[text."tonfa.113.description"]
+en = "d7859d78"
+es = "Hasta los herreros probados perduran.\nSus curvas serenas recuerdan al herrero.\nSu acabado premia a una mano firme."
+
+[text."tonfa.114.description"]
+en = "0848a12f"
+es = "Al lado de la forja antigua nacen gemelas.\nCada giro revela la mano de un buen herrero.\nCada curva lleva la huella del oficio paciente."
+
+[text."tonfa.115.name"]
+en = "f2511ef3"
+es = "Tonfa Ophion \"Gloria\""
+
+[text."tonfa.115.description"]
+en = "75fb58f3"
+es = "Los ancianos alaban el oficio cauto.\nViejas leyendas de wyverns siguen en el acero.\nUn cazador veterano sabría su valor."
+
+[text."tonfa.116.description"]
+en = "8c4a761d"
+es = "Manos curtidas dan forma a los mangos.\nEl acero recuerda el susurro de un río.\nEl herrero no descuidó ninguna curva."
+
+[text."tonfa.117.name"]
+en = "885c9455"
+es = "Tonfa Resuelta \"Corazón\""
+
+[text."tonfa.117.description"]
+en = "fe743e3c"
+es = "Debajo de cielos lejanos brillan gemelas.\nUn corazón resuelto lleva el ritmo de la tormenta.\nEl gremio recordará este buen trabajo."
+
+[text."tonfa.118.name"]
+en = "1c0c4fbe"
+es = "Tonfa Rathalos Llameante"
+
+[text."tonfa.118.description"]
+en = "7cf67896"
+es = "Fíjate en sus curvas vivas.\nLas alas de Rathalos le dan una gracia dracónica.\nSu forja se contará en todo el salón."
+
+[text."tonfa.119.name"]
+en = "c8716595"
+es = "Engaño del Camino Mortal"
+
+[text."tonfa.119.description"]
+en = "35f6e2c1"
+es = "Sobre caminos estrechos van cazadores.\nLa empuñadura descansa cómoda en la mano.\nUn cazador veterano sabría su valor."
+
+[text."tonfa.120.name"]
+en = "cfd2c692"
+es = "Belleza Natural \"Día\""
+
+[text."tonfa.120.description"]
+en = "8acc5502"
+es = "Al pasar vientos breves, esperamos.\nUna belleza salvaje cae como lluvia en sus curvas.\nSu equilibrio honraría un salón del gremio."
+
+[text."tonfa.121.name"]
+en = "a5676ebb"
+es = "Pena Blanca"
+
+[text."tonfa.121.description"]
+en = "8ace5712"
+es = "Ningún herrero probado lo olvida.\nUna pálida tristeza cae suave como la nieve.\nEl gremio recordará este buen trabajo."
+
+[text."tonfa.122.name"]
+en = "f38e2f20"
+es = "Peluche Paria"
+
+[text."tonfa.122.description"]
+en = "2d5fb0b4"
+es = "Ante la forja antigua nacen gemelas.\nLas líneas de Paria siguen el susurro de un río.\nSu forja se contará en todo el salón."
+
+[text."tonfa.123.name"]
+en = "aef5ba40"
+es = "Peluche Paria Supremacía"
+
+[text."tonfa.123.description"]
+en = "d651d599"
+es = "Los viajeros alaban el oficio cauto.\nLa cresta juguetona de Paria luce un aire regio.\nUn oficio raro digno de la leyenda de un cazador."
+
+[text."tonfa.124.name"]
+en = "afd32a1f"
+es = "Brazo Rayo Blanco Sagrado"
+
+[text."tonfa.124.description"]
+en = "e2bb12b7"
+es = "Entre limaduras cepilladas nacen gemelas.\nUn rayo sagrado destella en la tormenta.\nSu equilibrio honraría un salón del gremio."
+
+[text."tonfa.125.description"]
+en = "5fe1e29e"
+es = "Más allá de cielos lejanos brillan gemelas.\nSus curvas serenas recuerdan al herrero.\nSu acabado premia a una mano firme."
+
+[text."tonfa.126.description"]
+en = "b9d53890"
+es = "Percibe su equilibrio vivo.\nLa cresta de Kut-Ku da a la pareja un aire alegre.\nComo Aguijón Perverso, esta prima sigue firme."
+
+[text."tonfa.127.name"]
+en = "bde18f81"
+es = "Ancla Shira"
+
+[text."tonfa.127.description"]
+en = "910e7c96"
+es = "A través de caminos estrechos van cazadores.\nUn ancla da a la pareja un equilibrio firme.\nComo Aguijón Perverso, esta prima le hace eco."
+
+[text."tonfa.128.description"]
+en = "fa0cd8d5"
+es = "Pasados los vientos breves, esperamos.\nSus cabezas gemelas guardan el equilibrio.\nComo Aguijón Perverso, esta prima guarda su aplomo."
+
+[text."tonfa.129.description"]
+en = "7d32f1a9"
+es = "Solo las manos probadas prevalecen.\nSus curvas serenas recuerdan al herrero.\nComo Fortaleza, esta prima sigue serena."
+
+[text."tonfa.130.name"]
+en = "d20a12a2"
+es = "Búnker de Setos"
+
+[text."tonfa.130.description"]
+en = "cc78ef31"
+es = "En la forja silenciosa nacen gemelas.\nCada giro revela la mano de un buen herrero.\nComo Vendaval de Oro, esta prima sigue firme."
+
+[text."tonfa.131.description"]
+en = "5a5faef9"
+es = "Los cazadores alaban el oficio audaz.\nLa empuñadura descansa cómoda en la mano.\nComo Vendaval de Oro, esta prima le hace eco."
+
+[text."tonfa.132.name"]
+en = "c6ae68f9"
+es = "Tonfa Bruma Helada"
+
+[text."tonfa.132.description"]
+en = "567bd7bd"
+es = "Del acero en bruto nacen gemelas.\nSus cabezas gemelas guardan el equilibrio.\nComo Vendaval de Oro, esta prima guarda su aplomo."
+
+[text."tonfa.133.description"]
+en = "3cedb6c1"
+es = "Bajo cielos de luna brillan gemelas.\nPétalos de rosa ocultan un brillo venenoso.\nComo Caravana, esta prima sigue serena."
+
+[text."tonfa.134.description"]
+en = "62a1025c"
+es = "Escucha su tañido apagado.\nAletas de Sawhorn siguen la curva del río.\nComo Caravana, esta prima sigue firme."
+
+[text."tonfa.135.description"]
+en = "936d2f99"
+es = "Por caminos escarpados van cazadores.\nEl cristal de Vashimu deja el aire quieto.\nComo Caravana, esta prima le hace eco."
+
+[text."tonfa.136.name"]
+en = "13febe48"
+es = "Tonfas Celestiales"
+
+[text."tonfa.136.description"]
+en = "bcdd99aa"
+es = "Cuando pasan vientos tempranos, esperamos.\nSus cabezas gemelas guardan el equilibrio.\nComo Vendaval de Oro, esta prima guarda su aplomo."
+
+[text."tonfa.137.description"]
+en = "5379e9a4"
+es = "Pocos herreros maestros perduran.\nLas pálidas líneas de Iceguilt evocan el invierno.\nComo Caravana, esta prima sigue serena."
+
+[text."tonfa.138.name"]
+en = "0a595338"
+es = "Pica de Espinas"
+
+[text."tonfa.138.description"]
+en = "351a220f"
+es = "Junto a la forja silenciosa nacen gemelas.\nLíneas con espinas protegen el diseño gemelo.\nComo Aguijón Perverso, esta prima sigue firme."
+
+[text."tonfa.139.name"]
+en = "06a749cb"
+es = "Mazas Chupasangre"
+
+[text."tonfa.139.description"]
+en = "5767410e"
+es = "Los veteranos alaban el oficio audaz.\nLa luz de la lluvia sigue a las cabezas gemelas.\nComo Caravana, esta prima le hace eco."
+
+[text."tonfa.140.name"]
+en = "34ae4761"
+es = "Trueno \"Draco Dorado\""
+
+[text."tonfa.140.description"]
+en = "a61608fd"
+es = "Del metal en bruto surgen cabezas.\nSus cabezas gemelas guardan el equilibrio.\nComo Fortaleza, esta prima guarda su aplomo."
+
+[text."tonfa.141.name"]
+en = "77b5158e"
+es = "Estaca Sofocadora"
+
+[text."tonfa.141.description"]
+en = "10ccb367"
+es = "A través de cielos de luna brillan gemelas.\nSus curvas serenas recuerdan al herrero.\nComo Plado Agru, esta prima sigue serena."
+
+[text."tonfa.142.name"]
+en = "5fb7e268"
+es = "Tonfa Furoru Cinabrio"
+
+[text."tonfa.142.description"]
+en = "467c8c5a"
+es = "Siente su empuñadura apagada.\nTonos de cinabrio suavizan las curvas gemelas.\nComo Vendaval de Oro, esta prima sigue firme."
+
+[text."tonfa.143.description"]
+en = "4a9eae7e"
+es = "Más allá de caminos escarpados van cazadores.\nLa empuñadura descansa cómoda en la mano.\nComo Fortaleza, esta prima le hace eco."
+
+[text."tonfa.144.name"]
+en = "f00b0119"
+es = "Tonfa Fatalis"
+
+[text."tonfa.144.description"]
+en = "fc37be08"
+es = "Mientras pasan vientos tempranos, esperamos.\nFatalis da a la pareja una oscura majestad.\nComo Fortaleza, esta prima guarda su aplomo."
+
+[text."tonfa.145.description"]
+en = "09d43fc0"
+es = "Hasta los herreros maestros perduran.\nSus curvas serenas recuerdan al herrero.\nComo Fortaleza, esta prima sigue serena."
+
+[text."tonfa.146.description"]
+en = "94ba9c5a"
+es = "Al lado de la forja silenciosa nacen gemelas.\nCada giro revela la mano de un buen herrero.\nComo Vola Fared, esta prima sigue firme."
+
+[text."tonfa.147.name"]
+en = "9335ac2e"
+es = "Cuarteto Johnny"
+
+[text."tonfa.147.description"]
+en = "56b02fd6"
+es = "Los ancianos alaban el oficio audaz.\nEl ritmo de un cuarteto da forma a su figura.\nComo Vola Fared, esta prima le hace eco."
+
+[text."tonfa.148.name"]
+en = "9a1e8666"
+es = "Ala Brillante del Wyvern Blanco"
+
+[text."tonfa.148.description"]
+en = "1d48b0b3"
+es = "Manos rudas dan forma a los mangos.\nAlas blancas atrapan un brillo de tormenta.\nComo Shinshu, esta prima guarda su aplomo."
+
+[text."tonfa.149.name"]
+en = "48b075e5"
+es = "Ala Reluciente del Wyvern Blanco"
+
+[text."tonfa.149.description"]
+en = "e99eb4a1"
+es = "Debajo de cielos de luna brillan gemelas.\nAlas blancas brillan bajo un cielo de tormenta.\nComo Shinshu, esta prima sigue serena."
+
+[text."tonfa.150.description"]
+en = "66daeb9d"
+es = "Fíjate en sus curvas apagadas.\nLa escarcha suaviza sus curvas plateadas.\nComo Shinshu, esta prima sigue firme."
+
+[text."tonfa.151.description"]
+en = "bcd188b2"
+es = "Sobre caminos escarpados van cazadores.\nLa escarcha deja un brillo pálido en cada cabeza.\nComo Shinshu, esta prima le hace eco."
+
+[text."tonfa.152.name"]
+en = "0b81885e"
+es = "Modelo Prototipo"
+
+[text."tonfa.152.description"]
+en = "2616cf1a"
+es = "Al pasar vientos tempranos, esperamos.\nSu primer diseño tiene un equilibrio medido.\nComo Shinshu, esta prima guarda su aplomo."
+
+[text."tonfa.153.name"]
+en = "d9d9a1f9"
+es = "Maza Escarlata \"Escarcha\""
+
+[text."tonfa.153.description"]
+en = "138dc3b4"
+es = "Ningún herrero maestro lo olvida.\nCurvas escarlata dan a la línea un aplomo vivo.\nComo Mania, esta prima sigue serena."
+
+[text."tonfa.154.name"]
+en = "41f77b2d"
+es = "Caduceo"
+
+[text."tonfa.154.description"]
+en = "6649644a"
+es = "Ante la forja silenciosa nacen gemelas.\nUn caduceo se enrosca en el diseño gemelo.\nComo Chesti Krest, esta prima sigue firme."
+
+[text."tonfa.155.name"]
+en = "8ff61656"
+es = "Caduceo II"
+
+[text."tonfa.155.description"]
+en = "1e58c244"
+es = "Los viajeros alaban el oficio audaz.\nUn bastón de serpientes con gracia mítica.\nComo Chesti Krest, esta prima le hace eco."
+
+[text."tonfa.156.name"]
+en = "1b452130"
+es = "Disipador de Bruma Fantasma"
+
+[text."tonfa.156.description"]
+en = "9421f697"
+es = "Entre limaduras en bruto nacen gemelas.\nUna bruma fantasmal vela las líneas gemelas.\nComo Chesti Krest, esta prima guarda su aplomo."
+
+[text."tonfa.157.description"]
+en = "f929fd58"
+es = "Más allá de cielos de luna brillan gemelas.\nSus curvas serenas recuerdan al herrero.\nComo Chesti Krest, esta prima sigue serena."
+
+[text."tonfa.158.description"]
+en = "580841e1"
+es = "Percibe su equilibrio apagado.\nCada giro revela la mano de un buen herrero.\nComo Naos Stavros, esta prima sigue firme."
+
+[text."tonfa.159.description"]
+en = "296b2036"
+es = "A través de caminos escarpados van cazadores.\nLa empuñadura descansa cómoda en la mano.\nComo Mania, esta prima le hace eco."
+
+[text."tonfa.160.name"]
+en = "0c43d549"
+es = "Artesanía Sonora \"Jeweltone\""
+
+[text."tonfa.160.description"]
+en = "99af10d2"
+es = "Pasados los vientos tempranos, esperamos.\nJeweltone suena como una nota guardada en acero.\nComo Void, esta prima guarda su aplomo."
+
+[text."tonfa.161.name"]
+en = "8a283a71"
+es = "Necrópolis"
+
+[text."tonfa.161.description"]
+en = "9b2d6e05"
+es = "Solo las manos maestras prevalecen.\nUna ciudad antigua da a la línea una gracia grave.\nComo Rot Amdo, esta prima sigue serena."
+
+[text."tonfa.162.name"]
+en = "6e4d60ac"
+es = "Oveja Negra"
+
+[text."tonfa.162.description"]
+en = "d313070a"
+es = "En la forja tosca nacen gemelas.\nUna oveja negra da a la pareja un encanto sereno.\nComo Den Finant, esta prima sigue firme."
+
+[text."tonfa.163.description"]
+en = "09e62b24"
+es = "Los cazadores alaban el oficio viajero.\nLa empuñadura descansa cómoda en la mano.\nComo Void, esta prima le hace eco."
+
+[text."tonfa.164.name"]
+en = "94bc5eec"
+es = "Ley y Castigo"
+
+[text."tonfa.164.description"]
+en = "84a78f11"
+es = "Del acero templado nacen gemelas.\nSu nombre severo da a la línea un aire medido.\nComo Void, esta prima guarda su aplomo."
+
+[text."tonfa.165.description"]
+en = "11519427"
+es = "Bajo cielos nublados brillan gemelas.\nEl nombre del rompedor arde como brasa.\nComo Mimital, esta prima sigue serena."
+
+[text."tonfa.166.name"]
+en = "9b07ff5e"
+es = "Dúo de Herrero"
+
+[text."tonfa.166.description"]
+en = "bd0c5f26"
+es = "Escucha su tañido grave.\nDúo de Herrero mantiene las líneas en equilibrio.\nComo Void, esta prima sigue firme."
+
+[text."tonfa.167.name"]
+en = "23e86674"
+es = "Tonfa Torid \"Rebelión\""
+
+[text."tonfa.167.description"]
+en = "a4fc10fd"
+es = "Por caminos viejos van cazadores.\nLíneas rebeldes llevan una chispa de desafío.\nComo Mimital, esta prima le hace eco."
+
+[text."tonfa.168.description"]
+en = "d987e765"
+es = "Cuando pasan vientos bravos, esperamos.\nLas cabezas gemelas guardan un calor suave.\nComo Mimital, esta prima guarda su aplomo."
+
+[text."tonfa.169.description"]
+en = "d0a5abeb"
+es = "Pocos herreros osados perduran.\nLa escarcha deja un brillo pálido en cada cabeza.\nComo Mimital, esta prima sigue serena."
+
+[text."tonfa.170.name"]
+en = "cc656203"
+es = "Colmillos del Déspota"
+
+[text."tonfa.170.description"]
+en = "b13f4046"
+es = "Junto a la forja tosca nacen gemelas.\nLos colmillos del Déspota brillan de tormenta.\nComo Mimital, esta prima sigue firme."
+
+[text."tonfa.171.name"]
+en = "b0d37c89"
+es = "Esperanza Robada"
+
+[text."tonfa.171.description"]
+en = "f87ae1cb"
+es = "Los veteranos alaban el oficio viajero.\nLa empuñadura descansa cómoda en la mano.\nComo Dard Browval, esta prima le hace eco."
+
+[text."tonfa.172.name"]
+en = "3b837e45"
+es = "Destructores Explosivos"
+
+[text."tonfa.172.description"]
+en = "4b97f70b"
+es = "Del metal templado surgen cabezas.\nSus cabezas gemelas guardan el equilibrio.\nComo Dard Browval, esta prima guarda su aplomo."
+
+[text."tonfa.173.name"]
+en = "6e8fa6a8"
+es = "Caduceo Sagrado"
+
+[text."tonfa.173.description"]
+en = "7806499e"
+es = "A través de cielos nublados brillan gemelas.\nEl caduceo se enrosca con una gracia sagrada.\nComo Rot Amdo, esta prima sigue serena."
+
+[text."tonfa.174.description"]
+en = "66a4c338"
+es = "Siente su empuñadura baja.\nCada giro revela la mano de un buen herrero.\nComo Dard Browval, esta prima sigue firme."
+
+[text."tonfa.175.name"]
+en = "63680da4"
+es = "Tonfa Ophion"
+
+[text."tonfa.175.description"]
+en = "493253a7"
+es = "Más allá de caminos viejos van cazadores.\nEspirales de Ophion le dan una gracia mítica.\nComo Rot Amdo, esta prima le hace eco."
+
+[text."tonfa.176.description"]
+en = "6ffb0be4"
+es = "Mientras pasan vientos bravos, esperamos.\nSus cabezas gemelas guardan el equilibrio.\nComo Dard Browval, esta prima guarda su aplomo."
+
+[text."tonfa.177.description"]
+en = "fa261162"
+es = "Hasta los herreros osados perduran.\nSus curvas serenas recuerdan al herrero.\nComo Rot Amdo, esta prima sigue serena."
+
+[text."tonfa.178.description"]
+en = "b58ae9fe"
+es = "Al lado de la forja tosca nacen gemelas.\nCada giro revela la mano de un buen herrero.\nComo Dard Browval, esta prima sigue firme."
+
+[text."tonfa.179.name"]
+en = "c777e83f"
+es = "Espiral del Dragón"
+
+[text."tonfa.179.description"]
+en = "d158343b"
+es = "Los ancianos alaban el oficio viajero.\nLa espiral de un dragón da forma a su gracia.\nComo Romu Gunla, esta prima le hace eco."
+
+[text."tonfa.180.description"]
+en = "f26affa6"
+es = "Manos templadas dan forma a los mangos.\nLíneas puras brillan bajo un silencio invernal.\nComo Romu Gunla, esta prima guarda su aplomo."
+
+[text."tonfa.181.description"]
+en = "371dce64"
+es = "Debajo de cielos nublados brillan gemelas.\nLa luz de la lluvia sigue a las cabezas gemelas.\nComo Romu Gunla, esta prima sigue serena."
+
+[text."tonfa.182.name"]
+en = "3953b547"
+es = "Tonfa Oculta"
+
+[text."tonfa.182.description"]
+en = "cf5965aa"
+es = "Fíjate en sus curvas bajas.\nUn brillo oscuro como el veneno sigue cada curva.\nComo Romu Gunla, esta prima sigue firme."
+
+[text."tonfa.183.name"]
+en = "251b78a8"
+es = "Odas Tonfa de Oro"
+
+[text."tonfa.183.description"]
+en = "767296d4"
+es = "Sobre caminos viejos van cazadores.\nCurvas de oro brillan con el calor de una brasa.\nComo Romu Gunla, esta prima le hace eco."
+
+[text."tonfa.184.description"]
+en = "5a3fa2ee"
+es = "Al pasar vientos bravos, esperamos.\nSus cabezas gemelas guardan el equilibrio.\nComo Rot Amdo, esta prima guarda su aplomo."
+
+[text."tonfa.185.name"]
+en = "fa68ee1f"
+es = "Tonfa Raijin \"Visión\""
+
+[text."tonfa.185.description"]
+en = "0b1baf0e"
+es = "Ningún herrero osado lo olvida.\nEl nombre de Raijin le da un aplomo digno.\nComo Naos Stavros, esta prima sigue serena."
+
+[text."tonfa.186.name"]
+en = "71720d1c"
+es = "Tonfa Infernal Ryukai"
+
+[text."tonfa.186.description"]
+en = "d8a972df"
+es = "Ante la forja tosca nacen gemelas.\nCada giro revela la mano de un buen herrero.\nComo Lila Rixis, esta prima sigue firme."
+
+[text."tonfa.187.name"]
+en = "4aa061af"
+es = "Tonfa Campo Magnético"
+
+[text."tonfa.187.description"]
+en = "519c9673"
+es = "Los viajeros alaban el oficio viajero.\nSu nombre sugiere un tira y afloja entre formas.\nComo Lila Rixis, esta prima le hace eco."
+
+[text."tonfa.188.description"]
+en = "eda09e76"
+es = "Entre limaduras templadas nacen gemelas.\nSus cabezas gemelas guardan el equilibrio.\nComo Lila Rixis, esta prima guarda su aplomo."
+
+[text."tonfa.189.description"]
+en = "ddd559e3"
+es = "Más allá de cielos nublados brillan gemelas.\nEl agua fresca tiñe su brillo sereno.\nComo Emocionado, esta prima sigue serena."
+
+[text."tonfa.190.name"]
+en = "5106c7a3"
+es = "Tonfa del Compositor \"Solo\""
+
+[text."tonfa.190.description"]
+en = "67247fd8"
+es = "Percibe su equilibrio bajo.\nUn solista da ritmo a las líneas gemelas.\nComo Lila Rixis, esta prima sigue firme."
+
+[text."tonfa.191.description"]
+en = "68adbc85"
+es = "A través de caminos viejos van cazadores.\nLa empuñadura descansa cómoda en la mano.\nComo Lila Rixis, esta prima le hace eco."
+
+[text."tonfa.192.name"]
+en = "1b5e99e0"
+es = "Tonfa Ojos Solemnes"
+
+[text."tonfa.192.description"]
+en = "fbc5de66"
+es = "Pasados los vientos bravos, esperamos.\nOjos solemnes siguen el brillo sereno del río.\nComo Resuelta, esta prima guarda su aplomo."
+
+[text."tonfa.193.name"]
+en = "19121f0e"
+es = "Tonfas de Oración \"Solo\""
+
+[text."tonfa.193.description"]
+en = "08bc32a3"
+es = "Solo las manos osadas prevalecen.\nUna oración callada sigue el curso del río.\nComo Shesha Clear, esta prima sigue serena."
+
+[text."tonfa.194.name"]
+en = "2ba18ade"
+es = "Aguacero Ominoso"
+
+[text."tonfa.194.description"]
+en = "3de146dc"
+es = "En la forja oculta nacen gemelas.\nNubes ominosas dan paso al brillo de un río.\nComo Shesha Clear, esta prima sigue firme."
+
+[text."tonfa.195.name"]
+en = "bea90737"
+es = "Tonfa de Recital \"Solo\""
+
+[text."tonfa.195.description"]
+en = "fc66ba69"
+es = "Los cazadores alaban el oficio atento.\nUn recital de sombras y un brillo venenoso.\nComo Shesha Clear, esta prima le hace eco."
+
+[text."tonfa.196.name"]
+en = "ab91574d"
+es = "Desafío Guran"
+
+[text."tonfa.196.description"]
+en = "cce79860"
+es = "Del hierro y el acero nacen gemelas.\nEl desafío da a la pareja una gracia firme.\nComo Shesha Clear, esta prima guarda su aplomo."
+
+[text."tonfa.197.name"]
+en = "a30ad406"
+es = "Tonfa Melódica \"Solo\""
+
+[text."tonfa.197.description"]
+en = "1f68da0c"
+es = "Bajo cielos ventosos brillan gemelas.\nLa leyenda de un viejo wyvern sigue la melodía.\nComo Shesha Clear, esta prima sigue serena."
+
+[text."tonfa.198.name"]
+en = "05a0e4c3"
+es = "Sin Corona"
+
+[text."tonfa.198.description"]
+en = "e0d40840"
+es = "Escucha cómo resuena.\nSu nombre sin corona encaja con su calma.\nComo Mania, esta prima sigue firme."
+
+[text."tonfa.199.description"]
+en = "2a68414d"
+es = "Por caminos de hierba van cazadores.\nLa empuñadura descansa cómoda en la mano.\nComo Melan Rubra, esta prima le hace eco."
+
+[text."tonfa.200.description"]
+en = "c37d1826"
+es = "Cuando pasan vientos frescos, esperamos.\nSus cabezas gemelas guardan el equilibrio.\nComo Melan Rubra, esta prima guarda su aplomo."
+
+[text."tonfa.201.name"]
+en = "a169cb8b"
+es = "Caduceo Divino"
+
+[text."tonfa.201.description"]
+en = "7ba6d311"
+es = "Pocos herreros curtidos perduran.\nEl caduceo se enrosca con una gracia sagrada.\nComo Melan Rubra, esta prima sigue serena."
+
+[text."tonfa.202.name"]
+en = "d32cb54a"
+es = "Tonfa de Éxtasis \"Solo\""
+
+[text."tonfa.202.description"]
+en = "772bcc3d"
+es = "Junto a la forja oculta nacen gemelas.\nCada giro revela la mano de un buen herrero.\nComo Melan Rubra, esta prima sigue firme."
+
+[text."tonfa.203.description"]
+en = "73e5928a"
+es = "Los veteranos alaban el oficio atento.\nAlas de abejorro inspiran las curvas gemelas.\nComo Melan Rubra, esta prima le hace eco."
+
+[text."tonfa.204.name"]
+en = "d58f48c1"
+es = "Abejorro Gris"
+
+[text."tonfa.204.description"]
+en = "5835348c"
+es = "Del hierro surgen cabezas.\nUn abejorro gris da a la pareja un suave encanto.\nComo Oro Arm, esta prima guarda su aplomo."
