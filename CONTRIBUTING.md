@@ -27,6 +27,12 @@
 4. **30 and 60 FPS.** Timers, combo windows and effects are time-based, never "N frames at 30".
 5. **Respect licences.** Keep the notices of reused GPL code; code without a licence is reference only.
 
+## Text and languages
+
+- **Player documents** come in English and Spanish (`README.md` and `README.es.md`, and so on). A change to one changes the other in the same pull request.
+- **In-game text** never sits in code. It goes in one table per language, `lang/<code>.toml`, keyed by stable IDs, with each translation marked by a short hash of the English it translates, so a changed English string shows which translations are stale. English and Spanish are complete for every version; other languages are welcome. The game picks the language: ZZF shows the text of the language the game loaded, and English when it has none.
+- Tables hold only ZZF's own text, never text copied from a Capcom game.
+
 ## Set up
 
 ```bash

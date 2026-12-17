@@ -4,6 +4,12 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+### Added
+
+- Spanish versions of the README and of the install, uninstall and compatibility guides, linked from the English ones.
+- How to play in another language (INSTALL), and the note that Magnet Spike + Tonfa shows English names in any language (COMPATIBILITY).
+- The rule for ZZF's in-game text: one table per language, the game picks the language (CONTRIBUTING).
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

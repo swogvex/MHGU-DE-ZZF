@@ -1,0 +1,46 @@
+<div align="center">
+
+# Compatibilidad
+
+[English](COMPATIBILITY.md) · **Español**
+
+</div>
+
+ZZF añade al juego y nunca sustituye un archivo del juego base ni de Definitive Edition. Los choques vienen de dos mods que ocupan el mismo hueco libre: el mismo ID, fila de tabla, carpeta de escenario, fila de menú o bytes de código. Esta página dice qué necesita ZZF y qué deja libre.
+
+## Versiones probadas
+
+| Pieza | Versión | Estado |
+|---|---|:-:|
+| MHGU | 1.4.0, build `FB08F1D20FD1204FE7070672777F869B` | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+| MHGU Recomp | 0.22.4 | ![probado](https://img.shields.io/badge/-test%20bench-f5b93a?style=flat-square) |
+| MHGU Definitive Edition | 5.0.0 | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+| Magnet Spike + Tonfa (403JT) | v0.5.2 | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+
+**Actualizaciones de Definitive Edition.** ZZF sigue a Definitive Edition. Cuando sale una Definitive Edition nueva, ZZF se queda apagado (y lo dice en `log.txt`) hasta que se prueba y publica una actualización de ZZF para ella. ZZF reconoce cada versión probada por el código que parchea. En `log.txt`, busca:
+
+- `zzf: <versión> on, beside Definitive Edition 5.0.0`: ZZF encontró la versión de Definitive Edition con la que se probó. Solo comprueba Definitive Edition, así que las versiones de Recomp y Magnet Spike dependen de ti: usa las de la tabla.
+- `zzf: <versión> off: no tested Definitive Edition found`: falta Definitive Edition o es una versión con la que ZZF no se probó. ZZF no cambia nada hasta que instales las versiones correctas.
+
+ZZF solo nota una actualización de Definitive Edition que cambie el código que Definitive Edition parchea en el juego. Una actualización que solo cambie sus otros archivos a ZZF le parece igual, así que usa siempre las versiones de la tabla.
+
+**En línea.** Todos los jugadores de una sala necesitan las mismas versiones de Recomp, Definitive Edition, Magnet Spike y ZZF.
+
+**Idioma.** Los textos de ZZF dentro del juego seguirán el idioma del juego (la 0.1.0 no tiene ninguno; su línea en `log.txt` siempre sale en inglés). Magnet Spike + Tonfa solo tiene inglés: los nombres de sus armas salen en inglés aunque el juego esté en español (probado con la v0.5.2).
+
+## Huecos que ZZF deja libres
+
+| Qué | Lo usa | ZZF |
+|---|---|---|
+| Carpetas de escenario `m28`–`m99` | Definitive Edition | No las usa; las carpetas de ZZF se eligen y publican antes del primer mapa |
+| IDs de archivo `0x10700`–`0x13fff` | Definitive Edition | No los usa; el rango de ZZF sale del espacio que deja libre Definitive Edition (`0x14000` en adelante), lejos del de Magnet Spike |
+| IDs de archivo `0x1f000`–`0x1f6ff` | Magnet Spike + Tonfa | No los usa |
+| Tipos de equipo 12 y 25 | Magnet Spike y Tonfa | No los usa |
+| Registros añadidos a las tablas de objetos, armaduras y armas | Definitive Edition | Se añaden **después** de los de Definitive Edition, solo para la versión probada |
+| Filas del menú de la Caja de objetos | Definitive Edition y otros mods | Se comprueban antes de añadir una fila |
+
+Los rangos exactos de IDs de ZZF se publican aquí con la primera versión que los use, y después nunca se mueven.
+
+## Sin probar
+
+Emuladores, una Switch real y mods distintos de los de arriba. Los informes son bienvenidos: [abre una incidencia](https://github.com/swogvex/MHGU-DE-ZZF/issues/new?template=bug_report.yml) con tu lista completa de mods y tu `log.txt`.

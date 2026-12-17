@@ -2,6 +2,8 @@
 
 # Compatibility
 
+**English** · [Español](COMPATIBILITY.es.md)
+
 </div>
 
 ZZF adds to the game and never replaces a base-game or Definitive Edition file. Clashes come from two mods taking the same free spot: the same ID, table row, stage folder, menu row or code bytes. This page lists what ZZF needs and what it stays clear of.
@@ -23,6 +25,8 @@ ZZF adds to the game and never replaces a base-game or Definitive Edition file. 
 ZZF can only notice a Definitive Edition update that changes the code Definitive Edition patches into the game. An update that changes only its other files looks the same to ZZF, so always use the versions in the table above.
 
 **Online.** Everyone in a lobby needs the same Recomp, Definitive Edition, Magnet Spike and ZZF versions.
+
+**Language.** ZZF's in-game text will follow the game's language (0.1.0 has none; its `log.txt` line is always English). Magnet Spike + Tonfa has English only: its weapon names stay English when the game is in Spanish (tested with v0.5.2).
 
 ## Spots ZZF stays clear of
 
