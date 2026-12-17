@@ -26,7 +26,7 @@ ZZF can only notice a Definitive Edition update that changes the code Definitive
 
 **Online.** Everyone in a lobby needs the same Recomp, Definitive Edition, Magnet Spike and ZZF versions.
 
-**Language.** ZZF's in-game text will follow the game's language (0.1.0 has none; its `log.txt` line is always English). Magnet Spike + Tonfa has English only: its weapon names stay English when the game is in Spanish (tested with v0.5.2).
+**Language.** ZZF's in-game text will follow the game's language (0.1.0 has none; its `log.txt` line is always English). With Magnet Spike + Tonfa v0.5.2 and the game in Spanish, Magnet Spike's shop text shows in Spanish and Tonfa text stays English.
 
 ## Spots ZZF stays clear of
 
