@@ -1,6 +1,6 @@
-// MHGU DE ZZF's Forge plugin. For now it only says it is loaded and checks that it runs beside a Definitive Edition
-// version ZZF was tested with; on any other it stays off (COMPATIBILITY.md). Later versions add content only when
-// that check passes.
+// MHGU DE ZZF's Forge plugin. It checks that it runs beside a Definitive Edition version ZZF was tested with; on any
+// other it stays off (COMPATIBILITY.md). Content is added only when that check passes: today, Spanish text for
+// Magnet Spike + Tonfa's Tonfa (tonfa.c).
 //
 // How the DE version is told (docs/ai U31): DE logs no version, but its IPS patch for main differs per release and the
 // port applies it before plugins start. de_versions.h holds the words each tested release writes; the plugin reads
@@ -18,6 +18,7 @@
 
 #include "de_versions.h"
 #include "forge_api.h"
+#include "tonfa.h"
 
 #ifndef ZZF_VERSION
 #error "ZZF_VERSION must be set by the build (tools/build_plugin.py)"
@@ -109,6 +110,7 @@ void forge_onInit(void) {
                   "%u moved by the port)",
                   ZZF_VERSION, best->version, (unsigned)best->count, (unsigned)best_check.same,
                   (unsigned)best_check.hooked, (unsigned)best_check.moved);
+        tonfa_init(text);
     } else {
         forge_log(FORGE_LOG_WARN,
                   "zzf: %s off: no tested Definitive Edition found (closest %s: %u of %u words differ). "

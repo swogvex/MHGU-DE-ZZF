@@ -5,7 +5,7 @@ ZZF is released under [GPL-3.0-or-later](LICENSE). It relies on, or learns from,
 | Project | Licence | How ZZF uses it | Code included |
 |---|---|---|:-:|
 | [MHGU Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition) | GPL-3.0-or-later | Required base; its documentation guides ZZF's IDs and save layout. `plugin/src/de_versions.h` lists the code words each tested Definitive Edition release patches, so ZZF can tell which release it runs beside | Yes: `plugin/src/de_versions.h` |
-| [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) | GPL-3.0 | Required for the Tonfa and Magnet Spike | No |
+| [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) | GPL-3.0 | Required for the Tonfa and Magnet Spike. `lang/es.toml` translates its Tonfa names and descriptions into Spanish, and `plugin/src/tonfa.c` shows them in a game running in Spanish (with v0.5.2 only) | Translation of its text: `lang/es.toml`, `plugin/src/lang_es.h` |
 | [MHGU Recomp](https://github.com/morerokk/MHGURecomp) | MIT | The PC port ZZF runs on | No |
 | [Forge](https://github.com/Fexty12573/forge) | MIT | Plugin API: `plugin/src/forge_api.h` restates the few Forge 2.0.0 declarations ZZF uses | Declarations only |
 | [MHGU Gathering Map](https://github.com/lick-mee/mhgu-gathering-map) | MIT | Reference for building a Forge plugin as an NRO; ZZF's start code, linker script and converter are its own | No |

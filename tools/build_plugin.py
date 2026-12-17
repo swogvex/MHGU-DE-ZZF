@@ -51,7 +51,7 @@ CFLAGS = [
 # Every Forge function the plugin may import (plugin/src/forge_api.h). Anything else, such as a
 # memcpy the compiler adds or a misspelt name, would only fail when the game loads the plugin: the
 # build refuses it instead.
-ALLOWED_IMPORTS = frozenset({"forge_log", "forge_mem_getMainTextAddr"})
+ALLOWED_IMPORTS = frozenset({"forge_log", "forge_mem_getMainTextAddr", "forge_hook_create"})
 # The release folder and where the plugin sits in it (INSTALL.md, section 4).
 MOD_FOLDER = "MHGU-DE-ZZF"
 PLUGIN_PATH = "romfs/nativeNX/plugins/zzf.nro"
@@ -87,7 +87,7 @@ def build(llvm_bin: Path | None, out: Path) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     defines = [f'-DZZF_VERSION="{version()}"']
     objects = []
-    for src in (PLUGIN / "src" / "start.S", PLUGIN / "src" / "zzf.c"):
+    for src in (PLUGIN / "src" / "start.S", PLUGIN / "src" / "zzf.c", PLUGIN / "src" / "tonfa.c"):
         obj = out / (src.stem + ".o")
         run([clang, *CFLAGS, *defines, "-c", str(src), "-o", str(obj)])
         objects.append(str(obj))
