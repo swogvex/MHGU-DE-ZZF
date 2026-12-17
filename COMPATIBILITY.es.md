@@ -33,7 +33,7 @@ ZZF solo nota una actualización de Definitive Edition que cambie el código que
 | Qué | Lo usa | ZZF |
 |---|---|---|
 | Carpetas de escenario `m28`–`m99` | Definitive Edition | No las usa; las carpetas de ZZF se eligen y publican antes del primer mapa |
-| IDs de archivo `0x10700`–`0x1ffff` (5.0.0; `0x13fff` desde su próxima versión) | Definitive Edition | No los usa; el rango de ZZF saldrá del espacio que deje libre Definitive Edition, lejos del de Magnet Spike |
+| IDs de archivo `0x10700`–`0x1ffff` (5.0.0; su rama de desarrollo ya lo reduce a `0x13fff`) | Definitive Edition | No los usa; el rango de ZZF saldrá del espacio que deje libre Definitive Edition, lejos del de Magnet Spike |
 | IDs de archivo `0x1f000`–`0x1f7ff` | Magnet Spike + Tonfa | No los usa |
 | Tipos de equipo 12 y 25 | Magnet Spike y Tonfa | No los usa |
 | Registros añadidos a las tablas de objetos, armaduras y armas | Definitive Edition | Se añaden **después** de los de Definitive Edition, solo para la versión probada |

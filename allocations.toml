@@ -7,7 +7,7 @@
 #   - ZZF takes numbers only in [[zzf]] entries; the check refuses overlaps with the game (GU), Definitive Edition
 #     (DE, read from its allocations.toml: pools and every entry), Magnet Spike + Tonfa (MS) and other ZZF entries.
 #   - An entry with released = true never changes or disappears: players' saves keep its numbers.
-#   - DE grows with every release: rerun the check on each new DE allocations.toml (decision D54).
+#   - DE grows with every release: rerun the check on each new DE allocations.toml before ZZF supports that release.
 #
 # Sources: [GU-dump] the owner's own MHGU 1.4.0 dump, listed locally (never committed);
 # [DE] Definitive Edition 5.0.0 (tag commit 5c5f062e), file named; [MS] Magnet Spike + Tonfa v0.5.2 docs.
@@ -21,25 +21,25 @@ format = 1
 status = "research"
 limit = [0, 4095]
 source = "[DE] notes/items-append.md: Item Box slots store 12-bit IDs (<= 4095); the save stream's bit width at 0x3df1b8 is 'probably' 12 there"
-note = "DE appends from 2991 and grows every release: a ZZF block needs a fixed base above DE with a margin, proven by the bench spike (A1)"
+note = "DE appends from 2991 and grows every release: a ZZF block needs a fixed base above DE with a margin, proven by the bench spike"
 
 [spaces.registry_index]
 status = "research"
 limit = [0, 255]
 source = "[DE] allocations.toml pools: 'no code limit below 256' (8-bit compare in DE's build)"
-note = "Consecutive from 137 (DE's registry tables grow by one per monster): a fixed ZZF index needs a study (A6, A7)"
+note = "Consecutive from 137 (DE's registry tables grow by one per monster): a fixed ZZF index needs a study"
 
 [spaces.em_id]
 status = "research"
 limit = []
 source = "[DE] COMPATIBILITY.md: em 1..88 GU, 89..255 DE, plus GU-em variants (variant << 8 | em)"
-note = "Every plain em number is taken; ZZF needs variant IDs, whose GU use is not listed yet (A7)"
+note = "Every plain em number is taken; ZZF needs variant IDs, whose GU use is not listed yet"
 
 [spaces.file_id]
 status = "research"
 limit = []
 source = "[DE] allocations.toml: GU's file-ID table ends at 0x106d0 (file_id hook 0x152960)"
-note = "Upper limit unknown (U34)"
+note = "Upper limit not researched yet"
 
 [spaces.stage_folder]
 status = "research"

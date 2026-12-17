@@ -33,7 +33,7 @@ ZZF can only notice a Definitive Edition update that changes the code Definitive
 | What | Taken by | ZZF |
 |---|---|---|
 | Stage folders `m28`–`m99` | Definitive Edition | Not used; ZZF's folders are chosen and published before the first map |
-| File IDs `0x10700`–`0x1ffff` (5.0.0; `0x13fff` from its next release) | Definitive Edition | Not used; ZZF's range will come from the space Definitive Edition leaves free, away from Magnet Spike's |
+| File IDs `0x10700`–`0x1ffff` (5.0.0; its development branch already narrows it to `0x13fff`) | Definitive Edition | Not used; ZZF's range will come from the space Definitive Edition leaves free, away from Magnet Spike's |
 | File IDs `0x1f000`–`0x1f7ff` | Magnet Spike + Tonfa | Not used |
 | Equipment types 12 and 25 | Magnet Spike and Tonfa | Not used |
 | Records appended to the item, armour and weapon tables | Definitive Edition | Appended **after** Definitive Edition's, for the tested version only |

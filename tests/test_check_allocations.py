@@ -55,6 +55,11 @@ def test_new_de_section_or_append_table_is_refused() -> None:
         ca.de_holds({"weapon": []}, REG["spaces"])
     with pytest.raises(ValueError, match="has no space"):
         ca.de_holds({"monster": [{"name": "a", "append": {"new_table": 7}}]}, REG["spaces"])
+    for weapons in ({"w15": 1}, 4):
+        with pytest.raises(ValueError, match="class this tool does not know"):
+            ca.de_holds({"monster": [{"name": "a", "append": {"weapons": weapons}}]}, REG["spaces"])
+    with pytest.raises(ValueError, match="model keys"):
+        ca.de_holds({"monster": [{"name": "a", "weapon_models": {"x00": 1}}]}, REG["spaces"])
 
 
 @pytest.mark.parametrize("bad", [[True, True], ["1", 2], [-1, 2]])

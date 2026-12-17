@@ -18,6 +18,7 @@ Exit code 0 means clean, 1 means at least one problem.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import tomllib
 from collections.abc import Iterator
@@ -141,6 +142,10 @@ def _count_appended(
 ) -> None:
     """Add one DE entry's appended record counts (per table, per class) to ``appended``."""
     for table, n in tables.items():
+        if table == "weapons" and (
+            not isinstance(n, dict) or any(f"weapons.{s}" not in GU_TABLE_COUNT for s in n)
+        ):
+            raise ValueError(f"{where}: weapons {n!r} has a class this tool does not know")
         space = DE_APPEND.get(table, table)
         if space != "weapon" and space not in spaces:
             raise ValueError(f"{where}: table {table!r} has no space: add one")
@@ -170,6 +175,9 @@ def de_holds(de: dict[str, Any], spaces: dict[str, Any]) -> list[Hold]:
                 if key == "append":
                     _count_appended(value, where, spaces, appended)
                 elif key == "weapon_models":  # wNN / gNN: a model of class NN
+                    bad = [k for k in value if not re.fullmatch(r"[wg]\d{2}", k)]
+                    if bad:
+                        raise ValueError(f"{where}: model keys {bad} are new to this tool")
                     holds += [
                         Hold(f"weapon_model.w{k[1:]}", m, m, "DE", name)
                         for k, m in ((k, number(v, where)) for k, v in value.items())
@@ -223,7 +231,7 @@ def problems(reg: dict[str, Any], de: dict[str, Any], previous: dict[str, Any] |
                 f"zzf {name}: space {space} is not ready ({info.get('status')}): research it first"
             )
             continue
-        low, high = span(info["limit"], f"space {space}")
+        low, high = span(info.get("limit"), f"space {space}")
         if first < low or last > high:
             out.append(f"zzf {name}: [{first}, {last}] is outside {space}'s limit [{low}, {high}]")
         mine.append(Hold(space, first, last, "ZZF", name))
@@ -250,7 +258,7 @@ def free(reg: dict[str, Any], de: dict[str, Any]) -> Iterator[str]:
     for space, info in sorted(spaces.items()):
         if info.get("status") != "ready":
             continue
-        low, high = span(info["limit"], space)
+        low, high = span(info.get("limit"), space)
         at = low
         for h in sorted((h for h in held if h.space == space), key=lambda h: h.first):
             if h.first > at and at <= high:
