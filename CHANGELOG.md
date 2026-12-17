@@ -6,9 +6,14 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ### Added
 
+- ZZF's ID registry, `allocations.toml`, and `tools/check_allocations.py`, which CI runs against Definitive Edition's own allocations: no ZZF ID may touch the game's, Definitive Edition's or Magnet Spike's, and a released ID never moves.
 - Spanish versions of the README and of the install, uninstall and compatibility guides, linked from the English ones.
 - How to play in another language (INSTALL), and the note that Magnet Spike + Tonfa shows English names in any language (COMPATIBILITY).
 - The rule for ZZF's in-game text: one table per language, the game picks the language (CONTRIBUTING).
+
+### Fixed
+
+- COMPATIBILITY: Magnet Spike + Tonfa's file IDs end at `0x1f7ff`, not `0x1f6ff`.
 
 ## [0.1.0] - 2026-12-16
 

@@ -24,6 +24,19 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: No game data
         run: python tools/check_no_game_data.py
+      - name: ID registry
+        env:
+          # Definitive Edition 5.0.0's allocations.toml (tag v5.0.0); update both on each tested DE (D54)
+          DE_URL: https://raw.githubusercontent.com/Scrimas/MHGU-Definitive-Edition/5c5f062e2af1179fe035c75f4620011c1f82cdb8/allocations.toml
+          DE_SHA256: b59950fe4ffafa6c6b22803c9203befaa216bd1148c5bd948fed0cead439224c
+        run: |
+          curl -fsSL "$DE_URL" -o "$RUNNER_TEMP/de.toml"
+          echo "$DE_SHA256  $RUNNER_TEMP/de.toml" | sha256sum -c -
+          prev=()
+          if git show origin/main:allocations.toml > "$RUNNER_TEMP/prev.toml" 2>/dev/null; then
+            prev=(--previous "$RUNNER_TEMP/prev.toml")
+          fi
+          python tools/check_allocations.py --de "$RUNNER_TEMP/de.toml" "${prev[@]}"
       - name: Lint
         run: ruff check . && ruff format --check .
       - name: Types
