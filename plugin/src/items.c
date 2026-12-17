@@ -1,7 +1,9 @@
-// ZZF's own items, part 1 (bench spike, D59/D65; built only with build_plugin.py --item-spike, never released).
+// ZZF's own items, parts 1 and 2 (bench spike, D59/D65; built only with build_plugin.py --item-spike, never released).
 // After Definitive Edition has appended its items to GU's item table (rItemData), ZZF grows the table to ID 4000 and
-// raises DE's 27 item bounds to match. The new records 3112..4000 (4000 included, for now) are byte copies of record 0 ("none"), made at run
-// time: no game data ships with ZZF. Nothing is saved; no item can be obtained yet (docs/ai/design-items.md).
+// raises DE's 27 item bounds to match. The new records 3112..4000 (4000 included, for now) are byte copies of
+// record 0 ("none"), made at run
+// time: no game data ships with ZZF. Part 2 (below) adds the item texts after DE's. Nothing is saved; no item can
+// be obtained yet (docs/ai/design-items.md).
 //
 // How (verified on the bench, docs/ai unknowns U35): a Forge hook at the load function's entry 0x192340 (DE patches
 // only its exit 0x19237c, never hook a DE site) calls the load, DE's append included, then appends as DE's gear.c
@@ -10,6 +12,8 @@
 // write takes effect (forge_patch_* would log a WARN). They are raised only once the table is grown, and put back
 // if a later load cannot be grown, so no code reads past the table.
 #include "items.h"
+
+#include <stdbool.h>
 
 #include "forge_api.h"
 
@@ -212,11 +216,17 @@ static uint32_t gui_load(void *self, uint32_t a1, uint32_t a2, uint32_t a3) {
     return r;
 }
 
-// Called by the stub with the new rGUIMessage (r4). The first vtable seen is copied (boot: one loader thread); an
-// object with another vtable is left alone.
+// Called by the stub with the new rGUIMessage (r4). The first thread to get here builds ZZF's copy of that object's
+// vtable and publishes it (release); until then, and for an object with another vtable, the object is left alone
+// (it only misses ZZF's text).
+enum { VT_NONE, VT_BUILDING, VT_READY };
+static uint32_t s_vt_state;
+
 __attribute__((used)) static void zzf_gui_new(uint32_t *obj) {
     const uint32_t vt = obj[0];
-    if (s_vt_from == 0U) {
+    uint32_t expected = VT_NONE;
+    if (__atomic_load_n(&s_vt_state, __ATOMIC_ACQUIRE) == VT_NONE &&
+        __atomic_compare_exchange_n(&s_vt_state, &expected, VT_BUILDING, false, __ATOMIC_ACQUIRE, __ATOMIC_RELAXED)) {
         const uint32_t *src = (const uint32_t *)(uintptr_t)(vt - 8U);
         for (uint32_t k = 0U; k < 2U + GUI_SLOTS; k++) {
             s_vt[k] = src[k];
@@ -224,10 +234,11 @@ __attribute__((used)) static void zzf_gui_new(uint32_t *obj) {
         s_inner_load = (GuiLoad)(uintptr_t)s_vt[2U + GUI_LOAD_SLOT];
         s_vt[2U + GUI_LOAD_SLOT] = (uint32_t)(uintptr_t)gui_load;
         s_vt_from = vt;
+        __atomic_store_n(&s_vt_state, VT_READY, __ATOMIC_RELEASE);
         forge_log(FORGE_LOG_INFO, "zzf: items: text loads wrapped (vtable %08x, load %08x)", (unsigned)vt,
                   (unsigned)(uintptr_t)s_inner_load);
     }
-    if (vt == s_vt_from) {
+    if (__atomic_load_n(&s_vt_state, __ATOMIC_ACQUIRE) == VT_READY && vt == s_vt_from) {
         obj[0] = (uint32_t)(uintptr_t)&s_vt[2];
     }
 }
