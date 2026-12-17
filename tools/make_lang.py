@@ -32,6 +32,7 @@ HASH = re.compile(r"[0-9a-f]{8}")
 MAX_TEXT = 1024
 FIRST_PRINTABLE = 0x20
 PER_ROW = 10
+ESCAPES = {"r": "\r", "n": "\n", "t": "\t"}  # C escapes in Magnet Spike's strings
 
 
 def load(table: Path) -> dict[tuple[int, str], tuple[str, str]]:
@@ -108,7 +109,7 @@ def english(source: Path) -> dict[tuple[int, str], str]:
             raise ValueError(f"{source}: {array} has {len(items)} strings, not {FAMILIES}")
         for family, item in enumerate(items):
             joined = "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', item))
-            joined = joined.replace('\\"', '"').replace("\\r", "\r").replace("\\n", "\n")
+            joined = re.sub(r"\\(.)", lambda e: ESCAPES.get(e[1], e[1]), joined)
             out[(family, field)] = joined
     return out
 

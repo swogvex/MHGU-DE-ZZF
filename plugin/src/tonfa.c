@@ -71,7 +71,7 @@ static uint32_t strings_hash(uint32_t base) {
         if (k == MS_STRING_MAX) {
             return 0;
         }
-        h = (h ^ 0U) * 0x01000193U;
+        h *= 0x01000193U;  // the string's terminating 0
     }
     return h;
 }
@@ -103,6 +103,9 @@ static int starts_with(const volatile char *s, const char *prefix) {
 // The language of the common text table, "CommonMsg" or "CommonMsg_<lang>", from its path's last "_<lang>".
 static int text_loaded(uint32_t *regs) {
     const uint32_t msg = regs[4];
+    if (s_original == 0) {  // the hook is in place a moment before Forge hands back the original
+        return 0;
+    }
     const int r = s_original(regs);
     if (msg == 0U) {
         return r;
