@@ -47,6 +47,7 @@ def test_lines_become_crlf_and_offsets_count_utf8_bytes(tmp_path: Path) -> None:
         '[text."tonfa.001.name"]\nen = "00000000"\nes = "x"\nextra = 1\n',
         "other = 2\n",
         '[text."tonfa.001.description"]\nen = "00000000"\nes = "' + "x" * 39 + '"\n',  # too wide
+        '[text."tonfa.001.description"]\nen = "00000000"\nes = "ok\\n' + "x" * 39 + '"\n',
     ],
 )
 def test_bad_tables_are_refused(tmp_path: Path, body: str) -> None:

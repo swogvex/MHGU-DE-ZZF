@@ -33,7 +33,7 @@ static const char LANG_ES_TEXT[] =
     "Hasta los herreros hábiles perduran.\r\nSus curvas recuerdan al herrero.\r\nFiel compañera en los caminos largos.\0"
     "Gemelas en la vieja forja.\r\nCada giro revela a un buen herrero.\r\nCada curva muestra oficio paciente.\0"
     "Ancianos alaban el oficio paciente.\r\nUn mango cómodo para la mano.\r\nBuena compañía lejos de la forja.\0"
-    "Manos forjadoras forjan los mangos.\r\nJusticia: un nombre con calma de río.\r\nUna mano firme halla aquí su aliada.\0"
+    "Manos forjadoras dan forma al mango.\r\nJusticia: un nombre con calma de río.\r\nUna mano firme halla aquí su aliada.\0"
     "Gemelas brillan bajo cielos grises.\r\nCurvas pálidas, silencio invernal.\r\nFiel compañera en los caminos largos.\0"
     "Fíjate en sus curvas suaves.\r\nCada giro revela a un buen herrero.\r\nSu esmero se nota en cada curva.\0"
     "Sobre caminos pedregosos, cazadores.\r\nUn draco da forma a su brillo oscuro.\r\nUn cazador veterano sabría su valor.\0"
@@ -70,22 +70,22 @@ static const char LANG_ES_TEXT[] =
     "Nudillo Neko Rojo\0"
     "Gemelas en la forja serena.\r\nLobo real en el silencio invernal.\r\nCada curva muestra oficio paciente.\0"
     "Lobo Real \"Azuma\"\0"
-    "Ancianos alaban el oficio curtido.\r\nAguanieve suaviza el acero gemelo.\r\nBuena compañía lejos de la forja.\0"
+    "Los ancianos alaban el oficio curtido.\r\nAguanieve suaviza el acero gemelo.\r\nBuena compañía lejos de la forja.\0"
     "Bruma Helada\0"
-    "Manos pulidas forjan los mangos.\r\nOphion evoca a un viejo wyvern.\r\nUna mano firme halla aquí su aliada.\0"
+    "Manos pulidas dan forma al mango.\r\nOphion evoca a un viejo wyvern.\r\nUna mano firme halla aquí su aliada.\0"
     "Gemelas brillan bajo cielos brumosos.\r\nBrasas suaves brillan en el acero.\r\nFiel compañera en los caminos largos.\0"
     "Fíjate en sus curvas huecas.\r\nLa escarcha suaviza sus curvas.\r\nSu esmero se nota en cada curva.\0"
-    "Sobre caminos del bosque, cazadores.\r\nSus cabezas calman el aire.\r\nBuena compañía lejos de la forja.\0"
+    "Sobre caminos del bosque, cazadores.\r\nEl aire se calma ante sus cabezas.\r\nBuena compañía lejos de la forja.\0"
     "Al pasar vientos suaves, esperamos.\r\nUn felino dorado y una chispa viva.\r\nUna mano firme halla aquí su aliada.\0"
     "Victoria Neko Dorada\0"
     "Ningún trabajo pasa desapercibido.\r\nTormenta y veneno en acero gemelo.\r\nFiel compañera en los caminos largos.\0"
     "Gemelas ante la forja serena.\r\nUna chispa viva junto a cada mango.\r\nCada curva muestra oficio paciente.\0"
-    "Viajeros alaban el oficio curtido.\r\nUn rastro de toxina en su brillo.\r\nUn cazador veterano sabría su valor.\0"
+    "Los viajeros alaban el oficio curtido.\r\nUn rastro de toxina en su brillo.\r\nUn cazador veterano sabría su valor.\0"
     "Tonfa Furia \"Odd\"\0"
     "Gemelas entre limaduras pulidas.\r\nCurvas de diamante, brillo invernal.\r\nSu equilibrio honraría al gremio.\0"
     "Gemelas brillan tras cielos brumosos.\r\nUna chispa viva junto a cada mango.\r\nFiel compañera en los caminos largos.\0"
     "Percibe su equilibrio hueco.\r\nUn draco da forma a su brillo oscuro.\r\nSu forja se contará en todo el salón.\0"
-    "Cazadores cruzan caminos del bosque.\r\nEl color juega en las curvas Chroma.\r\nOficio raro, digno de leyenda.\0"
+    "Cazadores cruzan caminos del bosque.\r\nEl color juega en las curvas Croma.\r\nOficio raro, digno de leyenda.\0"
     "Tonfa Croma\0"
     "Tras vientos suaves, esperamos.\r\nStormgear: nombre de tormenta.\r\nSu equilibrio honraría al gremio.\0"
     "Solo las manos valientes prevalecen.\r\nBrasas suaves brillan en el acero.\r\nEl gremio recordará este buen trabajo.\0"
@@ -111,10 +111,10 @@ static const char LANG_ES_TEXT[] =
     "Gemelas en la forja gastada.\r\nFelino plateado, silencio invernal.\r\nSu esmero se nota en cada curva.\0"
     "Golpe Neko Plateado\0"
     "Ancianos alaban el oficio constante.\r\nLa marca de un guardián, como brasa.\r\nUn cazador veterano sabría su valor.\0"
-    "Manos oscuras forjan los mangos.\r\nInagami florece en silencio onírico.\r\nEl herrero no descuidó ninguna curva.\0"
+    "Manos oscuras dan forma al mango.\r\nInagami florece en silencio onírico.\r\nEl herrero no descuidó ninguna curva.\0"
     "Gemelas brillan bajo cielos altos.\r\nSus curvas recuerdan al herrero.\r\nSu acabado premia a una mano firme.\0"
     "Fíjate en sus curvas limpias.\r\nCada giro revela a un buen herrero.\r\nSu esmero se nota en cada curva.\0"
-    "Sobre caminos remotos, cazadores.\r\nOro brilla como oro batido.\r\nOficio raro, digno de leyenda.\0"
+    "Sobre caminos remotos, cazadores.\r\nEl nombre Oro brilla como oro batido.\r\nOficio raro, digno de leyenda.\0"
     "Al pasar vientos calmos, esperamos.\r\nUn leve calor rodea la empuñadura.\r\nSu equilibrio honraría al gremio.\0"
     "Ningún herrero paciente lo olvida.\r\nEl acero recuerda una tormenta lejana.\r\nEl gremio recordará este buen trabajo.\0"
     "Gemelas ante la forja gastada.\r\nLa escarcha suaviza sus curvas.\r\nSu forja se contará en todo el salón.\0"
@@ -122,14 +122,14 @@ static const char LANG_ES_TEXT[] =
     "Gemelas entre limaduras oscuras.\r\nSus cabezas gemelas, en equilibrio.\r\nSu equilibrio honraría al gremio.\0"
     "Gemelas brillan tras cielos altos.\r\nLíneas limpias de gracia abierta.\r\nEl gremio recordará este buen trabajo.\0"
     "Percibe su equilibrio limpio.\r\nCada giro revela a un buen herrero.\r\nSu forja se contará en todo el salón.\0"
-    "Cazadores cruzan caminos remotos.\r\nEl acero recuerda una tormenta lejana.\r\nOficio raro, digno de leyenda.\0"
+    "Los cazadores cruzan caminos remotos.\r\nEl acero recuerda una tormenta lejana.\r\nOficio raro, digno de leyenda.\0"
     "Tras vientos calmos, esperamos.\r\nSus cabezas gemelas, en equilibrio.\r\nEl herrero no descuidó ninguna curva.\0"
     "Rondo \"Rastrillo\"\0"
     "Solo las manos pacientes prevalecen.\r\nFluye como el verso de un poeta.\r\nSu acabado premia a una mano firme.\0"
     "Tonfa Poeta\0"
     "En la forja antigua nacen gemelas.\r\nCada giro revela a un buen herrero.\r\nCada curva muestra oficio paciente.\0"
     "Aventura de Lolo y Ray\0"
-    "Cazadores alaban el oficio cauto.\r\nCurvas celestes con calma de río.\r\nUn cazador veterano sabría su valor.\0"
+    "Los cazadores alaban el oficio cauto.\r\nCurvas celestes con calma de río.\r\nUn cazador veterano sabría su valor.\0"
     "Del acero cepillado nacen gemelas.\r\nNombre ornamental para sus líneas.\r\nEl herrero no descuidó ninguna curva.\0"
     "Gook Decorativo\0"
     "Bajo cielos lejanos brillan gemelas.\r\nSus curvas recuerdan al herrero.\r\nEl gremio recordará este buen trabajo.\0"
@@ -141,7 +141,7 @@ static const char LANG_ES_TEXT[] =
     "Golpe de Caravana\0"
     "Gemelas junto a la forja antigua.\r\nCada giro revela a un buen herrero.\r\nSu forja se contará en todo el salón.\0"
     "Tonfa Vendaval de Oro\0"
-    "Veteranos alaban el oficio cauto.\r\nUn mango cómodo para la mano.\r\nOficio raro, digno de leyenda.\0"
+    "Los veteranos alaban el oficio cauto.\r\nUn mango cómodo para la mano.\r\nOficio raro, digno de leyenda.\0"
     "Tonfa Fortaleza Oceánica\0"
     "Del metal cepillado surgen cabezas.\r\nPicardía de Melynx en el aire quieto.\r\nSu equilibrio honraría al gremio.\0"
     "Melynx Emocionado\0"
@@ -153,9 +153,9 @@ static const char LANG_ES_TEXT[] =
     "Hasta los herreros probados perduran.\r\nSus curvas recuerdan al herrero.\r\nSu acabado premia a una mano firme.\0"
     "Tonfa Sain sin Sangre\0"
     "Gemelas en la forja antigua.\r\nCada giro revela a un buen herrero.\r\nCada curva muestra oficio paciente.\0"
-    "Ancianos alaban el oficio cauto.\r\nLeyendas de wyvern en el acero.\r\nUn cazador veterano sabría su valor.\0"
+    "Los ancianos alaban el oficio cauto.\r\nLeyendas de wyvern en el acero.\r\nUn cazador veterano sabría su valor.\0"
     "Tonfa Ophion \"Gloria\"\0"
-    "Manos curtidas forjan los mangos.\r\nEl acero evoca un río en calma.\r\nEl herrero no descuidó ninguna curva.\0"
+    "Manos curtidas dan forma al mango.\r\nEl acero evoca un río en calma.\r\nEl herrero no descuidó ninguna curva.\0"
     "Gemelas brillan bajo cielos lejanos.\r\nCorazón resuelto, ritmo de tormenta.\r\nEl gremio recordará este buen trabajo.\0"
     "Tonfa Resuelta \"Corazón\"\0"
     "Fíjate en sus curvas vivas.\r\nAlas de Rathalos de gracia dracónica.\r\nSu forja se contará en todo el salón.\0"
@@ -168,7 +168,7 @@ static const char LANG_ES_TEXT[] =
     "Pena Blanca\0"
     "Gemelas ante la forja antigua.\r\nLíneas de Paria, susurro de río.\r\nSu forja se contará en todo el salón.\0"
     "Peluche Paria\0"
-    "Viajeros alaban el oficio cauto.\r\nLa cresta de Paria luce aire regio.\r\nOficio raro, digno de leyenda.\0"
+    "Los viajeros alaban el oficio cauto.\r\nLa cresta de Paria luce aire regio.\r\nOficio raro, digno de leyenda.\0"
     "Peluche Paria Supremacía\0"
     "Gemelas entre limaduras cepilladas.\r\nUn rayo sagrado en la tormenta.\r\nSu equilibrio honraría al gremio.\0"
     "Brazo Rayo Blanco Sagrado\0"
@@ -180,7 +180,7 @@ static const char LANG_ES_TEXT[] =
     "Solo las manos probadas prevalecen.\r\nSus curvas recuerdan al herrero.\r\nPrima de Fortaleza, tan serena.\0"
     "En la forja silenciosa nacen gemelas.\r\nCada giro revela a un buen herrero.\r\nPrima de Vendaval de Oro, tan firme.\0"
     "Búnker de Setos\0"
-    "Cazadores alaban el oficio audaz.\r\nUn mango cómodo para la mano.\r\nPrima de Vendaval de Oro, su eco.\0"
+    "Los cazadores alaban el oficio audaz.\r\nUn mango cómodo para la mano.\r\nPrima de Vendaval de Oro, su eco.\0"
     "Del acero en bruto nacen gemelas.\r\nSus cabezas gemelas, en equilibrio.\r\nPrima de Vendaval de Oro, con aplomo.\0"
     "Tonfa Bruma Helada\0"
     "Bajo cielos de luna brillan gemelas.\r\nPétalos de rosa, brillo venenoso.\r\nPrima de Caravana, tan serena.\0"
@@ -191,7 +191,7 @@ static const char LANG_ES_TEXT[] =
     "Pocos herreros maestros perduran.\r\nIceguilt evoca un silencio invernal.\r\nPrima de Caravana, tan serena.\0"
     "Gemelas junto a la forja silenciosa.\r\nEspinas protegen el diseño gemelo.\r\nPrima de Aguijón Perverso, tan firme.\0"
     "Pica de Espinas\0"
-    "Veteranos alaban el oficio audaz.\r\nLuz de lluvia en cabezas gemelas.\r\nPrima de Caravana, su eco.\0"
+    "Los veteranos alaban el oficio audaz.\r\nLuz de lluvia en cabezas gemelas.\r\nPrima de Caravana, su eco.\0"
     "Mazas Chupasangre\0"
     "Del metal en bruto surgen cabezas.\r\nSus cabezas gemelas, en equilibrio.\r\nPrima de Fortaleza, con aplomo.\0"
     "Trueno \"Draco Dorado\"\0"
@@ -204,9 +204,9 @@ static const char LANG_ES_TEXT[] =
     "Tonfa Fatalis\0"
     "Hasta los herreros maestros perduran.\r\nSus curvas recuerdan al herrero.\r\nPrima de Fortaleza, tan serena.\0"
     "Gemelas en la forja silenciosa.\r\nCada giro revela a un buen herrero.\r\nPrima de Vola Fared, tan firme.\0"
-    "Ancianos alaban el oficio audaz.\r\nRitmo de cuarteto en su figura.\r\nPrima de Vola Fared, su eco.\0"
+    "Los ancianos alaban el oficio audaz.\r\nRitmo de cuarteto en su figura.\r\nPrima de Vola Fared, su eco.\0"
     "Cuarteto Johnny\0"
-    "Manos rudas forjan los mangos.\r\nAlas blancas con brillo de tormenta.\r\nPrima de Shinshu, con aplomo.\0"
+    "Manos rudas dan forma al mango.\r\nAlas blancas con brillo de tormenta.\r\nPrima de Shinshu, con aplomo.\0"
     "Ala Brillante del Wyvern Blanco\0"
     "Gemelas brillan bajo cielos de luna.\r\nAlas blancas bajo cielo de tormenta.\r\nPrima de Shinshu, tan serena.\0"
     "Ala Reluciente del Wyvern Blanco\0"
@@ -218,7 +218,7 @@ static const char LANG_ES_TEXT[] =
     "Maza Escarlata \"Escarcha\"\0"
     "Gemelas ante la forja silenciosa.\r\nUn caduceo en el diseño gemelo.\r\nPrima de Chesti Krest, tan firme.\0"
     "Caduceo\0"
-    "Viajeros alaban el oficio audaz.\r\nBastón de serpientes, gracia mítica.\r\nPrima de Chesti Krest, su eco.\0"
+    "Los viajeros alaban el oficio audaz.\r\nBastón de serpientes, gracia mítica.\r\nPrima de Chesti Krest, su eco.\0"
     "Caduceo II\0"
     "Gemelas entre limaduras en bruto.\r\nBruma fantasmal en líneas gemelas.\r\nPrima de Chesti Krest, con aplomo.\0"
     "Disipador de Bruma Fantasma\0"
@@ -257,7 +257,7 @@ static const char LANG_ES_TEXT[] =
     "Gemelas en la forja tosca.\r\nCada giro revela a un buen herrero.\r\nPrima de Dard Browval, tan firme.\0"
     "Ancianos alaban el oficio andariego.\r\nEspiral de dragón llena de gracia.\r\nPrima de Romu Gunla, su eco.\0"
     "Espiral del Dragón\0"
-    "Manos templadas forjan los mangos.\r\nLíneas puras en silencio invernal.\r\nPrima de Romu Gunla, con aplomo.\0"
+    "Manos templadas dan forma al mango.\r\nLíneas puras en silencio invernal.\r\nPrima de Romu Gunla, con aplomo.\0"
     "Gemelas brillan bajo cielos nublados.\r\nLuz de lluvia en cabezas gemelas.\r\nPrima de Romu Gunla, tan serena.\0"
     "Fíjate en sus curvas bajas.\r\nBrillo venenoso oculto en cada curva.\r\nPrima de Romu Gunla, tan firme.\0"
     "Tonfa Oculta\0"
@@ -274,14 +274,14 @@ static const char LANG_ES_TEXT[] =
     "Gemelas brillan tras cielos nublados.\r\nEl agua fresca tiñe su brillo sereno.\r\nPrima de Emocionado, tan serena.\0"
     "Percibe su equilibrio bajo.\r\nUn solista da ritmo a las gemelas.\r\nPrima de Lila Rixis, tan firme.\0"
     "Tonfa del Compositor \"Solo\"\0"
-    "Cazadores cruzan caminos viejos.\r\nUn mango cómodo para la mano.\r\nPrima de Lila Rixis, su eco.\0"
+    "Los cazadores cruzan caminos viejos.\r\nUn mango cómodo para la mano.\r\nPrima de Lila Rixis, su eco.\0"
     "Tras vientos bravos, esperamos.\r\nOjos solemnes, brillo sereno de río.\r\nPrima de Resuelta, con aplomo.\0"
     "Tonfa Ojos Solemnes\0"
     "Solo las manos osadas prevalecen.\r\nOración callada que sigue al río.\r\nPrima de Shesha Clear, tan serena.\0"
     "Tonfas de Oración \"Solo\"\0"
     "En la forja oculta nacen gemelas.\r\nNubes ominosas, luego brillo de río.\r\nPrima de Shesha Clear, tan firme.\0"
     "Aguacero Ominoso\0"
-    "Cazadores alaban el oficio atento.\r\nRecital de sombras, brillo venenoso.\r\nPrima de Shesha Clear, su eco.\0"
+    "Los cazadores alaban el oficio atento.\r\nRecital de sombras, brillo venenoso.\r\nPrima de Shesha Clear, su eco.\0"
     "Tonfa de Recital \"Solo\"\0"
     "Del hierro y el acero nacen gemelas.\r\nEl desafío les da una gracia firme.\r\nPrima de Shesha Clear, con aplomo.\0"
     "Desafío Guran\0"
@@ -295,7 +295,7 @@ static const char LANG_ES_TEXT[] =
     "Caduceo Divino\0"
     "Gemelas junto a la forja oculta.\r\nCada giro revela a un buen herrero.\r\nPrima de Melan Rubra, tan firme.\0"
     "Tonfa de Éxtasis \"Solo\"\0"
-    "Veteranos alaban el oficio atento.\r\nAlas de abejorro en curvas gemelas.\r\nPrima de Melan Rubra, su eco.\0"
+    "Los veteranos alaban el oficio atento.\r\nAlas de abejorro en curvas gemelas.\r\nPrima de Melan Rubra, su eco.\0"
     "Del hierro surgen cabezas.\r\nUn abejorro gris de suave encanto.\r\nPrima de Oro Arm, con aplomo.\0"
     "Abejorro Gris\0";
 #pragma clang diagnostic pop
@@ -303,47 +303,47 @@ static const char LANG_ES_TEXT[] =
 static const uint16_t LANG_ES_TONFA_NAME[205] = {
     0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0x034f, 0xffff,
     0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0x06ac, 0xffff, 0xffff, 0xffff,
-    0xffff, 0xffff, 0xffff, 0xffff, 0x0a31, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
-    0x0cbc, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0x102f, 0xffff,
-    0x1121, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0x150c,
-    0x1583, 0x1601, 0xffff, 0xffff, 0xffff, 0xffff, 0x1821, 0xffff, 0xffff, 0x197b,
-    0xffff, 0xffff, 0xffff, 0x1b43, 0xffff, 0xffff, 0xffff, 0xffff, 0x1d71, 0xffff,
-    0xffff, 0xffff, 0x1f1a, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
-    0x228d, 0xffff, 0x2374, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
-    0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0x2967, 0x29e5, 0x2a5e, 0xffff,
-    0x2b52, 0x2bd2, 0xffff, 0xffff, 0xffff, 0x2d88, 0x2e0a, 0x2e82, 0x2f0c, 0xffff,
-    0x2ff5, 0xffff, 0xffff, 0x3147, 0xffff, 0x322d, 0xffff, 0x3324, 0x33ac, 0x3430,
-    0x34b3, 0x353c, 0x35b4, 0x3628, 0x36ab, 0xffff, 0xffff, 0x3802, 0xffff, 0xffff,
-    0x3954, 0xffff, 0x3a38, 0xffff, 0xffff, 0xffff, 0x3be3, 0xffff, 0x3cd0, 0x3d41,
-    0x3dbc, 0x3e39, 0x3eb6, 0xffff, 0x3f95, 0xffff, 0xffff, 0x40d2, 0x4146, 0x41d0,
-    0xffff, 0xffff, 0x4321, 0x4394, 0x4415, 0x4486, 0x44fc, 0xffff, 0xffff, 0xffff,
-    0x46ac, 0x4733, 0x47a5, 0xffff, 0x486d, 0xffff, 0x4942, 0x49b2, 0xffff, 0xffff,
-    0x4af5, 0x4b72, 0x4bef, 0x4c68, 0xffff, 0x4d3b, 0xffff, 0xffff, 0xffff, 0x4ee1,
-    0xffff, 0xffff, 0x502f, 0x509e, 0xffff, 0x5182, 0x51fc, 0x527a, 0xffff, 0xffff,
-    0x53cc, 0xffff, 0x54ae, 0x552d, 0x55b3, 0x562d, 0x56b4, 0x5730, 0x579b, 0xffff,
-    0xffff, 0x58d1, 0x5948, 0xffff, 0x5a26,
+    0xffff, 0xffff, 0xffff, 0xffff, 0x0a32, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+    0x0cbd, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0x1030, 0xffff,
+    0x1122, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0x150d,
+    0x1584, 0x1606, 0xffff, 0xffff, 0xffff, 0xffff, 0x182e, 0xffff, 0xffff, 0x198c,
+    0xffff, 0xffff, 0xffff, 0x1b53, 0xffff, 0xffff, 0xffff, 0xffff, 0x1d81, 0xffff,
+    0xffff, 0xffff, 0x1f2a, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+    0x229d, 0xffff, 0x2384, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+    0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0x2986, 0x2a04, 0x2a7d, 0xffff,
+    0x2b75, 0x2bf5, 0xffff, 0xffff, 0xffff, 0x2dab, 0x2e2d, 0x2ea9, 0x2f33, 0xffff,
+    0x301c, 0xffff, 0xffff, 0x316e, 0xffff, 0x3258, 0xffff, 0x3350, 0x33d8, 0x345c,
+    0x34df, 0x3568, 0x35e0, 0x3658, 0x36db, 0xffff, 0xffff, 0x3832, 0xffff, 0xffff,
+    0x3984, 0xffff, 0x3a6c, 0xffff, 0xffff, 0xffff, 0x3c17, 0xffff, 0x3d04, 0x3d79,
+    0x3df4, 0x3e71, 0x3eee, 0xffff, 0x3fcd, 0xffff, 0xffff, 0x410e, 0x4183, 0x420d,
+    0xffff, 0xffff, 0x435e, 0x43d1, 0x4452, 0x44c7, 0x453d, 0xffff, 0xffff, 0xffff,
+    0x46ed, 0x4774, 0x47e6, 0xffff, 0x48ae, 0xffff, 0x4983, 0x49f3, 0xffff, 0xffff,
+    0x4b36, 0x4bb3, 0x4c30, 0x4ca9, 0xffff, 0x4d7c, 0xffff, 0xffff, 0xffff, 0x4f22,
+    0xffff, 0xffff, 0x5071, 0x50e0, 0xffff, 0x51c4, 0x523e, 0x52bc, 0xffff, 0xffff,
+    0x540e, 0xffff, 0x54f4, 0x5573, 0x55f9, 0x5677, 0x56fe, 0x577a, 0x57e5, 0xffff,
+    0xffff, 0x591b, 0x5992, 0xffff, 0x5a74,
 };
 
 static const uint16_t LANG_ES_TONFA_DESCRIPTION[205] = {
     0xffff, 0x0000, 0x006d, 0x00d9, 0x0143, 0x01b3, 0x0215, 0x027a, 0x02df, 0x0354,
     0x03be, 0x042a, 0x0499, 0x0507, 0x0570, 0x05d7, 0x0640, 0x06c9, 0x0739, 0x079e,
-    0x0807, 0x087a, 0x08eb, 0x0950, 0x09c3, 0x0a43, 0x0aaf, 0x0b13, 0x0b80, 0x0be6,
-    0x0c54, 0x0ccb, 0x0d3e, 0x0daa, 0x0e15, 0x0e7e, 0x0eed, 0x0f5c, 0x0fcc, 0x1046,
-    0x10b5, 0x1136, 0x11a7, 0x1211, 0x127f, 0x12ec, 0x135a, 0x13c1, 0x1430, 0x1498,
-    0x151e, 0x1595, 0x160e, 0x1677, 0x16e9, 0x174a, 0x17b1, 0x1836, 0x18a6, 0x190e,
-    0x198d, 0x19f8, 0x1a6b, 0x1ad8, 0x1b4f, 0x1bb3, 0x1c25, 0x1c92, 0x1d04, 0x1d78,
-    0x1de9, 0x1e4a, 0x1eae, 0x1f32, 0x1f9f, 0x2009, 0x2078, 0x20e1, 0x214c, 0x21b3,
-    0x2220, 0x22a2, 0x2310, 0x2388, 0x23fb, 0x246b, 0x24d5, 0x253b, 0x259a, 0x2607,
-    0x267c, 0x26e5, 0x274a, 0x27b4, 0x2824, 0x2890, 0x28fa, 0x2979, 0x29f1, 0x2a75,
-    0x2ae2, 0x2b62, 0x2be4, 0x2c4c, 0x2cb2, 0x2d1a, 0x2d9a, 0x2e20, 0x2e9c, 0x2f1e,
-    0x2f8c, 0x3007, 0x3072, 0x30da, 0x315d, 0x31c4, 0x3243, 0x32af, 0x333e, 0x33c5,
-    0x344a, 0x34ca, 0x3548, 0x35c2, 0x3642, 0x36c5, 0x3731, 0x3797, 0x380e, 0x387c,
-    0x38e3, 0x3965, 0x39ca, 0x3a4b, 0x3ab4, 0x3b12, 0x3b74, 0x3bf6, 0x3c5e, 0x3ce0,
-    0x3d53, 0x3dd2, 0x3e4b, 0x3ecc, 0x3f2d, 0x3fa3, 0x400c, 0x4072, 0x40e2, 0x4166,
-    0x41f1, 0x4250, 0x42b5, 0x4332, 0x43ae, 0x441d, 0x4491, 0x4518, 0x4583, 0x45ea,
-    0x4648, 0x46ca, 0x473f, 0x47b1, 0x480f, 0x487b, 0x48e5, 0x4952, 0x49ca, 0x4a2d,
-    0x4a91, 0x4b0c, 0x4b83, 0x4c07, 0x4c78, 0x4cdc, 0x4d48, 0x4db0, 0x4e16, 0x4e79,
-    0x4ef5, 0x4f5f, 0x4fca, 0x503c, 0x50b0, 0x5119, 0x5199, 0x5212, 0x5291, 0x52fb,
-    0x536b, 0x53e8, 0x5447, 0x54c2, 0x5547, 0x55c4, 0x5645, 0x56c3, 0x5747, 0x57a6,
-    0x5806, 0x586f, 0x58e0, 0x5961, 0x59c8,
+    0x0807, 0x087b, 0x08ec, 0x0951, 0x09c4, 0x0a44, 0x0ab0, 0x0b14, 0x0b81, 0x0be7,
+    0x0c55, 0x0ccc, 0x0d3f, 0x0dab, 0x0e16, 0x0e7f, 0x0eee, 0x0f5d, 0x0fcd, 0x1047,
+    0x10b6, 0x1137, 0x11a8, 0x1212, 0x1280, 0x12ed, 0x135b, 0x13c2, 0x1431, 0x1499,
+    0x151f, 0x1596, 0x1613, 0x167d, 0x16ef, 0x1750, 0x17be, 0x1843, 0x18b3, 0x191b,
+    0x199e, 0x1a09, 0x1a7c, 0x1ae9, 0x1b5f, 0x1bc3, 0x1c35, 0x1ca2, 0x1d14, 0x1d88,
+    0x1df9, 0x1e5a, 0x1ebe, 0x1f42, 0x1faf, 0x2019, 0x2088, 0x20f1, 0x215c, 0x21c3,
+    0x2230, 0x22b2, 0x2320, 0x2398, 0x240b, 0x247c, 0x24e6, 0x254c, 0x25b5, 0x2622,
+    0x2697, 0x2700, 0x2765, 0x27cf, 0x283f, 0x28ab, 0x2919, 0x2998, 0x2a10, 0x2a94,
+    0x2b05, 0x2b85, 0x2c07, 0x2c6f, 0x2cd5, 0x2d3d, 0x2dbd, 0x2e43, 0x2ec3, 0x2f45,
+    0x2fb3, 0x302e, 0x3099, 0x3101, 0x3184, 0x31eb, 0x326e, 0x32db, 0x336a, 0x33f1,
+    0x3476, 0x34f6, 0x3574, 0x35ee, 0x3672, 0x36f5, 0x3761, 0x37c7, 0x383e, 0x38ac,
+    0x3913, 0x3995, 0x39fe, 0x3a7f, 0x3ae8, 0x3b46, 0x3ba8, 0x3c2a, 0x3c92, 0x3d14,
+    0x3d8b, 0x3e0a, 0x3e83, 0x3f04, 0x3f65, 0x3fdb, 0x4044, 0x40aa, 0x411e, 0x41a3,
+    0x422e, 0x428d, 0x42f2, 0x436f, 0x43eb, 0x445a, 0x44d2, 0x4559, 0x45c4, 0x462b,
+    0x4689, 0x470b, 0x4780, 0x47f2, 0x4850, 0x48bc, 0x4926, 0x4993, 0x4a0b, 0x4a6e,
+    0x4ad2, 0x4b4d, 0x4bc4, 0x4c48, 0x4cb9, 0x4d1d, 0x4d89, 0x4df1, 0x4e57, 0x4eba,
+    0x4f36, 0x4fa1, 0x500c, 0x507e, 0x50f2, 0x515b, 0x51db, 0x5254, 0x52d3, 0x533d,
+    0x53ad, 0x542a, 0x548d, 0x5508, 0x558d, 0x560a, 0x568f, 0x570d, 0x5791, 0x57f0,
+    0x5850, 0x58b9, 0x592a, 0x59ab, 0x5a16,
 };

@@ -92,7 +92,7 @@ es = "Ancianos alaban el oficio paciente.\nUn mango cómodo para la mano.\nBuena
 
 [text."tonfa.020.description"]
 en = "570beedf"
-es = "Manos forjadoras forjan los mangos.\nJusticia: un nombre con calma de río.\nUna mano firme halla aquí su aliada."
+es = "Manos forjadoras dan forma al mango.\nJusticia: un nombre con calma de río.\nUna mano firme halla aquí su aliada."
 
 [text."tonfa.021.description"]
 en = "67b2e944"
@@ -244,11 +244,11 @@ es = "Bruma Helada"
 
 [text."tonfa.051.description"]
 en = "7f8faee8"
-es = "Ancianos alaban el oficio curtido.\nAguanieve suaviza el acero gemelo.\nBuena compañía lejos de la forja."
+es = "Los ancianos alaban el oficio curtido.\nAguanieve suaviza el acero gemelo.\nBuena compañía lejos de la forja."
 
 [text."tonfa.052.description"]
 en = "442dc183"
-es = "Manos pulidas forjan los mangos.\nOphion evoca a un viejo wyvern.\nUna mano firme halla aquí su aliada."
+es = "Manos pulidas dan forma al mango.\nOphion evoca a un viejo wyvern.\nUna mano firme halla aquí su aliada."
 
 [text."tonfa.053.description"]
 en = "21a288da"
@@ -260,7 +260,7 @@ es = "Fíjate en sus curvas huecas.\nLa escarcha suaviza sus curvas.\nSu esmero 
 
 [text."tonfa.055.description"]
 en = "1700034d"
-es = "Sobre caminos del bosque, cazadores.\nSus cabezas calman el aire.\nBuena compañía lejos de la forja."
+es = "Sobre caminos del bosque, cazadores.\nEl aire se calma ante sus cabezas.\nBuena compañía lejos de la forja."
 
 [text."tonfa.056.name"]
 en = "cd9dd7c1"
@@ -284,7 +284,7 @@ es = "Tonfa Furia \"Odd\""
 
 [text."tonfa.059.description"]
 en = "aae76be4"
-es = "Viajeros alaban el oficio curtido.\nUn rastro de toxina en su brillo.\nUn cazador veterano sabría su valor."
+es = "Los viajeros alaban el oficio curtido.\nUn rastro de toxina en su brillo.\nUn cazador veterano sabría su valor."
 
 [text."tonfa.060.description"]
 en = "4544bc64"
@@ -304,7 +304,7 @@ es = "Tonfa Croma"
 
 [text."tonfa.063.description"]
 en = "58328a3c"
-es = "Cazadores cruzan caminos del bosque.\nEl color juega en las curvas Chroma.\nOficio raro, digno de leyenda."
+es = "Cazadores cruzan caminos del bosque.\nEl color juega en las curvas Croma.\nOficio raro, digno de leyenda."
 
 [text."tonfa.064.description"]
 en = "6e99684b"
@@ -404,7 +404,7 @@ es = "Ancianos alaban el oficio constante.\nLa marca de un guardián, como brasa
 
 [text."tonfa.084.description"]
 en = "4103bf80"
-es = "Manos oscuras forjan los mangos.\nInagami florece en silencio onírico.\nEl herrero no descuidó ninguna curva."
+es = "Manos oscuras dan forma al mango.\nInagami florece en silencio onírico.\nEl herrero no descuidó ninguna curva."
 
 [text."tonfa.085.description"]
 en = "a68cc890"
@@ -416,7 +416,7 @@ es = "Fíjate en sus curvas limpias.\nCada giro revela a un buen herrero.\nSu es
 
 [text."tonfa.087.description"]
 en = "71bf05a7"
-es = "Sobre caminos remotos, cazadores.\nOro brilla como oro batido.\nOficio raro, digno de leyenda."
+es = "Sobre caminos remotos, cazadores.\nEl nombre Oro brilla como oro batido.\nOficio raro, digno de leyenda."
 
 [text."tonfa.088.description"]
 en = "59bd24e7"
@@ -448,7 +448,7 @@ es = "Percibe su equilibrio limpio.\nCada giro revela a un buen herrero.\nSu for
 
 [text."tonfa.095.description"]
 en = "ac322ef9"
-es = "Cazadores cruzan caminos remotos.\nEl acero recuerda una tormenta lejana.\nOficio raro, digno de leyenda."
+es = "Los cazadores cruzan caminos remotos.\nEl acero recuerda una tormenta lejana.\nOficio raro, digno de leyenda."
 
 [text."tonfa.096.name"]
 en = "d2312536"
@@ -476,7 +476,7 @@ es = "En la forja antigua nacen gemelas.\nCada giro revela a un buen herrero.\nC
 
 [text."tonfa.099.description"]
 en = "7ec9f275"
-es = "Cazadores alaban el oficio cauto.\nCurvas celestes con calma de río.\nUn cazador veterano sabría su valor."
+es = "Los cazadores alaban el oficio cauto.\nCurvas celestes con calma de río.\nUn cazador veterano sabría su valor."
 
 [text."tonfa.100.name"]
 en = "165d736f"
@@ -528,7 +528,7 @@ es = "Tonfa Fortaleza Oceánica"
 
 [text."tonfa.107.description"]
 en = "8d1ead08"
-es = "Veteranos alaban el oficio cauto.\nUn mango cómodo para la mano.\nOficio raro, digno de leyenda."
+es = "Los veteranos alaban el oficio cauto.\nUn mango cómodo para la mano.\nOficio raro, digno de leyenda."
 
 [text."tonfa.108.name"]
 en = "aa34e6e9"
@@ -576,11 +576,11 @@ es = "Tonfa Ophion \"Gloria\""
 
 [text."tonfa.115.description"]
 en = "75fb58f3"
-es = "Ancianos alaban el oficio cauto.\nLeyendas de wyvern en el acero.\nUn cazador veterano sabría su valor."
+es = "Los ancianos alaban el oficio cauto.\nLeyendas de wyvern en el acero.\nUn cazador veterano sabría su valor."
 
 [text."tonfa.116.description"]
 en = "8c4a761d"
-es = "Manos curtidas forjan los mangos.\nEl acero evoca un río en calma.\nEl herrero no descuidó ninguna curva."
+es = "Manos curtidas dan forma al mango.\nEl acero evoca un río en calma.\nEl herrero no descuidó ninguna curva."
 
 [text."tonfa.117.name"]
 en = "885c9455"
@@ -636,7 +636,7 @@ es = "Peluche Paria Supremacía"
 
 [text."tonfa.123.description"]
 en = "d651d599"
-es = "Viajeros alaban el oficio cauto.\nLa cresta de Paria luce aire regio.\nOficio raro, digno de leyenda."
+es = "Los viajeros alaban el oficio cauto.\nLa cresta de Paria luce aire regio.\nOficio raro, digno de leyenda."
 
 [text."tonfa.124.name"]
 en = "afd32a1f"
@@ -680,7 +680,7 @@ es = "En la forja silenciosa nacen gemelas.\nCada giro revela a un buen herrero.
 
 [text."tonfa.131.description"]
 en = "5a5faef9"
-es = "Cazadores alaban el oficio audaz.\nUn mango cómodo para la mano.\nPrima de Vendaval de Oro, su eco."
+es = "Los cazadores alaban el oficio audaz.\nUn mango cómodo para la mano.\nPrima de Vendaval de Oro, su eco."
 
 [text."tonfa.132.name"]
 en = "c6ae68f9"
@@ -728,7 +728,7 @@ es = "Mazas Chupasangre"
 
 [text."tonfa.139.description"]
 en = "5767410e"
-es = "Veteranos alaban el oficio audaz.\nLuz de lluvia en cabezas gemelas.\nPrima de Caravana, su eco."
+es = "Los veteranos alaban el oficio audaz.\nLuz de lluvia en cabezas gemelas.\nPrima de Caravana, su eco."
 
 [text."tonfa.140.name"]
 en = "34ae4761"
@@ -780,7 +780,7 @@ es = "Cuarteto Johnny"
 
 [text."tonfa.147.description"]
 en = "56b02fd6"
-es = "Ancianos alaban el oficio audaz.\nRitmo de cuarteto en su figura.\nPrima de Vola Fared, su eco."
+es = "Los ancianos alaban el oficio audaz.\nRitmo de cuarteto en su figura.\nPrima de Vola Fared, su eco."
 
 [text."tonfa.148.name"]
 en = "9a1e8666"
@@ -788,7 +788,7 @@ es = "Ala Brillante del Wyvern Blanco"
 
 [text."tonfa.148.description"]
 en = "1d48b0b3"
-es = "Manos rudas forjan los mangos.\nAlas blancas con brillo de tormenta.\nPrima de Shinshu, con aplomo."
+es = "Manos rudas dan forma al mango.\nAlas blancas con brillo de tormenta.\nPrima de Shinshu, con aplomo."
 
 [text."tonfa.149.name"]
 en = "48b075e5"
@@ -836,7 +836,7 @@ es = "Caduceo II"
 
 [text."tonfa.155.description"]
 en = "1e58c244"
-es = "Viajeros alaban el oficio audaz.\nBastón de serpientes, gracia mítica.\nPrima de Chesti Krest, su eco."
+es = "Los viajeros alaban el oficio audaz.\nBastón de serpientes, gracia mítica.\nPrima de Chesti Krest, su eco."
 
 [text."tonfa.156.name"]
 en = "1b452130"
@@ -988,7 +988,7 @@ es = "Ancianos alaban el oficio andariego.\nEspiral de dragón llena de gracia.\
 
 [text."tonfa.180.description"]
 en = "f26affa6"
-es = "Manos templadas forjan los mangos.\nLíneas puras en silencio invernal.\nPrima de Romu Gunla, con aplomo."
+es = "Manos templadas dan forma al mango.\nLíneas puras en silencio invernal.\nPrima de Romu Gunla, con aplomo."
 
 [text."tonfa.181.description"]
 en = "371dce64"
@@ -1056,7 +1056,7 @@ es = "Percibe su equilibrio bajo.\nUn solista da ritmo a las gemelas.\nPrima de 
 
 [text."tonfa.191.description"]
 en = "68adbc85"
-es = "Cazadores cruzan caminos viejos.\nUn mango cómodo para la mano.\nPrima de Lila Rixis, su eco."
+es = "Los cazadores cruzan caminos viejos.\nUn mango cómodo para la mano.\nPrima de Lila Rixis, su eco."
 
 [text."tonfa.192.name"]
 en = "1b5e99e0"
@@ -1088,7 +1088,7 @@ es = "Tonfa de Recital \"Solo\""
 
 [text."tonfa.195.description"]
 en = "fc66ba69"
-es = "Cazadores alaban el oficio atento.\nRecital de sombras, brillo venenoso.\nPrima de Shesha Clear, su eco."
+es = "Los cazadores alaban el oficio atento.\nRecital de sombras, brillo venenoso.\nPrima de Shesha Clear, su eco."
 
 [text."tonfa.196.name"]
 en = "ab91574d"
@@ -1140,7 +1140,7 @@ es = "Gemelas junto a la forja oculta.\nCada giro revela a un buen herrero.\nPri
 
 [text."tonfa.203.description"]
 en = "73e5928a"
-es = "Veteranos alaban el oficio atento.\nAlas de abejorro en curvas gemelas.\nPrima de Melan Rubra, su eco."
+es = "Los veteranos alaban el oficio atento.\nAlas de abejorro en curvas gemelas.\nPrima de Melan Rubra, su eco."
 
 [text."tonfa.204.name"]
 en = "d58f48c1"
