@@ -19,6 +19,9 @@
 #include "de_versions.h"
 #include "forge_api.h"
 #include "ms_text.h"
+#ifdef ZZF_ITEM_SPIKE
+#include "items.h"
+#endif
 
 #ifndef ZZF_VERSION
 #error "ZZF_VERSION must be set by the build (tools/build_plugin.py)"
@@ -111,6 +114,9 @@ void forge_onInit(void) {
                   ZZF_VERSION, best->version, (unsigned)best->count, (unsigned)best_check.same,
                   (unsigned)best_check.hooked, (unsigned)best_check.moved);
         ms_text_init(text);
+#ifdef ZZF_ITEM_SPIKE
+        items_init(text);
+#endif
     } else {
         forge_log(FORGE_LOG_WARN,
                   "zzf: %s off: no tested Definitive Edition found (closest %s: %u of %u words differ). "
