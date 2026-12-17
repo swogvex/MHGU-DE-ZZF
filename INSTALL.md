@@ -2,6 +2,8 @@
 
 # Install
 
+**English** · [Español](INSTALL.es.md)
+
 </div>
 
 > [!NOTE]
@@ -31,6 +33,12 @@ flowchart LR
 <summary><b>Tip: keep updates under control</b></summary>
 
 In `mhgurecomp.ini`, `Updates = Off` stops automatic updates. ZZF says in [COMPATIBILITY.md](COMPATIBILITY.md) which Recomp version it was tested with.
+</details>
+
+<details>
+<summary><b>Play in Spanish</b></summary>
+
+MHGU has no in-game language option: it uses the language Recomp gives it. To play in Spanish, start the game with `MHGU_LANG=es` (for example a `.bat` file next to `mhgurecomp.exe` with `set MHGU_LANG=es`, then `mhgurecomp.exe`). Magnet Spike + Tonfa text, such as its weapon names, stays English in any language: that mod has English only.
 </details>
 
 ## 2. Definitive Edition

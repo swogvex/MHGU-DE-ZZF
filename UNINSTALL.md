@@ -2,6 +2,8 @@
 
 # Uninstall safely
 
+**English** · [Español](UNINSTALL.es.md)
+
 </div>
 
 > [!CAUTION]

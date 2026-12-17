@@ -1,12 +1,13 @@
 <p align="center"><img src="assets/branding/logo.png" width="560" alt="Monster Hunter Generations Ultimate ZZF Hunting Legacy"></p>
 <p align="center"><b>Monster Hunter Frontier, brought into Generations Ultimate</b></p>
 <p align="center"><img src="https://img.shields.io/badge/status-pre--alpha-orange" alt="Status: pre-alpha"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="License: GPL-3.0-or-later"></a> <img src="https://img.shields.io/badge/MHGU-1.4.0-c0392b" alt="MHGU 1.4.0"> <a href="https://github.com/Scrimas/MHGU-Definitive-Edition"><img src="https://img.shields.io/badge/requires-Definitive%20Edition%205.0.0-8e44ad" alt="Requires Definitive Edition 5.0.0"></a> <img src="https://img.shields.io/badge/runs%20on-MHGU%20PC%20Recomp-555" alt="Runs on MHGU PC Recomp"> <a href="https://github.com/swogvex/MHGU-DE-ZZF/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/swogvex/MHGU-DE-ZZF/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a></p>
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
 <p align="center"><a href="#roadmap">Roadmap</a> · <a href="#how-it-works">How it works</a> · <a href="#monsters">Monsters</a> · <a href="#install">Install</a> · <a href="COMPATIBILITY.md">Compatibility</a> · <a href="#contributing">Contributing</a></p>
 
 ZZF (Zenith Zone Frontier) is an unofficial, free expansion for [MHGU Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition) that adds the content of Monster Hunter Frontier: its weapon types, its monsters (whole, with their moves, quests, gear and Hunter's Notes), its maps and Mezeporta. It adds, never replaces: the base game and Definitive Edition stay intact.
 
 > [!NOTE]
-> **Nothing to download yet.** Version 0.0.x measures the game's frame rate before any change. Watch the repository to hear about the first build.
+> **Version 0.1.0 adds no content yet.** It checks that it runs beside a tested Definitive Edition and says so in `log.txt`. The Frontier content comes in later versions.
 
 > [!IMPORTANT]
 > ZZF is made by one person and is not supported by Definitive Edition's author. Report ZZF problems here, never to Definitive Edition.
@@ -48,8 +49,6 @@ credited in THIRD_PARTY_NOTICES.md, never icons taken from a Capcom game:
 -->
 
 ## Install
-
-ZZF 0.1.0 adds no content yet: it checks that it runs beside a tested Definitive Edition and says so in `log.txt`. The Frontier content comes in later versions.
 
 1. Install **MHGU Recomp** with your own dump of MHGU 1.4.0.
 2. Install **[Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition#install)**, then **[Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md)** by 403JT.
