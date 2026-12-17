@@ -1,8 +1,10 @@
 # ZZF's Spanish text (CONTRIBUTING.md "Text and languages"). Keys are stable; `en` is the first 8 hex digits
 # of the SHA-1 of the English text it translates (UTF-8, lines joined by CR LF), so a changed English string
-# shows a stale translation. tools/make_lang.py turns this file into plugin/src/lang_es.h.
+# shows a stale translation. tools/make_lang.py turns this file and en.toml into plugin/src/lang.h.
 # Tonfa: Magnet Spike + Tonfa v0.5.2 by 403JT (GPL-3.0-or-later), families 1..204 of its catalogue
 # (porting/module/tf_catalog_strings.inc); a family with no name entry keeps its English name.
+# Magnet Spike: its generic weapon description (porting/module/smithy.c), then ZZF's own description
+# of each weapon (en.toml), by the Great Sword ID it is built on.
 
 format = 1
 
@@ -1149,3 +1151,551 @@ es = "Abejorro Gris"
 [text."tonfa.204.description"]
 en = "5835348c"
 es = "Del hierro surgen cabezas.\nUn abejorro gris de suave encanto.\nPrima de Oro Arm, con aplomo."
+
+[text."magnet_spike.description"]
+en = "775821db"
+es = "Magnet Spike de Frontier.\nSe fabrica como una Gran espada,\ncon daño ajustado a MHGU."
+
+[text."magnet_spike.001.description"]
+en = "6063e52a"
+es = "Núcleo: fósil de la Wycademia.\nPesada y fiable desde el inicio.\nImanta la tierra a cada golpe."
+
+[text."magnet_spike.002.description"]
+en = "24885c32"
+es = "Núcleo: fósil oscuro pulido.\nNegra como la noche sin luna.\nSu imán zumba en la oscuridad."
+
+[text."magnet_spike.003.description"]
+en = "d202257b"
+es = "Núcleo: acero de hoja ancha.\nHoja ancha de forja sencilla.\nCada golpe cae con firmeza."
+
+[text."magnet_spike.004.description"]
+en = "6c28dd50"
+es = "Núcleo: acero noble y macizo.\nSu imán dicta sentencia.\nGolpe final, sin apelación."
+
+[text."magnet_spike.005.description"]
+en = "f1e126a9"
+es = "Núcleo: mineral templado en lava.\nEl calor vive en su interior.\nSu imán deja brasas."
+
+[text."magnet_spike.006.description"]
+en = "60598650"
+es = "Núcleo: acero antiwyvern.\nSu imán baja a los voladores.\nPensada para cazas largas."
+
+[text."magnet_spike.007.description"]
+en = "01311c30"
+es = "Núcleo: piel y glándulas de Khezu.\nChispea al cerrar el imán.\nCuidado con las descargas."
+
+[text."magnet_spike.008.description"]
+en = "12e13f09"
+es = "Núcleo: acero ancho como un muro.\nSu imán protege y golpea.\nPara quien aguanta en pie."
+
+[text."magnet_spike.009.description"]
+en = "210d017a"
+es = "Núcleo: acero de voluntad propia.\nSu imán no pide permiso.\nDomina a quien se acerca."
+
+[text."magnet_spike.010.description"]
+en = "ec6d3cab"
+es = "Núcleo: un infierno encerrado.\nArde con cada giro del imán.\nBestial y difícil de domar."
+
+[text."magnet_spike.011.description"]
+en = "492cd327"
+es = "Núcleo: hierro sencillo.\nFiable desde el primer día.\nEl primer imán de muchos."
+
+[text."magnet_spike.012.description"]
+en = "152335e1"
+es = "Núcleo: placas de Lagiacrus.\nSu imán zumba con fuerza.\nHormiguea al tocarla."
+
+[text."magnet_spike.013.description"]
+en = "65ded83c"
+es = "Núcleo: espinas de Lagiacrus.\nAzul intenso, ira contenida.\nTruena al cerrar el imán."
+
+[text."magnet_spike.014.description"]
+en = "038b082d"
+es = "Núcleo: aleta de Plesioth.\nEl agua brota del imán.\nCorta como una corriente."
+
+[text."magnet_spike.015.description"]
+en = "1f3917df"
+es = "Núcleo: aleta de Plesioth mayor.\nSu imán arrastra como el mar.\nPide cuidado y lo devuelve."
+
+[text."magnet_spike.016.description"]
+en = "9cf65bde"
+es = "Núcleo: acero lleno de púas.\nEl imán las clava más hondo.\nAsusta solo con verla."
+
+[text."magnet_spike.017.description"]
+en = "f78eb54c"
+es = "Núcleo: púas afiladas a mano.\nRebana una y otra vez.\nSu imán no suelta la presa."
+
+[text."magnet_spike.018.description"]
+en = "62f2d819"
+es = "Núcleo: púas bien repartidas.\nNi muy pesada ni muy ligera.\nUn arma para estrategas."
+
+[text."magnet_spike.019.description"]
+en = "5cc56d52"
+es = "Núcleo: púas de Nargacuga.\nSe mueve en silencio.\nSu imán ataca de noche."
+
+[text."magnet_spike.020.description"]
+en = "b1bbec41"
+es = "Núcleo: acero práctico.\nSu imán perdona los errores.\nQuerida por los novatos."
+
+[text."magnet_spike.021.description"]
+en = "2f29b2d5"
+es = "Núcleo: cromo pulido.\nFilo fino como un cabello.\nBrilla antes de morder."
+
+[text."magnet_spike.022.description"]
+en = "77faba0c"
+es = "Núcleo: latón dorado y duro.\nPesa más de lo que aparenta.\nSu imán no admite dudas."
+
+[text."magnet_spike.023.description"]
+en = "a51b8520"
+es = "Núcleo: colmillos que paralizan.\nSu imán deja al rival rígido.\nUn golpe, y no se mueve."
+
+[text."magnet_spike.024.description"]
+en = "f82032b2"
+es = "Núcleo: caparazón de Tetsucabra.\nSus espirales afilan el imán.\nCuanto más gira, mejor."
+
+[text."magnet_spike.025.description"]
+en = "1e48c041"
+es = "Núcleo: piel de anfibio.\nAspecto bastante raro.\nNo la juzgues por su forma."
+
+[text."magnet_spike.026.description"]
+en = "75c52671"
+es = "Núcleo: huesos atados con cuero.\nSu imán es pura fuerza bruta.\nRompe antes que corta."
+
+[text."magnet_spike.027.description"]
+en = "099ebeb0"
+es = "Núcleo: alas de Rathalos.\nSu imán deja estelas de fuego.\nArde en cada arco."
+
+[text."magnet_spike.028.description"]
+en = "28308f31"
+es = "Núcleo: escamas de Rathalos.\nFuego que deslumbra al rival.\nBrilla como un sol."
+
+[text."magnet_spike.029.description"]
+en = "276c498a"
+es = "Núcleo: púas de Seregios.\nAl rodar, recupera el filo.\nSu imán corta el aire."
+
+[text."magnet_spike.030.description"]
+en = "63a0d5ec"
+es = "Núcleo: púas rebeldes de Seregios.\nRueda, y el filo regresa.\nNo obedece a nadie."
+
+[text."magnet_spike.031.description"]
+en = "2cbc6cc7"
+es = "Núcleo: mandíbula de wyvern.\nHueso tradicional y robusto.\nSu imán mastica la carne."
+
+[text."magnet_spike.032.description"]
+en = "4c16d3b7"
+es = "Núcleo: mandíbula reforzada.\nLos dientes muerden por ella.\nSu imán abre caparazones."
+
+[text."magnet_spike.033.description"]
+en = "806087ad"
+es = "Núcleo: curva de acero peligrosa.\nSilba al cerrarse el imán.\nCorta con elegancia."
+
+[text."magnet_spike.034.description"]
+en = "3bcc005e"
+es = "Núcleo: curva templada dos veces.\nSu curva es aún más cerrada.\nSu imán vigila cada paso."
+
+[text."magnet_spike.035.description"]
+en = "1bc2faab"
+es = "Núcleo: hueso de tamaño colosal.\nPesa como una roca.\nSu imán mueve montañas."
+
+[text."magnet_spike.036.description"]
+en = "055e610a"
+es = "Núcleo: hueso y piezas de Rathian.\nPuede llegar a ser espléndida.\nSu imán tiene porte de reina."
+
+[text."magnet_spike.037.description"]
+en = "3a9b31e7"
+es = "Núcleo: acero rojo de gladiador.\nRoja como la arena del circo.\nSu imán no conoce el miedo."
+
+[text."magnet_spike.038.description"]
+en = "5caa98df"
+es = "Núcleo: colmillo de Tigrex.\nSu imán ruge al golpear.\nParte al rival de un tajo."
+
+[text."magnet_spike.039.description"]
+en = "7e6eda3d"
+es = "Núcleo: puños de Brachydios.\nLa baba estalla en el imán.\nCada golpe es una explosión."
+
+[text."magnet_spike.040.description"]
+en = "88c5fa98"
+es = "Núcleo: baba explosiva.\nSu imán va cargado de estallidos.\nPrimero corta y luego revienta."
+
+[text."magnet_spike.041.description"]
+en = "c4ad3229"
+es = "Núcleo: hueso de cabeza maciza.\nGolpea con todo su peso.\nSu imán atrae al rival."
+
+[text."magnet_spike.042.description"]
+en = "749b33f5"
+es = "Núcleo: hueso y piel de Ludroth.\nBase fiable para el futuro.\nSu imán gotea agua."
+
+[text."magnet_spike.043.description"]
+en = "7fbf7d0e"
+es = "Núcleo: esponja de Royal Ludroth.\nSu imán dispara chorros.\nRompe caparazones duros."
+
+[text."magnet_spike.044.description"]
+en = "d70f62cd"
+es = "Núcleo: piel blanca y fría.\nSu imán congela al rival.\nSu filo nunca se empaña."
+
+[text."magnet_spike.045.description"]
+en = "45d4ab02"
+es = "Núcleo: caparazón de Daimyo.\nSu imán ayuda a defender.\nPide manos expertas."
+
+[text."magnet_spike.046.description"]
+en = "1b227765"
+es = "Núcleo: pinzas de Daimyo.\nSu imán desgarra escamas.\nDespedaza sin piedad."
+
+[text."magnet_spike.047.description"]
+en = "a39979b5"
+es = "Núcleo: caparazón de Ceanataur.\nAzul y cortante.\nSu imán siega como guadaña."
+
+[text."magnet_spike.048.description"]
+en = "58aabbab"
+es = "Núcleo: piel azul de Velociprey.\nAtaca rápido y en grupo.\nMuerde a traición."
+
+[text."magnet_spike.049.description"]
+en = "ef76550f"
+es = "Núcleo: piel de Genprey.\nSilba al cerrarse el imán.\nAdormece de un mordisco."
+
+[text."magnet_spike.050.description"]
+en = "b010a090"
+es = "Núcleo: colmillos de Ioprey.\nOjos fríos, veneno caliente.\nEl imán inyecta veneno."
+
+[text."magnet_spike.051.description"]
+en = "a9f7d8a6"
+es = "Núcleo: alas de Remobra.\nEl veneno le cae a gotas.\nSu imán no suelta lo que atrapa."
+
+[text."magnet_spike.052.description"]
+en = "cf812419"
+es = "Núcleo: piel de Giaprey.\nBlanca como la escarcha.\nSu imán corta el hielo."
+
+[text."magnet_spike.053.description"]
+en = "2d75025a"
+es = "Núcleo: alas de Yian Kut-Ku.\nPico y orejas grandes.\nMás fuerte de lo que parece."
+
+[text."magnet_spike.054.description"]
+en = "553606c2"
+es = "Núcleo: plumas negras de Garuga.\nSu imán corta casi todo.\nRuidosa y despiadada."
+
+[text."magnet_spike.055.description"]
+en = "31df3a16"
+es = "Núcleo: pico y cresta de Garuga.\nForjada para vencer a un rival.\nSu imán no tiene piedad."
+
+[text."magnet_spike.056.description"]
+en = "76f943cd"
+es = "Núcleo: plumas de Malfestio.\nCae como una rapaz.\nSu imán adormece al rival."
+
+[text."magnet_spike.057.description"]
+en = "277c57e9"
+es = "Núcleo: élitros de Astalos.\nVerde y eléctrica.\nSu imán chisporrotea."
+
+[text."magnet_spike.058.description"]
+en = "e2604fca"
+es = "Núcleo: acero para colosos.\nSu peso hace temblar el suelo.\nSu imán es inamovible."
+
+[text."magnet_spike.059.description"]
+en = "18cb117a"
+es = "Núcleo: aletas de Mizutsune.\nPétalos y espuma al golpear.\nSu imán es bello y letal."
+
+[text."magnet_spike.060.description"]
+en = "28c042c6"
+es = "Núcleo: cola de Glavenus.\nSu imán arde al rojo vivo.\nSu tajo deja surcos de lava."
+
+[text."magnet_spike.061.description"]
+en = "4df9b35c"
+es = "Núcleo: escamas de Gore Magala.\nSu imán contagia el frenesí.\nMalvada y mortal."
+
+[text."magnet_spike.062.description"]
+en = "6e3d9add"
+es = "Núcleo: cristal de mil colores.\nSu imán hipnotiza al rival.\nBrilla al alba y al ocaso."
+
+[text."magnet_spike.063.description"]
+en = "e6bfc6ab"
+es = "Núcleo: cuerno de Kirin.\nEl rayo vive en su imán.\nDescarga al menor roce."
+
+[text."magnet_spike.064.description"]
+en = "26030648"
+es = "Núcleo: piel de Chameleos.\nSu imán suelta un vapor tóxico.\nCaza sin ser vista."
+
+[text."magnet_spike.065.description"]
+en = "5da88bb1"
+es = "Núcleo: pelo de Rajang.\nSu imán truena al golpear.\nParte lo que toca."
+
+[text."magnet_spike.066.description"]
+en = "fde1337b"
+es = "Núcleo: cuernos dorados de Rajang.\nInvoca tormentas con el imán.\nFuria sin control."
+
+[text."magnet_spike.067.description"]
+en = "5e469ebb"
+es = "Núcleo: colmillos de Deviljho.\nMuy pesada y voraz.\nSu imán devora al rival."
+
+[text."magnet_spike.068.description"]
+en = "8c10c80e"
+es = "Núcleo: mandíbula de Deviljho.\nEl hambre hecha arma.\nSu imán nunca se sacia."
+
+[text."magnet_spike.069.description"]
+en = "d352c228"
+es = "Núcleo: huesos de Nakarkos.\nSu eco infunde un miedo hondo.\nSu imán es implacable."
+
+[text."magnet_spike.070.description"]
+en = "f7bd1d24"
+es = "Núcleo: metal estelar.\nSigue un designio divino.\nSu imán sigue a los astros."
+
+[text."magnet_spike.071.description"]
+en = "3f8e7742"
+es = "Núcleo: colmillos de Akantor.\nArrasa allá donde golpea.\nSu imán es oscuro y voraz."
+
+[text."magnet_spike.072.description"]
+en = "81365466"
+es = "Núcleo: hielo de Ukanlos.\nCongela cuanto alcanza.\nSu imán anuncia el fin."
+
+[text."magnet_spike.073.description"]
+en = "9d5624b8"
+es = "Núcleo: cuernos de Alatreon.\nFuego y hielo en un filo.\nSu imán guarda una luz oscura."
+
+[text."magnet_spike.074.description"]
+en = "d4eb5dab"
+es = "Núcleo: plumas de Amatsu.\nBaja de lo alto de las nubes.\nSu imán une cielo y tierra."
+
+[text."magnet_spike.075.description"]
+en = "a2c22532"
+es = "Núcleo: metal comido por óxido.\nAún hay algo bajo la costra.\nSu imán todavía se agita."
+
+[text."magnet_spike.076.description"]
+en = "d199a959"
+es = "Núcleo: metal de una era perdida.\nPesada como su leyenda.\nSu imán es un misterio."
+
+[text."magnet_spike.077.description"]
+en = "6cb9a930"
+es = "Núcleo: piel de Kushala Daora.\nAcero y viento helado.\nSu imán sopla como el viento."
+
+[text."magnet_spike.078.description"]
+en = "a80ae345"
+es = "Núcleo: metal muy gastado.\nPide manos pacientes.\nSu imán aún vibra."
+
+[text."magnet_spike.079.description"]
+en = "b7375759"
+es = "Núcleo: piedra con runas.\nNadie sabe de dónde viene.\nSu imán guarda un secreto."
+
+[text."magnet_spike.080.description"]
+en = "2eb8911d"
+es = "Núcleo: melena de Teostra.\nFina, pero abrasadora.\nSu imán quema la tierra."
+
+[text."magnet_spike.081.description"]
+en = "6573b596"
+es = "Núcleo: metal fundido y raro.\n¿Reliquia de otro tiempo?\nSu imán arde y explota."
+
+[text."magnet_spike.082.description"]
+en = "b84ac9fd"
+es = "Núcleo: escamas de Fatalis.\nNegra como su dueño original.\nSu imán no deja esperanza."
+
+[text."magnet_spike.083.description"]
+en = "b1c6e1a4"
+es = "Núcleo: madera de Yukumo.\nRobusta y sin sorpresas.\nSu imán nunca falla."
+
+[text."magnet_spike.084.description"]
+en = "ec2c1ac3"
+es = "Núcleo: madera noble de Yukumo.\nPulida hasta lo esencial.\nSu imán es sereno."
+
+[text."magnet_spike.085.description"]
+en = "f393871f"
+es = "Núcleo: piezas de Larinoth.\nPesada, pero agradecida.\nSu imán es lento pero firme."
+
+[text."magnet_spike.086.description"]
+en = "66d923ae"
+es = "Núcleo: queso curado y acero.\nLleva la cocina a la batalla.\nSu imán derrite al rival."
+
+[text."magnet_spike.087.description"]
+en = "011135b5"
+es = "Núcleo: tela y varillas.\nSí, abre como un paraguas.\nSu imán aguanta la lluvia."
+
+[text."magnet_spike.088.description"]
+en = "e4aa246b"
+es = "Núcleo: un pez congelado.\nTrofeo de buen pescador.\nSu imán atrae peces y hielo."
+
+[text."magnet_spike.089.description"]
+en = "73a0ab2a"
+es = "Núcleo: rama con hongos venenosos.\nHuele a bosque húmedo.\nSu imán suelta esporas."
+
+[text."magnet_spike.090.description"]
+en = "3f9575e5"
+es = "Núcleo: hojas de aloe.\nSu savia también cura.\nSu imán huele a hierba."
+
+[text."magnet_spike.091.description"]
+en = "b7558d56"
+es = "Núcleo: un gato de madera.\nFelyne de corazón.\nSu imán ronronea al cargar."
+
+[text."magnet_spike.092.description"]
+en = "89af6765"
+es = "Núcleo: tesoros de Felyne.\nMás bonita que práctica.\nSu imán brilla como el oro."
+
+[text."magnet_spike.093.description"]
+en = "40adcae0"
+es = "Núcleo: un trofeo de la arena.\nPara veteranos curtidos.\nSu imán celebra la victoria."
+
+[text."magnet_spike.094.description"]
+en = "9fa59251"
+es = "Núcleo: un premio de maestría.\nPocos llegan a ganarlo.\nSu imán honra tu esfuerzo."
+
+[text."magnet_spike.095.description"]
+en = "edfb61f8"
+es = "Núcleo: Lagombi Alud.\nTrofeo de un monstruo único.\nSu imán cae como nieve."
+
+[text."magnet_spike.096.description"]
+en = "4c9d66d9"
+es = "Núcleo: Hermitaur Pétreo.\nTrofeo de un monstruo único.\nSu imán es duro como roca."
+
+[text."magnet_spike.097.description"]
+en = "543cb1b3"
+es = "Núcleo: Rathian Maldita.\nTrofeo de un monstruo único.\nSu imán tiene espinas."
+
+[text."magnet_spike.098.description"]
+en = "e433c549"
+es = "Núcleo: Tetsu Toro.\nTrofeo de un monstruo único.\nSu imán es demoníaco."
+
+[text."magnet_spike.099.description"]
+en = "cae5db0c"
+es = "Núcleo: Nargacuga Ventisca.\nTrofeo de un monstruo único.\nSu imán ciega como la luz."
+
+[text."magnet_spike.100.description"]
+en = "12aa3a93"
+es = "Núcleo: Uragaan Vítreo.\nTrofeo de un monstruo único.\nSu imán brilla como cristal."
+
+[text."magnet_spike.101.description"]
+en = "963d31da"
+es = "Núcleo: Garuga Cíclope.\nTrofeo de un monstruo único.\nSu imán ve lo que tú no."
+
+[text."magnet_spike.102.description"]
+en = "20959cac"
+es = "Núcleo: Rathalos Maldito.\nTrofeo de un monstruo único.\nSu imán arde en negro."
+
+[text."magnet_spike.103.description"]
+en = "24678430"
+es = "Núcleo: Zinogre Tormenta.\nTrofeo de un monstruo único.\nSu imán atrae rayos."
+
+[text."magnet_spike.104.description"]
+en = "9ce8606c"
+es = "Núcleo: Tigrex Guadaña.\nTrofeo de un monstruo único.\nSu imán siega sin piedad."
+
+[text."magnet_spike.105.description"]
+en = "13987bf8"
+es = "Núcleo: Glavenus Inferno.\nTrofeo de un monstruo único.\nSu imán deja ceniza."
+
+[text."magnet_spike.106.description"]
+en = "52c80463"
+es = "Núcleo: un zorro y su espíritu.\nÁgil y difícil de atrapar.\nSu imán es astuto."
+
+[text."magnet_spike.107.description"]
+en = "96936978"
+es = "Núcleo: botín pirata.\nNavega tras el mejor tesoro.\nSu imán busca oro."
+
+[text."magnet_spike.108.description"]
+en = "79472c47"
+es = "Núcleo: energía extraña.\nSu color no es natural.\nSu imán no es de este mundo."
+
+[text."magnet_spike.109.description"]
+en = "b0079a46"
+es = "Núcleo: la armadura de un caballero.\nCada mella es un honor.\nSu imán lucha con honor."
+
+[text."magnet_spike.110.description"]
+en = "ee70a2a9"
+es = "Núcleo: una G grabada.\nHecha para no parar nunca.\nSu imán no se guarda nada."
+
+[text."magnet_spike.111.description"]
+en = "aff2b043"
+es = "Núcleo: oro de un pueblo perdido.\nSusurra historias de almas.\nSu imán atrae a las sombras."
+
+[text."magnet_spike.112.description"]
+en = "9d111f9d"
+es = "Núcleo: alas de Valstrax.\nSurca el firmamento veloz.\nSu imán vuela como un cometa."
+
+[text."magnet_spike.113.description"]
+en = "58413cc2"
+es = "Núcleo: Fulmen Astalos.\nTrofeo de un monstruo único.\nSu imán es un relámpago."
+
+[text."magnet_spike.114.description"]
+en = "331e084b"
+es = "Núcleo: Tengen Mizutsune.\nTrofeo de un monstruo único.\nSu imán hace burbujas."
+
+[text."magnet_spike.115.description"]
+en = "8bc964e1"
+es = "Núcleo: Gammoth Glacial.\nTrofeo de un monstruo único.\nSu imán es hielo eterno."
+
+[text."magnet_spike.116.description"]
+en = "06841e33"
+es = "Núcleo: Diablos Sanguinario.\nTrofeo de un monstruo único.\nSu imán pide sangre."
+
+[text."magnet_spike.117.description"]
+en = "38f6ab80"
+es = "Núcleo: Ceanataur Férreo.\nTrofeo de un monstruo único.\nSu imán es de acero puro."
+
+[text."magnet_spike.118.description"]
+en = "4ea7137e"
+es = "Núcleo: Malfestio Nébula.\nTrofeo de un monstruo único.\nSu imán induce el sueño."
+
+[text."magnet_spike.119.description"]
+en = "ed423867"
+es = "Núcleo: acero de leyenda.\nNació para cazar dragones.\nSu imán los busca."
+
+[text."magnet_spike.120.description"]
+en = "224d43b8"
+es = "Núcleo: escamas rojas de Fatalis.\nSu ira no se apaga nunca.\nSu imán arde sin fin."
+
+[text."magnet_spike.121.description"]
+en = "6453e2d1"
+es = "Núcleo: Fatalis blanco.\nLuz frente a lo oscuro.\nSu imán es luz y trueno."
+
+[text."magnet_spike.122.description"]
+en = "4a74f4d2"
+es = "Núcleo: energía muy inestable.\nLo que toca se deshace.\nSu imán puede estallar."
+
+[text."magnet_spike.123.description"]
+en = "77849794"
+es = "Núcleo: una hoja retorcida.\nLuz y sombra en un solo filo.\nSe transforma al calmarse."
+
+[text."magnet_spike.124.description"]
+en = "d7122c38"
+es = "Núcleo: cuernos de Diablos.\nFeroz a la vista.\nSu imán embiste con fuerza."
+
+[text."magnet_spike.125.description"]
+en = "a82d9a77"
+es = "Núcleo: hielo de tundra.\nCongela a quien se acerca.\nSu imán es puro invierno."
+
+[text."magnet_spike.126.description"]
+en = "e48118bf"
+es = "Núcleo: cabeza de Barroth.\nDura como su dueño original.\nSu imán embiste de frente."
+
+[text."magnet_spike.127.description"]
+en = "adf93281"
+es = "Núcleo: patas de Nerscylla.\nFuerza fuera de lo común.\nSu imán teje sombras."
+
+[text."magnet_spike.128.description"]
+en = "0b456e6b"
+es = "Núcleo: patas de Nerscylla.\nFina y cortante como un hilo.\nSu imán atrapa como red."
+
+[text."magnet_spike.129.description"]
+en = "dfd62c41"
+es = "Núcleo: acero rojo blindado.\nPesada y llena de remaches.\nSu imán no retrocede."
+
+[text."magnet_spike.130.description"]
+en = "8c2066d4"
+es = "Núcleo: piezas de un barco.\nForjada para explorar.\nSu imán guía la expedición."
+
+[text."magnet_spike.131.description"]
+en = "097772b8"
+es = "Núcleo: cuerno de Ceadeus.\nPesada y muy orgullosa.\nSu imán brilla en batalla."
+
+[text."magnet_spike.132.description"]
+en = "f5f47cac"
+es = "Núcleo: un cuchillo de chef.\n¡Plato nuevo en el menú!\nSu imán corta y adoba."
+
+[text."magnet_spike.133.description"]
+en = "240d52ce"
+es = "Núcleo: saber de los veteranos.\nAbre paso a nuevos cazadores.\nSu imán es sabio y afilado."
+
+[text."magnet_spike.134.description"]
+en = "40c8402f"
+es = "Núcleo: piezas de Great Maccao.\nLigera y saltarina.\nSu imán salta con agilidad."
+
+[text."magnet_spike.135.description"]
+en = "ae316f98"
+es = "Núcleo: un viajero sin rumbo.\nLleva mil caminos encima.\nSu imán no descansa."
+
+[text."magnet_spike.136.description"]
+en = "7231e78a"
+es = "Núcleo: acero de caballero.\nSu brillo es dorado.\nSu imán nunca se apaga."

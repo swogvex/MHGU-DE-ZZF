@@ -10,7 +10,8 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 - Spanish versions of the README and of the install, uninstall and compatibility guides, linked from the English ones.
 - How to play in another language (INSTALL), and a note on Magnet Spike + Tonfa's language: Magnet Spike's shop text shows in Spanish (COMPATIBILITY).
 - The rule for ZZF's in-game text: one table per language, the game picks the language (CONTRIBUTING).
-- Spanish names and descriptions for Magnet Spike + Tonfa's 204 Tonfa families, shown when the game runs in Spanish, beside Magnet Spike + Tonfa v0.5.2 only (`lang/es.toml`, `tools/make_lang.py`, `plugin/src/tonfa.c`). Nothing is saved: removing ZZF brings back the English text.
+- Spanish names and descriptions for Magnet Spike + Tonfa's 204 Tonfa families, shown when the game runs in Spanish, beside Magnet Spike + Tonfa v0.5.2 only (`lang/es.toml`, `tools/make_lang.py`, `plugin/src/ms_text.c`). Nothing is saved: removing ZZF brings back the English text.
+- A description of its own for each of Magnet Spike's 136 weapons (that mod gives all of them the same one), in English and Spanish (`lang/en.toml`, `lang/es.toml`), beside Magnet Spike + Tonfa v0.5.2 only. In Spanish, a weapon with none shows Magnet Spike's generic description translated.
 
 ### Fixed
 

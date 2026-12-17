@@ -38,7 +38,7 @@ En `mhgurecomp.ini`, `Updates = Off` detiene las actualizaciones automáticas. [
 <details>
 <summary><b>Jugar en español</b></summary>
 
-MHGU no tiene opción de idioma dentro del juego: usa el idioma que le da Recomp. Para jugar en español, abre el juego con la variable `MHGU_LANG=es` (por ejemplo, un archivo `.bat` junto a `mhgurecomp.exe` con `set MHGU_LANG=es` y después `mhgurecomp.exe`). Con Magnet Spike + Tonfa v0.5.2, los textos de Magnet Spike en la tienda salen en español, y ZZF pone también en español los nombres y descripciones de las Tonfa.
+MHGU no tiene opción de idioma dentro del juego: usa el idioma que le da Recomp. Para jugar en español, abre el juego con la variable `MHGU_LANG=es` (por ejemplo, un archivo `.bat` junto a `mhgurecomp.exe` con `set MHGU_LANG=es` y después `mhgurecomp.exe`). Con Magnet Spike + Tonfa v0.5.2, los textos de Magnet Spike en la tienda salen en español, y ZZF pone también en español los nombres y descripciones de las Tonfa, y una descripción propia para cada arma de Magnet Spike.
 </details>
 
 ## 2. Definitive Edition

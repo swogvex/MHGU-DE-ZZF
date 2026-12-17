@@ -26,7 +26,7 @@ ZZF can only notice a Definitive Edition update that changes the code Definitive
 
 **Online.** Everyone in a lobby needs the same Recomp, Definitive Edition, Magnet Spike and ZZF versions.
 
-**Language.** ZZF's in-game text follows the game's language (its `log.txt` lines are always English). With Magnet Spike + Tonfa v0.5.2 and the game in Spanish, Magnet Spike's shop text shows in Spanish, and ZZF shows the Tonfa names and descriptions in Spanish (some Frontier names stay as they are). ZZF recognises v0.5.2 word by word: with any other version of Magnet Spike + Tonfa it leaves the Tonfa text alone, in English, until a ZZF update is tested with it.
+**Language.** ZZF's in-game text follows the game's language (its `log.txt` lines are always English). With Magnet Spike + Tonfa v0.5.2 and the game in Spanish, Magnet Spike's shop text shows in Spanish, and ZZF shows the Tonfa names and descriptions in Spanish (some Frontier names stay as they are). ZZF also gives each Magnet Spike weapon a description of its own, in English or Spanish. ZZF recognises v0.5.2 word by word: with any other version of Magnet Spike + Tonfa it leaves that mod's text alone, in English, until a ZZF update is tested with it.
 
 ## Spots ZZF stays clear of
 

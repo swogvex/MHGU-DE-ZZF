@@ -87,7 +87,7 @@ def build(llvm_bin: Path | None, out: Path) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     defines = [f'-DZZF_VERSION="{version()}"']
     objects = []
-    for src in (PLUGIN / "src" / "start.S", PLUGIN / "src" / "zzf.c", PLUGIN / "src" / "tonfa.c"):
+    for src in (PLUGIN / "src" / "start.S", PLUGIN / "src" / "zzf.c", PLUGIN / "src" / "ms_text.c"):
         obj = out / (src.stem + ".o")
         run([clang, *CFLAGS, *defines, "-c", str(src), "-o", str(obj)])
         objects.append(str(obj))
