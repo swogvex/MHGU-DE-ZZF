@@ -208,7 +208,8 @@ static uint32_t take_out(Stack *out, uint32_t limit) {
         e[1] = 0U;
     }
     if (left != 0U) {
-        forge_log(FORGE_LOG_WARN, "zzf: items: %u ZZF stack(s) over the limit stay in the box (not in ZZF's file)", (unsigned)left);
+        forge_log(FORGE_LOG_WARN, "zzf: items: %u ZZF stack(s) over the limit stay in the box (not in ZZF's file)",
+                  (unsigned)left);
     }
     return n;
 }
@@ -466,7 +467,7 @@ static void loaded(uint32_t slot) {
     const uint32_t stale = take_out(found, MAX_STACKS);  // the list is the truth: never the same stack twice
     if (stale != 0U) {
         for (uint32_t i = 0U; i < stale; i++) {
-            forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: ID %u x%u already in box slot %u: the file's list replaces it",
+            forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: ID %u x%u already in box slot %u: the file's list wins",
                       slot + 1U, (unsigned)found[i].id, (unsigned)found[i].count, (unsigned)found[i].slot);
         }
     }
