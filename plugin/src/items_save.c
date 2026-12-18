@@ -36,7 +36,7 @@
 #define BOX_ENTRIES 0x1aU      // {u16 id, s16 count} per slot
 #define BOX_SLOTS 0x198f04U    // the character's slot count (DE: up to 4600)
 #define BOX_ADD 0x1990dcU      // (box, id, n, &slot): 0 new slot, 1 stacked
-#define STACK_MAX 999U  // the most of one ID the box holds (DE notes/item-box.md 0x19974c); stacks of 99 merge into it
+#define STACK_MAX 99U  // one box stack (DE notes/item-box.md: 0x1990dc caps a stack at 99; 999 is the per-ID total)
 
 #define FS_OPEN 0x13f04b4U  // nn::fs entries in GU's import table (DE savefile.c)
 #define FS_CREATE 0x13f04a8U
@@ -45,6 +45,7 @@
 #define FS_WRITE 0x13f0454U
 #define FS_FLUSH 0x13f0460U
 #define FS_CLOSE 0x13f046cU
+#define FS_DELETE 0x13f0424U
 #define FS_COMMIT 0x13f0db4U
 #define FS_READ_MODE 1
 #define FS_WRITE_MODE 2
@@ -66,6 +67,7 @@ typedef uint32_t (*FsWrite)(FsFile f, int64_t offset, const void *buf, uint32_t 
 typedef uint32_t (*FsFlush)(FsFile f);
 typedef void (*FsClose)(FsFile f);
 typedef uint32_t (*FsCommit)(const char *mount);
+typedef uint32_t (*FsDelete)(const char *path);
 typedef uint64_t (*Fn)(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 typedef uint32_t (*SlotsFn)(void);
 typedef uint32_t (*AddFn)(void *box, uint32_t id, uint32_t n, uint32_t *slot);
@@ -96,6 +98,7 @@ static int s_owner = -1;  // the slot whose character the live box is (with its 
 static uint32_t s_live_load;
 static uint32_t s_char_loaded;  // a character load ran inside the live load
 static uint32_t s_update_seen;
+static uint32_t s_key_was_down;  // the test key's state at the last update: one add per press
 static volatile uint32_t s_reading;
 static volatile uint32_t s_writing;
 static uint8_t s_buf[FILE_SIZE];
@@ -180,21 +183,31 @@ static void path_of(char *out, uint32_t slot, uint32_t file) {
 
 // ---- the live box ----
 
-// Takes ZZF's stacks out of the live box (it never holds more than MAX_STACKS of them: '.' refuses more).
-static uint32_t take_out(Stack *out) {
+// Takes up to `limit` ZZF stacks out of the live box. More can only come through a container ZZF does not strip
+// (shortcut: the pouch, U35 part 3; the test key refuses more): they stay in the box, with a WARN.
+static uint32_t take_out(Stack *out, uint32_t limit) {
     uint8_t *b = box();
     uint32_t n = 0U;
     if (b == 0) {
         return 0U;
     }
     const uint32_t slots = ((SlotsFn)main_at(BOX_SLOTS))();
-    for (uint32_t s = 0U; s < slots && n < MAX_STACKS; s++) {
+    uint32_t left = 0U;
+    for (uint32_t s = 0U; s < slots; s++) {
         uint16_t *e = entry(b, s);
-        if (is_zzf(e[0]) != 0U && e[1] != 0U) {
-            out[n++] = (Stack){(uint16_t)s, e[0], e[1], 0U};
-            e[0] = 0U;
-            e[1] = 0U;
+        if (is_zzf(e[0]) == 0U || e[1] == 0U) {
+            continue;
         }
+        if (n == limit) {
+            left++;
+            continue;
+        }
+        out[n++] = (Stack){(uint16_t)s, e[0], e[1], 0U};
+        e[0] = 0U;
+        e[1] = 0U;
+    }
+    if (left != 0U) {
+        forge_log(FORGE_LOG_WARN, "zzf: items: %u ZZF stack(s) over the limit stay in the box", (unsigned)left);
     }
     return n;
 }
@@ -240,15 +253,18 @@ static uint32_t read_file(uint32_t slot, uint32_t file, SlotItems *out) {
     int64_t size = 0;
     uint32_t got = 0U;
     r = ((FsSize)main_at(FS_SIZE))(&size, f);
-    if (r == 0U && size == (int64_t)FILE_SIZE) {
-        r = ((FsRead)main_at(FS_READ))(&got, f, 0, s_buf, FILE_SIZE);
+    if (r == 0U && size >= (int64_t)FILE_HEADER) {  // the header first: a newer version may have another size
+        r = ((FsRead)main_at(FS_READ))(&got, f, 0, s_buf, size < (int64_t)FILE_SIZE ? (uint32_t)size : FILE_SIZE);
     }
     ((FsClose)main_at(FS_CLOSE))(f);
-    if (r != 0U || size != (int64_t)FILE_SIZE || got != FILE_SIZE || get32(s_buf) != FILE_MAGIC) {
+    if (r != 0U || size < (int64_t)FILE_HEADER || got < FILE_HEADER || get32(s_buf) != FILE_MAGIC) {
         return FILE_BAD;
     }
     if (get16(s_buf + 4) > FILE_VERSION) {
         return FILE_NEWER;
+    }
+    if (size != (int64_t)FILE_SIZE || got != FILE_SIZE) {
+        return FILE_BAD;
     }
     const uint32_t n = s_buf[7];
     if (get16(s_buf + 4) != FILE_VERSION || s_buf[6] != slot || n > MAX_STACKS ||
@@ -347,6 +363,17 @@ static uint32_t write_slot(uint32_t slot) {
     FsFile f;
     const int opt = 0;
     uint32_t r = ((FsOpen)main_at(FS_OPEN))(&f, path, FS_WRITE_MODE);
+    if (r == 0U) {
+        int64_t size = 0;
+        if (((FsSize)main_at(FS_SIZE))(&size, f) != 0U || size != (int64_t)FILE_SIZE) {
+            ((FsClose)main_at(FS_CLOSE))(f);  // a file of another size: made again at the right size
+            r = ((FsDelete)main_at(FS_DELETE))(path);
+            if (r != 0U) {
+                return r;
+            }
+            r = 1U;
+        }
+    }
     if (r != 0U) {
         r = ((FsCreate)main_at(FS_CREATE))(path, FILE_SIZE);
         if (r == 0U) {
@@ -375,13 +402,13 @@ static uint32_t write_slot(uint32_t slot) {
 
 static uint64_t pack(Fn original, uint32_t scene, uint32_t slot, uint32_t c, uint32_t d) {
     Stack aside[MAX_STACKS];
-    const uint32_t n = take_out(aside);
     const uint32_t mine = slot < SLOTS && s_owner == (int)slot ? 1U : 0U;
+    const uint32_t n = take_out(aside, mine != 0U ? MAX_STACKS - s_slot[slot].over_n : MAX_STACKS);
     if (mine != 0U) {
         SlotItems *si = &s_slot[slot];
         __atomic_fetch_add(&si->gen, 1U, __ATOMIC_ACQ_REL);  // odd: the save thread waits
         copy_stacks(si->stacks, aside, n);
-        copy_stacks(si->stacks + n, si->over, si->over_n);  // '.' keeps n + over_n <= MAX_STACKS
+        copy_stacks(si->stacks + n, si->over, si->over_n);  // take_out kept n + over_n <= MAX_STACKS
         si->n = n + si->over_n;
         si->dirty = 1U;
         __atomic_fetch_add(&si->gen, 1U, __ATOMIC_RELEASE);
@@ -434,6 +461,12 @@ static void loaded(uint32_t slot) {
         return;
     }
     SlotItems *si = &s_slot[slot];
+    Stack found[MAX_STACKS];
+    const uint32_t stale = take_out(found, MAX_STACKS);  // the list is the truth: never the same stack twice
+    if (stale != 0U) {
+        forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: %u ZZF stack(s) already in the box: the file's replace them",
+                  slot + 1U, (unsigned)stale);
+    }
     si->over_n = put_in(si->stacks, si->n, si->over);
     s_owner = (int)slot;
     forge_log(FORGE_LOG_INFO, "zzf: items: slot %u loaded: %u ZZF stack(s) back in the box%s", slot + 1U,
@@ -465,15 +498,15 @@ static uint64_t load_step(uint32_t scene, uint32_t b, uint32_t c, uint32_t d) {
 }
 
 static uint64_t new_data(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    // shortcut: without a link to GU's slot (U35 part 3) ZZF cannot tell a new character from a restored save, so it
+    // keeps every file as it is for the session (never written over); the link value replaces this before release.
     for (uint32_t k = 0U; k < SLOTS; k++) {
-        if (s_slot[k].keep == 0U) {
-            s_slot[k].n = 0U;
-            s_slot[k].over_n = 0U;
-            s_slot[k].dirty = 1U;
-        }
+        s_slot[k].keep = 1U;
+        s_slot[k].n = 0U;
+        s_slot[k].over_n = 0U;
     }
     s_owner = -1;
-    forge_log(FORGE_LOG_INFO, "zzf: items: new save data: every slot's ZZF list emptied");
+    forge_log(FORGE_LOG_WARN, "zzf: items: new save data: ZZF files kept untouched, no ZZF items this session");
     return s_new_data(a, b, c, d);
 }
 
@@ -532,9 +565,15 @@ void items_save_update(void) {
         s_update_seen = 1U;
         forge_log(FORGE_LOG_INFO, "zzf: items: test key '.' and L3 + R3 watched");
     }
-    const int sticks = (forge_input_isPressed(BUTTON_STICK_L) && forge_input_isDown(BUTTON_STICK_R)) ||
-                        (forge_input_isPressed(BUTTON_STICK_R) && forge_input_isDown(BUTTON_STICK_L));
-    if (!forge_input_isKeyPressed(KEY_TEST) && sticks == 0) {
+    // The press edge from the plugin's own state: Forge's "pressed" lasts until its next present, so several game
+    // updates (load screens, 30 vs 60 FPS) could each see it.
+    const uint32_t down =
+        forge_input_isKeyDown(KEY_TEST) || (forge_input_isDown(BUTTON_STICK_L) && forge_input_isDown(BUTTON_STICK_R))
+            ? 1U
+            : 0U;
+    const uint32_t was = s_key_was_down;
+    s_key_was_down = down;
+    if (down == 0U || was != 0U) {
         return;
     }
     uint8_t *b = box();
