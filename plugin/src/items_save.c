@@ -3,10 +3,10 @@
 // savedata:\zzf_<slot>a.bin / zzf_<slot>b.bin, and are taken out of the live Item Box around every save of the live
 // character and put back after it and after a load (docs/ai/design-items.md section 4).
 //
-// Hooks (GU 1.4.0 function entries; none is a DE site, docs/ai unknowns U35):
+// Hooks (GU 1.4.0 function entries, all callers pass 2-3 register arguments; none is a DE site):
 //   0x3e0980(scene, slot), 0x3e11a8(scene, slot)  the live character's packers: GU's pack 0x3e0ea4 and DE's snapshot
-//                                                 of box slots 2300.. both run inside them, so ZZF's stacks are out
-//                                                 of the box before either sees it
+//                                                 of box slots 2300.. both run inside them (neither calls the other),
+//                                                 so ZZF's stacks are out of the box before either sees it
 //   0x3e0d58(scene, slot)                         the live character's load: ZZF's stacks of that slot go back in
 //   0x51dbb4                                      every character load (also the title's): the box changes owner
 //   0x3e798c                                      new save data: every slot's list is emptied
@@ -14,8 +14,8 @@
 //                                                 through GU's own nn::fs entries (as DE's savefile.c)
 // Files: 16-byte header {"ZZF1", u16 version 1, u8 slot, u8 count, u32 sequence, u32 0}, 64 records {u16 box slot,
 // u16 ID, u16 count, u16 0}, CRC-32 of the 528 bytes before it. Two files per slot, written in turn: a write cut short
-// leaves the other one whole; the read takes the valid file with the higher sequence. A file that exists but is not
-// valid blocks that slot for the session: ZZF never overwrites it.
+// leaves the other one whole; the read takes the valid file with the higher sequence and the next write goes over the
+// other one. A slot with files but none valid, or a newer version, is never written this session.
 #include <stdbool.h>
 
 #include "forge_api.h"
@@ -27,6 +27,7 @@
 #define FILE_RECORD 8U
 #define FILE_BODY (FILE_HEADER + (MAX_STACKS * FILE_RECORD))
 #define FILE_SIZE (FILE_BODY + 4U)
+#define FILE_MAGIC 0x3146465aU  // "ZZF1"
 #define FILE_VERSION 1U
 
 #define BOX_GLOBAL 0x1858438U  // [main+0x1858438] = sItemBox (DE notes/item-box.md)
@@ -45,6 +46,7 @@
 #define FS_COMMIT 0x13f0db4U
 #define FS_READ_MODE 1
 #define FS_WRITE_MODE 2
+#define FS_NOT_FOUND 0x202U  // [S] nn::fs ResultPathNotFound (module 2, description 1): the bench log settles it
 
 #define KEY_F9 66  // Forge input.h ForgeKey_F9
 
@@ -71,20 +73,21 @@ typedef struct {
 } Stack;
 
 typedef struct {
-    Stack stacks[MAX_STACKS];
+    Stack stacks[MAX_STACKS];  // every ZZF stack the slot's character owns
     uint32_t n;
+    Stack over[MAX_STACKS];  // the part of stacks[] with no room in the box now (still owned, still saved)
+    uint32_t over_n;
     uint32_t seq;
     uint32_t next_file;  // 0 = a, 1 = b: the file the next write takes
-    uint8_t dirty;       // to be written at the next save write
-    uint8_t keep;        // a file could not be read: never overwrite it this session
+    uint32_t gen;        // odd while a pack changes stacks[] (the save thread then waits)
+    uint32_t dirty;      // to be written at the next save write
+    uint8_t keep;        // files that cannot be read: never overwrite them this session
 } SlotItems;
 
 static uint32_t s_text;
 static uint32_t s_ready;  // every hook in place
 static SlotItems s_slot[SLOTS];
-static Stack s_aside[MAX_STACKS];  // stacks taken out around a pack
-static uint32_t s_aside_n;
-static int s_owner = -1;  // the slot whose character the live box is, -1 unknown
+static int s_owner = -1;  // the slot whose character the live box is (with its ZZF stacks back), -1 none
 static uint32_t s_live_load;
 static volatile uint32_t s_reading;
 static volatile uint32_t s_writing;
@@ -144,8 +147,15 @@ static uint32_t get32(const uint8_t *p) {
     return get16(p) | (get16(p + 2) << 16U);
 }
 
+static void copy_stacks(Stack *to, const Stack *from, uint32_t n) {  // no memcpy in a freestanding plugin
+    for (uint32_t i = 0U; i < n; i++) {
+        to[i] = from[i];
+    }
+}
+
 // "savedata:\zzf_1a.bin": slot 0..2, file 0 (a) or 1 (b)
-static void path_of(char *out, uint32_t slot, uint32_t file) {  // NOLINT(bugprone-easily-swappable-parameters)
+// NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
+static void path_of(char *out, uint32_t slot, uint32_t file) {
     static const char head[] = "savedata:\\zzf_";
     uint32_t i = 0U;
     for (; head[i] != '\0'; i++) {
@@ -162,34 +172,31 @@ static void path_of(char *out, uint32_t slot, uint32_t file) {  // NOLINT(bugpro
 
 // ---- the live box ----
 
-// Takes ZZF's stacks out of the live box into s_aside (the box never holds more than MAX_STACKS of them: the hotkey
-// refuses more).
-static void take_out(void) {
+// Takes ZZF's stacks out of the live box (it never holds more than MAX_STACKS of them: Ctrl+F9 refuses more).
+static uint32_t take_out(Stack *out) {
     uint8_t *b = box();
-    s_aside_n = 0U;
+    uint32_t n = 0U;
     if (b == 0) {
-        return;
+        return 0U;
     }
     const uint32_t slots = ((SlotsFn)main_at(BOX_SLOTS))();
-    for (uint32_t s = 0U; s < slots && s_aside_n < MAX_STACKS; s++) {
+    for (uint32_t s = 0U; s < slots && n < MAX_STACKS; s++) {
         uint16_t *e = entry(b, s);
         if (is_zzf(e[0]) != 0U && e[1] != 0U) {
-            s_aside[s_aside_n++] = (Stack){(uint16_t)s, e[0], e[1], 0U};
+            out[n++] = (Stack){(uint16_t)s, e[0], e[1], 0U};
             e[0] = 0U;
             e[1] = 0U;
         }
     }
+    return n;
 }
 
-// Puts stacks into the live box: their own slot when empty, else the first empty one. Returns how many found no room
-// (they stay in the list they came from, never dropped).
-static uint32_t put_in(const Stack *st, uint32_t n) {
+// Puts stacks into the live box: their own slot when empty, else the first empty one. The ones with no room go to
+// left[] (never dropped); returns how many.
+static uint32_t put_in(const Stack *st, uint32_t n, Stack *left) {
     uint8_t *b = box();
-    if (b == 0 || items_ready() == 0U) {
-        return n;
-    }
-    const uint32_t slots = ((SlotsFn)main_at(BOX_SLOTS))();
-    uint32_t lost = 0U;
+    uint32_t n_left = 0U;
+    const uint32_t slots = b != 0 ? ((SlotsFn)main_at(BOX_SLOTS))() : 0U;
     for (uint32_t i = 0U; i < n; i++) {
         uint32_t s = st[i].slot;
         if (s >= slots || entry(b, s)[0] != 0U) {
@@ -197,48 +204,60 @@ static uint32_t put_in(const Stack *st, uint32_t n) {
             }
         }
         if (s >= slots) {
-            lost++;
+            left[n_left++] = st[i];
             continue;
         }
         entry(b, s)[0] = st[i].id;
         entry(b, s)[1] = st[i].count;
     }
-    return lost;
+    return n_left;
 }
 
 // ---- the files ----
+
+enum { FILE_NONE, FILE_OK, FILE_BAD, FILE_NEWER };
 
 static uint32_t read_file(uint32_t slot, uint32_t file, SlotItems *out) {
     char path[32];
     path_of(path, slot, file);
     FsFile f;
-    if (((FsOpen)main_at(FS_OPEN))(&f, path, FS_READ_MODE) != 0U) {
-        return 0U;  // no file
+    uint32_t r = ((FsOpen)main_at(FS_OPEN))(&f, path, FS_READ_MODE);
+    if (r == FS_NOT_FOUND) {
+        return FILE_NONE;
+    }
+    if (r != 0U) {
+        forge_log(FORGE_LOG_WARN, "zzf: items: %s: open failed (%08x)", path, (unsigned)r);
+        return FILE_BAD;
     }
     int64_t size = 0;
     uint32_t got = 0U;
-    uint32_t r = ((FsSize)main_at(FS_SIZE))(&size, f);
+    r = ((FsSize)main_at(FS_SIZE))(&size, f);
     if (r == 0U && size == (int64_t)FILE_SIZE) {
         r = ((FsRead)main_at(FS_READ))(&got, f, 0, s_buf, FILE_SIZE);
     }
     ((FsClose)main_at(FS_CLOSE))(f);
-    const uint32_t n = s_buf[7];
-    if (r != 0U || size != (int64_t)FILE_SIZE || got != FILE_SIZE || get32(s_buf) != 0x3146465aU ||
-        get16(s_buf + 4) != FILE_VERSION || s_buf[6] != slot || n > MAX_STACKS ||
-        get32(s_buf + FILE_BODY) != crc32(s_buf, FILE_BODY)) {
-        return 2U;  // exists, not valid
+    if (r != 0U || size != (int64_t)FILE_SIZE || got != FILE_SIZE || get32(s_buf) != FILE_MAGIC) {
+        return FILE_BAD;
     }
-    out->n = 0U;
+    if (get16(s_buf + 4) > FILE_VERSION) {
+        return FILE_NEWER;
+    }
+    const uint32_t n = s_buf[7];
+    if (get16(s_buf + 4) != FILE_VERSION || s_buf[6] != slot || n > MAX_STACKS ||
+        get32(s_buf + FILE_BODY) != crc32(s_buf, FILE_BODY)) {
+        return FILE_BAD;
+    }
     for (uint32_t i = 0U; i < n; i++) {
         const uint8_t *p = s_buf + FILE_HEADER + (i * FILE_RECORD);
         const Stack st = {(uint16_t)get16(p), (uint16_t)get16(p + 2), (uint16_t)get16(p + 4), 0U};
         if (is_zzf(st.id) == 0U || st.count == 0U || st.count > STACK_MAX) {
-            return 2U;
+            return FILE_BAD;
         }
-        out->stacks[out->n++] = st;
+        out->stacks[i] = st;
     }
+    out->n = n;
     out->seq = get32(s_buf + 8);
-    return 1U;
+    return FILE_OK;
 }
 
 static void read_slot(uint32_t slot) {
@@ -250,52 +269,71 @@ static void read_slot(uint32_t slot) {
     static SlotItems b;
     const uint32_t ra = read_file(slot, 0U, &a);
     const uint32_t rb = read_file(slot, 1U, &b);
-    if (ra == 2U || rb == 2U) {
-        si->keep = 1U;
-        forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: a ZZF file is damaged: kept as it is, never overwritten",
-                  (slot + 1U));
-    }
     const SlotItems *best = 0;
-    if (ra == 1U && (rb != 1U || a.seq >= b.seq)) {
+    if (ra == FILE_OK && (rb != FILE_OK || a.seq >= b.seq)) {
         best = &a;
-    } else if (rb == 1U) {
+    } else if (rb == FILE_OK) {
         best = &b;
     }
-    if (best == 0) {
+    const uint32_t newer = ra == FILE_NEWER || rb == FILE_NEWER ? 1U : 0U;
+    if (newer != 0U || (best == 0 && (ra == FILE_BAD || rb == FILE_BAD))) {
+        si->keep = 1U;  // a newer ZZF's file, or no valid copy left: never overwritten this session
         si->n = 0U;
+        forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: ZZF files %s: kept as they are, never overwritten", slot + 1U,
+                  newer != 0U ? "from a newer ZZF" : "damaged");
+        return;
+    }
+    if (best == 0) {
+        si->n = 0U;  // no files yet
         si->seq = 0U;
         si->next_file = 0U;
         return;
     }
-    si->n = best->n;  // field by field: no memcpy in a freestanding plugin
-    for (uint32_t i = 0U; i < best->n; i++) {
-        si->stacks[i] = best->stacks[i];
-    }
+    copy_stacks(si->stacks, best->stacks, best->n);
+    si->n = best->n;
     si->seq = best->seq;
-    si->next_file = best == &a ? 1U : 0U;
-    si->dirty = 0U;
-    si->keep = (uint8_t)(ra == 2U || rb == 2U);
-    forge_log(FORGE_LOG_INFO, "zzf: items: slot %u: %u ZZF stack(s) read (sequence %u)", (slot + 1U),
-              (unsigned)si->n, (unsigned)si->seq);
+    si->next_file = best == &a ? 1U : 0U;  // the other file: a cut-short or damaged one is written over
+    forge_log(FORGE_LOG_INFO, "zzf: items: slot %u: %u ZZF stack(s) read (sequence %u%s)", slot + 1U,
+              (unsigned)si->n, (unsigned)si->seq, ra == FILE_BAD || rb == FILE_BAD ? ", the other file damaged" : "");
 }
 
-static uint32_t write_slot(uint32_t slot) {
-    SlotItems *si = &s_slot[slot];
+// Builds the file image from the slot's list. 0 if a pack changed the list meanwhile (the caller tries again), else
+// the list's generation + 2.
+static uint32_t snapshot(SlotItems *si, uint32_t slot) {
+    const uint32_t gen = __atomic_load_n(&si->gen, __ATOMIC_ACQUIRE);
+    if ((gen & 1U) != 0U) {
+        return 0U;
+    }
     for (uint32_t i = 0U; i < FILE_SIZE; i++) {
         s_buf[i] = 0U;
     }
-    put32(s_buf, 0x3146465aU);  // "ZZF1"
+    const uint32_t n = si->n <= MAX_STACKS ? si->n : MAX_STACKS;
+    put32(s_buf, FILE_MAGIC);
     put16(s_buf + 4, FILE_VERSION);
     s_buf[6] = (uint8_t)slot;
-    s_buf[7] = (uint8_t)si->n;
+    s_buf[7] = (uint8_t)n;
     put32(s_buf + 8, si->seq + 1U);
-    for (uint32_t i = 0U; i < si->n; i++) {
+    for (uint32_t i = 0U; i < n; i++) {
         uint8_t *p = s_buf + FILE_HEADER + (i * FILE_RECORD);
         put16(p, si->stacks[i].slot);
         put16(p + 2, si->stacks[i].id);
         put16(p + 4, si->stacks[i].count);
     }
     put32(s_buf + FILE_BODY, crc32(s_buf, FILE_BODY));
+    __atomic_thread_fence(__ATOMIC_ACQUIRE);
+    return __atomic_load_n(&si->gen, __ATOMIC_RELAXED) == gen ? gen + 2U : 0U;
+}
+
+static uint32_t write_slot(uint32_t slot) {
+    SlotItems *si = &s_slot[slot];
+    uint32_t gen = 0U;
+    for (uint32_t tries = 0U; gen == 0U && tries < 1000U; tries++) {
+        gen = snapshot(si, slot);
+    }
+    if (gen == 0U) {
+        return 1U;  // a pack kept the list busy: the next save writes it
+    }
+    gen -= 2U;
     char path[32];
     path_of(path, slot, si->next_file);
     FsFile f;
@@ -318,7 +356,9 @@ static uint32_t write_slot(uint32_t slot) {
     if (r == 0U) {
         si->seq++;
         si->next_file ^= 1U;
-        si->dirty = 0U;
+        if (__atomic_load_n(&si->gen, __ATOMIC_ACQUIRE) == gen) {
+            si->dirty = 0U;  // no pack since the image: nothing newer to write
+        }
     }
     return r;
 }
@@ -326,23 +366,32 @@ static uint32_t write_slot(uint32_t slot) {
 // ---- hooks ----
 
 static uint64_t pack(Fn original, uint32_t scene, uint32_t slot, uint32_t c, uint32_t d) {
-    take_out();
-    if (slot < SLOTS && s_owner == (int)slot && s_slot[slot].keep == 0U) {
+    Stack aside[MAX_STACKS];
+    const uint32_t n = take_out(aside);
+    const uint32_t mine = slot < SLOTS && s_owner == (int)slot ? 1U : 0U;
+    if (mine != 0U) {
         SlotItems *si = &s_slot[slot];
-        si->n = s_aside_n;
-        for (uint32_t i = 0U; i < s_aside_n; i++) {
-            si->stacks[i] = s_aside[i];
-        }
+        __atomic_fetch_add(&si->gen, 1U, __ATOMIC_ACQ_REL);  // odd: the save thread waits
+        copy_stacks(si->stacks, aside, n);
+        copy_stacks(si->stacks + n, si->over, si->over_n);  // Ctrl+F9 keeps n + over_n <= MAX_STACKS
+        si->n = n + si->over_n;
         si->dirty = 1U;
-    } else if (s_aside_n != 0U) {
+        __atomic_fetch_add(&si->gen, 1U, __ATOMIC_RELEASE);
+    } else if (n != 0U) {
         forge_log(FORGE_LOG_WARN, "zzf: items: slot %u packed while the box is slot %d's: its ZZF stacks not saved",
-                  (slot + 1U), s_owner + 1);
+                  slot + 1U, s_owner + 1);
     }
     const uint64_t r = original(scene, slot, c, d);
-    const uint32_t lost = put_in(s_aside, s_aside_n);
-    if (lost != 0U) {
-        forge_log(FORGE_LOG_WARN, "zzf: items: %u ZZF stack(s) found no room back in the box (kept in the file)",
-                  (unsigned)lost);
+    Stack left[MAX_STACKS];
+    const uint32_t n_left = put_in(aside, n, left);
+    if (n_left != 0U && mine != 0U) {
+        SlotItems *si = &s_slot[slot];
+        copy_stacks(si->over + si->over_n, left, n_left);  // already in stacks[]: saved, back in at the next load
+        si->over_n += n_left;
+        forge_log(FORGE_LOG_WARN, "zzf: items: %u ZZF stack(s) found no room back in the box (still saved)",
+                  (unsigned)n_left);
+    } else if (n_left != 0U) {
+        forge_log(FORGE_LOG_WARN, "zzf: items: %u ZZF stack(s) found no room back in the box: lost", (unsigned)n_left);
     }
     return r;
 }
@@ -367,15 +416,20 @@ static uint64_t load_live(uint32_t scene, uint32_t slot, uint32_t c, uint32_t d)
     s_live_load = 1U;
     const uint64_t r = s_load_live(scene, slot, c, d);
     s_live_load = 0U;
-    if (slot >= SLOTS) {
+    // Only a box with its ZZF stacks back may be saved as the slot's list: never without every hook or the table.
+    if (slot >= SLOTS || s_ready == 0U || items_ready() == 0U || s_slot[slot].keep != 0U || box() == 0) {
         s_owner = -1;
+        if (slot < SLOTS) {
+            forge_log(FORGE_LOG_WARN, "zzf: items: slot %u loaded without ZZF items (their files stay untouched)",
+                      slot + 1U);
+        }
         return r;
     }
+    SlotItems *si = &s_slot[slot];
+    si->over_n = put_in(si->stacks, si->n, si->over);
     s_owner = (int)slot;
-    const SlotItems *si = &s_slot[slot];
-    const uint32_t lost = put_in(si->stacks, si->n);
-    forge_log(FORGE_LOG_INFO, "zzf: items: slot %u loaded: %u ZZF stack(s) back in the box%s", (slot + 1U),
-              (unsigned)(si->n - lost), lost != 0U ? " (some found no room: kept in the file)" : "");
+    forge_log(FORGE_LOG_INFO, "zzf: items: slot %u loaded: %u ZZF stack(s) back in the box%s", slot + 1U,
+              (unsigned)(si->n - si->over_n), si->over_n != 0U ? " (some found no room: still saved)" : "");
     return r;
 }
 
@@ -383,6 +437,7 @@ static uint64_t new_data(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
     for (uint32_t k = 0U; k < SLOTS; k++) {
         if (s_slot[k].keep == 0U) {
             s_slot[k].n = 0U;
+            s_slot[k].over_n = 0U;
             s_slot[k].dirty = 1U;
         }
     }
@@ -423,12 +478,12 @@ static uint64_t save_mount(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
             const uint32_t e = write_slot(k);
             if (e != 0U) {
                 forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: ZZF file not written (%08x): next save tries again",
-                          (k + 1U), (unsigned)e);
+                          k + 1U, (unsigned)e);
                 continue;
             }
             wrote++;
-            forge_log(FORGE_LOG_INFO, "zzf: items: slot %u: %u ZZF stack(s) written (sequence %u)",
-                      (k + 1U), (unsigned)s_slot[k].n, (unsigned)s_slot[k].seq);
+            forge_log(FORGE_LOG_INFO, "zzf: items: slot %u: %u ZZF stack(s) written (sequence %u)", k + 1U,
+                      (unsigned)s_slot[k].n, (unsigned)s_slot[k].seq);
         }
         if (wrote != 0U) {
             const uint32_t e = ((FsCommit)main_at(FS_COMMIT))("savedata");
@@ -446,11 +501,12 @@ void items_save_update(void) {
         return;
     }
     uint8_t *b = box();
-    if (b == 0 || s_ready == 0U || s_owner < 0 || items_ready() == 0U) {
-        forge_log(FORGE_LOG_WARN, "zzf: items: Ctrl+F9: load a character first (ZZF items need its slot)");
+    const int owner = s_owner;
+    if (b == 0 || owner < 0) {
+        forge_log(FORGE_LOG_WARN, "zzf: items: Ctrl+F9: no character with ZZF items loaded");
         return;
     }
-    uint32_t held = 0U;
+    uint32_t held = s_slot[owner].over_n;
     const uint32_t slots = ((SlotsFn)main_at(BOX_SLOTS))();
     for (uint32_t s = 0U; s < slots; s++) {
         held += is_zzf(entry(b, s)[0]) != 0U ? 1U : 0U;
@@ -461,33 +517,51 @@ void items_save_update(void) {
               r <= 1U ? "added" : "NOT added (box full)", (unsigned)slot);
 }
 
-// NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-static uint32_t hook(uint32_t offset, uint32_t w0, uint32_t w1, void *detour, Fn *original) {
-    const volatile uint32_t *p = (const volatile uint32_t *)main_at(offset);
-    if (p[0] != w0 || p[1] != w1) {
-        forge_log(FORGE_LOG_WARN, "zzf: items: main+%x is not GU 1.4.0's (%08x %08x)", (unsigned)offset,
-                  (unsigned)p[0], (unsigned)p[1]);
-        return 0U;
+typedef struct {
+    uint32_t offset;
+    uint32_t w0;
+    uint32_t w1;
+} Site;
+
+static uint32_t words_ok(Site s) {
+    const volatile uint32_t *p = (const volatile uint32_t *)main_at(s.offset);
+    if (p[0] == s.w0 && p[1] == s.w1) {
+        return 1U;
     }
+    forge_log(FORGE_LOG_WARN, "zzf: items: main+%x is not GU 1.4.0's (%08x %08x)", (unsigned)s.offset,
+              (unsigned)p[0], (unsigned)p[1]);
+    return 0U;
+}
+
+static uint32_t hook(Site s, void *detour, Fn *original) {
     void *orig = 0;
-    (void)forge_hook_create(main_at(offset), detour, &orig);
+    (void)forge_hook_create(main_at(s.offset), detour, &orig);
     *original = (Fn)orig;
     return orig != 0 ? 1U : 0U;
 }
 
 void items_save_init(uint32_t text) {
     s_text = text;
-    // in this order: the file reads and writes first, the packers last, so no stack ever leaves the box while ZZF
-    // could not write it; any failure stops before the packers
-    const uint32_t ok = hook(0x878da0U, 0xe92d41f0U, 0xe24dd008U, (void *)save_mount, &s_mount) != 0U &&
-                        hook(0x8778ccU, 0xe92d4ff0U, 0xe24ddfe1U, (void *)save_read, &s_read) != 0U &&
-                        hook(0x877c20U, 0xe92d4ff0U, 0xe24ddfa1U, (void *)save_write, &s_write) != 0U &&
-                        hook(0x51dbb4U, 0xe92d4070U, 0xe1a04001U, (void *)char_load, &s_char_load) != 0U &&
-                        hook(0x3e0d58U, 0xe92d4800U, 0xe24dd018U, (void *)load_live, &s_load_live) != 0U &&
-                        hook(0x3e798cU, 0xe92d48f0U, 0xe24dd038U, (void *)new_data, &s_new_data) != 0U &&
-                        hook(0x3e0980U, 0xe92d41f0U, 0xe24dd018U, (void *)pack_live, &s_pack_live) != 0U &&
-                        hook(0x3e11a8U, 0xe92d4800U, 0xe24dd018U, (void *)pack_flag, &s_pack_flag) != 0U;
+    const Site mount = {0x878da0U, 0xe92d41f0U, 0xe24dd008U};
+    const Site read = {0x8778ccU, 0xe92d4ff0U, 0xe24ddfe1U};
+    const Site write = {0x877c20U, 0xe92d4ff0U, 0xe24ddfa1U};
+    const Site live = {0x3e0980U, 0xe92d41f0U, 0xe24dd018U};
+    const Site flag = {0x3e11a8U, 0xe92d4800U, 0xe24dd018U};
+    const Site chr = {0x51dbb4U, 0xe92d4070U, 0xe1a04001U};
+    const Site fresh = {0x3e798cU, 0xe92d48f0U, 0xe24dd038U};
+    const Site load = {0x3e0d58U, 0xe92d4800U, 0xe24dd018U};
+    // every word first, nothing hooked on a mismatch; the live load last, and it puts no stack in unless s_ready
+    const uint32_t words = words_ok(mount) & words_ok(read) & words_ok(write) & words_ok(live) & words_ok(flag) &
+                           words_ok(chr) & words_ok(fresh) & words_ok(load);
+    const uint32_t ok = words != 0U && hook(mount, (void *)save_mount, &s_mount) != 0U &&
+                        hook(read, (void *)save_read, &s_read) != 0U &&
+                        hook(write, (void *)save_write, &s_write) != 0U &&
+                        hook(live, (void *)pack_live, &s_pack_live) != 0U &&
+                        hook(flag, (void *)pack_flag, &s_pack_flag) != 0U &&
+                        hook(chr, (void *)char_load, &s_char_load) != 0U &&
+                        hook(fresh, (void *)new_data, &s_new_data) != 0U &&
+                        hook(load, (void *)load_live, &s_load_live) != 0U;
     s_ready = ok;
     forge_log(ok != 0U ? FORGE_LOG_INFO : FORGE_LOG_WARN, "zzf: items: own save files %s",
-              ok != 0U ? "ready" : "NOT ready (no ZZF item can be added)");
+              ok != 0U ? "ready" : "NOT ready (ZZF items stay out of the box)");
 }
