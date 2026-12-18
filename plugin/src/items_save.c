@@ -11,7 +11,7 @@
 //                                                 parses slot [scene+0x40] inline): after one that loaded a
 //                                                 character, ZZF's stacks of that slot go back in
 //   0x51dbb4                                      every character load (also the title's): the box changes owner
-//   0x3e798c                                      new save data: every slot's list is emptied
+//   0x3e798c                                      new save data: every file kept untouched for the session
 //   0x8778cc / 0x877c20, mount 0x878da0           save read / write: ZZF's files read / written while mounted,
 //                                                 through GU's own nn::fs entries (as DE's savefile.c)
 // Files: 16-byte header {"ZZF1", u16 version 1, u8 slot, u8 count, u32 sequence, u32 0}, 64 records {u16 box slot,
@@ -36,7 +36,8 @@
 #define BOX_ENTRIES 0x1aU      // {u16 id, s16 count} per slot
 #define BOX_SLOTS 0x198f04U    // the character's slot count (DE: up to 4600)
 #define BOX_ADD 0x1990dcU      // (box, id, n, &slot): 0 new slot, 1 stacked
-#define STACK_MAX 99U  // one box stack (DE notes/item-box.md: 0x1990dc caps a stack at 99; 999 is the per-ID total)
+#define STACK_MAX 999U  // read limit: the per-ID total (DE notes/item-box.md); a box stack is 99, but the file
+                         // never rejects what the writer could have written
 
 #define FS_OPEN 0x13f04b4U  // nn::fs entries in GU's import table (DE savefile.c)
 #define FS_CREATE 0x13f04a8U
@@ -207,7 +208,7 @@ static uint32_t take_out(Stack *out, uint32_t limit) {
         e[1] = 0U;
     }
     if (left != 0U) {
-        forge_log(FORGE_LOG_WARN, "zzf: items: %u ZZF stack(s) over the limit stay in the box", (unsigned)left);
+        forge_log(FORGE_LOG_WARN, "zzf: items: %u ZZF stack(s) over the limit stay in the box (not in ZZF's file)", (unsigned)left);
     }
     return n;
 }
@@ -464,8 +465,10 @@ static void loaded(uint32_t slot) {
     Stack found[MAX_STACKS];
     const uint32_t stale = take_out(found, MAX_STACKS);  // the list is the truth: never the same stack twice
     if (stale != 0U) {
-        forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: %u ZZF stack(s) already in the box: the file's replace them",
-                  slot + 1U, (unsigned)stale);
+        for (uint32_t i = 0U; i < stale; i++) {
+            forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: ID %u x%u already in box slot %u: the file's list replaces it",
+                      slot + 1U, (unsigned)found[i].id, (unsigned)found[i].count, (unsigned)found[i].slot);
+        }
     }
     si->over_n = put_in(si->stacks, si->n, si->over);
     s_owner = (int)slot;
