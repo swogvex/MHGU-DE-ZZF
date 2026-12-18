@@ -52,8 +52,10 @@ CFLAGS = [
 # memcpy the compiler adds or a misspelt name, would only fail when the game loads the plugin: the
 # build refuses it instead.
 ALLOWED_IMPORTS = frozenset({"forge_log", "forge_mem_getMainTextAddr", "forge_hook_create"})
-# The bench spike (--item-spike) also reads the keyboard for its test key.
-SPIKE_IMPORTS = frozenset({"forge_input_isKeyPressed"})
+# The bench spike (--item-spike) also reads the keyboard and the controller for its test key.
+SPIKE_IMPORTS = frozenset(
+    {"forge_input_isKeyPressed", "forge_input_isDown", "forge_input_isPressed"}
+)
 # The release folder and where the plugin sits in it (INSTALL.md, section 4).
 MOD_FOLDER = "MHGU-DE-ZZF"
 PLUGIN_PATH = "romfs/nativeNX/plugins/zzf.nro"

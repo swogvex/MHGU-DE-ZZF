@@ -51,6 +51,8 @@
 #define FS_NOT_FOUND 0x202U  // [S] nn::fs ResultPathNotFound (module 2, description 1): the bench log settles it
 
 #define KEY_TEST 55  // Forge input.h ForgeKey_Period: the '.' key (same place on US and Spanish keyboards)
+#define BUTTON_STICK_L 4  // ForgeButton_StickL / StickR: both sticks pressed in (L3 + R3) on a controller
+#define BUTTON_STICK_R 5
 #define SCENE_SLOT 0x40U  // the load scene's slot index (read there before its parse)
 
 typedef struct {
@@ -524,19 +526,21 @@ static uint64_t save_mount(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
     return r;
 }
 
-// Bench only: the '.' key adds one test item 4000 to the live box.
+// Bench only: the '.' key, or L3 + R3 on a controller, adds one test item 4000 to the live box.
 void items_save_update(void) {
     if (s_update_seen == 0U) {
         s_update_seen = 1U;
-        forge_log(FORGE_LOG_INFO, "zzf: items: test key '.' watched");
+        forge_log(FORGE_LOG_INFO, "zzf: items: test key '.' and L3 + R3 watched");
     }
-    if (!forge_input_isKeyPressed(KEY_TEST)) {
+    const int sticks = (forge_input_isPressed(BUTTON_STICK_L) && forge_input_isDown(BUTTON_STICK_R)) ||
+                        (forge_input_isPressed(BUTTON_STICK_R) && forge_input_isDown(BUTTON_STICK_L));
+    if (!forge_input_isKeyPressed(KEY_TEST) && sticks == 0) {
         return;
     }
     uint8_t *b = box();
     const int owner = s_owner;
     if (b == 0 || owner < 0) {
-        forge_log(FORGE_LOG_WARN, "zzf: items: '.': no character with ZZF items loaded");
+        forge_log(FORGE_LOG_WARN, "zzf: items: test key: no character with ZZF items loaded");
         return;
     }
     uint32_t held = s_slot[owner].over_n;
@@ -546,7 +550,7 @@ void items_save_update(void) {
     }
     uint32_t slot = 0U;
     const uint32_t r = held >= MAX_STACKS ? 5U : ((AddFn)main_at(BOX_ADD))(b, ZZF_ITEM_FIRST, 1U, &slot);
-    forge_log(FORGE_LOG_INFO, "zzf: items: '.': test item %u %s (box slot %u)", (unsigned)ZZF_ITEM_FIRST,
+    forge_log(FORGE_LOG_INFO, "zzf: items: test key: test item %u %s (box slot %u)", (unsigned)ZZF_ITEM_FIRST,
               r <= 1U ? "added" : "NOT added (box full)", (unsigned)slot);
 }
 

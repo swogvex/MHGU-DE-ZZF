@@ -1,9 +1,9 @@
 // ZZF's own items, parts 1 and 2 (bench spike, D59/D65; built only with build_plugin.py --item-spike, never released).
 // After Definitive Edition has appended its items to GU's item table (rItemData), ZZF grows the table to ID 4000 and
-// raises DE's 27 item bounds to match. The new records 3112..4000 (4000 included, for now) are byte copies of
-// record 0 ("none"), made at run
-// time: no game data ships with ZZF. Part 2 (below) adds the item texts after DE's. Nothing is saved; no item can
-// be obtained yet (docs/ai/design-items.md).
+// raises DE's 27 item bounds to match. The new records 3112..3999 are byte copies of record 0 ("none"); the test
+// item 4000 copies DE's 3070 (a real material, allocations.toml: Pure Frenzy Crystal), since the Item Box shows
+// no "none" item (bench: added, not shown). Made at run time: no game data ships with ZZF. Part 2 (below) adds
+// the item texts after DE's; items_save.c keeps the stacks in ZZF's own files (docs/ai/design-items.md).
 //
 // How (verified on the bench, docs/ai unknowns U35): a Forge hook at the load function's entry 0x192340 (DE patches
 // only its exit 0x19237c, never hook a DE site) calls the load, DE's append included, then appends as DE's gear.c
@@ -24,6 +24,7 @@
 #define TBL_FREE 0x184934U        // its free (the array's header)
 #define TBL_COUNT 0x64U           // resource offsets (DE gear.c tbl_append)
 #define TBL_ARRAY 0x6cU
+#define TEMPLATE 3070U            // DE 5.0.0's appended material copied by the test item
 #define RECORD 0x38U              // bytes per record in memory
 #define HEADER 8U                 // {element size, count} before the array
 #define DE_COUNT 3112U            // DE 5.0.0: GU's 2991 + 121
@@ -102,6 +103,9 @@ static uint32_t grow(uint8_t *res) {
     }
     for (uint32_t i = DE_COUNT * RECORD; i < ZZF_COUNT * RECORD; i++) {
         arr[i] = old[i % RECORD];  // record 0, "none"
+    }
+    for (uint32_t i = 0U; i < RECORD; i++) {
+        arr[(ZZF_ITEM_FIRST * RECORD) + i] = old[(TEMPLATE * RECORD) + i];
     }
     *(uint8_t **)(res + TBL_ARRAY) = arr;
     *(uint32_t *)(res + TBL_COUNT) = ZZF_COUNT;

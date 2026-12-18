@@ -39,6 +39,8 @@ ForgeHook forge_hook_create(void *target, void *detour, void **original);
 
 // Forge's input.h (keyboard; ForgeKey values as in its enum).
 _Bool forge_input_isKeyPressed(int key);
+_Bool forge_input_isDown(int button);     // ForgeButton: held this frame
+_Bool forge_input_isPressed(int button);  // went down this frame
 
 // What the plugin gives Forge (looked up by name when the plugin loads).
 ZZF_EXPORT void forge_onLoad(ForgePluginInitParam *param);
