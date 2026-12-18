@@ -10,6 +10,6 @@
 void items_init(uint32_t text);
 uint32_t items_ready(void);  // 1 once the table holds ZZF's IDs
 
-// items_save.c: ZZF's own save files; the Ctrl+F9 test key.
+// items_save.c: ZZF's own save files; the '.' test key.
 void items_save_init(uint32_t text);
 void items_save_update(void);

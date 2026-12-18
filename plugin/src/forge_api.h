@@ -38,7 +38,6 @@ typedef struct {
 ForgeHook forge_hook_create(void *target, void *detour, void **original);
 
 // Forge's input.h (keyboard; ForgeKey values as in its enum).
-_Bool forge_input_isCtrlDown(void);
 _Bool forge_input_isKeyPressed(int key);
 
 // What the plugin gives Forge (looked up by name when the plugin loads).

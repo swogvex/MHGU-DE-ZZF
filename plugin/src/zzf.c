@@ -127,7 +127,7 @@ void forge_onInit(void) {
 }
 
 #ifdef ZZF_ITEM_SPIKE
-// Forge calls it after every game update (its plugin.cpp): the bench's Ctrl+F9 test key.
+// Forge calls it after every game update (its plugin.cpp): the bench's '.' test key.
 ZZF_EXPORT void forge_onUpdate(float delta) {
     (void)delta;
     items_save_update();
