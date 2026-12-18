@@ -130,6 +130,7 @@ typedef struct {
     uint32_t gen;        // odd while a pack changes stacks[] (the save thread then waits)
     uint32_t dirty;      // changed since the last file
     uint8_t keep;        // files that are not this character's or cannot be read: never written this session
+    uint8_t unchecked;   // files seen only while the slot had no character: as keep until a read checks them
 } SlotItems;
 
 static uint32_t s_text;
@@ -559,10 +560,21 @@ static void pick_files(const uint8_t *image) {
             continue;
         }
         const uint8_t *slot = image_slot(image, k);
-        if (ra == FILE_NEWER || rb == FILE_NEWER || slot == 0) {
+        if (slot == 0) {
+            // Not keep: GU reads several times at boot and an early read can show the slot empty (bench, 60 FPS);
+            // the next read with a character checks the files.
+            if (si->unchecked == 0U) {
+                forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: no character in this read: ZZF files left for the "
+                          "next read", k + 1U);
+            }
+            si->unchecked = 1U;
+            continue;
+        }
+        si->unchecked = 0U;
+        if (ra == FILE_NEWER || rb == FILE_NEWER) {
             si->keep = 1U;
-            forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: ZZF files %s: kept as they are, never written over", k + 1U,
-                      slot == 0 ? "of a slot with no character" : "from a newer ZZF");
+            forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: ZZF files from a newer ZZF: kept as they are, never "
+                      "written over", k + 1U);
             continue;
         }
         const uint32_t hash = fnv(slot, SLOT_SIZE);
@@ -673,7 +685,7 @@ __attribute__((used)) static void zzf_save_write(uint32_t mgr) {
     for (uint32_t k = 0U; k < SLOTS; k++) {
         SlotItems *si = &s_slot[k];
         const uint8_t *slot = image_slot(image, k);
-        if (si->keep != 0U || slot == 0 || (si->n == 0U && si->has_file == 0U)) {
+        if (si->keep != 0U || si->unchecked != 0U || slot == 0 || (si->n == 0U && si->has_file == 0U)) {
             continue;  // blocked, no character, or nothing ever to keep
         }
         const uint32_t hash = fnv(slot, SLOT_SIZE);
@@ -778,7 +790,8 @@ static uint64_t char_load(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
 // After a live load that loaded a character: that slot's stacks go back in.
 static void loaded(uint32_t slot) {
     // Only a character with its ZZF stacks back may be saved as the slot's list: never without every hook or table.
-    if (slot >= SLOTS || s_ready == 0U || items_ready() == 0U || s_slot[slot].keep != 0U || box() == 0) {
+    if (slot >= SLOTS || s_ready == 0U || items_ready() == 0U || s_slot[slot].keep != 0U ||
+        s_slot[slot].unchecked != 0U || box() == 0) {
         s_owner = -1;
         if (slot < SLOTS) {
             forge_log(FORGE_LOG_WARN, "zzf: items: slot %u loaded without ZZF items (their files stay untouched)",
