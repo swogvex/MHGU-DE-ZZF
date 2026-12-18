@@ -51,7 +51,8 @@
 #define LOADOUT_SIZE 170U
 #define LOADOUT_ITEMS 0x2aU
 #define LOADOUT_ITEM_N 32U
-#define POUCH_GLOBAL 0x183a828U  // [main+0x183a828] = the pouch manager (DE notes/apex-wystones.md)
+#define POUCH_GLOBAL 0x18584b8U  // [main+0x18584b8] = the pouch manager: DE's "[0x183a828]" is its GOT entry
+                                 // (as 0x183a81c holds sItemBox's 0x1858438; bench 2026-12-18: 0x183a828 found none)
 #define POUCH_ENTRIES 0x1aU      // 50 x {u16 item, s16 count}: 0..23 the pouch, 24..49 by mode
 #define POUCH_N 50U
 #define POUCH_FREE_N 24U  // a stack with no room at its index goes to the first free one of these
@@ -679,14 +680,16 @@ __attribute__((used)) static void zzf_save_write(uint32_t mgr) {
         if (hash == si->last_hash && si->dirty == 0U) {
             continue;  // this image's file is on disk already (system_backup is the same image)
         }
+        const uint32_t packed = si->dirty;
         const uint32_t e = write_slot(k, hash, slot);
         if (e != 0U) {
             forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: ZZF file not written (%08x): next save tries again", k + 1U,
                       (unsigned)e);
             continue;
         }
-        forge_log(FORGE_LOG_INFO, "zzf: items: slot %u: %u ZZF stack(s) written (sequence %u, slot hash %08x)", k + 1U,
-                  (unsigned)si->n, (unsigned)si->seq, (unsigned)hash);
+        forge_log(FORGE_LOG_INFO, "zzf: items: slot %u: %u ZZF stack(s) written (sequence %u, slot hash %08x, %s)",
+                  k + 1U, (unsigned)si->n, (unsigned)si->seq, (unsigned)hash,
+                  packed != 0U ? "packed this session" : "no pack since the last read or write");
     }
 }
 
@@ -712,6 +715,12 @@ __attribute__((naked)) static void write_stub(void) {
 
 // ---- hooks ----
 
+static void count_in(const Stack *s, uint32_t n, uint32_t in[3]) {
+    for (uint32_t i = 0U; i < n; i++) {
+        in[s[i].where < 3U ? s[i].where : 0U]++;
+    }
+}
+
 static uint64_t pack(Fn original, uint32_t scene, uint32_t slot, uint32_t c, uint32_t d) {
     const uint32_t mine = slot < SLOTS && s_owner == (int)slot ? 1U : 0U;
     const uint32_t n = take_out(s_aside, mine != 0U ? MAX_STACKS - s_slot[slot].over_n : MAX_STACKS);
@@ -723,6 +732,11 @@ static uint64_t pack(Fn original, uint32_t scene, uint32_t slot, uint32_t c, uin
         si->n = n + si->over_n;
         si->dirty = 1U;
         __atomic_fetch_add(&si->gen, 1U, __ATOMIC_RELEASE);
+        uint32_t in[3] = {0U, 0U, 0U};
+        count_in(s_aside, n, in);
+        forge_log(FORGE_LOG_INFO,
+                  "zzf: items: slot %u packed: %u ZZF stack(s) taken out (box %u, pouch %u, loadouts %u)", slot + 1U,
+                  (unsigned)n, (unsigned)in[IN_BOX], (unsigned)in[IN_POUCH], (unsigned)in[IN_LOADOUT]);
     } else if (n != 0U) {
         forge_log(FORGE_LOG_WARN, "zzf: items: slot %u packed while the box is slot %d's: its ZZF stacks not saved",
                   slot + 1U, s_owner + 1);
@@ -752,8 +766,11 @@ static uint64_t char_load(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
     const uint64_t r = s_char_load(a, b, c, d);
     if (s_live_load != 0U) {
         s_char_loaded = 1U;
-    } else {
-        s_owner = -1;  // a load ZZF does not follow (the title's): the box is nobody's ZZF knows
+    } else if (s_owner >= 0) {
+        // A load ZZF does not follow (the title's): the box is nobody's ZZF knows.
+        forge_log(FORGE_LOG_WARN, "zzf: items: a character loaded outside a followed load: slot %d's ZZF stacks are "
+                  "not saved until its next load", s_owner + 1);
+        s_owner = -1;
     }
     return r;
 }
@@ -779,9 +796,7 @@ static void loaded(uint32_t slot) {
     si->over_n = put_in(si->stacks, si->n, si->over);
     s_owner = (int)slot;
     uint32_t in[3] = {0U, 0U, 0U};
-    for (uint32_t i = 0U; i < si->n; i++) {
-        in[si->stacks[i].where < 3U ? si->stacks[i].where : 0U]++;
-    }
+    count_in(si->stacks, si->n, in);
     forge_log(FORGE_LOG_INFO, "zzf: items: slot %u loaded: %u ZZF stack(s) back (box %u, pouch %u, loadouts %u)%s",
               slot + 1U, (unsigned)(si->n - si->over_n), (unsigned)in[IN_BOX], (unsigned)in[IN_POUCH],
               (unsigned)in[IN_LOADOUT], si->over_n != 0U ? ", some with no room: still saved" : "");
