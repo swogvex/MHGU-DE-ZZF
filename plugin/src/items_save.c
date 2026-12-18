@@ -36,7 +36,7 @@
 #define BOX_ENTRIES 0x1aU      // {u16 id, s16 count} per slot
 #define BOX_SLOTS 0x198f04U    // the character's slot count (DE: up to 4600)
 #define BOX_ADD 0x1990dcU      // (box, id, n, &slot): 0 new slot, 1 stacked
-#define STACK_MAX 99U
+#define STACK_MAX 999U  // the most of one ID the box holds (DE notes/item-box.md 0x19974c); stacks of 99 merge into it
 
 #define FS_OPEN 0x13f04b4U  // nn::fs entries in GU's import table (DE savefile.c)
 #define FS_CREATE 0x13f04a8U
