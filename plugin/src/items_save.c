@@ -12,8 +12,8 @@
 //                                                 character, ZZF's stacks of that slot go back in
 //   0x51dbb4                                      every character load (also the title's): the box changes owner
 //   0x3e798c                                      new save data: every file kept untouched for the session
-//   0x8778cc, mount 0x878da0                      save read: ZZF's files read while mounted; after the read, each
-//                                                 slot of the image picks the file written for it
+//   0x8778cc, mount 0x878da0                      save read: ZZF's files read while mounted; at the next live load
+//                                                 of a slot, it picks from them the file written for it
 //   0x877e90 (mid-function, in the save write)    GU's and DE's files written, not committed: ZZF's file written
 //                                                 there, so GU's commit 0x877ea4 covers all three
 // Identity (D69, read only): a file holds DE's link of the slot (0 when DE wrote none), the hunter name and the FNV-1a
@@ -130,7 +130,7 @@ typedef struct {
     uint32_t gen;        // odd while a pack changes stacks[] (the save thread then waits)
     uint32_t dirty;      // changed since the last file
     uint8_t keep;        // files that are not this character's or cannot be read: never written this session
-    uint8_t unchecked;   // files seen only while the slot had no character: as keep until a read checks them
+    uint8_t fresh;       // the files were read since the last pick or write: the next load may pick from them
 } SlotItems;
 
 static uint32_t s_text;
@@ -144,6 +144,7 @@ static uint32_t s_char_loaded;  // a character load ran inside the live load
 static uint32_t s_update_seen;
 static uint32_t s_key_was_down;  // the test key's state at the last update: one add per press
 static volatile uint32_t s_reading;
+static volatile uint32_t s_mgr;  // the save manager of the last read of the character image (its files picked at load)
 static uint8_t s_buf[FILE_SIZE];
 static Stack s_aside[MAX_STACKS];  // a pack's stacks (packs never nest: verified in the disassembly)
 static Stack s_left[MAX_STACKS];
@@ -490,7 +491,7 @@ static uint32_t read_file(uint32_t slot, uint32_t file, FileData *out) {
     return FILE_OK;
 }
 
-// At the save read's mount: both files of every slot, kept until the image is read.
+// At the save read's mount: both files of every slot, kept for the next live load's pick.
 static void read_files(void) {
     for (uint32_t k = 0U; k < SLOTS; k++) {
         if (s_slot[k].dirty != 0U || s_slot[k].keep != 0U) {
@@ -500,6 +501,7 @@ static void read_files(void) {
         }
         s_file_state[k][0] = read_file(k, 0U, &s_file[k][0]);
         s_file_state[k][1] = read_file(k, 1U, &s_file[k][1]);
+        s_slot[k].fresh = 1U;
     }
 }
 
@@ -550,44 +552,37 @@ static void take_file(uint32_t k, uint32_t f, uint32_t hash) {
               (unsigned)fd->seq, fd->version == 1U ? ", first spike's file" : "");
 }
 
-// After the save read: each slot of the image picks its file.
-static void pick_files(const uint8_t *image) {
-    for (uint32_t k = 0U; k < SLOTS; k++) {
-        SlotItems *si = &s_slot[k];
-        const uint32_t ra = s_file_state[k][0];
-        const uint32_t rb = s_file_state[k][1];
-        if (si->dirty != 0U || si->keep != 0U || (ra == FILE_NONE && rb == FILE_NONE)) {
-            continue;
-        }
-        const uint8_t *slot = image_slot(image, k);
-        if (slot == 0) {
-            // Not keep: GU reads several times at boot and an early read can show the slot empty (bench, 60 FPS);
-            // the next read with a character checks the files.
-            if (si->unchecked == 0U) {
-                forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: no character in this read: ZZF files left for the "
-                          "next read", k + 1U);
-            }
-            si->unchecked = 1U;
-            continue;
-        }
-        si->unchecked = 0U;
-        if (ra == FILE_NEWER || rb == FILE_NEWER) {
-            si->keep = 1U;
-            forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: ZZF files from a newer ZZF: kept as they are, never "
-                      "written over", k + 1U);
-            continue;
-        }
-        const uint32_t hash = fnv(slot, SLOT_SIZE);
-        uint32_t exact = 0U;
-        const int pick = pick_one(k, slot, hash, &exact);
-        if (pick < 0) {
-            si->keep = 1U;  // another character's files, or none valid: never applied, never written over
-            forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: ZZF files %s: kept as they are, never written over", k + 1U,
-                      ra == FILE_OK || rb == FILE_OK ? "of another character" : "damaged");
-            continue;
-        }
-        take_file(k, (uint32_t)pick, exact != 0U ? hash : 0U);
+// At a live load of slot k (the image as parsed): the slot picks its file from the last read's. Not at the read
+// itself: right after GU's boot reads the image could show the slot empty or as another character (bench, 60 FPS).
+static void pick_slot(const uint8_t *image, uint32_t k) {
+    SlotItems *si = &s_slot[k];
+    const uint32_t ra = s_file_state[k][0];
+    const uint32_t rb = s_file_state[k][1];
+    const uint8_t *slot = image_slot(image, k);
+    if (si->dirty != 0U || si->keep != 0U || si->fresh == 0U || (ra == FILE_NONE && rb == FILE_NONE) ||
+        slot == 0) {
+        return;  // newer in memory, blocked, no read since the last pick or write, no file, or no character
     }
+    si->fresh = 0U;
+    if (ra == FILE_NEWER || rb == FILE_NEWER) {
+        si->keep = 1U;
+        forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: ZZF files from a newer ZZF: kept as they are, never "
+                  "written over", k + 1U);
+        return;
+    }
+    const uint32_t hash = fnv(slot, SLOT_SIZE);
+    uint32_t exact = 0U;
+    const int pick = pick_one(k, slot, hash, &exact);
+    if (pick < 0) {
+        si->keep = 1U;  // another character's files, or none valid: never applied, never written over
+        forge_log(FORGE_LOG_WARN,
+                  "zzf: items: slot %u: ZZF files %s: kept as they are, never written over (slot link %08x name %.8s, "
+                  "files' links %08x %08x)", k + 1U,
+                  ra == FILE_OK || rb == FILE_OK ? "of another character" : "damaged", (unsigned)slot_link(slot),
+                  (const char *)slot, (unsigned)s_file[k][0].link, (unsigned)s_file[k][1].link);
+        return;
+    }
+    take_file(k, (uint32_t)pick, exact != 0U ? hash : 0U);
 }
 
 // Builds slot k's file image. 0 if a pack changed the list meanwhile (the caller tries again), else its gen + 2.
@@ -669,6 +664,7 @@ static uint32_t write_slot(uint32_t slot, uint32_t hash, const uint8_t *image_sl
         si->next_file ^= 1U;
         si->has_file = 1U;
         si->last_hash = hash;
+        si->fresh = 0U;  // the files read before this write are older than memory
         if (__atomic_load_n(&si->gen, __ATOMIC_ACQUIRE) == gen) {
             si->dirty = 0U;  // no pack since the image: nothing newer to write
         }
@@ -685,7 +681,7 @@ __attribute__((used)) static void zzf_save_write(uint32_t mgr) {
     for (uint32_t k = 0U; k < SLOTS; k++) {
         SlotItems *si = &s_slot[k];
         const uint8_t *slot = image_slot(image, k);
-        if (si->keep != 0U || si->unchecked != 0U || slot == 0 || (si->n == 0U && si->has_file == 0U)) {
+        if (si->keep != 0U || slot == 0 || (si->n == 0U && si->has_file == 0U)) {
             continue;  // blocked, no character, or nothing ever to keep
         }
         const uint32_t hash = fnv(slot, SLOT_SIZE);
@@ -789,9 +785,12 @@ static uint64_t char_load(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
 
 // After a live load that loaded a character: that slot's stacks go back in.
 static void loaded(uint32_t slot) {
+    const uint8_t *image = image_of(s_mgr);
+    if (slot < SLOTS && image != 0) {
+        pick_slot(image, slot);
+    }
     // Only a character with its ZZF stacks back may be saved as the slot's list: never without every hook or table.
-    if (slot >= SLOTS || s_ready == 0U || items_ready() == 0U || s_slot[slot].keep != 0U ||
-        s_slot[slot].unchecked != 0U || box() == 0) {
+    if (slot >= SLOTS || s_ready == 0U || items_ready() == 0U || s_slot[slot].keep != 0U || box() == 0) {
         s_owner = -1;
         if (slot < SLOTS) {
             forge_log(FORGE_LOG_WARN, "zzf: items: slot %u loaded without ZZF items (their files stay untouched)",
@@ -860,9 +859,8 @@ static uint64_t save_read(uint32_t mgr, uint32_t b, uint32_t c, uint32_t d) {
     s_reading = 1U;
     const uint64_t r = s_read(mgr, b, c, d);
     s_reading = 0U;
-    const uint8_t *image = image_of(mgr);
-    if (image != 0) {
-        pick_files(image);
+    if (image_of(mgr) != 0) {
+        s_mgr = mgr;
     }
     return r;
 }
