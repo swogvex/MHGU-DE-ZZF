@@ -278,6 +278,10 @@ static void text_init(void) {
     zzf_gui_new_original = (uint32_t)(uintptr_t)original;
 }
 
+uint32_t items_ready(void) {
+    return s_raised;
+}
+
 void items_init(uint32_t text) {
     s_text = text;
     for (uint32_t i = 0U; i < BOUNDS; i++) {

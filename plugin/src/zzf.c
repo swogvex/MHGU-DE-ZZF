@@ -116,6 +116,7 @@ void forge_onInit(void) {
         ms_text_init(text);
 #ifdef ZZF_ITEM_SPIKE
         items_init(text);
+        items_save_init(text);
 #endif
     } else {
         forge_log(FORGE_LOG_WARN,
@@ -124,3 +125,11 @@ void forge_onInit(void) {
                   ZZF_VERSION, best->version, (unsigned)best_check.unexplained, (unsigned)best->count);
     }
 }
+
+#ifdef ZZF_ITEM_SPIKE
+// Forge calls it after every game update (its plugin.cpp): the bench's Ctrl+F9 test key.
+ZZF_EXPORT void forge_onUpdate(float delta) {
+    (void)delta;
+    items_save_update();
+}
+#endif
