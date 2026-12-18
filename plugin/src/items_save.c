@@ -20,6 +20,11 @@
 // of the slot's bytes as written. At load the file whose hash matches the slot read is the one for that save; else
 // the newest file of the same link and name (played without ZZF, or an older backup: WARN); another character's files
 // are never applied and never written over.
+// File v2 (8260 B): 64-byte header {"ZZF1", u16 version 2, u8 slot, u8 0, u32 sequence, u32 count, u32 DE link,
+// u32 slot hash, 32-byte hunter name, 8 zero bytes}, 1024 records {u16 where, u16 index, u16 ID, u16 count}, CRC-32
+// of all before it. Version 1 files (the first spike's, box only) are read and replaced.
+// Known limits (spike): ZZF's state counts its file as written before GU's commit; a slot with another character's
+// files holds no ZZF items while those files exist.
 #include <stdbool.h>
 
 #include "forge_api.h"
@@ -255,7 +260,8 @@ static void path_of(char *out, uint32_t slot, uint32_t file) {
 
 // The image the save manager reads or writes, or 0 when it is not the 3-slot character image.
 static uint8_t *image_of(uint32_t mgr) {
-    if (mgr == 0U || *(const uint32_t *)(uintptr_t)(mgr + 0x48U) != IMAGE_SIZE ||
+    if (mgr == 0U || *(const int32_t *)(uintptr_t)(mgr + 0xcc4U) < 1 ||
+        *(const uint32_t *)(uintptr_t)(mgr + 0x48U) != IMAGE_SIZE ||
         *(const uint32_t *)(uintptr_t)(mgr + 0x4cU) != IMAGE_KIND) {
         return 0;
     }
@@ -342,6 +348,24 @@ static uint16_t *pouch_place(uint8_t *p, const Stack *st) {
         }
     }
     return 0;
+}
+
+// How many ZZF stacks the live box, pouch and loadouts hold.
+static uint32_t zzf_count(void) {
+    uint8_t *b = box();
+    uint8_t *p = pouch();
+    uint32_t n = 0U;
+    const uint32_t slots = b != 0 ? ((SlotsFn)main_at(BOX_SLOTS))() : 0U;
+    for (uint32_t s = 0U; s < slots; s++) {
+        n += is_zzf(box_entry(b, s)[0]);
+    }
+    for (uint32_t s = 0U; p != 0 && s < POUCH_N; s++) {
+        n += is_zzf(pouch_entry(p, s)[0]);
+    }
+    for (uint32_t s = 0U; b != 0 && s < LOADOUT_N * LOADOUT_ITEM_N; s++) {
+        n += is_zzf(loadout_entry(b, s)[0]);
+    }
+    return n;
 }
 
 // A box place: the stack's own box slot when empty, else the first free one, else none.
@@ -481,11 +505,13 @@ static uint32_t same_char(const FileData *f, uint32_t link, const uint8_t *name)
     if (f->version == 1U) {
         return 1U;  // the first spike's files: no identity, taken as the slot's character (migration)
     }
-    return f->link == link && same_bytes(f->name, name, NAME_LEN) != 0U ? 1U : 0U;
+    // DE writes a link only once the character holds something of DE's: a file from before that (link 0) goes by
+    // the name alone, and its next write takes the link.
+    return (f->link == link || f->link == 0U) && same_bytes(f->name, name, NAME_LEN) != 0U ? 1U : 0U;
 }
 
-// The file for this slot's bytes: the one whose hash matches (*exact = 1), else the newest of the same character,
-// else -1.
+// The file for this slot's bytes: the newest whose hash matches (*exact = 1), else the newest of the same
+// character, else -1. (A pack that changed only ZZF's stacks writes the same hash again: the newer one wins.)
 static int pick_one(uint32_t k, const uint8_t *slot, uint32_t hash, uint32_t *exact) {
     const uint32_t link = slot_link(slot);
     int pick = -1;
@@ -495,12 +521,10 @@ static int pick_one(uint32_t k, const uint8_t *slot, uint32_t hash, uint32_t *ex
         if (s_file_state[k][f] != FILE_OK || same_char(fd, link, slot) == 0U) {
             continue;
         }
-        if (fd->version == FILE_VERSION && fd->hash == hash) {
-            *exact = 1U;
-            return (int)f;
-        }
-        if (pick < 0 || fd->seq > s_file[k][pick].seq) {
+        const uint32_t hit = fd->version == FILE_VERSION && fd->hash == hash ? 1U : 0U;
+        if (pick < 0 || hit > *exact || (hit == *exact && fd->seq > s_file[k][pick].seq)) {
             pick = (int)f;
+            *exact = hit;
         }
     }
     return pick;
@@ -801,6 +825,10 @@ static uint64_t new_data(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
 }
 
 static uint64_t save_read(uint32_t mgr, uint32_t b, uint32_t c, uint32_t d) {
+    for (uint32_t k = 0U; k < SLOTS; k++) {  // a read whose mount fails picks nothing (no earlier read's files)
+        s_file_state[k][0] = FILE_NONE;
+        s_file_state[k][1] = FILE_NONE;
+    }
     s_reading = 1U;
     const uint64_t r = s_read(mgr, b, c, d);
     s_reading = 0U;
@@ -842,11 +870,7 @@ void items_save_update(void) {
         forge_log(FORGE_LOG_WARN, "zzf: items: test key: no character with ZZF items loaded");
         return;
     }
-    uint32_t held = s_slot[owner].over_n;
-    const uint32_t slots = ((SlotsFn)main_at(BOX_SLOTS))();
-    for (uint32_t s = 0U; s < slots; s++) {
-        held += is_zzf(box_entry(b, s)[0]) != 0U ? 1U : 0U;
-    }
+    const uint32_t held = s_slot[owner].over_n + zzf_count();
     uint32_t slot = 0U;
     const uint32_t r = held >= MAX_STACKS ? 5U : ((AddFn)main_at(BOX_ADD))(b, ZZF_ITEM_FIRST, 1U, &slot);
     forge_log(FORGE_LOG_INFO, "zzf: items: test key: test item %u %s (box slot %u)", (unsigned)ZZF_ITEM_FIRST,
