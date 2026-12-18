@@ -426,7 +426,11 @@ static uint32_t parse_v1(uint32_t slot, FileData *out) {
     }
     for (uint32_t i = 0U; i < n; i++) {
         const uint8_t *p = s_buf + 16U + (i * 8U);
-        out->stacks[i] = (Stack){IN_BOX, (uint16_t)get16(p), (uint16_t)get16(p + 2), (uint16_t)get16(p + 4)};
+        const Stack st = {IN_BOX, (uint16_t)get16(p), (uint16_t)get16(p + 2), (uint16_t)get16(p + 4)};
+        if (is_zzf(st.id) == 0U || st.count == 0U || st.count > STACK_MAX) {
+            return FILE_BAD;  // the same record checks as version 2
+        }
+        out->stacks[i] = st;
     }
     out->n = n;
     out->seq = get32(s_buf + 8);
@@ -688,6 +692,9 @@ __attribute__((used)) static void zzf_save_write(uint32_t mgr) {
         if (hash == si->last_hash && si->dirty == 0U) {
             continue;  // this image's file is on disk already (system_backup is the same image)
         }
+        if (si->dirty == 0U && s_owner != (int)k) {
+            continue;  // not packed since a load ZZF did not follow: never stamp this save's hash on an old list
+        }
         const uint32_t packed = si->dirty;
         const uint32_t e = write_slot(k, hash, slot);
         if (e != 0U) {
@@ -789,6 +796,13 @@ static void loaded(uint32_t slot) {
     if (slot < SLOTS && image != 0) {
         pick_slot(image, slot);
     }
+    // The list is the truth: ZZF stacks already live (the last character's, an old DE file's) never stay twice.
+    const uint32_t stale = take_out(s_aside, MAX_STACKS);
+    for (uint32_t i = 0U; i < stale; i++) {
+        forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: ID %u x%u already in place %u/%u: the file's list wins",
+                  slot + 1U, (unsigned)s_aside[i].id, (unsigned)s_aside[i].count, (unsigned)s_aside[i].where,
+                  (unsigned)s_aside[i].index);
+    }
     // Only a character with its ZZF stacks back may be saved as the slot's list: never without every hook or table.
     if (slot >= SLOTS || s_ready == 0U || items_ready() == 0U || s_slot[slot].keep != 0U || box() == 0) {
         s_owner = -1;
@@ -799,12 +813,6 @@ static void loaded(uint32_t slot) {
         return;
     }
     SlotItems *si = &s_slot[slot];
-    const uint32_t stale = take_out(s_aside, MAX_STACKS);  // the list is the truth: never the same stack twice
-    for (uint32_t i = 0U; i < stale; i++) {
-        forge_log(FORGE_LOG_WARN, "zzf: items: slot %u: ID %u x%u already in place %u/%u: the file's list wins",
-                  slot + 1U, (unsigned)s_aside[i].id, (unsigned)s_aside[i].count, (unsigned)s_aside[i].where,
-                  (unsigned)s_aside[i].index);
-    }
     si->over_n = put_in(si->stacks, si->n, si->over);
     s_owner = (int)slot;
     uint32_t in[3] = {0U, 0U, 0U};
