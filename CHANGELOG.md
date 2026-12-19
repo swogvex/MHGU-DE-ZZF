@@ -13,6 +13,10 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 - Spanish names and descriptions for Magnet Spike + Tonfa's 204 Tonfa families, shown when the game runs in Spanish, beside Magnet Spike + Tonfa v0.5.2 only (`lang/es.toml`, `tools/make_lang.py`, `plugin/src/ms_text.c`). Nothing is saved: removing ZZF brings back the English text.
 - A description of its own for each of Magnet Spike's 136 weapons (that mod gives all of them the same one), in English and Spanish (`lang/en.toml`, `lang/es.toml`), beside Magnet Spike + Tonfa v0.5.2 only. In Spanish, a weapon with none shows Magnet Spike's generic description translated.
 
+### Development
+
+- A test-bench-only build, `python tools/build_plugin.py --item-spike` (never part of a release): one test item past Definitive Edition's items, kept out of the game's save and Definitive Edition's files in ZZF's own `zzf_<slot>a/b.bin`, across the item box, pouch and item loadouts. It is the groundwork for Frontier items; release builds do not contain it.
+
 ### Fixed
 
 - COMPATIBILITY: Magnet Spike + Tonfa's file IDs end at `0x1f7ff`, not `0x1f6ff`.

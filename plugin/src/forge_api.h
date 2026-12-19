@@ -37,6 +37,11 @@ typedef struct {
 } ForgeHook;
 ForgeHook forge_hook_create(void *target, void *detour, void **original);
 
+// Forge's input.h (keyboard; ForgeKey values as in its enum).
+_Bool forge_input_isKeyDown(int key);  // ForgeKey: held this frame
+_Bool forge_input_isDown(int button);     // ForgeButton: held this frame
+
 // What the plugin gives Forge (looked up by name when the plugin loads).
 ZZF_EXPORT void forge_onLoad(ForgePluginInitParam *param);
 ZZF_EXPORT void forge_onInit(void);
+ZZF_EXPORT void forge_onUpdate(float delta);  // bench spike only (zzf.c)

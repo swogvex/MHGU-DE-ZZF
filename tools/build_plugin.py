@@ -52,6 +52,8 @@ CFLAGS = [
 # memcpy the compiler adds or a misspelt name, would only fail when the game loads the plugin: the
 # build refuses it instead.
 ALLOWED_IMPORTS = frozenset({"forge_log", "forge_mem_getMainTextAddr", "forge_hook_create"})
+# The bench spike (--item-spike) also reads the keyboard and the controller for its test key.
+SPIKE_IMPORTS = frozenset({"forge_input_isKeyDown", "forge_input_isDown"})
 # The release folder and where the plugin sits in it (INSTALL.md, section 4).
 MOD_FOLDER = "MHGU-DE-ZZF"
 PLUGIN_PATH = "romfs/nativeNX/plugins/zzf.nro"
@@ -81,13 +83,17 @@ def run(cmd: list[str]) -> None:
     subprocess.run(cmd, check=True)
 
 
-def build(llvm_bin: Path | None, out: Path) -> Path:
+def build(llvm_bin: Path | None, out: Path, item_spike: bool = False) -> Path:
     clang = str(find_tool("clang", llvm_bin))
     lld = str(find_tool("ld.lld", llvm_bin))
     out.mkdir(parents=True, exist_ok=True)
     defines = [f'-DZZF_VERSION="{version()}"']
+    sources = [PLUGIN / "src" / "start.S", PLUGIN / "src" / "zzf.c", PLUGIN / "src" / "ms_text.c"]
+    if item_spike:  # bench only (D59): never in a release
+        defines.append("-DZZF_ITEM_SPIKE")
+        sources += [PLUGIN / "src" / "items.c", PLUGIN / "src" / "items_save.c"]
     objects = []
-    for src in (PLUGIN / "src" / "start.S", PLUGIN / "src" / "zzf.c", PLUGIN / "src" / "ms_text.c"):
+    for src in sources:
         obj = out / (src.stem + ".o")
         run([clang, *CFLAGS, *defines, "-c", str(src), "-o", str(obj)])
         objects.append(str(obj))
@@ -106,7 +112,8 @@ def build(llvm_bin: Path | None, out: Path) -> Path:
         ]
     )
     linked = elf.read_bytes()
-    unknown = sorted(set(elf2nro.imports(linked)) - ALLOWED_IMPORTS)
+    allowed = ALLOWED_IMPORTS | (SPIKE_IMPORTS if item_spike else frozenset())
+    unknown = sorted(set(elf2nro.imports(linked)) - allowed)
     if unknown:
         raise ValueError(f"the plugin imports functions Forge does not give: {', '.join(unknown)}")
     nro = out / "zzf.nro"
@@ -133,8 +140,13 @@ def main(argv: list[str]) -> int:
     p.add_argument("--llvm-bin", type=Path, help="the folder holding clang and ld.lld")
     p.add_argument("--out", type=Path, default=ROOT / "build" / "plugin")
     p.add_argument("--package", action="store_true", help="also write the release zip")
+    p.add_argument(
+        "--item-spike", action="store_true", help="bench only: grow the item table to ID 4000 (D59)"
+    )
     args = p.parse_args(argv)
-    nro = build(args.llvm_bin, args.out)
+    if args.item_spike and args.package:
+        p.error("--item-spike builds are for the bench only and are never packaged")
+    nro = build(args.llvm_bin, args.out, args.item_spike)
     if args.package:
         package(nro, args.out, version())
     return 0
