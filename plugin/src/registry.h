@@ -6,7 +6,7 @@
 #define REG_GU_N 137U  // the game's registry entries
 
 // After ZZF's start check passed (it reads the bound this file leaves alone); text = main's code address.
-// Returns 1 when ZZF's own monsters are in (only the bench's test monster today), else 0.
+// Returns 1 when every hook is in (ZZF's own monsters may then be turned on), else 0.
 uint32_t registry_init(uint32_t text);
 
 #ifdef ZZF_MONSTER_SPIKE
@@ -14,4 +14,6 @@ uint32_t registry_init(uint32_t text);
 // bench: a monster's file manifest, and a new one for it (set before the monster is ever used)
 const uint32_t *registry_manifest(uint32_t index);
 void registry_set_manifest(uint32_t index, const uint32_t *manifest);
+// bench: turn on the test monster's entry, only once its guards are hooked
+void registry_enable_spike(void);
 #endif

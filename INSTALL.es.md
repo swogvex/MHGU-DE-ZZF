@@ -55,6 +55,8 @@ Magnet-Spike
 MHGU-ZZF
 ```
 
+`MHGU-ZZF` tiene que ser la **última** línea: un mod cargado después de ZZF que enganche el mismo código del juego podría cerrar el juego; si va antes, ZZF lo ve y no toca ese código.
+
 Abre el juego una vez, ciérralo y abre `log.txt`. Busca esta línea:
 
 ```text

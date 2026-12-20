@@ -6,6 +6,7 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ### Changed
 
+- The development version is now `0.4.0-dev`, so a build from `main` is never mistaken for 0.1.0. The install guides say `MHGU-ZZF` must be the last line of `load_order.txt`, and `log.txt` says so when Magnet Spike + Tonfa is not found.
 - The project is now called **MHGU ZZF** (repository `swogvex/MHGU-ZZF`, release folder `MHGU-ZZF`). Old links to `MHGU-DE-ZZF` redirect.
 - New direction: ZZF becomes stand-alone. From the next release it no longer needs Definitive Edition, carries Magnet Spike and Tonfa itself, and is not compatible with Definitive Edition. The roadmap and README diagrams show the new plan (`tools/readme_svgs.py` writes them, in English and Spanish).
 - ZZF now starts without Definitive Edition and turns itself off, saying why in `log.txt`, when Definitive Edition or another mod that raises the game's monster count is installed. The Definitive Edition version table is gone. The install, uninstall, compatibility and support guides describe the stand-alone setup; the 0.1.0 guides stay at the `v0.1.0` tag.

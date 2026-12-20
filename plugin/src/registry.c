@@ -276,11 +276,15 @@ uint32_t registry_init(uint32_t text) {
     *at(WORD_MAPICON) = (uint32_t)(uintptr_t)s_mapicon;
     // ZZF's own entries turn on only when every hook is in; else the game's 137 stay, read from the copies
     const uint32_t all = hooked == LITS + REPLACED ? 1U : 0U;
-#ifdef ZZF_MONSTER_SPIKE
-    s_count = all != 0U ? GU_N + 1U : GU_N;
-#endif
     forge_log(all != 0U ? FORGE_LOG_INFO : FORGE_LOG_WARN,
-              "zzf: registry: %u monsters (%u of the game, %u of ZZF), %u of %u functions hooked", (unsigned)s_count,
-              GU_N, s_count - GU_N, (unsigned)hooked, LITS + REPLACED);
-    return s_count > GU_N ? 1U : 0U;
+              "zzf: registry: %u monsters of the game, %u of %u functions hooked", GU_N, (unsigned)hooked,
+              LITS + REPLACED);
+    return all;
 }
+
+#ifdef ZZF_MONSTER_SPIKE
+void registry_enable_spike(void) {
+    s_count = GU_N + 1U;
+    forge_log(FORGE_LOG_INFO, "zzf: registry: %u monsters (%u of the game, 1 of ZZF)", (unsigned)s_count, GU_N);
+}
+#endif
