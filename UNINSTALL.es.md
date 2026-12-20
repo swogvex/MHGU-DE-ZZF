@@ -41,6 +41,10 @@ El archivo de guardado propio de ZZF se queda en la carpeta de partidas: consér
 
 ZZF tendrá una herramienta que hace la copia y quita el equipo de ZZF por ti. Mientras tanto, usa A o B.
 
+## Carpetas que dejó el instalador
+
+`INSTALL-ZZF.bat` guarda lo que sustituyó como `<nombre>.backup-<fecha-hora>` en `mods\`. Para volver a lo que tenías antes de una instalación, cierra el juego, borra las carpetas nuevas `Magnet-Spike` y `MHGU-ZZF`, quita `.backup-<fecha-hora>` del nombre de las carpetas antiguas y haz lo mismo con `load_order.txt.backup-<fecha-hora>`. Si no, puedes borrarlas.
+
 ## Quitar Magnet Spike o volver a Definitive Edition
 
 ZZF necesita Magnet Spike + Tonfa: desinstala primero ZZF y después sigue [la guía de 403JT](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md).

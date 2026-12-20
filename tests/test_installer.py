@@ -61,3 +61,33 @@ def test_refuses_and_changes_nothing(tmp_path: Path, case: str) -> None:
     assert run(rel, recomp, ms, sha) == 1
     assert sorted(str(p.relative_to(recomp)) for p in recomp.rglob("*")) == before
     assert (recomp / "mods" / "load_order.txt").read_bytes() == b"MHGU-ZZF\nOther\n"
+
+
+def test_keeps_other_mod_names_as_utf8(tmp_path: Path) -> None:
+    rel, recomp, ms, sha = setup(tmp_path)
+    (recomp / "mods" / "load_order.txt").write_bytes("Cañón\nMHGU-ZZF\n".encode())
+    assert run(rel, recomp, ms, sha) == 0
+    order = (recomp / "mods" / "load_order.txt").read_bytes()
+    assert order == "Cañón\nMagnet-Spike\nMHGU-ZZF\n".encode()
+
+
+def test_refuses_when_extracted_inside_mods(tmp_path: Path) -> None:
+    rel, recomp, ms, sha = setup(tmp_path)
+    inside = recomp / "mods" / "zzf-zip"
+    shutil.copytree(rel, inside)
+    before = (recomp / "mods" / "MHGU-ZZF" / "old.txt").read_bytes()
+    assert run(inside, recomp, ms, sha) == 1
+    assert (recomp / "mods" / "MHGU-ZZF" / "old.txt").read_bytes() == before
+    assert not (recomp / "mods" / "Magnet-Spike").exists()
+
+
+def test_puts_everything_back_when_a_step_fails(tmp_path: Path) -> None:
+    rel, recomp, ms, sha = setup(tmp_path)
+    order = recomp / "mods" / "load_order.txt"
+    order.unlink()
+    order.mkdir()  # reading it fails after both folders were installed
+    assert run(rel, recomp, ms, sha) == 1
+    mods = recomp / "mods"
+    assert (mods / "MHGU-ZZF" / "old.txt").read_bytes() == b"old zzf"
+    assert not (mods / "Magnet-Spike").exists()
+    assert not [p.name for p in mods.iterdir() if ".backup-" in p.name]

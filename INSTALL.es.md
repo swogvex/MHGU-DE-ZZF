@@ -44,12 +44,12 @@ MHGU no tiene opción de idioma dentro del juego: usa el idioma que le da Recomp
 
 ## 2. ZZF y Magnet Spike + Tonfa
 
-Extrae el zip de ZZF entero en la carpeta de MHGU Recomp (la que tiene `mhgurecomp.exe`) y haz doble clic en `INSTALL-ZZF.bat`. El instalador:
+Cierra el juego. Extrae el zip de ZZF entero en una carpeta nueva y vacía (no dentro de `mods\`), haz doble clic en `INSTALL-ZZF.bat` y, cuando lo pida, pega la carpeta de MHGU Recomp (la que tiene `mhgurecomp.exe`). Cuando diga que ha terminado, ya puedes borrar esa carpeta extraída. El instalador:
 
 - descarga Magnet Spike + Tonfa, en la versión que indica [COMPATIBILITY.es.md](COMPATIBILITY.es.md), desde [la página de versiones de 403JT](https://github.com/403JT/MHGURecomp-Magnet-Spike/releases) y comprueba su huella SHA-256 antes de cambiar nada (se lo salta si esa versión ya está instalada);
 - pone `Magnet-Spike` y `MHGU-ZZF` en `mods\` y las deja como las dos últimas líneas de `mods\load_order.txt`, con los demás mods en su orden;
-- antes, cambia el nombre de cada carpeta o archivo que sustituye a `<nombre>.backup-<fecha-hora>`;
-- se para sin cambiar nada si Definitive Edition está instalado o si la descarga no es la versión probada.
+- guarda lo que sustituye como `<nombre>.backup-<fecha-hora>` en `mods\` (las carpetas antiguas y una copia de `load_order.txt`); puedes borrarlas cuando el juego funcione;
+- se para sin cambiar nada si el juego está abierto, si Definitive Edition está instalado o si la descarga no es la versión probada, y lo deja todo como estaba si un paso falla a medias.
 
 Para hacerlo a mano: instala Magnet Spike + Tonfa con el [INSTALL.md de 403JT](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md) en `mods\Magnet-Spike`, extrae la carpeta `MHGU-ZZF` del zip dentro de `mods\` y comprueba que `mods\load_order.txt` tiene, en este orden:
 
@@ -79,7 +79,7 @@ Si pone `off`, mira [COMPATIBILITY.es.md](COMPATIBILITY.es.md): ZZF encontró De
 
 1. Haz una copia de seguridad de tu partida.
 2. Lee las notas de la versión: dicen qué versiones de Recomp y de Magnet Spike + Tonfa necesita la actualización.
-3. Extrae el zip nuevo en la carpeta de MHGU Recomp y abre su `INSTALL-ZZF.bat`: guarda la carpeta `MHGU-ZZF` antigua como copia y pone la nueva en su lugar. A mano: borra la carpeta `MHGU-ZZF` antigua y después extrae la nueva. Nunca copies una versión nueva encima de una antigua.
+3. Extrae el zip nuevo en una carpeta nueva y vacía y abre su `INSTALL-ZZF.bat`: guarda la carpeta `MHGU-ZZF` antigua como copia y pone la nueva en su lugar. A mano: borra la carpeta `MHGU-ZZF` antigua y después extrae la nueva. Nunca copies una versión nueva encima de una antigua.
 
 ## ¿Algo ha ido mal?
 

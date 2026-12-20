@@ -44,12 +44,12 @@ MHGU has no in-game language option: it uses the language Recomp gives it. To pl
 
 ## 2. ZZF and Magnet Spike + Tonfa
 
-Extract the whole ZZF zip into the MHGU Recomp folder (the one with `mhgurecomp.exe`) and double-click `INSTALL-ZZF.bat`. The installer:
+Close the game. Extract the whole ZZF zip into a new empty folder (not inside `mods\`), double-click `INSTALL-ZZF.bat` and, when it asks, paste the MHGU Recomp folder (the one with `mhgurecomp.exe`). When it says it is done, that extracted folder can be deleted. The installer:
 
 - downloads Magnet Spike + Tonfa, in the version in [COMPATIBILITY.md](COMPATIBILITY.md), from [403JT's own release](https://github.com/403JT/MHGURecomp-Magnet-Spike/releases) and checks its SHA-256 before it changes anything (skipped when that version is already installed);
 - puts `Magnet-Spike` and `MHGU-ZZF` into `mods\` and makes them the last two lines of `mods\load_order.txt`, the other mods keeping their order;
-- renames every folder or file it replaces to `<name>.backup-<date-time>` first;
-- stops, changing nothing, if Definitive Edition is installed or the download is not the tested version.
+- keeps what it replaces as `<name>.backup-<date-time>` in `mods\` (the old folders, and a copy of `load_order.txt`); you can delete them once the game works;
+- stops, changing nothing, if the game is running, Definitive Edition is installed or the download is not the tested version, and puts everything back if a step fails halfway.
 
 To do it by hand instead: install Magnet Spike + Tonfa with [403JT's INSTALL.md](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md) into `mods\Magnet-Spike`, then extract the `MHGU-ZZF` folder from the zip into `mods\` and make sure `mods\load_order.txt` lists, in this order:
 
@@ -79,7 +79,7 @@ If it says `off` instead, see [COMPATIBILITY.md](COMPATIBILITY.md): ZZF found De
 
 1. Back up your save.
 2. Read the release notes: they say which Recomp and Magnet Spike + Tonfa versions the update needs.
-3. Extract the new zip into the MHGU Recomp folder and run its `INSTALL-ZZF.bat`: it keeps the old `MHGU-ZZF` folder as a backup and puts the new one in its place. By hand: delete the old `MHGU-ZZF` folder, then extract the new one. Never copy a new version over an old one.
+3. Extract the new zip into a new empty folder and run its `INSTALL-ZZF.bat`: it keeps the old `MHGU-ZZF` folder as a backup and puts the new one in its place. By hand: delete the old `MHGU-ZZF` folder, then extract the new one. Never copy a new version over an old one.
 
 ## Something went wrong?
 
