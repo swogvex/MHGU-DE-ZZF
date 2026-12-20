@@ -1,13 +1,13 @@
 # ZZF's ID registry: every kind of ID in MHGU 1.4.0, who holds which numbers, and the ones ZZF takes.
-# Checked by `python tools/check_allocations.py` (CI), together with Definitive Edition's own allocations.toml.
+# Checked by `python tools/check_allocations.py` (CI). ZZF stands alone from 0.4.0 (D74): DE is not held any more;
+# `--de` still reads DE's allocations.toml for bench work beside DE.
 #
 # Rules (CONTRIBUTING.md, "IDs"):
 #   - A number is written here only with its source. Nothing is guessed: a space whose limit or game range is not
 #     known yet has status "research", and ZZF takes nothing in it until it becomes "ready".
-#   - ZZF takes numbers only in [[zzf]] entries; the check refuses overlaps with the game (GU), Definitive Edition
-#     (DE, read from its allocations.toml: pools and every entry), Magnet Spike + Tonfa (MS) and other ZZF entries.
+#   - ZZF takes numbers only in [[zzf]] entries; the check refuses overlaps with the game (GU), Magnet Spike + Tonfa (MS)
+#     and other ZZF entries (and Definitive Edition's with --de, bench only).
 #   - An entry with released = true never changes or disappears: players' saves keep its numbers.
-#   - DE grows with every release: rerun the check on each new DE allocations.toml before ZZF supports that release.
 #
 # Sources: [GU-dump] the owner's own MHGU 1.4.0 dump, listed locally (never committed);
 # [DE] Definitive Edition 5.0.0 (tag commit 5c5f062e) and 6.0.1 (tag commit f7ba60e8), file named; [MS] Magnet Spike + Tonfa v0.5.2 docs.
@@ -223,7 +223,7 @@ limit = []
 source = "none yet"
 
 # ----------------------------------------------------------------------------------------------------------------
-# Numbers held by the game and by Magnet Spike + Tonfa. DE's come from its own file at check time.
+# Numbers held by the game and by Magnet Spike + Tonfa. DE's come from its own file with --de (bench only).
 
 [[taken]]
 space = "item"

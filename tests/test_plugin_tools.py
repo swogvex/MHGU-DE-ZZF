@@ -6,74 +6,9 @@ from pathlib import Path
 
 import build_plugin
 import elf2nro
-import make_de_table
 import pytest
 
 PAGE = 0x1000
-
-# ---------- make_de_table ----------
-
-
-def ips(*records: tuple[int, bytes]) -> bytes:
-    body = b"".join(o.to_bytes(4, "big") + len(d).to_bytes(2, "big") + d for o, d in records)
-    return b"IPS32" + body + b"EEOF"
-
-
-def test_ips_words_are_text_offsets_and_little_endian() -> None:
-    words = make_de_table.ips_words(ips((0x6FCFBC, bytes.fromhex("265c00e3")), (0x200, bytes(8))))
-    assert words == {0x6FCEBC: 0xE3005C26, 0x100: 0, 0x104: 0}
-
-
-@pytest.mark.parametrize(
-    "patch",
-    [
-        b"PATCH",  # not IPS32
-        b"IPS32" + (0x200).to_bytes(4, "big"),  # no EEOF
-        ips((0x202, bytes(4))),  # not word aligned
-        ips((0x200, bytes(3))),  # not whole words
-        ips((0x80, bytes(4))),  # inside the NSO header
-        b"IPS32"
-        + (0x200).to_bytes(4, "big")
-        + (8).to_bytes(2, "big")
-        + bytes(4)
-        + b"EEOF",  # cut short
-        ips(),  # empty
-        ips((0xFFFF_FFF0, bytes(4))),  # past main's code
-    ],
-)
-def test_bad_patches_are_refused(patch: bytes) -> None:
-    with pytest.raises(ValueError):
-        make_de_table.ips_words(patch)
-
-
-def test_header_lists_every_version(tmp_path: Path) -> None:
-    patch = tmp_path / "main.ips"
-    patch.write_bytes(ips((0x200, bytes.fromhex("04f01fe5"))))
-    out = tmp_path / "de_versions.h"
-    assert make_de_table.main([str(out), f"5.0.0={patch}"]) == 0
-    text = out.read_text(encoding="utf-8")
-    assert "static const ZzfDeWord DE_5_0_0[] = {\n    {0x000100U, 0xe51ff004U, 0U},\n};" in text
-    assert '{"5.0.0", DE_5_0_0, sizeof DE_5_0_0 / sizeof DE_5_0_0[0]},' in text
-
-
-def test_distances_into_des_module_are_marked_movable() -> None:
-    assert make_de_table.movable(0x027D6890)
-    assert not make_de_table.movable(0xE3005C26)
-
-
-def test_versions_that_cannot_be_told_apart_are_refused(tmp_path: Path) -> None:
-    old, new = tmp_path / "old.ips", tmp_path / "new.ips"
-    old.write_bytes(ips((0x200, bytes(4))))
-    new.write_bytes(ips((0x200, bytes(4)), (0x300, bytes(4))))
-    with pytest.raises(ValueError, match="cannot be told apart"):
-        make_de_table.main([str(tmp_path / "x.h"), f"5.0.0={old}", f"5.0.1={new}"])
-    assert make_de_table.main([str(tmp_path / "x.h"), f"5.0.0={old}", f"5.0.0={old}"]) == 2  # noqa: PLR2004
-
-
-def test_bad_version_argument_is_refused(tmp_path: Path) -> None:
-    assert make_de_table.main([str(tmp_path / "x.h"), "five=main.ips"]) == 2  # noqa: PLR2004
-    assert not (tmp_path / "x.h").exists()
-
 
 # ---------- elf2nro ----------
 

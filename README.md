@@ -58,7 +58,7 @@ For the released 0.1.0:
 2. Install **[Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition#install)**, then **[Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md)** by 403JT.
 3. Install **ZZF** after them.
 
-Full steps in [INSTALL.md](INSTALL.md). From the next release: MHGU Recomp and ZZF only; ZZF's installer fetches Magnet Spike and Tonfa's files itself.
+Full steps in [the 0.1.0 guide](https://github.com/swogvex/MHGU-ZZF/blob/v0.1.0/INSTALL.md). From the next release: MHGU Recomp and ZZF only, no Definitive Edition ([INSTALL.md](INSTALL.md)); ZZF's installer fetches Magnet Spike and Tonfa's files itself.
 
 > [!WARNING]
 > - **Back up your save first.** Remove ZZF only with [UNINSTALL.md](UNINSTALL.md): deleting the folder while you wear, store or keep ZZF gear in an equipment set makes the game crash or the hunter fail to load.

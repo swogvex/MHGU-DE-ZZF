@@ -7,13 +7,13 @@
 </div>
 
 > [!NOTE]
-> ZZF 0.1.0 adds no content yet. It checks that it runs beside a Definitive Edition version it was tested with and writes one line to `log.txt`. This guide sets up everything ZZF sits on, so you can play Definitive Edition and the Frontier weapons today; later versions add the Frontier content on top.
+> This guide is for ZZF from 0.4.0, which stands alone: it does **not** use Definitive Edition. Installing the released 0.1.0, which runs beside Definitive Edition? Follow [its own guide](https://github.com/swogvex/MHGU-ZZF/blob/v0.1.0/INSTALL.md).
 
 ```mermaid
 flowchart LR
-  A["Your MHGU 1.4.0"] --> B["1 · MHGU Recomp"] --> C["2 · Definitive Edition"] --> D["3 · Magnet Spike + Tonfa"] --> E["4 · ZZF"]
+  A["Your MHGU 1.4.0"] --> B["1 · MHGU Recomp"] --> C["2 · Magnet Spike + Tonfa"] --> D["3 · ZZF"]
   classDef next fill:#2a1238,stroke:#c13cff,color:#fff
-  class E next
+  class D next
 ```
 
 ## Before you start
@@ -21,10 +21,11 @@ flowchart LR
 - [ ] Windows 10 or 11, 64-bit, with a GPU that supports Vulkan 1.2.
 - [ ] Your **own** copy of Monster Hunter Generations Ultimate with the **1.4.0** update. Never download game files.
 - [ ] A backup of your save. Keep it outside the game folders.
+- [ ] **No Definitive Edition.** From 0.4.0 they never run together: with Definitive Edition in `mods\`, ZZF stays off. Use one or the other.
 
 ## 1. MHGU Recomp
 
-1. Download the latest release from [MHGU Recomp](https://github.com/morerokk/MHGURecomp/releases) and extract it to a folder of your choice.
+1. Download the release named in [COMPATIBILITY.md](COMPATIBILITY.md) from [MHGU Recomp](https://github.com/morerokk/MHGURecomp/releases) and extract it to a folder of your choice.
 2. Extract `exefs` and `romfs` from **your** game with the 1.4.0 update applied (Recomp's README explains it; on Ryujinx: right-click the game, *Extract Data*).
 3. Put them in Recomp's `data` folder: `data\exefs\main` and `data\romfs\nativeNX\…` (about 35,500 files, 12.3 GB).
 4. Start `mhgurecomp.exe` once. If it reaches the title screen, the base works.
@@ -41,37 +42,39 @@ In `mhgurecomp.ini`, `Updates = Off` stops automatic updates. ZZF says in [COMPA
 MHGU has no in-game language option: it uses the language Recomp gives it. To play in Spanish, start the game with `MHGU_LANG=es` (for example a `.bat` file next to `mhgurecomp.exe` with `set MHGU_LANG=es`, then `mhgurecomp.exe`). With Magnet Spike + Tonfa v0.5.2, Magnet Spike's shop text shows in Spanish, and ZZF shows the Tonfa names and descriptions, and a description of its own for each Magnet Spike weapon, in Spanish too.
 </details>
 
-## 2. Definitive Edition
+## 2. Magnet Spike + Tonfa
 
-Follow [Definitive Edition's install guide](https://github.com/Scrimas/MHGU-Definitive-Edition#install). With Recomp, its folder goes in `mods\MHGU Definitive Edition`.
+Follow [403JT's INSTALL.md](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md) for the version in [COMPATIBILITY.md](COMPATIBILITY.md). Its folder goes in `mods\Magnet-Spike`. A later ZZF version carries this mod itself and its installer does this step for you.
 
-## 3. Magnet Spike + Tonfa
+## 3. ZZF
 
-Follow [403JT's INSTALL.md](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md). Its folder goes in `mods\Magnet-Spike`.
-
-## 4. ZZF
-
-Extract the `MHGU-DE-ZZF` folder from the release into `mods\` (0.1.0 uses this name; later releases use `MHGU-ZZF`). It holds a `romfs` folder with ZZF's files. Then make sure `mods\load_order.txt` lists, in this order:
+Extract the `MHGU-ZZF` folder from the release into `mods\`. It holds a `romfs` folder with ZZF's files. Then make sure `mods\load_order.txt` lists, in this order:
 
 ```text
-MHGU Definitive Edition
 Magnet-Spike
-MHGU-DE-ZZF
+MHGU-ZZF
 ```
 
 Start the game once, close it and open `log.txt`. Look for this line:
 
 ```text
-[forge] [INFO] zzf: 0.1.0 on, beside Definitive Edition 5.0.0 (...)
+[forge] [INFO] zzf: <version> on, stand-alone (no Definitive Edition)
 ```
 
-If it says `off` instead, see [COMPATIBILITY.md](COMPATIBILITY.md): ZZF found no Definitive Edition version it was tested with, and it changes nothing. If there is no `zzf:` line at all, ZZF did not load: check the folder name and its line in `load_order.txt`.
+If it says `off` instead, see [COMPATIBILITY.md](COMPATIBILITY.md): ZZF found Definitive Edition or another mod that raises the game's monster count, and it changes nothing. If there is no `zzf:` line at all, ZZF did not load: check the folder name and its line in `load_order.txt`.
+
+## Coming from Definitive Edition
+
+1. Back up your save.
+2. Unequip Definitive Edition's armour and weapons before you remove it: [its README](https://github.com/Scrimas/MHGU-Definitive-Edition#install) warns that the game crashes otherwise.
+3. Remove the `MHGU Definitive Edition` folder and its line in `load_order.txt`, and the old `MHGU-DE-ZZF` folder if you had ZZF 0.1.0.
+4. Install ZZF as above. Definitive Edition's monsters, items and gear are not part of ZZF.
 
 ## Update
 
 1. Back up your save.
-2. Read the release notes: they say which Definitive Edition and Recomp versions the update needs.
-3. Delete the old `MHGU-DE-ZZF` folder, then extract the new one. Never copy a new version over an old one.
+2. Read the release notes: they say which Recomp and Magnet Spike + Tonfa versions the update needs.
+3. Delete the old `MHGU-ZZF` folder, then extract the new one. Never copy a new version over an old one.
 
 ## Something went wrong?
 

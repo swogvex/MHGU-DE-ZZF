@@ -169,4 +169,5 @@ def test_free_lists_gaps() -> None:
 def test_real_registry_is_clean(tmp_path: Any) -> None:
     de = tmp_path / "de.toml"
     de.write_text("[pools]\nitems = [2977, 2990]\n", encoding="utf-8")
+    assert ca.main([]) == 0
     assert ca.main(["--de", str(de)]) == 0

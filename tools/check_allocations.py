@@ -1,15 +1,16 @@
-"""Check ZZF's ID registry (``allocations.toml``) against the game, DE and Magnet Spike.
+"""Check ZZF's ID registry (``allocations.toml``) against the game and Magnet Spike.
 
 Every ZZF entry must sit in a space marked ``ready``, inside its limit, and clear of every
-number the game, Magnet Spike + Tonfa, Definitive Edition (read from DE's own
-``allocations.toml``: its pools and every entry) and the other ZZF entries hold. With
+number the game, Magnet Spike + Tonfa and the other ZZF entries hold. With ``--de`` (bench
+work beside Definitive Edition only: ZZF does not run with DE), DE's own ``allocations.toml``
+is held too: its pools and every entry. With
 ``--previous`` (the registry as released, e.g. from ``main``), a released entry that changed or
 disappeared is refused: players' saves keep its numbers. A key DE's file gains that this tool
 does not know is refused too, so a new kind of DE ID is never missed.
 
 Usage::
 
-    python tools/check_allocations.py --de DE_allocations.toml [--registry allocations.toml]
+    python tools/check_allocations.py [--de DE_allocations.toml] [--registry allocations.toml]
         [--previous OLD.toml] [--free]
 
 Exit code 0 means clean, 1 means at least one problem.
@@ -270,7 +271,7 @@ def free(reg: dict[str, Any], de: dict[str, Any]) -> Iterator[str]:
 
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
-    p.add_argument("--de", type=Path, required=True, help="Definitive Edition's allocations.toml")
+    p.add_argument("--de", type=Path, help="Definitive Edition's allocations.toml (bench only)")
     p.add_argument("--registry", type=Path, default=ROOT / "allocations.toml")
     p.add_argument(
         "--previous", type=Path, help="the registry as released, to protect released entries"
@@ -279,7 +280,7 @@ def main(argv: list[str]) -> int:
         "--free", action="store_true", help="also list the free numbers of each ready space"
     )
     args = p.parse_args(argv)
-    reg, de = load(args.registry), load(args.de)
+    reg, de = load(args.registry), load(args.de) if args.de else {}
     found = problems(reg, de, load(args.previous) if args.previous else None)
     for line in found:
         print(f"PROBLEM {line}")

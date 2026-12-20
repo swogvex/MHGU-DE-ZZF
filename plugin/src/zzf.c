@@ -1,27 +1,15 @@
-// MHGU ZZF's Forge plugin. It checks that it runs beside a Definitive Edition version ZZF was tested with; on any
-// other it stays off (COMPATIBILITY.md). Content is added only when that check passes: today, ZZF's text for
-// Magnet Spike + Tonfa (ms_text.c).
+// MHGU ZZF's Forge plugin. ZZF stands alone (no Definitive Edition, D74): it turns on over MHGU 1.4.0 as MHGU Recomp
+// runs it, and stays off when Definitive Edition (or another mod that adds monsters) is installed, since both would
+// take the same new monster slots. Content is added only when ZZF is on: today, ZZF's text for Magnet Spike + Tonfa
+// (ms_text.c).
 //
-// How the DE version is told (docs/ai U31): DE logs no version, but its IPS patch for main differs per release and the
-// port applies it before plugins start. de_versions.h holds the words each tested release writes; the plugin reads
-// them back from the game's code. A word may differ for two known reasons only:
-//   - another mod hooked it with Forge's hook form, `ldr pc, [pc, #-4]` + address (Magnet Spike hooks six entries DE
-//     also patches), so the word is that instruction, or the address after it;
-//   - the port placed DE's module elsewhere: the table marks the words that are distances from main's code to DE's
-//     module (`movable`), and they may all differ by one page-aligned amount (0x440000 in Recomp 0.22.4: 16 of
-//     DE 5.0.0's words, 16 of 6.0.1's).
-// Any other different word means another DE release: ZZF stays off. DE 4.1.1, for example, differs from 5.0.0 in
-// 70 or more words that neither reason explains.
-// Known limit: a DE release that changes only its other files (romfs, its module) and none of these words looks the
-// same (COMPATIBILITY.md says so).
+// How DE is told apart: DE's patch raises the monster registry's search bound in GU's id -> index lookup
+// (`cmp rN, #137` at 0x50b94; DE notes/registry.md) to its own count, before plugins start. ZZF reads the number
+// in that compare: 137 = the game's own monsters only.
 #include <stdint.h>
 
-#include "de_versions.h"
 #include "forge_api.h"
 #include "ms_text.h"
-#ifdef ZZF_ITEM_SPIKE
-#include "items.h"
-#endif
 
 #ifndef ZZF_VERSION
 #error "ZZF_VERSION must be set by the build (tools/build_plugin.py)"
@@ -30,53 +18,26 @@
 #define ZZF_NAME "MHGU ZZF"
 #define FORGE_NEEDED_MAJOR 2U
 #define FORGE_NEEDED_MINOR 0U
-#define ARM_LDR_PC_PC_MINUS_4 0xe51ff004U  // Forge's hook: ldr pc, [pc, #-4], then the address
-#define PAGE_MASK 0xfffU
+#define REG_BOUND_SITE 0x50b94U  // GU's id -> index search bound: `cmp r3, #137` (DE notes/registry.md)
+#define GU_MONSTERS 137U          // the game's own registry entries
+#define CMP_IMM_MASK 0xfff0f000U  // condition, opcode and S bit of an ARM data-processing immediate, Rd field
+#define CMP_IMM 0xe3500000U       // `cmp rN, #imm` with condition always
+#define NOT_CMP 0xffffffffU
 
 _Static_assert(sizeof ZZF_NAME <= sizeof ((ForgePluginInitParam *)0)->name, "ZZF_NAME must fit Forge's name");
-
-typedef struct {
-    uint32_t same;
-    uint32_t hooked;       // changed by another mod's hook
-    uint32_t moved;        // a distance into DE's module, shifted by the port
-    uint32_t unexplained;  // any other difference: not this DE release
-} DeCheck;
 
 static uint32_t read_word(uint32_t text, uint32_t offset) {
     return *(const volatile uint32_t *)(uintptr_t)(text + offset);
 }
 
-static int is_hooked(uint32_t text, uint32_t offset, uint32_t got) {
-    return got == ARM_LDR_PC_PC_MINUS_4 || (offset >= 4U && read_word(text, offset - 4U) == ARM_LDR_PC_PC_MINUS_4);
-}
-
-static DeCheck check_version(uint32_t text, const ZzfDeVersion *de) {
-    DeCheck r = {0, 0, 0, 0};
-    uint32_t shift = 0;  // the port's distance, taken from the first moved word
-    for (uint32_t i = 0; i < de->count; i++) {
-        const ZzfDeWord *w = &de->words[i];
-        const uint32_t got = read_word(text, w->offset);
-        const uint32_t delta = got - w->word;
-        if (got == w->word) {
-            r.same++;
-        } else if (is_hooked(text, w->offset, got)) {
-            r.hooked++;
-        } else if (w->movable && (delta & PAGE_MASK) == 0U && (shift == 0U || delta == shift)) {
-            shift = delta;
-            r.moved++;
-        } else {
-            r.unexplained++;
-        }
+// The immediate of `cmp rN, #imm` (condition always), or NOT_CMP for any other instruction (a hook, say).
+static uint32_t cmp_imm(uint32_t word) {
+    if ((word & CMP_IMM_MASK) != CMP_IMM) {
+        return NOT_CMP;
     }
-    return r;
-}
-
-// Fewer unexplained words first; on a tie (a release that keeps every word of another), more words that matched.
-static int better(DeCheck a, DeCheck b) {
-    if (a.unexplained != b.unexplained) {
-        return a.unexplained < b.unexplained;
-    }
-    return a.same + a.hooked + a.moved > b.same + b.hooked + b.moved;
+    const uint32_t imm8 = word & 0xffU;
+    const uint32_t rot = ((word >> 8U) & 0xfU) * 2U;
+    return rot == 0U ? imm8 : (imm8 >> rot) | (imm8 << (32U - rot));
 }
 
 void forge_onLoad(ForgePluginInitParam *param) {
@@ -95,39 +56,18 @@ void forge_onInit(void) {
         forge_log(FORGE_LOG_WARN, "zzf: %s off: Forge gave no address for the game's code", ZZF_VERSION);
         return;
     }
-    const uint32_t n = sizeof ZZF_DE_VERSIONS / sizeof ZZF_DE_VERSIONS[0];
-    const ZzfDeVersion *best = &ZZF_DE_VERSIONS[0];
-    DeCheck best_check = check_version(text, best);
-    for (uint32_t i = 1; i < n; i++) {
-        const DeCheck c = check_version(text, &ZZF_DE_VERSIONS[i]);
-        if (better(c, best_check)) {
-            best = &ZZF_DE_VERSIONS[i];
-            best_check = c;
-        }
-    }
-    if (best_check.unexplained == 0U && best_check.same > 0U) {
-        forge_log(FORGE_LOG_INFO,
-                  "zzf: %s on, beside Definitive Edition %s (%u words: %u same, %u hooked by other mods, "
-                  "%u moved by the port)",
-                  ZZF_VERSION, best->version, (unsigned)best->count, (unsigned)best_check.same,
-                  (unsigned)best_check.hooked, (unsigned)best_check.moved);
+    const uint32_t monsters = cmp_imm(read_word(text, REG_BOUND_SITE));
+    if (monsters == GU_MONSTERS) {
+        forge_log(FORGE_LOG_INFO, "zzf: %s on, stand-alone (no Definitive Edition)", ZZF_VERSION);
         ms_text_init(text);
-#ifdef ZZF_ITEM_SPIKE
-        items_init(text, best->version);
-        items_save_init(text);
-#endif
+    } else if (monsters == NOT_CMP) {
+        forge_log(FORGE_LOG_WARN,
+                  "zzf: %s off: the game's monster lookup at main+%x is not what ZZF expects (another mod changed it)",
+                  ZZF_VERSION, (unsigned)REG_BOUND_SITE);
     } else {
         forge_log(FORGE_LOG_WARN,
-                  "zzf: %s off: no tested Definitive Edition found (closest %s: %u of %u words differ). "
-                  "ZZF needs a DE version it was tested with: see COMPATIBILITY.md",
-                  ZZF_VERSION, best->version, (unsigned)best_check.unexplained, (unsigned)best->count);
+                  "zzf: %s off: Definitive Edition or another monster mod is installed (%u monster slots, not %u). "
+                  "ZZF does not run beside it: remove it (see INSTALL.md)",
+                  ZZF_VERSION, (unsigned)monsters, (unsigned)GU_MONSTERS);
     }
 }
-
-#ifdef ZZF_ITEM_SPIKE
-// Forge calls it after every game update (its plugin.cpp): the bench's '.' test key.
-ZZF_EXPORT void forge_onUpdate(float delta) {
-    (void)delta;
-    items_save_update();
-}
-#endif
