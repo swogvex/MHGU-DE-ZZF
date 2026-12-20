@@ -6,8 +6,8 @@
 #define ZZF_ITEM_FIRST 4000U  // the test item (bench only, never released)
 #define ZZF_ITEM_LAST 4000U
 
-// items.c: grow the item table and its text past DE's.
-void items_init(uint32_t text, const char *de_version);  // a tested DE release
+// items.c: grow GU's item table and its text.
+void items_init(uint32_t text);
 uint32_t items_ready(void);  // 1 once the table holds ZZF's IDs
 
 // items_save.c: ZZF's own save files; the '.' test key.

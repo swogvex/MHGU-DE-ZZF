@@ -11,6 +11,9 @@
 #include "forge_api.h"
 #include "ms_text.h"
 #include "title.h"
+#ifdef ZZF_ITEM_SPIKE
+#include "items.h"
+#endif
 
 #ifndef ZZF_VERSION
 #error "ZZF_VERSION must be set by the build (tools/build_plugin.py)"
@@ -62,6 +65,10 @@ void forge_onInit(void) {
         forge_log(FORGE_LOG_INFO, "zzf: %s on, stand-alone (no Definitive Edition)", ZZF_VERSION);
         ms_text_init(text);
         title_init(text);
+#ifdef ZZF_ITEM_SPIKE
+        items_init(text);
+        items_save_init(text);
+#endif
     } else if (monsters == NOT_CMP) {
         forge_log(FORGE_LOG_WARN,
                   "zzf: %s off: the game's monster lookup at main+%x is not what ZZF expects (another mod changed it)",
@@ -73,3 +80,11 @@ void forge_onInit(void) {
                   ZZF_VERSION, (unsigned)monsters, (unsigned)GU_MONSTERS);
     }
 }
+
+#ifdef ZZF_ITEM_SPIKE
+// Forge calls it after every game update (its plugin.cpp): the bench's '.' test key.
+ZZF_EXPORT void forge_onUpdate(float delta) {
+    (void)delta;
+    items_save_update();
+}
+#endif
