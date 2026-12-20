@@ -56,14 +56,14 @@ jobs:
         run: python tools/build_plugin.py --llvm-bin /usr/lib/llvm-18/bin
       - name: clang-tidy
         run: >
-          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/ms_text.c plugin/src/title.c --
+          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/ms_text.c plugin/src/title.c plugin/src/registry.c --
           --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -nostdlib
           -DZZF_VERSION='"ci"'
       - name: cppcheck
         run: >
           cppcheck --enable=warning,style,performance,portability --std=c11 --platform=unix32
           --inline-suppr --error-exitcode=1 --suppress=missingIncludeSystem --quiet
-          -DZZF_VERSION='"ci"' -I plugin/src plugin/src/zzf.c plugin/src/ms_text.c plugin/src/title.c
+          -DZZF_VERSION='"ci"' -I plugin/src plugin/src/zzf.c plugin/src/ms_text.c plugin/src/title.c plugin/src/registry.c
 
   secrets:
     runs-on: ubuntu-latest
