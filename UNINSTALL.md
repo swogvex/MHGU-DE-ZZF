@@ -23,17 +23,17 @@
 ### A · Restore a backup
 
 1. Close the game.
-2. Remove the `MHGU-DE-ZZF` folder from `mods\` and its line from `mods\load_order.txt`.
+2. Remove the `MHGU-ZZF` folder from `mods\` and its line from `mods\load_order.txt`.
 3. Put your backed-up `system` and `system_backup` back in your save folder.
 
 ### B · Clean up first
 
 With ZZF **still installed**:
 
-1. Equip a weapon and armour from the base game or Definitive Edition.
+1. Equip a weapon and armour from the base game.
 2. Delete every equipment set that uses ZZF gear.
 3. Sell all ZZF weapons and armour from the Equipment Box.
-4. Save, close the game, then remove the `MHGU-DE-ZZF` folder and its line in `load_order.txt`.
+4. Save, close the game, then remove the `MHGU-ZZF` folder and its line in `load_order.txt`.
 
 ZZF's own save file stays in the save folder: keep it if you plan to come back.
 
@@ -41,6 +41,8 @@ ZZF's own save file stays in the save folder: keep it if you plan to come back.
 
 ZZF will ship a tool that makes the backup and removes ZZF gear for you. Until then, use A or B.
 
-## Removing Definitive Edition or Magnet Spike
+## Removing Magnet Spike, or going back to Definitive Edition
 
-ZZF needs both. Uninstall ZZF first, then follow [Definitive Edition's](https://github.com/Scrimas/MHGU-Definitive-Edition) and [403JT's](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md) own guides.
+ZZF needs Magnet Spike + Tonfa: uninstall ZZF first, then follow [403JT's guide](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md).
+
+ZZF and Definitive Edition never run together. To play Definitive Edition again, uninstall ZZF first (way A or B), then install [Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition#install).

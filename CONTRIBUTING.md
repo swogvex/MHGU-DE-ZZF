@@ -21,8 +21,8 @@
 > [!CAUTION]
 > **No game data, ever.** No dumps, models, textures, sounds, text tables, saves, keys, executables or decompiled code from any Capcom game, Frontier included. The repository ships code, our own data tables and converters that run on each player's own files. CI refuses anything that looks like game data.
 
-1. **Add, don't replace.** Never overwrite base-game or Definitive Edition content when adding is possible.
-2. **Every ID is reserved first** in [`allocations.toml`](allocations.toml), with its source, clear of the game, Definitive Edition and Magnet Spike. `python tools/check_allocations.py --de <DE's allocations.toml>` checks it (CI does too). A space still marked `research` takes no ZZF ID, and a released ID never moves.
+1. **Add, don't replace.** Never overwrite base-game content when adding is possible.
+2. **Every ID is reserved first** in [`allocations.toml`](allocations.toml), with its source, clear of the game and Magnet Spike. `python tools/check_allocations.py` checks it (CI does too). A space still marked `research` takes no ZZF ID, and a released ID never moves.
 3. **Saves are sacred.** Anything that changes the save format comes with a migration and a test.
 4. **30 and 60 FPS.** Timers, combo windows and effects are time-based, never "N frames at 30".
 5. **Respect licences.** Keep the notices of reused GPL code; code without a licence is reference only.
@@ -53,14 +53,9 @@ cppcheck --enable=warning,style,performance,portability --std=c11 --platform=uni
 clang-tidy plugin/src/zzf.c -- --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -DZZF_VERSION='"dev"'
 ```
 
-Copy `zzf.nro` to `mods/MHGU-ZZF/romfs/nativeNX/plugins/` (and the title picture of `python tools/make_title.py`,
-`build/title/title.tex`, to `mods/MHGU-ZZF/romfs/nativeNX/mhgu_de/`) and add `MHGU-ZZF` as the last line of
-`mods/load_order.txt`. When a new Definitive Edition release is tested, regenerate the version table with every supported release's patch
-(one left out stops being recognised):
-
-```bash
-python tools/make_de_table.py plugin/src/de_versions.h <each supported version>=<its exefs .ips> ...
-```
+Copy `zzf.nro` to `mods/MHGU-ZZF/romfs/nativeNX/plugins/` (the title picture of `python tools/make_title.py` is not used yet
+without Definitive Edition) and add `MHGU-ZZF` as the last line of
+`mods/load_order.txt`. The bench install must not have Definitive Edition: ZZF turns itself off beside it.
 
 A release ships the exact `zzf.nro` and `title.tex` that were tested in game (the picture needs the pinned Pillow and
 numpy of `requirements-dev.txt`). `python tools/build_plugin.py --package` builds both and

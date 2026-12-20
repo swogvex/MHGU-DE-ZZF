@@ -7,7 +7,7 @@
 - [ ] `python tools/check_no_game_data.py` passes (no game data, keys or saves)
 - [ ] `ruff check .`, `ruff format --check .`, `mypy` and `pytest -q` pass
 - [ ] No dead or duplicated code, no `TODO` without an issue
-- [ ] New IDs are reserved in the allocation file, clear of Definitive Edition and Magnet Spike
+- [ ] New IDs are reserved in the allocation file, clear of the game and Magnet Spike
 - [ ] Saves: no format change, or a migration with a test
 - [ ] Texts are in the text tables, in English (and Spanish from 0.2.0)
 

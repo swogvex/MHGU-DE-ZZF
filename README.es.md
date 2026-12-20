@@ -58,7 +58,7 @@ Para la 0.1.0 publicada:
 2. Instala **[Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition#install)** y después **[Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md)** de 403JT.
 3. Instala **ZZF** después de ellos.
 
-Todos los pasos en [INSTALL.es.md](INSTALL.es.md). Desde la próxima versión: solo MHGU Recomp y ZZF; el instalador de ZZF consigue él mismo los archivos de Magnet Spike y Tonfa.
+Todos los pasos en [la guía de la 0.1.0](https://github.com/swogvex/MHGU-ZZF/blob/v0.1.0/INSTALL.md) (en inglés). Desde la próxima versión: solo MHGU Recomp y ZZF, sin Definitive Edition ([INSTALL.es.md](INSTALL.es.md)); el instalador de ZZF consigue él mismo los archivos de Magnet Spike y Tonfa.
 
 > [!WARNING]
 > - **Haz primero una copia de seguridad de tu partida.** Quita ZZF solo con [UNINSTALL.es.md](UNINSTALL.es.md): borrar la carpeta mientras llevas, guardas o tienes equipo de ZZF en un set de equipo hace que el juego se cierre o que el cazador no cargue.

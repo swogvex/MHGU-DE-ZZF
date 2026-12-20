@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the report. ZZF problems go here, never to Definitive Edition, MHGU Recomp or 403JT.
+        Thanks for the report. ZZF problems go here, never to MHGU Recomp, 403JT or Definitive Edition.
         Please never attach game files, keys or saves made by someone else.
   - type: input
     id: zzf
@@ -17,8 +17,8 @@ body:
   - type: input
     id: versions
     attributes:
-      label: Recomp, Definitive Edition and Magnet Spike versions
-      placeholder: "Recomp 0.22.4, DE 6.0.1, Magnet Spike v0.5.2"
+      label: Recomp and Magnet Spike versions (and Definitive Edition's, for ZZF 0.1.0)
+      placeholder: "Recomp 0.22.4, Magnet Spike v0.5.2"
     validations:
       required: true
   - type: dropdown
