@@ -21,6 +21,7 @@ ZZF stays on these versions on purpose: it does not have to follow each Recomp o
 
 - `zzf: <version> on, stand-alone (no Definitive Edition)`: ZZF is running.
 - `zzf: <version> off: Definitive Edition or another monster mod is installed`: ZZF found Definitive Edition (5.0.0 or later) or another mod that raises the game's monster count (it checks that count when the game starts; a mod that only replaces monsters is not noticed). Both would take the same new monster slots, so ZZF changes nothing. Remove Definitive Edition ([INSTALL.md](INSTALL.md), *Coming from Definitive Edition*).
+- `zzf: title: ZZF's picture ready`: the Press A screen will show ZZF's title. If a `zzf: title:` line says the game's own title shows, another mod (or a Recomp change) got in the way: ZZF still runs, with the game's title. Report it with your `log.txt`.
 - `zzf: <version> off: the game's monster lookup ... is not what ZZF expects`: another mod changed the code ZZF checks. Try without other mods and report it.
 
 **Online.** Everyone in a lobby needs the same Recomp, Magnet Spike + Tonfa and ZZF versions, and nobody may run Definitive Edition.

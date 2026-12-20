@@ -57,8 +57,8 @@ SPIKE_IMPORTS = frozenset({"forge_input_isKeyDown", "forge_input_isDown"})
 # The release folder and where the plugin sits in it (INSTALL.md, section 4).
 MOD_FOLDER = "MHGU-ZZF"
 PLUGIN_PATH = "romfs/nativeNX/plugins/zzf.nro"
-# ZZF's title picture, at the path of Definitive Edition's own (tools/make_title.py).
-TITLE_PATH = "romfs/nativeNX/mhgu_de/title.tex"
+# ZZF's title picture (tools/make_title.py), where plugin/src/title.c points the Press A screen.
+TITLE_PATH = "romfs/nativeNX/zzf/title.tex"
 # A fixed date makes the zip depend on its files only.
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 LDFLAGS = ["-shared", "--hash-style=sysv", "-z", "max-page-size=0x1000", "--no-undefined-version"]
@@ -90,7 +90,12 @@ def build(llvm_bin: Path | None, out: Path, item_spike: bool = False) -> Path:
     lld = str(find_tool("ld.lld", llvm_bin))
     out.mkdir(parents=True, exist_ok=True)
     defines = [f'-DZZF_VERSION="{version()}"']
-    sources = [PLUGIN / "src" / "start.S", PLUGIN / "src" / "zzf.c", PLUGIN / "src" / "ms_text.c"]
+    sources = [
+        PLUGIN / "src" / "start.S",
+        PLUGIN / "src" / "zzf.c",
+        PLUGIN / "src" / "ms_text.c",
+        PLUGIN / "src" / "title.c",
+    ]
     if item_spike:  # bench only (D59): never in a release
         defines.append("-DZZF_ITEM_SPIKE")
         sources += [PLUGIN / "src" / "items.c", PLUGIN / "src" / "items_save.c"]

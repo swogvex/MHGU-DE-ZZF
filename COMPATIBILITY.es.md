@@ -21,6 +21,7 @@ ZZF se queda en estas versiones a propósito: no tiene que seguir cada versión 
 
 - `zzf: <versión> on, stand-alone (no Definitive Edition)`: ZZF está funcionando.
 - `zzf: <versión> off: Definitive Edition or another monster mod is installed`: ZZF encontró Definitive Edition (5.0.0 o posterior) u otro mod que sube el número de monstruos del juego (comprueba ese número al arrancar; un mod que solo cambia monstruos no se nota). Los dos usarían los mismos huecos de monstruo nuevos, así que ZZF no cambia nada. Quita Definitive Edition ([INSTALL.es.md](INSTALL.es.md), *Si vienes de Definitive Edition*).
+- `zzf: title: ZZF's picture ready`: la pantalla de Pulsa A mostrará el título de ZZF. Si una línea `zzf: title:` dice que sale el título del juego, otro mod (o un cambio de Recomp) se cruzó: ZZF sigue funcionando, con el título del juego. Infórmanos con tu `log.txt`.
 - `zzf: <versión> off: the game's monster lookup ... is not what ZZF expects`: otro mod cambió el código que ZZF comprueba. Prueba sin otros mods e informa del problema.
 
 **En línea.** Todos los jugadores de una sala necesitan las mismas versiones de Recomp, Magnet Spike + Tonfa y ZZF, y nadie puede usar Definitive Edition.

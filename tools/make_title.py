@@ -1,10 +1,9 @@
 """Make ZZF's title screen picture, ``title.tex``, the Press A screen's picture with ZZF installed.
 
 The picture is ``assets/branding/title-background.png`` scaled to 1920 x 1080, ZZF's logo
-(``assets/branding/logo.png``) on top and a copyright line at the bottom. Definitive Edition shows
-its own picture there from ``romfs/nativeNX/mhgu_de/title.tex`` (its module/title.c); ZZF's zip
-holds a file at that same path, and ZZF loads after DE, so ZZF's picture shows. Removing ZZF brings
-DE's back.
+(``assets/branding/logo.png``) on top and a copyright line at the bottom. ZZF's plugin
+(plugin/src/title.c) points the Press A screen at ``romfs/nativeNX/zzf/title.tex``, where ZZF's zip
+holds it. Removing ZZF brings the game's own picture back.
 
 The format follows Definitive Edition's tools/title.py: an MHGU texture (MT Framework TEX, version
 0xA0), 2048 x 2048, BC1, one mip, the picture in the top-left corner. The BC1 encoder and the

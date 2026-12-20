@@ -53,8 +53,8 @@ cppcheck --enable=warning,style,performance,portability --std=c11 --platform=uni
 clang-tidy plugin/src/zzf.c -- --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -DZZF_VERSION='"dev"'
 ```
 
-Copy `zzf.nro` to `mods/MHGU-ZZF/romfs/nativeNX/plugins/` (the title picture of `python tools/make_title.py` is not used yet
-without Definitive Edition) and add `MHGU-ZZF` as the last line of
+Copy `zzf.nro` to `mods/MHGU-ZZF/romfs/nativeNX/plugins/` and the title picture of `python tools/make_title.py`,
+`build/title/title.tex`, to `mods/MHGU-ZZF/romfs/nativeNX/zzf/`, and add `MHGU-ZZF` as the last line of
 `mods/load_order.txt`. The bench install must not have Definitive Edition: ZZF turns itself off beside it.
 
 A release ships the exact `zzf.nro` and `title.tex` that were tested in game (the picture needs the pinned Pillow and
