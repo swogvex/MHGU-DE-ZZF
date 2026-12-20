@@ -144,7 +144,9 @@ def main(argv: list[str]) -> int:
     p.add_argument("--out", type=Path, default=ROOT / "build" / "plugin")
     p.add_argument("--package", action="store_true", help="also write the release zip")
     p.add_argument(
-        "--item-spike", action="store_true", help="bench only: grow the item table to ID 4000 (D59)"
+        "--item-spike",
+        action="store_true",
+        help="bench only: item spike (D59), paused while ZZF stands alone: builds but does nothing",
     )
     args = p.parse_args(argv)
     if args.item_spike and args.package:

@@ -3,5 +3,5 @@
 
 #include <stdint.h>
 
-// After the Definitive Edition check passed; text = main's code address.
+// After ZZF's start check passed; text = main's code address.
 void ms_text_init(uint32_t text);
