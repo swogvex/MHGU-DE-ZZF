@@ -37,7 +37,7 @@ typedef uint8_t *(*AllocFn)(uint32_t size, uint32_t align);
 typedef void (*FreeFn)(uint8_t *base);
 
 // DE's ITEM_BOUND_SITES (its module/build.py) with the words DE 5.0.0's IPS writes there (GU's #2989..#2991 + 121;
-// another tested DE release writes the same words with its own count instead of 121, de_bound()):
+// another tested DE release writes the same words with its own count instead of 121, bound_for()):
 // `id - 1 <= n` checks, one loop over every ID, and the per-item buffer (0x3839bc). That buffer's constructor reads
 // its allocation size (0x383f38) before its clear length (0x383f9c): the size goes first when raising and last when
 // putting back, so a constructor running meanwhile never clears more than it allocated.
@@ -157,6 +157,7 @@ static uint64_t item_load(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
 // GU's own vtable (DE off for this object) is never written: it sits in main's read-only data.
 #define GUI_NEW_HOOK 0xb837a4U
 #define GU_GUI_VT 0x1794df4U    // GU's rGUIMessage vtable (DE items.c GUI_VT)
+#define GU_GUI_LOAD 0xb839a8U   // its load, slot 11 (DE items.c GUI_LOAD)
 #define GUI_NEW_W0 0xe5840064U  // str r0, [r4, #0x64]
 #define GUI_NEW_W1 0xe5841068U  // str r1, [r4, #0x68]
 #define GUI_LOAD_SLOT 11U
@@ -231,27 +232,31 @@ static void item_text(uint8_t *msg) {
 }
 
 static uint32_t gui_load(void *self, uint32_t a1, uint32_t a2, uint32_t a3) {
-    const uint32_t r = s_inner_load(self, a1, a2, a3);
+    const uint32_t r = __atomic_load_n(&s_inner_load, __ATOMIC_ACQUIRE)(self, a1, a2, a3);
     item_text((uint8_t *)self);
     return r;
 }
 
 // Called by the stub with the new rGUIMessage (r4). The first object that carries DE's copy gets that copy's load
 // slot wrapped (once, one atomic word store: every message using the copy then runs ZZF's text after DE's). An object
-// with GU's own vtable is left alone (it only misses ZZF's text).
+// with GU's own vtable, or one that is not a copy of it with its load replaced (another mod's), is left alone (it
+// only misses ZZF's text).
 enum { VT_NONE, VT_WRAPPING, VT_DONE };
 static uint32_t s_vt_state;
 
 __attribute__((used)) static void zzf_gui_new(const uint32_t *obj) {
     const uint32_t vt = obj[0];
     uint32_t expected = VT_NONE;
-    if (vt == s_text + GU_GUI_VT || __atomic_load_n(&s_vt_state, __ATOMIC_ACQUIRE) != VT_NONE ||
+    const uint32_t *gu = (const uint32_t *)(uintptr_t)(s_text + GU_GUI_VT);
+    const uint32_t *slots = (const uint32_t *)(uintptr_t)vt;
+    if (vt == s_text + GU_GUI_VT || slots[GUI_ALLOC_SLOT] != gu[GUI_ALLOC_SLOT] ||
+        slots[GUI_LOAD_SLOT] == s_text + GU_GUI_LOAD || __atomic_load_n(&s_vt_state, __ATOMIC_ACQUIRE) != VT_NONE ||
         !__atomic_compare_exchange_n(&s_vt_state, &expected, VT_WRAPPING, false, __ATOMIC_ACQUIRE,
                                      __ATOMIC_RELAXED)) {
         return;
     }
     s_vt = (uint32_t *)(uintptr_t)vt;
-    s_inner_load = (GuiLoad)(uintptr_t)s_vt[GUI_LOAD_SLOT];
+    __atomic_store_n(&s_inner_load, (GuiLoad)(uintptr_t)s_vt[GUI_LOAD_SLOT], __ATOMIC_RELEASE);
     __atomic_store_n(&s_vt[GUI_LOAD_SLOT], (uint32_t)(uintptr_t)gui_load, __ATOMIC_RELEASE);
     __atomic_store_n(&s_vt_state, VT_DONE, __ATOMIC_RELEASE);
     forge_log(FORGE_LOG_INFO, "zzf: items: text loads wrapped in Definitive Edition's vtable %08x (load %08x)",
@@ -302,6 +307,7 @@ void items_init(uint32_t text, const char *de_version) {
     for (uint32_t v = 0U; v < sizeof DE_ITEMS / sizeof DE_ITEMS[0]; v++) {
         if (same(DE_ITEMS[v].version, de_version) != 0U) {
             s_de_count = GU_COUNT + DE_ITEMS[v].added;
+            break;
         }
     }
     if (s_de_count == 0U) {
