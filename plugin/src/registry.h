@@ -3,5 +3,8 @@
 
 #include <stdint.h>
 
+#define REG_GU_N 137U  // the game's registry entries
+
 // After ZZF's start check passed (it reads the bound this file leaves alone); text = main's code address.
-void registry_init(uint32_t text);
+// Returns 1 when ZZF's own monsters are in (only the bench's test monster today), else 0.
+uint32_t registry_init(uint32_t text);

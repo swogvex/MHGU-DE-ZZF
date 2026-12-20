@@ -31,3 +31,19 @@
                          "ldr pc, [r12]\n"          \
                          "1: .word " cell " - (0b + 8)\n"); \
     }
+
+// Entry hook that lets `fn` change the arguments: fn(uint32_t *regs) gets the saved r0..r3, r12, lr (regs[0..5]),
+// may rewrite them, then the function runs through Forge's trampoline with them. fn must be marked used.
+#define ZZF_REGS_STUB(name, fn, cell)               \
+    __attribute__((naked)) static void name(void) { \
+        __asm__ volatile("push {r0-r3, r12, lr}\n"  \
+                         "vpush {d0-d7}\n"          \
+                         "add r0, sp, #64\n"        \
+                         "bl " fn "\n"              \
+                         "vpop {d0-d7}\n"           \
+                         "pop {r0-r3, r12, lr}\n"   \
+                         "ldr r12, 1f\n"            \
+                         "0: add r12, pc, r12\n"    \
+                         "ldr pc, [r12]\n"          \
+                         "1: .word " cell " - (0b + 8)\n"); \
+    }
