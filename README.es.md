@@ -7,7 +7,7 @@
 MHGU ZZF (Zenith Zone Frontier) es una expansión no oficial y gratuita para Monster Hunter Generations Ultimate en [MHGU Recomp](https://github.com/morerokk/MHGURecomp) que añade el contenido de Monster Hunter Frontier: sus tipos de arma (Magnet Spike y Tonfa incluidas), sus monstruos (completos, con sus movimientos, efectos, música, misiones, equipo y notas de cazador), sus mapas y Mezeporta. Añade, nunca sustituye: el juego base queda intacto.
 
 > [!NOTE]
-> **ZZF está cambiando su forma de construirse.** La 0.1.0 publicada no añade contenido y todavía funciona junto a [Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition). Desde la próxima versión ZZF va por su cuenta: ya no necesita Definitive Edition, lleva dentro Magnet Spike y Tonfa, y **no es compatible con Definitive Edition** (usa uno u otro). La próxima versión sale con el primer monstruo de Frontier.
+> **ZZF está cambiando su forma de construirse.** La 0.1.0 publicada no añade contenido y todavía funciona junto a [Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition). El plan para la próxima versión: ZZF va por su cuenta, ya no necesita Definitive Edition, lleva dentro Magnet Spike y Tonfa, y **no es compatible con Definitive Edition** (usa uno u otro). Está previsto que salga con el primer monstruo de Frontier.
 
 > [!IMPORTANT]
 > ZZF lo hace una sola persona. Informa de los problemas de ZZF aquí, nunca a Definitive Edition, MHGU Recomp ni 403JT.

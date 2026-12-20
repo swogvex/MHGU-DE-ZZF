@@ -11,7 +11,6 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ### Added
 
-- Support for Definitive Edition 6.0.1: ZZF turns on beside it (5.0.0 still works). CI checks ZZF's IDs against the allocations of both.
 - ZZF's own title screen: the Press A screen shows ZZF's logo over its own background, in place of Definitive Edition's picture (`tools/make_title.py`, in the release zip as `romfs/nativeNX/mhgu_de/title.tex`).
 - ZZF's ID registry, `allocations.toml`, and `tools/check_allocations.py`, which CI runs against Definitive Edition's own allocations: no ZZF ID may touch the game's, Definitive Edition's or Magnet Spike's, and a released ID never moves.
 - Spanish versions of the README and of the install, uninstall and compatibility guides, linked from the English ones.
@@ -22,6 +21,7 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ### Development
 
+- Bench support for Definitive Edition 6.0.1 beside 5.0.0, with CI checking ZZF's IDs against both. It stays on `main` only until the stand-alone core replaces it, and will not ship.
 - A test-bench-only build, `python tools/build_plugin.py --item-spike` (never part of a release): one test item past Definitive Edition's items, kept out of the game's save and Definitive Edition's files in ZZF's own `zzf_<slot>a/b.bin`, across the item box, pouch and item loadouts. It is the groundwork for Frontier items; release builds do not contain it.
 
 ### Fixed

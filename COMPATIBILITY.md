@@ -14,7 +14,7 @@ ZZF adds to the game and never replaces a base-game or Definitive Edition file. 
 |---|---|:-:|
 | MHGU | 1.4.0, build `FB08F1D20FD1204FE7070672777F869B` | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | MHGU Recomp | 0.22.4 | ![tested](https://img.shields.io/badge/-test%20bench-f5b93a?style=flat-square) |
-| MHGU Definitive Edition | 5.0.0 (ZZF 0.1.0); 6.0.1 from the next ZZF release | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+| MHGU Definitive Edition | 5.0.0, for ZZF 0.1.0 only. From 0.4.0 ZZF does not use Definitive Edition and is not compatible with it | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | Magnet Spike + Tonfa (403JT) | v0.5.2 | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 
 **Definitive Edition updates.** ZZF follows Definitive Edition. When a new Definitive Edition comes out, ZZF stays off (and says so in `log.txt`) until a matching ZZF update is tested and released. ZZF recognises each tested release by the code it patches. The one part not switched off is ZZF's title screen picture: it is a plain file, so it still shows. In `log.txt`, look for:
