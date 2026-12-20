@@ -23,7 +23,7 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 ### Development
 
 - Bench support for Definitive Edition 6.0.1 beside 5.0.0. Replaced by the stand-alone start; it never shipped.
-- A test-bench-only build, `python tools/build_plugin.py --item-spike` (never part of a release): one test item past Definitive Edition's items, kept out of the game's save and Definitive Edition's files in ZZF's own `zzf_<slot>a/b.bin`, across the item box, pouch and item loadouts. It is the groundwork for Frontier items; release builds do not contain it. Paused while ZZF stands alone: it comes back without Definitive Edition.
+- A test-bench-only build, `python tools/build_plugin.py --item-spike` (never part of a release): one test item past the game's items, kept out of the game's save in ZZF's own `zzf_<slot>a/b.bin`, across the item box, pouch and item loadouts. It is the groundwork for Frontier items; release builds do not contain it. It runs without Definitive Edition.
 
 ### Fixed
 

@@ -1,0 +1,33 @@
+// Forge hook bodies shared by ZZF's hooks (title.c, items.c, items_save.c). Each reads Forge's trampoline from a
+// global cell pc-relatively, so the plugin carries no data relocations.
+#pragma once
+
+// Mid-function hook body: save what the hooked code may still use, run `setup` (e.g. "mov r0, r4\n"), call `fn`,
+// restore, then Forge's trampoline (the two displaced words, then the rest of the function). Keeps every register.
+// fn and cell are symbol names as strings; fn must be marked used, cell must be the trampoline cell.
+#define ZZF_MID_STUB(name, setup, fn, cell)  \
+    __attribute__((naked)) static void name(void) { \
+        __asm__ volatile("push {r0-r3, r12, lr}\n"  \
+                         "vpush {d0-d7}\n" setup     \
+                         "bl " fn "\n"               \
+                         "vpop {d0-d7}\n"            \
+                         "pop {r0-r3, r12, lr}\n"    \
+                         "sub sp, sp, #4\n"          \
+                         "push {r0}\n"               \
+                         "ldr r0, 2f\n"              \
+                         "1: add r0, pc, r0\n"       \
+                         "ldr r0, [r0]\n"            \
+                         "str r0, [sp, #4]\n"        \
+                         "pop {r0, pc}\n"            \
+                         "2: .word " cell " - (1b + 8)\n"); \
+    }
+
+// Entry hook that only runs the function through Forge's trampoline (its first two words, then the rest): it puts the
+// function in MHGU Recomp's interpreter, so words written into it later take effect. r12 is free at a call (AAPCS).
+#define ZZF_PASS_STUB(name, cell)                   \
+    __attribute__((naked)) static void name(void) { \
+        __asm__ volatile("ldr r12, 1f\n"            \
+                         "0: add r12, pc, r12\n"    \
+                         "ldr pc, [r12]\n"          \
+                         "1: .word " cell " - (0b + 8)\n"); \
+    }

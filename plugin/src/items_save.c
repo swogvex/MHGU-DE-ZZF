@@ -1,12 +1,12 @@
 // ZZF's own items, save v2 (bench spike, D59/D66-D69; built only with build_plugin.py --item-spike, never released):
-// ZZF's item stacks never reach GU's save or DE's files. They live in ZZF's own pair of files per character slot,
+// ZZF's item stacks never reach GU's save. They live in ZZF's own pair of files per character slot,
 // savedata:\zzf_<slot>a.bin / zzf_<slot>b.bin, and are taken out of the live Item Box, the pouch and the item
 // loadouts around every pack of the live character, put back after it and after a load (docs/ai/design-items.md
 // section 8).
 //
-// Hooks (GU 1.4.0; all callers pass 2-3 register arguments; none is a DE site):
-//   0x3e0980(scene, slot), 0x3e11a8(scene, slot)  the live character's packers (GU's pack 0x3e0ea4 and DE's
-//                                                 snapshot of box slots 2300.. both run inside them)
+// Hooks (GU 1.4.0; all callers pass 1-3 register arguments):
+//   0x3e0980(scene, slot), 0x3e11a8(scene, slot)  the live character's packers (GU's pack 0x3e0ea4 runs inside
+//                                                 them)
 //   0x3e0d58(scene, slot), 0x3e21b8(scene)        the live character's loads (the second, the load scene's step,
 //                                                 parses slot [scene+0x40] inline): after one that loaded a
 //                                                 character, ZZF's stacks of that slot go back in
@@ -14,9 +14,10 @@
 //   0x3e798c                                      new save data: every file kept untouched for the session
 //   0x8778cc, mount 0x878da0                      save read: ZZF's files read while mounted; at the next live load
 //                                                 of a slot, it picks from them the file written for it
-//   0x877e90 (mid-function, in the save write)    GU's and DE's files written, not committed: ZZF's file written
+//   0x199ae4                                      the Item Box sort, replaced (box_sort: every 12-bit ID)
+//   0x877e90 (mid-function, in the save write)    GU's files written, not committed: ZZF's file written
 //                                                 there, so GU's commit 0x877ea4 covers all three
-// Identity (D69, read only): a file holds DE's link of the slot (0 when DE wrote none), the hunter name and the FNV-1a
+// Identity (D69, read only): a file holds DE's link of the slot (always 0 since ZZF stands alone, D74), the hunter name and the FNV-1a
 // of the slot's bytes as written. At load the file whose hash matches the slot read is the one for that save; else
 // the newest file of the same link and name (played without ZZF, or an older backup: WARN); another character's files
 // are never applied and never written over.
@@ -28,6 +29,7 @@
 #include <stdbool.h>
 
 #include "forge_api.h"
+#include "hook_stub.h"
 #include "items.h"
 
 #define SLOTS 3U
@@ -44,7 +46,7 @@
 
 #define BOX_GLOBAL 0x1858438U  // [main+0x1858438] = sItemBox (DE notes/item-box.md)
 #define BOX_ENTRIES 0x1aU      // {u16 id, s16 count} per slot
-#define BOX_SLOTS 0x198f04U    // the character's slot count (DE: up to 4600)
+#define BOX_SLOTS 0x198f04U    // the character's slot count (1000..2300)
 #define BOX_ADD 0x1990dcU      // (box, id, n, &slot): 0 new slot, 1 stacked
 #define LOADOUTS 0x62f4U       // sItemBox +0x62f4: 24 loadouts of 170 B, items at +0x2a: 32 x {u16 id, u16 count}
 #define LOADOUT_N 24U
@@ -160,6 +162,7 @@ static Fn s_char_load;
 static Fn s_new_data;
 static Fn s_read;
 static Fn s_mount;
+static Fn s_box_sort;  // GU's sort: never called (box_sort replaces it)
 
 static void *main_at(uint32_t offset) {
     return (void *)(uintptr_t)(s_text + offset);
@@ -708,24 +711,84 @@ __attribute__((used)) static void zzf_save_write(uint32_t mgr) {
     }
 }
 
-// Mid-function hook body at 0x877e90: save the registers, call zzf_save_write(r4), restore, then Forge's trampoline
-// (the two displaced words, then 0x877e98). The jump reads the trampoline pc-relatively and keeps every register.
-__attribute__((naked)) static void write_stub(void) {
-    __asm__ volatile(
-        "push {r0-r3, r12, lr}\n"
-        "vpush {d0-d7}\n"
-        "mov r0, r4\n"
-        "bl zzf_save_write\n"
-        "vpop {d0-d7}\n"
-        "pop {r0-r3, r12, lr}\n"
-        "sub sp, sp, #4\n"
-        "push {r0}\n"
-        "ldr r0, 2f\n"
-        "1: add r0, pc, r0\n"
-        "ldr r0, [r0]\n"
-        "str r0, [sp, #4]\n"
-        "pop {r0, pc}\n"
-        "2: .word zzf_save_write_original - (1b + 8)\n");
+// Mid-function hook body at 0x877e90: zzf_save_write(r4), then the two displaced words and 0x877e98.
+ZZF_MID_STUB(write_stub, "mov r0, r4\n", "zzf_save_write", "zzf_save_write_original")
+
+// ---- the Item Box sort ----
+// GU 0x199ae4(box) (Y in the box; 6 other callers): box +0x1a {u16 id, s16 count} x slots, its sorted copy +0x240a (same
+// layout, 2300 entries), which 0x199d6c copies back to the box when the player confirms; +0x47fa u16 x slots set to
+// 0xffff. It sums every stack's count into a u32[2991] on its stack, indexed by the ID with no bound, writes stacks
+// of 99 then the rest per ID in ID order, then bubble-sorts them by the item record's u16 +0x10 (ascending) and count
+// (descending), a stable order. ZZF's IDs past 2990 would write past that array. Replaced (an entry hook that never
+// calls GU's) by Definitive Edition 6.0.1's item_box_sort_c (GPL-3.0-or-later, module/items.c), for GU's box: the
+// same merge and order on static buffers for every 12-bit ID; items past the table follow the known ones in ID order.
+#define BOX_DST 0x240aU
+#define BOX_FLAGS 0x47faU
+#define BOX_CAP 2300U    // the sorted copy's entries
+#define BOX_IDS 4096U    // the save's 12-bit item IDs
+#define ITEM_MGR 0x18583a8U    // [main+0x18583a8] = rItemData's manager (DE items.c)
+#define ITEM_RECORD 0x194228U  // (mgr, id): the record, 0 past the table
+#define SORT_KEY 0x10U
+#define STACK_FULL 99U
+
+typedef const uint8_t *(*RecordFn)(void *mgr, uint32_t id);
+static uint32_t s_box_sum[BOX_IDS];
+static uint32_t s_box_ent[BOX_CAP];  // id | count << 16
+static uint32_t s_box_key[BOX_CAP];  // record +0x10, or 0x10000 + id past the table
+
+static uint32_t box_before(uint32_t key, uint32_t ent, uint32_t key2, uint32_t ent2) {  // GU's swap test
+    return key < key2 || (key == key2 && (int16_t)(ent >> 16U) > (int16_t)(ent2 >> 16U)) ? 1U : 0U;
+}
+
+// NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
+static uint64_t box_sort(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    (void)b;
+    (void)c;
+    (void)d;
+    uint8_t *box = (uint8_t *)(uintptr_t)a;
+    void *mgr = *(void **)main_at(ITEM_MGR);
+    uint32_t slots = ((SlotsFn)main_at(BOX_SLOTS))();
+    slots = slots > BOX_CAP ? BOX_CAP : slots;
+    uint32_t n = 0U;
+    for (uint32_t k = 0U; k < slots; k++) {
+        *(uint32_t *)(void *)(box + BOX_DST + (4U * k)) = 0U;
+        *(uint16_t *)(void *)(box + BOX_FLAGS + (2U * k)) = 0xffffU;
+    }
+    for (uint32_t i = 0U; i < BOX_IDS; i++) {
+        s_box_sum[i] = 0U;
+    }
+    for (uint32_t k = 0U; k < slots; k++) {
+        const uint32_t id = *(const uint16_t *)(const void *)(box + BOX_ENTRIES + (4U * k));
+        if (id < BOX_IDS) {
+            s_box_sum[id] += (uint32_t)(int32_t) * (const int16_t *)(const void *)(box + BOX_ENTRIES + (4U * k) + 2U);
+        }
+    }
+    for (uint32_t id = 0U; id < BOX_IDS; id++) {
+        const uint8_t *rec = s_box_sum[id] != 0U ? ((RecordFn)main_at(ITEM_RECORD))(mgr, id) : 0;
+        const uint32_t key = rec != 0 ? *(const uint16_t *)(const void *)(rec + SORT_KEY) : 0x10000U + id;
+        for (uint32_t left = s_box_sum[id]; left != 0U && n < slots; n++) {
+            const uint32_t q = left >= STACK_FULL ? STACK_FULL : left;
+            s_box_ent[n] = id | (q << 16U);
+            s_box_key[n] = key;
+            left -= q;
+        }
+    }
+    for (uint32_t i = 1U; i < n; i++) {  // insertion sort: stable, GU's bubble sort's order
+        const uint32_t e = s_box_ent[i];
+        const uint32_t key = s_box_key[i];
+        uint32_t j = i;
+        for (; j != 0U && box_before(key, e, s_box_key[j - 1U], s_box_ent[j - 1U]) != 0U; j--) {
+            s_box_ent[j] = s_box_ent[j - 1U];
+            s_box_key[j] = s_box_key[j - 1U];
+        }
+        s_box_ent[j] = e;
+        s_box_key[j] = key;
+    }
+    for (uint32_t k = 0U; k < n; k++) {
+        *(uint16_t *)(void *)(box + BOX_DST + (4U * k)) = (uint16_t)s_box_ent[k];
+        *(uint16_t *)(void *)(box + BOX_DST + (4U * k) + 2U) = (uint16_t)(s_box_ent[k] >> 16U);
+    }
+    return 0U;
 }
 
 // ---- hooks ----
@@ -952,15 +1015,17 @@ void items_save_init(uint32_t text) {
     const Site fresh = {0x3e798cU, 0xe92d48f0U, 0xe24dd038U};
     const Site load = {0x3e0d58U, 0xe92d4800U, 0xe24dd018U};
     const Site step = {0x3e21b8U, 0xe92d41f0U, 0xe24dd020U};
+    const Site sort = {0x199ae4U, 0xe92d4ff0U, 0xe24ddfb1U};
     // every word first, nothing hooked on a mismatch; the live loads last, and they put no stack in unless s_ready
     const uint32_t words = words_ok(mount) & words_ok(read) & words_ok(write) & words_ok(live) & words_ok(flag) &
-                           words_ok(chr) & words_ok(fresh) & words_ok(load) & words_ok(step);
+                           words_ok(chr) & words_ok(fresh) & words_ok(load) & words_ok(step) & words_ok(sort);
     const uint32_t ok = words != 0U && hook(mount, (void *)save_mount, &s_mount) != 0U &&
                         hook(read, (void *)save_read, &s_read) != 0U && hook_write(write) != 0U &&
                         hook(live, (void *)pack_live, &s_pack_live) != 0U &&
                         hook(flag, (void *)pack_flag, &s_pack_flag) != 0U &&
                         hook(chr, (void *)char_load, &s_char_load) != 0U &&
                         hook(fresh, (void *)new_data, &s_new_data) != 0U &&
+                        hook(sort, (void *)box_sort, &s_box_sort) != 0U &&
                         hook(load, (void *)load_live, &s_load_live) != 0U &&
                         hook(step, (void *)load_step, &s_load_step) != 0U;
     s_ready = ok;
