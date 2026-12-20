@@ -54,10 +54,11 @@ clang-tidy plugin/src/zzf.c -- --target=armv7a-none-eabi -marm -mfloat-abi=softf
 ```
 
 Copy `zzf.nro` to `mods/MHGU-DE-ZZF/romfs/nativeNX/plugins/` and add `MHGU-DE-ZZF` as the last line of
-`mods/load_order.txt`. When a new Definitive Edition release is tested, add its patch to the version table:
+`mods/load_order.txt`. When a new Definitive Edition release is tested, regenerate the version table with every supported release's patch
+(one left out stops being recognised):
 
 ```bash
-python tools/make_de_table.py plugin/src/de_versions.h 5.0.0=<old patch> <new version>=<its exefs .ips>
+python tools/make_de_table.py plugin/src/de_versions.h <each supported version>=<its exefs .ips> ...
 ```
 
 A release ships the exact `zzf.nro` that was tested in game. `python tools/build_plugin.py --package` builds it and

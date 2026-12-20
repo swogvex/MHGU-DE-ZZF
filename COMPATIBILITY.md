@@ -14,12 +14,12 @@ ZZF adds to the game and never replaces a base-game or Definitive Edition file. 
 |---|---|:-:|
 | MHGU | 1.4.0, build `FB08F1D20FD1204FE7070672777F869B` | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | MHGU Recomp | 0.22.4 | ![tested](https://img.shields.io/badge/-test%20bench-f5b93a?style=flat-square) |
-| MHGU Definitive Edition | 6.0.1 (5.0.0 also recognised) | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+| MHGU Definitive Edition | 5.0.0 (ZZF 0.1.0); 6.0.1 from the next ZZF release | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | Magnet Spike + Tonfa (403JT) | v0.5.2 | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 
 **Definitive Edition updates.** ZZF follows Definitive Edition. When a new Definitive Edition comes out, ZZF stays off (and says so in `log.txt`) until a matching ZZF update is tested and released. ZZF recognises each tested release by the code it patches. In `log.txt`, look for:
 
-- `zzf: <version> on, beside Definitive Edition 6.0.1`: ZZF found the Definitive Edition version it was tested with. It checks only Definitive Edition, so the Recomp and Magnet Spike versions are still up to you: use the ones in the table above.
+- `zzf: <version> on, beside Definitive Edition <DE version>`: ZZF found the Definitive Edition version it was tested with. It checks only Definitive Edition, so the Recomp and Magnet Spike versions are still up to you: use the ones in the table above.
 - `zzf: <version> off: no tested Definitive Edition found`: Definitive Edition is missing or is a version ZZF was not tested with. ZZF changes nothing until you install the matching versions.
 
 ZZF can only notice a Definitive Edition update that changes the code Definitive Edition patches into the game. An update that changes only its other files looks the same to ZZF, so always use the versions in the table above.
