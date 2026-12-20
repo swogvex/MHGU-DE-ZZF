@@ -98,7 +98,9 @@ void *zzf_reg_pass[LITS];  // NOLINT(misc-use-internal-linkage)
 #ifdef ZZF_MONSTER_SPIKE
 // bench: the factory (id r0) makes the test monster in the Bulldrome's place (monster_spike.c)
 __attribute__((used)) static void zzf_reg_factory(uint32_t *regs) {
-    regs[0] = monster_spike_swap(regs[0]);
+    const uint32_t id = regs[0];
+    regs[0] = monster_spike_swap(id);
+    monster_spike_note("factory", id, regs[0], regs[5]);
 }
 ZZF_REGS_STUB(pass0, "zzf_reg_factory", "zzf_reg_pass + 0")
 #else

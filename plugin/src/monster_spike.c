@@ -41,31 +41,66 @@ static uint32_t s_live;  // every hook in: only then does the test monster take 
 // Forge's trampolines; read by the stubs' asm
 void *zzf_spike_cell[SITES];  // NOLINT(misc-use-internal-linkage)
 
+#define LOG_MAX 40U  // log lines per run: the bench's proof of where the test monster went
+static uint32_t s_logged;
+
+static void note(const char *what, uint32_t from, uint32_t to, uint32_t lr) {
+    if (s_logged < LOG_MAX) {
+        s_logged++;
+        forge_log(FORGE_LOG_INFO, "zzf: monster spike: %s %x -> %x (lr main+%x)", what, (unsigned)from, (unsigned)to,
+                  (unsigned)(lr - s_text));
+    }
+}
+
 uint32_t monster_spike_swap(uint32_t id) {
     return s_live != 0U && (id & 0xffffU) == SPIKE_DONOR_ID ? (id & 0xffff0000U) | SPIKE_ID : id;
+}
+
+void monster_spike_note(const char *what, uint32_t from, uint32_t to, uint32_t lr) {
+    if (from != to) {
+        note(what, from, to, lr);
+    }
 }
 
 static uint32_t to_donor(uint32_t id) {
     return (id & 0xffffU) == SPIKE_ID ? (id & 0xffff0000U) | SPIKE_DONOR_ID : id;
 }
 
-__attribute__((used)) static void zzf_spike_swap_r1(uint32_t *regs) {
-    regs[1] = monster_spike_swap(regs[1]);
+// regs[5] = lr (ZZF_REGS_STUB)
+__attribute__((used)) static void zzf_spike_prep(uint32_t *regs) {
+    const uint32_t id = regs[1];
+    regs[1] = monster_spike_swap(id);
+    monster_spike_note("spawn prep", id, regs[1], regs[5]);
+}
+
+__attribute__((used)) static void zzf_spike_arc(uint32_t *regs) {
+    const uint32_t id = regs[1];
+    regs[1] = monster_spike_swap(id);
+    monster_spike_note("arc request", id, regs[1], regs[5]);
+}
+
+__attribute__((used)) static void zzf_spike_tally(uint32_t *regs) {
+    const uint32_t id = regs[1];
+    regs[1] = to_donor(id);
+    monster_spike_note("quest-end tally", id, regs[1], regs[5]);
 }
 
 __attribute__((used)) static void zzf_spike_donor_r1(uint32_t *regs) {
-    regs[1] = to_donor(regs[1]);
+    const uint32_t id = regs[1];
+    regs[1] = to_donor(id);
+    monster_spike_note("hunted / size read", id, regs[1], regs[5]);
 }
 
 __attribute__((used)) static void zzf_spike_record(uint32_t *regs) {
     if (regs[1] >= REG_GU_N) {
+        note("record index", regs[1], SPIKE_DONOR_INDEX, regs[5]);
         regs[1] = SPIKE_DONOR_INDEX;
     }
 }
 
-ZZF_REGS_STUB(prep_stub, "zzf_spike_swap_r1", "zzf_spike_cell + 0")
-ZZF_REGS_STUB(arc_stub, "zzf_spike_swap_r1", "zzf_spike_cell + 4")
-ZZF_REGS_STUB(tally_stub, "zzf_spike_donor_r1", "zzf_spike_cell + 8")
+ZZF_REGS_STUB(prep_stub, "zzf_spike_prep", "zzf_spike_cell + 0")
+ZZF_REGS_STUB(arc_stub, "zzf_spike_arc", "zzf_spike_cell + 4")
+ZZF_REGS_STUB(tally_stub, "zzf_spike_tally", "zzf_spike_cell + 8")
 ZZF_REGS_STUB(hunted_stub, "zzf_spike_donor_r1", "zzf_spike_cell + 12")
 ZZF_REGS_STUB(size_stub, "zzf_spike_donor_r1", "zzf_spike_cell + 16")
 ZZF_REGS_STUB(record_stub, "zzf_spike_record", "zzf_spike_cell + 20")

@@ -12,5 +12,8 @@
 // The donor's ID becomes the test monster's (the upper 16 bits kept).
 uint32_t monster_spike_swap(uint32_t id);
 
+// Logs a swap (from != to) where it happened; at most a few dozen lines per run.
+void monster_spike_note(const char *what, uint32_t from, uint32_t to, uint32_t lr);
+
 // Only after registry_init put the test monster in (it returned 1); text = main's code address.
 void monster_spike_init(uint32_t text);
