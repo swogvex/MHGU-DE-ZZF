@@ -15,6 +15,7 @@
 
 #include "forge_api.h"
 #include "hook_stub.h"
+#include "files.h"
 #include "registry.h"
 
 #define DAMAGE_X "#10.0"
@@ -37,6 +38,7 @@ static const Site SITE[SITES] = {
 };
 
 static uint32_t s_text;
+static uint32_t s_manifest[REG_MANIFEST_IDS];  // the donor's, each game file ID behind a new ZZF one (files.c)
 static uint32_t s_live;  // every hook in: only then does the test monster take the Bulldrome's place
 // Forge's trampolines; read by the stubs' asm
 void *zzf_spike_cell[SITES];  // NOLINT(misc-use-internal-linkage)
@@ -147,6 +149,24 @@ void monster_spike_init(uint32_t text) {
     const uint32_t hooked = guards + hook(6U, (void *)damage_stub) + hook(0U, (void *)prep_stub) +
                             hook(1U, (void *)arc_stub);
     s_live = hooked == SITES ? 1U : 0U;
+    // S1.4 step C: the test monster's files by new IDs (bench-only test block), each the donor's same file
+    if (s_live != 0U) {
+        const uint32_t *donor = registry_manifest(SPIKE_DONOR_INDEX);
+        uint32_t moved = 0U;
+        files_init(text, SPIKE_FILE_BASE);
+        for (uint32_t k = 0U; k < REG_MANIFEST_IDS; k++) {
+            uint32_t hash = 0U;
+            uint32_t type = 0U;
+            const uint32_t id = files_gu(donor[k], &hash, &type) != 0U ? files_add(hash, type) : 0U;
+            s_manifest[k] = id != 0U ? id : donor[k];
+            moved += id != 0U ? 1U : 0U;
+        }
+        if (files_hook() != 0U) {
+            registry_set_manifest(REG_GU_N, s_manifest);
+        }
+        forge_log(FORGE_LOG_INFO, "zzf: monster spike: %u of %u files of the test monster by ZZF file IDs",
+                  (unsigned)moved, REG_MANIFEST_IDS);
+    }
     forge_log(s_live != 0U ? FORGE_LOG_INFO : FORGE_LOG_WARN,
               "zzf: monster spike (bench only): test monster %x (em%03u) for the Bulldrome %s, melee damage x10, "
               "%u of %u hooks",

@@ -249,6 +249,16 @@ static uint32_t replace(uint32_t k, void *detour) {
     return hook(REPLACE[k].fn, detour, &unused);
 }
 
+#ifdef ZZF_MONSTER_SPIKE
+const uint32_t *registry_manifest(uint32_t index) {
+    return (const uint32_t *)(uintptr_t)s_files[1U + index];
+}
+
+void registry_set_manifest(uint32_t index, const uint32_t *manifest) {
+    s_files[1U + index] = (uint32_t)(uintptr_t)manifest;
+}
+#endif
+
 uint32_t registry_init(uint32_t text) {
     s_text = text;
     if (all_ok() == 0U) {

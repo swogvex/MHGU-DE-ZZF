@@ -8,3 +8,10 @@
 // After ZZF's start check passed (it reads the bound this file leaves alone); text = main's code address.
 // Returns 1 when ZZF's own monsters are in (only the bench's test monster today), else 0.
 uint32_t registry_init(uint32_t text);
+
+#ifdef ZZF_MONSTER_SPIKE
+#define REG_MANIFEST_IDS 51U  // file IDs per monster manifest (0xCC bytes)
+// bench: a monster's file manifest, and a new one for it (set before the monster is ever used)
+const uint32_t *registry_manifest(uint32_t index);
+void registry_set_manifest(uint32_t index, const uint32_t *manifest);
+#endif
