@@ -34,8 +34,6 @@
 #define ZZF_COUNT 4001U           // IDs 0..4000
 #define BOUNDS 27U
 #define FUNCS 15U
-#define PUSH_LR_MASK 0xffff4000U  // `push {..., lr}`: stmdb sp! with lr in the list
-#define PUSH_LR 0xe92d4000U
 
 typedef uint64_t (*LoadFn)(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 typedef uint8_t *(*AllocFn)(uint32_t size, uint32_t align);
@@ -58,10 +56,23 @@ static const Bound BOUND[BOUNDS] = {
     {0x744394U, 0xe300abafU}, {0x78d9e4U, 0xe3003badU}, {0x383f14U, 0xe3001baeU}, {0x383f78U, 0xe3000baeU},
     {0x383f88U, 0xe3001bafU}, {0x383f9cU, 0xe3002bafU}, {0x383fd8U, 0xe3000bafU},
 };
-// The functions that hold them (gumain: each entry follows a literal pool and has `bl` callers).
-static const uint32_t FUNC[FUNCS] = {
-    0x3839bcU, 0x6f31d8U, 0x6f8e48U, 0x6fa3d8U, 0x6fb8e4U, 0x6fcea8U, 0x6fcfe4U, 0x7045dcU,
-    0x709420U, 0x72f13cU, 0x72f888U, 0x72fa18U, 0x72fb04U, 0x744370U, 0x78d8b0U,
+// A pass-through hook inside each function that holds them (never at its entry: MHGU Recomp interprets only a
+// function with a hook inside it, bench 2026-12-20), on two words that are not pc-relative, no bound, no branch
+// target's second word (gumain), with GU's words there.
+typedef struct {
+    uint32_t site;
+    uint32_t w0;
+    uint32_t w1;
+} Site;
+static const Site FUNC[FUNCS] = {
+    {0x3839c0U, 0xe24dd038U, 0xe3a01006U}, {0x6f31dcU, 0xe24dd010U, 0xe1a05000U},
+    {0x6f8e4cU, 0xe24dd054U, 0xe1a04000U}, {0x6fa3dcU, 0xe24dd024U, 0xe1a05000U},
+    {0x6fb8e8U, 0xe24dd034U, 0xe3022ad4U}, {0x6fceacU, 0xe24dd00cU, 0xe1a08000U},
+    {0x6fcfe8U, 0xe1a04000U, 0xe3010f71U}, {0x7045e0U, 0xe24dd01cU, 0xe1a08000U},
+    {0x709424U, 0xe24dd00cU, 0xe1a04000U}, {0x72f140U, 0xe24dd05cU, 0xe1a08000U},
+    {0x72f894U, 0xe1d45ab6U, 0xe5d460acU}, {0x72fa1cU, 0xe1a06001U, 0xe1a07000U},
+    {0x72fb10U, 0xe1a09002U, 0xe1a04001U}, {0x744374U, 0xe24dd004U, 0xe1a04000U},
+    {0x78d8b4U, 0xe24dd07cU, 0xe1a0b000U},
 };
 
 static uint32_t s_text;
@@ -327,10 +338,10 @@ uint32_t items_ready(void) {
 
 // 1: the function's entry is still a `push {..., lr}` (no other mod's hook there) and its pass-through hook is in
 static uint32_t pass(uint32_t k, void (*stub)(void)) {
-    if ((*at(FUNC[k]) & PUSH_LR_MASK) != PUSH_LR) {
+    if (*at(FUNC[k].site) != FUNC[k].w0 || *at(FUNC[k].site + 4U) != FUNC[k].w1) {
         return 0U;
     }
-    (void)forge_hook_create((void *)(uintptr_t)(s_text + FUNC[k]), (void *)stub, &zzf_pass[k]);
+    (void)forge_hook_create((void *)(uintptr_t)(s_text + FUNC[k].site), (void *)stub, &zzf_pass[k]);
     return zzf_pass[k] != 0 ? 1U : 0U;
 }
 

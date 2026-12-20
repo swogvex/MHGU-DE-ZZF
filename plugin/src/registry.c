@@ -10,7 +10,7 @@
 //     CRO name (0x4ed10, its table read at 0x4ed28), the attribute bits (0x6b3fc, read at 0x6b410) and the UI icon
 //     (0x560ca4). Each hook sits on a real entry (a function with `bl` callers), never on a branch target.
 //   - The other users of a table take it from a pc-relative literal: each such function gets a pass-through hook
-//     (it then runs in the interpreter, which reads the literal ZZF writes; bench-proven in S1.3) and its literal is
+//     inside it (it then runs in the interpreter, which reads the literal ZZF writes; hook_stub.h) and its literal is
 //     pointed at ZZF's copy: the factory's DTI (0x4ebcc), three CRO users (0x4ed48, 0x4ed9c, 0x4edec) and the u16
 //     table's user (0xaca40). All are called when a monster loads, not every frame.
 //   - The file manifests and the map icon classes are reached through data words (0x1839618, 0x183fff0), which are
@@ -67,18 +67,18 @@ static const Fn REPLACE[REPLACED] = {
 
 // pass-through functions and the literal each takes a table from
 typedef struct {
-    Fn fn;
+    Fn fn;            // the pass-through's site: inside the function (see hook_stub.h), with GU's two words there
     uint32_t lit;     // literal word
     uint32_t gu_lit;  // its GU value
     uint32_t use;     // the `add rN, pc, rM` that uses it (pc = use + 8)
 } Lit;
 #define LITS 5U
 static const Lit LIT[LITS] = {
-    {{0x4ebccU, 0xe92d47f0U, 0xe24dd010U}, 0x4ece8U, 0x016e3228U, 0x4ebfcU},  // DTI
-    {{0x4ed48U, 0xe92d4800U, 0xe3011063U}, 0x4ed94U, 0x016e32dcU, 0x4ed6cU},  // CRO
-    {{0x4ed9cU, 0xe92d4800U, 0xe3011063U}, 0x4ede4U, 0x016e3288U, 0x4edc0U},  // CRO
-    {{0x4edecU, 0xe92d4800U, 0xe3011063U}, 0x4ee38U, 0x016e3238U, 0x4ee10U},  // CRO
-    {{0xaca40U, 0xe92d4010U, 0xe24dd010U}, 0xacba8U, 0x014f2ffaU, 0xacb38U},  // u16
+    {{0x4ebd0U, 0xe24dd010U, 0xe1a09003U}, 0x4ece8U, 0x016e3228U, 0x4ebfcU},  // DTI (factory 0x4ebcc)
+    {{0x4ed4cU, 0xe3011063U, 0xe1500001U}, 0x4ed94U, 0x016e32dcU, 0x4ed6cU},  // CRO (0x4ed48)
+    {{0x4eda0U, 0xe3011063U, 0xe1500001U}, 0x4ede4U, 0x016e3288U, 0x4edc0U},  // CRO (0x4ed9c)
+    {{0x4edf0U, 0xe3011063U, 0xe1500001U}, 0x4ee38U, 0x016e3238U, 0x4ee10U},  // CRO (0x4edec)
+    {{0xaca44U, 0xe24dd010U, 0xe1a04000U}, 0xacba8U, 0x014f2ffaU, 0xacb38U},  // u16 (0xaca40)
 };
 
 static uint32_t s_text;

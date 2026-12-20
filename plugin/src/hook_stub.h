@@ -22,8 +22,10 @@
                          "2: .word " cell " - (1b + 8)\n"); \
     }
 
-// Entry hook that only runs the function through Forge's trampoline (its first two words, then the rest): it puts the
-// function in MHGU Recomp's interpreter, so words written into it later take effect. r12 is free at a call (AAPCS).
+// Hook that only runs the two displaced words and the rest through Forge's trampoline. Placed INSIDE a function (not
+// at its entry) it puts that function in MHGU Recomp's interpreter, so words written into it later take effect (an
+// entry hook does not: the bench crashed on it 2026-12-20). Place it where r12 is not live (early in the function:
+// r12 is scratch at a call, AAPCS) and on two words that are not pc-relative, nor the second one a branch target.
 #define ZZF_PASS_STUB(name, cell)                   \
     __attribute__((naked)) static void name(void) { \
         __asm__ volatile("ldr r12, 1f\n"            \
@@ -32,8 +34,9 @@
                          "1: .word " cell " - (0b + 8)\n"); \
     }
 
-// Entry hook that lets `fn` change the arguments: fn(uint32_t *regs) gets the saved r0..r3, r12, lr (regs[0..5]),
-// may rewrite them, then the function runs through Forge's trampoline with them. fn must be marked used.
+// Hook that lets `fn` change r0..r3: fn(uint32_t *regs) gets the saved r0..r3, r12, lr (regs[0..5]), may rewrite
+// them, then the code runs on through Forge's trampoline with them. At an entry, or inside a function where r12 is not
+// live (it then also puts the function in the interpreter, as ZZF_PASS_STUB). fn must be marked used.
 #define ZZF_REGS_STUB(name, fn, cell)               \
     __attribute__((naked)) static void name(void) { \
         __asm__ volatile("push {r0-r3, r12, lr}\n"  \
