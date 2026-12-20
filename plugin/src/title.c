@@ -15,6 +15,7 @@
 #include "title.h"
 
 #include "forge_api.h"
+#include "hook_stub.h"
 
 #define RGUI_VT 0x1794c9cU   // GU's rGUI vtable (its slots; DE wystone_ui.c RGUI_VT)
 #define RGUI_SLOTS 22U
@@ -86,26 +87,8 @@ __attribute__((used)) static void zzf_title_new(uint32_t *obj) {
     }
 }
 
-// Mid-function hook body: save what the factory still uses, call zzf_title_new(r0), restore, then Forge's trampoline
-// (the two displaced words, then 0xb7f224). As items.c's gui_new_stub: the jump reads the trampoline pc-relatively
-// and keeps every register.
-// shortcut: a copy of items.c's stub (bench-only, paused), share one stub when items come back (S1.3).
-__attribute__((naked)) static void new_stub(void) {
-    __asm__ volatile(
-        "push {r0-r3, r12, lr}\n"
-        "vpush {d0-d7}\n"
-        "bl zzf_title_new\n"
-        "vpop {d0-d7}\n"
-        "pop {r0-r3, r12, lr}\n"
-        "sub sp, sp, #4\n"
-        "push {r0}\n"
-        "ldr r0, 2f\n"
-        "1: add r0, pc, r0\n"
-        "ldr r0, [r0]\n"
-        "str r0, [sp, #4]\n"
-        "pop {r0, pc}\n"
-        "2: .word zzf_title_new_original - (1b + 8)\n");
-}
+// After the vptr store: the object is in r0. Then the two displaced words and 0xb7f224.
+ZZF_MID_STUB(new_stub, "", "zzf_title_new", "zzf_title_new_original")
 
 void title_init(uint32_t text) {
     const uint32_t *gu = (const uint32_t *)(uintptr_t)(text + RGUI_VT - 8U);
