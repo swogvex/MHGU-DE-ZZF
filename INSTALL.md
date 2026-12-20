@@ -55,6 +55,8 @@ Magnet-Spike
 MHGU-ZZF
 ```
 
+`MHGU-ZZF` must be the **last** line: a mod loaded after ZZF that hooks the same game code could crash the game; loaded before, ZZF sees it and leaves that code alone.
+
 Start the game once, close it and open `log.txt`. Look for this line:
 
 ```text

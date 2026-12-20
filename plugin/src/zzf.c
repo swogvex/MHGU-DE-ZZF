@@ -83,7 +83,8 @@ void forge_onInit(void) {
 #endif
     } else if (monsters == NOT_CMP) {
         forge_log(FORGE_LOG_WARN,
-                  "zzf: %s off: the game's monster lookup at main+%x is not what ZZF expects (another mod changed it)",
+                  "zzf: %s off: the game's monster lookup at main+%x is not what ZZF expects "
+                  "(the game is not MHGU 1.4.0, or another mod changed it)",
                   ZZF_VERSION, (unsigned)REG_BOUND_SITE);
     } else {
         forge_log(FORGE_LOG_WARN,

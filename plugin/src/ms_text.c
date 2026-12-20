@@ -16,8 +16,8 @@
 //     the game calls it with the weapon's row, whose +4 holds the Great Sword ID it is built on (smithy.c tree_name).
 //     ZZF hooks it and returns its own text for that ID. The original is never called.
 //   - the language: Magnet Spike's function at +0x3958 runs after every text table the game loads (regs[4] = the
-//     table). ZZF hooks it and reads the table's path suffix ("..._spa"), as Definitive Edition does. A Forge hook
-//     makes Recomp interpret the hooked function: these are 10 and 3 instructions, never the game's own code.
+//     table). ZZF hooks it and reads the table's path suffix ("..._spa"), as Definitive Edition does. Both hooks
+//     sit on Magnet Spike's own functions (10 and 3 instructions), never on the game's code.
 #include <stdint.h>
 
 #include "forge_api.h"
@@ -171,7 +171,8 @@ static void hook_descriptions(uint32_t base) {
 
 void ms_text_init(uint32_t text) {
     if (word_at(text + MS_HOOK_SITE) != ARM_LDR_PC_PC_MINUS_4) {
-        forge_log(FORGE_LOG_INFO, "zzf: Magnet Spike text: Magnet Spike + Tonfa not found, nothing to do");
+        forge_log(FORGE_LOG_INFO, "zzf: Magnet Spike text: Magnet Spike + Tonfa not found, nothing to do (if it is installed, "
+                  "list Magnet-Spike before MHGU-ZZF in mods\\load_order.txt)");
         return;
     }
     const uint32_t target = word_at(text + MS_HOOK_SITE + 4U);

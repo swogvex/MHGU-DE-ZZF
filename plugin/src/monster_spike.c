@@ -149,6 +149,9 @@ void monster_spike_init(uint32_t text) {
     const uint32_t hooked = guards + hook(6U, (void *)damage_stub) + hook(0U, (void *)prep_stub) +
                             hook(1U, (void *)arc_stub);
     s_live = hooked == SITES ? 1U : 0U;
+    if (s_live != 0U) {
+        registry_enable_spike();  // index 137 is looked up only once its unbounded users are guarded
+    }
     // S1.4 step C: the test monster's files by new IDs (bench-only test block), each the donor's same file
     if (s_live != 0U) {
         const uint32_t *donor = registry_manifest(SPIKE_DONOR_INDEX);
