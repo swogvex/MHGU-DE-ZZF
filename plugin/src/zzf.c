@@ -9,7 +9,7 @@
 //     also patches), so the word is that instruction, or the address after it;
 //   - the port placed DE's module elsewhere: the table marks the words that are distances from main's code to DE's
 //     module (`movable`), and they may all differ by one page-aligned amount (0x440000 in Recomp 0.22.4: 16 of
-//     DE 5.0.0's words).
+//     DE 5.0.0's words, 16 of 6.0.1's).
 // Any other different word means another DE release: ZZF stays off. DE 4.1.1, for example, differs from 5.0.0 in
 // 70 or more words that neither reason explains.
 // Known limit: a DE release that changes only its other files (romfs, its module) and none of these words looks the
@@ -98,8 +98,6 @@ void forge_onInit(void) {
     const uint32_t n = sizeof ZZF_DE_VERSIONS / sizeof ZZF_DE_VERSIONS[0];
     const ZzfDeVersion *best = &ZZF_DE_VERSIONS[0];
     DeCheck best_check = check_version(text, best);
-    // (one tested DE version today: the loop matters once the table holds more)
-    // cppcheck-suppress knownConditionTrueFalse
     for (uint32_t i = 1; i < n; i++) {
         const DeCheck c = check_version(text, &ZZF_DE_VERSIONS[i]);
         if (better(c, best_check)) {
