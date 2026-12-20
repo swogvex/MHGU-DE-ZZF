@@ -212,6 +212,8 @@ def roadmap(lang: str, c: dict[str, str]) -> str:
     )
     xy = [(80 + 148 * i, 80) for i in range(6)] + [(820 - 185 * i, 220) for i in range(5)]
     last_done = max(i for i, step in enumerate(ROADMAP) if step[3] == DONE)
+    # shortcut: the green line runs along the top row only; make it follow the U-turn once a
+    # bottom-row step is done.
     out = [
         head((960, 310), t["roadmap_alt"], c, extra),
         f'<path d="M80 80H820C960 80 960 220 820 220H80" stroke="{c["cardl"]}" '
