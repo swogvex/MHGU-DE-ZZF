@@ -1,8 +1,8 @@
 // ZZF's own items, parts 1 and 2 (bench spike, D59/D65; built only with build_plugin.py --item-spike, never released).
 // After Definitive Edition has appended its items to GU's item table (rItemData), ZZF grows the table to ID 4000 and
-// raises DE's 27 item bounds to match. The new records 3112..3999 are byte copies of record 0 ("none"); the test
-// item 4000 copies DE's 3070 (a real material, allocations.toml: Pure Frenzy Crystal), since the Item Box shows
-// no "none" item (bench: added, not shown). Made at run time: no game data ships with ZZF. Part 2 (below) adds
+// raises DE's 27 item bounds to match. The new records past DE's up to 3999 are byte copies of record 0 ("none");
+// the test item 4000 copies DE's 3070 (a real material, allocations.toml: Pure Frenzy Crystal), since the Item Box
+// shows no "none" item (bench: added, not shown). Made at run time: no game data ships with ZZF. Part 2 (below) adds
 // the item texts after DE's; items_save.c keeps the stacks in ZZF's own files (docs/ai/design-items.md).
 //
 // How (verified on the bench, docs/ai unknowns U35): a Forge hook at the load function's entry 0x192340 (DE patches
@@ -24,10 +24,11 @@
 #define TBL_FREE 0x184934U        // its free (the array's header)
 #define TBL_COUNT 0x64U           // resource offsets (DE gear.c tbl_append)
 #define TBL_ARRAY 0x6cU
-#define TEMPLATE 3070U            // DE 5.0.0's appended material copied by the test item
+#define TEMPLATE 3070U            // DE's appended material copied by the test item (5.0.0 and 6.0.1)
 #define RECORD 0x38U              // bytes per record in memory
 #define HEADER 8U                 // {element size, count} before the array
-#define DE_COUNT 3112U            // DE 5.0.0: GU's 2991 + 121
+#define GU_COUNT 2991U            // GU's item IDs 0..2990 (DE: 2977..2990 are its DUMMY materials)
+#define DE500_ADDED 121U          // DE 5.0.0's appended items: BOUND[] holds its words
 #define ZZF_COUNT 4001U           // IDs 0..4000
 #define BOUNDS 27U
 
@@ -35,7 +36,8 @@ typedef uint64_t (*LoadFn)(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 typedef uint8_t *(*AllocFn)(uint32_t size, uint32_t align);
 typedef void (*FreeFn)(uint8_t *base);
 
-// DE's ITEM_BOUND_SITES (its module/build.py) with the words DE 5.0.0's IPS writes there (GU's #2989..#2991 + 121):
+// DE's ITEM_BOUND_SITES (its module/build.py) with the words DE 5.0.0's IPS writes there (GU's #2989..#2991 + 121;
+// another tested DE release writes the same words with its own count instead of 121, de_bound()):
 // `id - 1 <= n` checks, one loop over every ID, and the per-item buffer (0x3839bc). That buffer's constructor reads
 // its allocation size (0x383f38) before its clear length (0x383f9c): the size goes first when raising and last when
 // putting back, so a constructor running meanwhile never clears more than it allocated.
@@ -53,9 +55,17 @@ static const Bound BOUND[BOUNDS] = {
     {0x383f88U, 0xe3001c28U}, {0x383f9cU, 0xe3002c28U}, {0x383fd8U, 0xe3000c28U},
 };
 
+// Items each tested DE release appends (its allocations.toml): bounds and table sizes follow from it.
+typedef struct {
+    char version[12];  // in place, not a pointer: the plugin carries no data relocations
+    uint32_t added;
+} DeItems;
+static const DeItems DE_ITEMS[] = {{"5.0.0", DE500_ADDED}, {"6.0.1", 233U}};
+
 static uint32_t s_text;
 static LoadFn s_load;
 static uint32_t s_raised;
+static uint32_t s_de_count;  // GU's items + the running DE's
 
 static volatile uint32_t *at(uint32_t offset) {
     return (volatile uint32_t *)(uintptr_t)(s_text + offset);
@@ -69,10 +79,15 @@ static uint32_t with_imm16(uint32_t w, uint32_t v) {
     return (w & 0xfff0f000U) | ((v & 0xf000U) << 4U) | (v & 0xfffU);
 }
 
+// a bound's word for a table of `count` items (DE writes it for GU's + its own)
+static uint32_t bound_for(const Bound *b, uint32_t count) {
+    return with_imm16(b->de_word, imm16(b->de_word) - (GU_COUNT + DE500_ADDED) + count);
+}
+
 static void set_bounds(uint32_t raise) {
     for (uint32_t k = 0U; k < BOUNDS; k++) {
         const Bound *b = &BOUND[raise != 0U ? k : BOUNDS - 1U - k];
-        *at(b->site) = raise != 0U ? with_imm16(b->de_word, imm16(b->de_word) + (ZZF_COUNT - DE_COUNT)) : b->de_word;
+        *at(b->site) = bound_for(b, raise != 0U ? ZZF_COUNT : s_de_count);
     }
     s_raised = raise;
 }
@@ -84,10 +99,10 @@ static uint32_t grow(uint8_t *res) {
         forge_log(FORGE_LOG_INFO, "zzf: items: the item table kept its %u records", (unsigned)ZZF_COUNT);
         return 1U;  // a load that kept the resource (GU's version-mismatch path)
     }
-    if (count != DE_COUNT || old == 0 || ((const uint32_t *)(old - HEADER))[0] != RECORD ||
-        ((const uint32_t *)(old - HEADER))[1] != DE_COUNT) {
+    if (count != s_de_count || old == 0 || ((const uint32_t *)(old - HEADER))[0] != RECORD ||
+        ((const uint32_t *)(old - HEADER))[1] != s_de_count) {
         forge_log(FORGE_LOG_WARN, "zzf: items off: the item table has %u records, expected %u", (unsigned)count,
-                  (unsigned)DE_COUNT);
+                  (unsigned)s_de_count);
         return 0U;
     }
     uint8_t *base = ((AllocFn)(uintptr_t)(s_text + TBL_ALLOC))((ZZF_COUNT * RECORD) + HEADER, 16U);
@@ -98,10 +113,10 @@ static uint32_t grow(uint8_t *res) {
     ((uint32_t *)base)[0] = RECORD;
     ((uint32_t *)base)[1] = ZZF_COUNT;
     uint8_t *arr = base + HEADER;
-    for (uint32_t i = 0U; i < DE_COUNT * RECORD; i++) {
+    for (uint32_t i = 0U; i < s_de_count * RECORD; i++) {
         arr[i] = old[i];
     }
-    for (uint32_t i = DE_COUNT * RECORD; i < ZZF_COUNT * RECORD; i++) {
+    for (uint32_t i = s_de_count * RECORD; i < ZZF_COUNT * RECORD; i++) {
         arr[i] = old[i % RECORD];  // record 0, "none"
     }
     for (uint32_t i = 0U; i < RECORD; i++) {
@@ -112,7 +127,7 @@ static uint32_t grow(uint8_t *res) {
     ((FreeFn)(uintptr_t)(s_text + TBL_FREE))(old - HEADER);
     const uint32_t *r0 = (const uint32_t *)arr;
     forge_log(FORGE_LOG_INFO, "zzf: items: table %u -> %u records (record 0 words +4 %08x +10 %08x +18 %08x +24 %08x)",
-              (unsigned)DE_COUNT, (unsigned)ZZF_COUNT, (unsigned)r0[1], (unsigned)r0[4], (unsigned)r0[6],
+              (unsigned)s_de_count, (unsigned)ZZF_COUNT, (unsigned)r0[1], (unsigned)r0[4], (unsigned)r0[6],
               (unsigned)r0[9]);
     return 1U;
 }
@@ -137,11 +152,13 @@ static uint64_t item_load(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
 // items.c): a hook on the load itself would put every text load in Recomp's interpreter. ZZF does the same one step
 // later: a hook in the factory 0xb83750 at 0xb837a4, after DE's vptr store at 0xb83798 (DE's trampoline replays
 // 0xb83798 and 0xb8379c and returns to 0xb837a0, so 0xb837a4 is the first word main runs again; it is not a DE site and
-// holds no pc-relative word). There the object's vptr is DE's copy: ZZF copies that vtable once and wraps slot 11.
+// holds no pc-relative word). There the object's vptr is DE's copy: ZZF wraps that copy's slot 11 once, in place.
+// The vptr stays DE's: DE 6.0.1 tells its live messages by it (its items.c gui_message_ours, gear.c port_gmd_live).
+// GU's own vtable (DE off for this object) is never written: it sits in main's read-only data.
 #define GUI_NEW_HOOK 0xb837a4U
+#define GU_GUI_VT 0x1794df4U    // GU's rGUIMessage vtable (DE items.c GUI_VT)
 #define GUI_NEW_W0 0xe5840064U  // str r0, [r4, #0x64]
 #define GUI_NEW_W1 0xe5841068U  // str r1, [r4, #0x68]
-#define GUI_SLOTS 18U
 #define GUI_LOAD_SLOT 11U
 #define GUI_PATH 0x8U    // "spa\table\itemData_spa"
 #define GUI_NAME 0x8cU   // "itemData"
@@ -153,8 +170,7 @@ static uint64_t item_load(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
 typedef uint32_t (*GuiLoad)(void *self, uint32_t a1, uint32_t a2, uint32_t a3);
 typedef const char **(*GuiAlloc)(void *self, uint32_t size);
 
-static uint32_t s_vt[2U + GUI_SLOTS];  // offset-to-top, RTTI, the slots
-static uint32_t s_vt_from;             // the vtable it copies (DE's copy)
+static uint32_t *s_vt;  // DE's vtable copy (its slots), once wrapped
 static GuiLoad s_inner_load;
 // Forge's trampoline (the two displaced words, then 0xb837ac); read by gui_new_stub's asm
 uint32_t zzf_gui_new_original;  // NOLINT(misc-use-internal-linkage)
@@ -189,12 +205,12 @@ static void item_text(uint8_t *msg) {
     if (name == 0 || old == 0 || same(name, "itemData") == 0U) {
         return;
     }
-    if (count != 2U * DE_COUNT) {
+    if (count != 2U * s_de_count) {
         forge_log(FORGE_LOG_WARN, "zzf: items: item text has %u strings, expected %u: none added", (unsigned)count,
-                  (2U * DE_COUNT));
+                  (2U * s_de_count));
         return;
     }
-    const GuiAlloc alloc = (GuiAlloc)(uintptr_t)s_vt[2U + GUI_ALLOC_SLOT];
+    const GuiAlloc alloc = (GuiAlloc)(uintptr_t)s_vt[GUI_ALLOC_SLOT];
     const char **arr = alloc(msg, 2U * ZZF_COUNT * (uint32_t)sizeof(char *));
     if (arr == 0) {
         return;
@@ -203,7 +219,7 @@ static void item_text(uint8_t *msg) {
         arr[i] = old[i];
     }
     for (uint32_t i = count; i < 2U * (ZZF_COUNT - 1U); i++) {
-        arr[i] = EMPTY;  // IDs 3112..3999: never obtainable
+        arr[i] = EMPTY;  // IDs past DE's up to 3999: never obtainable
     }
     const uint32_t es = spanish((const char *)(msg + GUI_PATH));
     arr[2U * (ZZF_COUNT - 1U)] = es != 0U ? NAME_ES : NAME_EN;
@@ -220,31 +236,26 @@ static uint32_t gui_load(void *self, uint32_t a1, uint32_t a2, uint32_t a3) {
     return r;
 }
 
-// Called by the stub with the new rGUIMessage (r4). The first thread to get here builds ZZF's copy of that object's
-// vtable and publishes it (release); until then, and for an object with another vtable, the object is left alone
-// (it only misses ZZF's text).
-enum { VT_NONE, VT_BUILDING, VT_READY };
+// Called by the stub with the new rGUIMessage (r4). The first object that carries DE's copy gets that copy's load
+// slot wrapped (once, one atomic word store: every message using the copy then runs ZZF's text after DE's). An object
+// with GU's own vtable is left alone (it only misses ZZF's text).
+enum { VT_NONE, VT_WRAPPING, VT_DONE };
 static uint32_t s_vt_state;
 
-__attribute__((used)) static void zzf_gui_new(uint32_t *obj) {
+__attribute__((used)) static void zzf_gui_new(const uint32_t *obj) {
     const uint32_t vt = obj[0];
     uint32_t expected = VT_NONE;
-    if (__atomic_load_n(&s_vt_state, __ATOMIC_ACQUIRE) == VT_NONE &&
-        __atomic_compare_exchange_n(&s_vt_state, &expected, VT_BUILDING, false, __ATOMIC_ACQUIRE, __ATOMIC_RELAXED)) {
-        const uint32_t *src = (const uint32_t *)(uintptr_t)(vt - 8U);
-        for (uint32_t k = 0U; k < 2U + GUI_SLOTS; k++) {
-            s_vt[k] = src[k];
-        }
-        s_inner_load = (GuiLoad)(uintptr_t)s_vt[2U + GUI_LOAD_SLOT];
-        s_vt[2U + GUI_LOAD_SLOT] = (uint32_t)(uintptr_t)gui_load;
-        s_vt_from = vt;
-        __atomic_store_n(&s_vt_state, VT_READY, __ATOMIC_RELEASE);
-        forge_log(FORGE_LOG_INFO, "zzf: items: text loads wrapped (vtable %08x, load %08x)", (unsigned)vt,
-                  (unsigned)(uintptr_t)s_inner_load);
+    if (vt == s_text + GU_GUI_VT || __atomic_load_n(&s_vt_state, __ATOMIC_ACQUIRE) != VT_NONE ||
+        !__atomic_compare_exchange_n(&s_vt_state, &expected, VT_WRAPPING, false, __ATOMIC_ACQUIRE,
+                                     __ATOMIC_RELAXED)) {
+        return;
     }
-    if (__atomic_load_n(&s_vt_state, __ATOMIC_ACQUIRE) == VT_READY && vt == s_vt_from) {
-        obj[0] = (uint32_t)(uintptr_t)&s_vt[2];
-    }
+    s_vt = (uint32_t *)(uintptr_t)vt;
+    s_inner_load = (GuiLoad)(uintptr_t)s_vt[GUI_LOAD_SLOT];
+    __atomic_store_n(&s_vt[GUI_LOAD_SLOT], (uint32_t)(uintptr_t)gui_load, __ATOMIC_RELEASE);
+    __atomic_store_n(&s_vt_state, VT_DONE, __ATOMIC_RELEASE);
+    forge_log(FORGE_LOG_INFO, "zzf: items: text loads wrapped in Definitive Edition's vtable %08x (load %08x)",
+              (unsigned)vt, (unsigned)(uintptr_t)s_inner_load);
 }
 
 // Mid-function hook body: save what the factory may still use, call zzf_gui_new(r4), restore, then Forge's trampoline
@@ -286,13 +297,22 @@ uint32_t items_ready(void) {
     return s_raised;
 }
 
-void items_init(uint32_t text) {
+void items_init(uint32_t text, const char *de_version) {
     s_text = text;
+    for (uint32_t v = 0U; v < sizeof DE_ITEMS / sizeof DE_ITEMS[0]; v++) {
+        if (same(DE_ITEMS[v].version, de_version) != 0U) {
+            s_de_count = GU_COUNT + DE_ITEMS[v].added;
+        }
+    }
+    if (s_de_count == 0U) {
+        forge_log(FORGE_LOG_WARN, "zzf: items off: no item count known for Definitive Edition %s", de_version);
+        return;
+    }
     for (uint32_t i = 0U; i < BOUNDS; i++) {
         const uint32_t w = *at(BOUND[i].site);
-        if (w != BOUND[i].de_word) {
-            forge_log(FORGE_LOG_WARN, "zzf: items off: main+%x holds %08x, not DE 5.0.0's item bound %08x",
-                      (unsigned)BOUND[i].site, (unsigned)w, (unsigned)BOUND[i].de_word);
+        if (w != bound_for(&BOUND[i], s_de_count)) {
+            forge_log(FORGE_LOG_WARN, "zzf: items off: main+%x holds %08x, not DE %s's item bound %08x",
+                      (unsigned)BOUND[i].site, (unsigned)w, de_version, (unsigned)bound_for(&BOUND[i], s_de_count));
             return;
         }
     }
