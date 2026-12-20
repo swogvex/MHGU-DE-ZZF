@@ -10,7 +10,7 @@
 > The game without ZZF cannot read ZZF gear. Removing the ZZF folder while you wear, store or keep ZZF gear in an equipment set **makes the game crash or the hunter fail to load**.
 
 > [!NOTE]
-> ZZF 0.1.0 adds no gear and changes nothing in your save. To remove it, close the game, delete the `MHGU-ZZF` folder from `mods\` and remove its line from `mods\load_order.txt`. The ways below are for the versions that add gear.
+> ZZF 0.1.0 adds no gear and changes nothing in your save. To remove it, close the game, delete the `MHGU-DE-ZZF` folder from `mods\` and remove its line from `mods\load_order.txt`. The ways below are for the versions that add gear.
 
 ## Pick one way
 
@@ -23,7 +23,7 @@
 ### A · Restore a backup
 
 1. Close the game.
-2. Remove the `MHGU-ZZF` folder from `mods\` and its line from `mods\load_order.txt`.
+2. Remove the `MHGU-DE-ZZF` folder from `mods\` and its line from `mods\load_order.txt`.
 3. Put your backed-up `system` and `system_backup` back in your save folder.
 
 ### B · Clean up first
@@ -33,7 +33,7 @@ With ZZF **still installed**:
 1. Equip a weapon and armour from the base game or Definitive Edition.
 2. Delete every equipment set that uses ZZF gear.
 3. Sell all ZZF weapons and armour from the Equipment Box.
-4. Save, close the game, then remove the `MHGU-ZZF` folder and its line in `load_order.txt`.
+4. Save, close the game, then remove the `MHGU-DE-ZZF` folder and its line in `load_order.txt`.
 
 ZZF's own save file stays in the save folder: keep it if you plan to come back.
 

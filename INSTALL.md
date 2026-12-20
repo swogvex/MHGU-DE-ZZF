@@ -51,12 +51,12 @@ Follow [403JT's INSTALL.md](https://github.com/403JT/MHGURecomp-Magnet-Spike/blo
 
 ## 4. ZZF
 
-Extract the `MHGU-ZZF` folder from the release into `mods\`. It holds a `romfs` folder with ZZF's files. Then make sure `mods\load_order.txt` lists, in this order:
+Extract the `MHGU-DE-ZZF` folder from the release into `mods\` (0.1.0 uses this name; later releases use `MHGU-ZZF`). It holds a `romfs` folder with ZZF's files. Then make sure `mods\load_order.txt` lists, in this order:
 
 ```text
 MHGU Definitive Edition
 Magnet-Spike
-MHGU-ZZF
+MHGU-DE-ZZF
 ```
 
 Start the game once, close it and open `log.txt`. Look for this line:
@@ -71,7 +71,7 @@ If it says `off` instead, see [COMPATIBILITY.md](COMPATIBILITY.md): ZZF found no
 
 1. Back up your save.
 2. Read the release notes: they say which Definitive Edition and Recomp versions the update needs.
-3. Delete the old `MHGU-ZZF` folder, then extract the new one. Never copy a new version over an old one.
+3. Delete the old `MHGU-DE-ZZF` folder, then extract the new one. Never copy a new version over an old one.
 
 ## Something went wrong?
 
