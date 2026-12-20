@@ -6,6 +6,7 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ### Changed
 
+- The release zip now holds an installer, `INSTALL-ZZF.bat`: it downloads Magnet Spike + Tonfa v0.5.2 from 403JT's own release, checks its SHA-256, installs it and ZZF into `mods\` with backups of what it replaces, and puts both last in `load_order.txt` (`installer/install-zzf.ps1`, Windows PowerShell 5.1 or PowerShell 7).
 - The development version is now `0.4.0-dev`, so a build from `main` is never mistaken for 0.1.0. The install guides say `MHGU-ZZF` must be the last line of `load_order.txt`, `log.txt` says so when Magnet Spike + Tonfa is not found, and its start check names a game that is not MHGU 1.4.0 as one cause.
 - The project is now called **MHGU ZZF** (repository `swogvex/MHGU-ZZF`, release folder `MHGU-ZZF`). Old links to `MHGU-DE-ZZF` redirect.
 - New direction: ZZF becomes stand-alone. From the next release it no longer needs Definitive Edition, carries Magnet Spike and Tonfa itself, and is not compatible with Definitive Edition. The roadmap and README diagrams show the new plan (`tools/readme_svgs.py` writes them, in English and Spanish).

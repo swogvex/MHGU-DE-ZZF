@@ -155,6 +155,8 @@ def test_release_zip_holds_the_plugin_and_title_in_the_install_folder(tmp_path: 
         assert z.namelist() == [
             "MHGU-ZZF/romfs/nativeNX/plugins/zzf.nro",
             "MHGU-ZZF/romfs/nativeNX/zzf/title.tex",
+            "INSTALL-ZZF.bat",
+            "install-zzf.ps1",
         ]
         assert z.read(z.namelist()[0]) == nro.read_bytes()
         assert z.read(z.namelist()[1]) == title.read_bytes()
