@@ -26,9 +26,9 @@ jobs:
         run: python tools/check_no_game_data.py
       - name: ID registry
         env:
-          # Definitive Edition 5.0.0's allocations.toml (tag v5.0.0); update both for each DE release ZZF supports
-          DE_URL: https://raw.githubusercontent.com/Scrimas/MHGU-Definitive-Edition/5c5f062e2af1179fe035c75f4620011c1f82cdb8/allocations.toml
-          DE_SHA256: b59950fe4ffafa6c6b22803c9203befaa216bd1148c5bd948fed0cead439224c
+          # Definitive Edition 6.0.1's allocations.toml (tag v6.0.1); update both for each DE release ZZF supports
+          DE_URL: https://raw.githubusercontent.com/Scrimas/MHGU-Definitive-Edition/f7ba60e8f23d2d4eab4ffa134a590ba03c5b2254/allocations.toml
+          DE_SHA256: a1dadeada8f93d7965507130e54a537b1276d007553ece07e75cca90e8442579
         run: |
           curl -fsSL "$DE_URL" -o "$RUNNER_TEMP/de.toml"
           echo "$DE_SHA256  $RUNNER_TEMP/de.toml" | sha256sum -c -

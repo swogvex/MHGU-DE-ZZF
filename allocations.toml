@@ -10,7 +10,7 @@
 #   - DE grows with every release: rerun the check on each new DE allocations.toml before ZZF supports that release.
 #
 # Sources: [GU-dump] the owner's own MHGU 1.4.0 dump, listed locally (never committed);
-# [DE] Definitive Edition 5.0.0 (tag commit 5c5f062e), file named; [MS] Magnet Spike + Tonfa v0.5.2 docs.
+# [DE] Definitive Edition 6.0.1 (tag commit f7ba60e8), file named; [MS] Magnet Spike + Tonfa v0.5.2 docs.
 
 format = 1
 
