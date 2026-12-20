@@ -9,7 +9,7 @@ Usage::
 
 LLVM is looked for on PATH, then in its default Windows folder. ``--package`` also writes the
 release zip, ``MHGU-DE-ZZF-<version>.zip``, with the folder INSTALL.md tells players to extract
-into ``mods``, and prints its SHA-256."""
+into ``mods`` (the plugin and the title picture of tools/make_title.py), and prints its SHA-256."""
 
 from __future__ import annotations
 
@@ -57,6 +57,8 @@ SPIKE_IMPORTS = frozenset({"forge_input_isKeyDown", "forge_input_isDown"})
 # The release folder and where the plugin sits in it (INSTALL.md, section 4).
 MOD_FOLDER = "MHGU-DE-ZZF"
 PLUGIN_PATH = "romfs/nativeNX/plugins/zzf.nro"
+# ZZF's title picture, at the path of Definitive Edition's own (tools/make_title.py).
+TITLE_PATH = "romfs/nativeNX/mhgu_de/title.tex"
 # A fixed date makes the zip depend on its files only.
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 LDFLAGS = ["-shared", "--hash-style=sysv", "-z", "max-page-size=0x1000", "--no-undefined-version"]
@@ -122,14 +124,15 @@ def build(llvm_bin: Path | None, out: Path, item_spike: bool = False) -> Path:
     return nro
 
 
-def package(nro: Path, out: Path, ver: str) -> Path:
-    """Write the release zip: ``MHGU-DE-ZZF/romfs/nativeNX/plugins/zzf.nro`` and nothing else."""
+def package(nro: Path, title: Path, out: Path, ver: str) -> Path:
+    """Write the release zip: the plugin and the title picture in ``MHGU-DE-ZZF/``, nothing else."""
     archive = out / f"{MOD_FOLDER}-{ver}.zip"
-    entry = zipfile.ZipInfo(f"{MOD_FOLDER}/{PLUGIN_PATH}", date_time=ZIP_DATE)
-    entry.compress_type = zipfile.ZIP_DEFLATED
-    entry.external_attr = 0o644 << 16
     with zipfile.ZipFile(archive, "w") as z:
-        z.writestr(entry, nro.read_bytes())
+        for path, src in ((PLUGIN_PATH, nro), (TITLE_PATH, title)):
+            entry = zipfile.ZipInfo(f"{MOD_FOLDER}/{path}", date_time=ZIP_DATE)
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.external_attr = 0o644 << 16
+            z.writestr(entry, src.read_bytes())
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     print(f"{archive}: SHA-256 {digest}")
     return archive
@@ -148,7 +151,9 @@ def main(argv: list[str]) -> int:
         p.error("--item-spike builds are for the bench only and are never packaged")
     nro = build(args.llvm_bin, args.out, args.item_spike)
     if args.package:
-        package(nro, args.out, version())
+        import make_title  # noqa: PLC0415 - Pillow and numpy, needed only for a release
+
+        package(nro, make_title.build(args.out / "title"), args.out, version())
     return 0
 
 

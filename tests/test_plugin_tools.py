@@ -209,14 +209,20 @@ def test_segment_past_the_file_is_refused() -> None:
         elf2nro.build_nro(bytes(elf))
 
 
-def test_release_zip_holds_only_the_plugin_in_the_install_folder(tmp_path: Path) -> None:
+def test_release_zip_holds_the_plugin_and_title_in_the_install_folder(tmp_path: Path) -> None:
     nro = tmp_path / "zzf.nro"
     nro.write_bytes(b"NRO0 test bytes")
-    first = build_plugin.package(nro, tmp_path, "9.9.9")
+    title = tmp_path / "title.tex"
+    title.write_bytes(b"TEX\0 test bytes")
+    first = build_plugin.package(nro, title, tmp_path, "9.9.9")
     assert first.name == "MHGU-DE-ZZF-9.9.9.zip"
     with zipfile.ZipFile(first) as z:
-        assert z.namelist() == ["MHGU-DE-ZZF/romfs/nativeNX/plugins/zzf.nro"]
+        assert z.namelist() == [
+            "MHGU-DE-ZZF/romfs/nativeNX/plugins/zzf.nro",
+            "MHGU-DE-ZZF/romfs/nativeNX/mhgu_de/title.tex",
+        ]
         assert z.read(z.namelist()[0]) == nro.read_bytes()
+        assert z.read(z.namelist()[1]) == title.read_bytes()
     again = first.read_bytes()
-    build_plugin.package(nro, tmp_path, "9.9.9")
+    build_plugin.package(nro, title, tmp_path, "9.9.9")
     assert first.read_bytes() == again

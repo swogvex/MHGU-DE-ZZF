@@ -38,6 +38,7 @@ ZZF can only notice a Definitive Edition update that changes the code Definitive
 | Equipment types 12 and 25 | Magnet Spike and Tonfa | Not used |
 | Records appended to the item, armour and weapon tables | Definitive Edition | Appended **after** Definitive Edition's, for the tested version only |
 | Item Box menu rows | Definitive Edition and other mods | Checked before adding any row |
+| Title screen picture `nativeNX/mhgu_de/title.tex` | Definitive Edition | ZZF ships its own picture at this path, so with ZZF loaded after Definitive Edition the Press A screen shows ZZF's title. Removing ZZF brings Definitive Edition's back |
 
 ZZF's exact ID ranges are published here with the first version that takes them, and never move afterwards. Every ID ZZF takes is first written in [`allocations.toml`](allocations.toml), which CI checks against the game, Definitive Edition and Magnet Spike.
 

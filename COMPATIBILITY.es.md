@@ -38,6 +38,7 @@ ZZF solo nota una actualización de Definitive Edition que cambie el código que
 | Tipos de equipo 12 y 25 | Magnet Spike y Tonfa | No los usa |
 | Registros añadidos a las tablas de objetos, armaduras y armas | Definitive Edition | Se añaden **después** de los de Definitive Edition, solo para la versión probada |
 | Filas del menú de la Caja de objetos | Definitive Edition y otros mods | Se comprueban antes de añadir una fila |
+| Imagen de la pantalla de título `nativeNX/mhgu_de/title.tex` | Definitive Edition | ZZF trae su propia imagen en esta ruta, así que con ZZF cargado después de Definitive Edition la pantalla de «Pulsa A» muestra el título de ZZF. Al quitar ZZF vuelve la de Definitive Edition |
 
 Los rangos exactos de IDs de ZZF se publican aquí con la primera versión que los use, y después nunca se mueven. Cada ID que usa ZZF se apunta antes en [`allocations.toml`](allocations.toml), que el CI comprueba contra el juego, Definitive Edition y Magnet Spike.
 
