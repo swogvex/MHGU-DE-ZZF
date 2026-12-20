@@ -4,6 +4,11 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ## [Unreleased]
 
+### Changed
+
+- The project is now called **MHGU ZZF** (repository `swogvex/MHGU-ZZF`, release folder `MHGU-ZZF`). Old links to `MHGU-DE-ZZF` redirect.
+- New direction: ZZF becomes stand-alone. From the next release it no longer needs Definitive Edition, carries Magnet Spike and Tonfa itself, and is not compatible with Definitive Edition. The roadmap and README diagrams show the new plan (`tools/readme_svgs.py` writes them, in English and Spanish).
+
 ### Added
 
 - Support for Definitive Edition 6.0.1: ZZF turns on beside it (5.0.0 still works). CI checks ZZF's IDs against the allocations of both.

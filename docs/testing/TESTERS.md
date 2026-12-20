@@ -36,5 +36,5 @@ Each release lists a short script, for example: craft the weapon, equip it, hunt
 ## Report
 
 1. Close the game and copy `log.txt` from the Recomp folder.
-2. [Open a bug report](https://github.com/swogvex/MHGU-DE-ZZF/issues/new?template=bug_report.yml) with the versions, the scene, the FPS limit, what you expected and what happened.
+2. [Open a bug report](https://github.com/swogvex/MHGU-ZZF/issues/new?template=bug_report.yml) with the versions, the scene, the FPS limit, what you expected and what happened.
 3. If your save broke, say so in the title. Never attach a save someone else made.

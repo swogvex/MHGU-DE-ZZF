@@ -44,4 +44,4 @@ ZZF's exact ID ranges are published here with the first version that takes them,
 
 ## Not tested
 
-Emulators, a real Switch, and mods other than the ones above. Reports are welcome: [open an issue](https://github.com/swogvex/MHGU-DE-ZZF/issues/new?template=bug_report.yml) with your full mod list and `log.txt`.
+Emulators, a real Switch, and mods other than the ones above. Reports are welcome: [open an issue](https://github.com/swogvex/MHGU-ZZF/issues/new?template=bug_report.yml) with your full mod list and `log.txt`.

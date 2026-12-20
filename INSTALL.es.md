@@ -51,12 +51,12 @@ Sigue el [INSTALL.md de 403JT](https://github.com/403JT/MHGURecomp-Magnet-Spike/
 
 ## 4. ZZF
 
-Extrae la carpeta `MHGU-DE-ZZF` de la versión publicada dentro de `mods\`. Tiene una carpeta `romfs` con los archivos de ZZF. Después comprueba que `mods\load_order.txt` tiene, en este orden:
+Extrae la carpeta `MHGU-ZZF` de la versión publicada dentro de `mods\`. Tiene una carpeta `romfs` con los archivos de ZZF. Después comprueba que `mods\load_order.txt` tiene, en este orden:
 
 ```text
 MHGU Definitive Edition
 Magnet-Spike
-MHGU-DE-ZZF
+MHGU-ZZF
 ```
 
 Abre el juego una vez, ciérralo y abre `log.txt`. Busca esta línea:
@@ -71,7 +71,7 @@ Si pone `off`, mira [COMPATIBILITY.es.md](COMPATIBILITY.es.md): ZZF no encontró
 
 1. Haz una copia de seguridad de tu partida.
 2. Lee las notas de la versión: dicen qué versiones de Definitive Edition y Recomp necesita la actualización.
-3. Borra la carpeta `MHGU-DE-ZZF` antigua y después extrae la nueva. Nunca copies una versión nueva encima de una antigua.
+3. Borra la carpeta `MHGU-ZZF` antigua y después extrae la nueva. Nunca copies una versión nueva encima de una antigua.
 
 ## ¿Algo ha ido mal?
 

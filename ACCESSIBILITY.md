@@ -23,4 +23,4 @@ MHGU Recomp also offers frame-rate limits, resolution and HUD options of its own
 
 ## Tell us
 
-If something in ZZF is hard to use for you, [open an issue](https://github.com/swogvex/MHGU-DE-ZZF/issues/new?template=feature_request.yml) and start the title with "Accessibility:". These reports are treated as bugs.
+If something in ZZF is hard to use for you, [open an issue](https://github.com/swogvex/MHGU-ZZF/issues/new?template=feature_request.yml) and start the title with "Accessibility:". These reports are treated as bugs.

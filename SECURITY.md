@@ -19,7 +19,7 @@ ZZF never asks for passwords, keys or accounts, never downloads game files, and 
 
 ## Report a vulnerability
 
-Please **do not** open a public issue. Use GitHub's [private vulnerability report](https://github.com/swogvex/MHGU-DE-ZZF/security/advisories/new) and include:
+Please **do not** open a public issue. Use GitHub's [private vulnerability report](https://github.com/swogvex/MHGU-ZZF/security/advisories/new) and include:
 
 1. What is affected (plugin, a converter, the save) and the ZZF version.
 2. The steps that show the problem.

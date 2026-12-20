@@ -8,7 +8,7 @@ Usage::
     python tools/build_plugin.py [--llvm-bin DIR] [--out DIR] [--package]
 
 LLVM is looked for on PATH, then in its default Windows folder. ``--package`` also writes the
-release zip, ``MHGU-DE-ZZF-<version>.zip``, with the folder INSTALL.md tells players to extract
+release zip, ``MHGU-ZZF-<version>.zip``, with the folder INSTALL.md tells players to extract
 into ``mods`` (the plugin and the title picture of tools/make_title.py), and prints its SHA-256."""
 
 from __future__ import annotations
@@ -55,7 +55,7 @@ ALLOWED_IMPORTS = frozenset({"forge_log", "forge_mem_getMainTextAddr", "forge_ho
 # The bench spike (--item-spike) also reads the keyboard and the controller for its test key.
 SPIKE_IMPORTS = frozenset({"forge_input_isKeyDown", "forge_input_isDown"})
 # The release folder and where the plugin sits in it (INSTALL.md, section 4).
-MOD_FOLDER = "MHGU-DE-ZZF"
+MOD_FOLDER = "MHGU-ZZF"
 PLUGIN_PATH = "romfs/nativeNX/plugins/zzf.nro"
 # ZZF's title picture, at the path of Definitive Edition's own (tools/make_title.py).
 TITLE_PATH = "romfs/nativeNX/mhgu_de/title.tex"
@@ -125,7 +125,7 @@ def build(llvm_bin: Path | None, out: Path, item_spike: bool = False) -> Path:
 
 
 def package(nro: Path, title: Path, out: Path, ver: str) -> Path:
-    """Write the release zip: the plugin and the title picture in ``MHGU-DE-ZZF/``, nothing else."""
+    """Write the release zip: the plugin and the title picture in ``MHGU-ZZF/``, nothing else."""
     archive = out / f"{MOD_FOLDER}-{ver}.zip"
     with zipfile.ZipFile(archive, "w") as z:
         for path, src in ((PLUGIN_PATH, nro), (TITLE_PATH, title)):

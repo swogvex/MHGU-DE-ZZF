@@ -1,38 +1,40 @@
 <p align="center"><img src="assets/branding/logo.png" width="560" alt="Monster Hunter Generations Ultimate ZZF Hunting Legacy"></p>
 <p align="center"><b>Monster Hunter Frontier, dentro de Generations Ultimate</b></p>
-<p align="center"><img src="https://img.shields.io/badge/status-pre--alpha-orange" alt="Estado: pre-alfa"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="Licencia: GPL-3.0-or-later"></a> <img src="https://img.shields.io/badge/MHGU-1.4.0-c0392b" alt="MHGU 1.4.0"> <a href="https://github.com/Scrimas/MHGU-Definitive-Edition"><img src="https://img.shields.io/badge/requires-Definitive%20Edition%205.0.0-8e44ad" alt="Requiere Definitive Edition 5.0.0"></a> <img src="https://img.shields.io/badge/runs%20on-MHGU%20PC%20Recomp-555" alt="Funciona en MHGU PC Recomp"> <a href="https://github.com/swogvex/MHGU-DE-ZZF/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/swogvex/MHGU-DE-ZZF/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a></p>
+<p align="center"><img src="https://img.shields.io/badge/status-pre--alpha-orange" alt="Estado: pre-alfa"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="Licencia: GPL-3.0-or-later"></a> <img src="https://img.shields.io/badge/MHGU-1.4.0-c0392b" alt="MHGU 1.4.0"> <img src="https://img.shields.io/badge/runs%20on-MHGU%20PC%20Recomp-555" alt="Funciona en MHGU PC Recomp"> <a href="https://github.com/swogvex/MHGU-ZZF/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/swogvex/MHGU-ZZF/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a></p>
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
 <p align="center"><a href="#hoja-de-ruta">Hoja de ruta</a> · <a href="#cómo-funciona">Cómo funciona</a> · <a href="#monstruos">Monstruos</a> · <a href="#instalar">Instalar</a> · <a href="COMPATIBILITY.es.md">Compatibilidad</a> · <a href="#colaborar">Colaborar</a></p>
 
-ZZF (Zenith Zone Frontier) es una expansión no oficial y gratuita para [MHGU Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition) que añade el contenido de Monster Hunter Frontier: sus tipos de arma, sus monstruos (completos, con sus movimientos, misiones, equipo y notas de cazador), sus mapas y Mezeporta. Añade, nunca sustituye: el juego base y Definitive Edition quedan intactos.
+MHGU ZZF (Zenith Zone Frontier) es una expansión no oficial y gratuita para Monster Hunter Generations Ultimate en [MHGU Recomp](https://github.com/morerokk/MHGURecomp) que añade el contenido de Monster Hunter Frontier: sus tipos de arma (Magnet Spike y Tonfa incluidas), sus monstruos (completos, con sus movimientos, efectos, música, misiones, equipo y notas de cazador), sus mapas y Mezeporta. Añade, nunca sustituye: el juego base queda intacto.
 
 > [!NOTE]
-> **La versión 0.1.0 todavía no añade contenido.** Comprueba que funciona junto a una Definitive Edition probada y lo dice en `log.txt`. El contenido de Frontier llega en versiones posteriores.
+> **ZZF está cambiando su forma de construirse.** La 0.1.0 publicada no añade contenido y todavía funciona junto a [Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition). Desde la próxima versión ZZF va por su cuenta: ya no necesita Definitive Edition, lleva dentro Magnet Spike y Tonfa, y **no es compatible con Definitive Edition** (usa uno u otro). La próxima versión sale con el primer monstruo de Frontier.
 
 > [!IMPORTANT]
-> ZZF lo hace una sola persona y el autor de Definitive Edition no le da soporte. Informa de los problemas de ZZF aquí, nunca a Definitive Edition.
+> ZZF lo hace una sola persona. Informa de los problemas de ZZF aquí, nunca a Definitive Edition, MHGU Recomp ni 403JT.
 
 ## Hoja de ruta
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/roadmap-dark.svg">
-  <img src="assets/readme/roadmap-light.svg" width="100%" alt="Hoja de ruta: Fase 0, la medición de FPS 0.0.x y la 0.1.0 Tonfa y Magnet Spike hechas; después 0.2.0 español, 0.3.0 progresión, 0.4.0 Accel Axe, un paso previo con las herramientas de Frontier, 0.5.0 primer monstruo, 0.6.0 primer mapa, 0.7.0 Mezeporta, 0.8.0 y siguientes paquetes de monstruos, 1.0.0 recorrido completo">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/roadmap-dark.es.svg">
+  <img src="assets/readme/roadmap-light.es.svg" width="100%" alt="Hoja de ruta: Fase 0, medición de FPS 0.0.x, 0.1.0 Tonfa y Magnet Spike, 0.2.0 español y 0.3.0 plan de progresión hechos; 0.4.0 base propia en curso; después 0.5.0 primer monstruo y mapa, 0.6.0 Accel Axe, 0.7.0 Mezeporta, 0.8.0 y siguientes paquetes de monstruos, 1.0.0 recorrido completo">
 </picture>
 
-Cada versión es pequeña y solo sale cuando supera la prueba en el juego a **30 y 60 FPS**, las comprobaciones automáticas y una revisión que intenta romperla.
+Cada versión es pequeña y solo sale cuando supera la prueba en el juego a **30 y 60 FPS**, las comprobaciones automáticas y una revisión que intenta romperla. De la 0.2.0 a la 0.4.0 no se publican por separado: salen junto con la 0.5.0.
 
 ## Cómo funciona
 
+Desde la 0.4.0 (la base propia):
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/how-it-works-dark.svg">
-  <img src="assets/readme/how-it-works-light.svg" width="100%" alt="ZZF se carga en tercer lugar, después de Definitive Edition y de Magnet Spike y Tonfa, sobre tu propio MHGU 1.4.0; los archivos de Frontier de tu PC se convierten en datos locales para ZZF; cada mod tiene su propio archivo de guardado">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/how-it-works-dark.es.svg">
+  <img src="assets/readme/how-it-works-light.es.svg" width="100%" alt="Tu MHGU 1.4.0 funciona en MHGU Recomp con ZZF, que lleva Magnet Spike y Tonfa; sus archivos vienen de la versión de 403JT mediante el instalador de ZZF; los archivos de Frontier de tu copia se convierten en tu PC; ZZF guarda su propio archivo de partida">
 </picture>
 
-Frontier va como un segundo camino junto al juego base: se abre tras las misiones de aldea de 3★ y crece a medida que subes.
+Frontier va como un segundo camino junto al juego base: se abre tras las misiones de aldea de 2★ y crece a medida que subes, hasta Supremacía y Zenith después de G★4.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/two-tracks-dark.svg">
-  <img src="assets/readme/two-tracks-light.svg" width="100%" alt="Juego base: rango bajo, alto y G. Frontier: primeras cacerías tras aldea 3 estrellas, monstruos de élite con rango alto, G y Zenith con rango G">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/two-tracks-dark.es.svg">
+  <img src="assets/readme/two-tracks-light.es.svg" width="100%" alt="Dos recorridos: el juego base va por Rango Bajo, Alto y G; Frontier Bajo se abre tras el pueblo 2 estrellas, Frontier Alto con el Rango Alto, Frontier G con G1 estrella, luego Supremacía y Zenith">
 </picture>
 
 ## Monstruos
@@ -50,15 +52,17 @@ credited in THIRD_PARTY_NOTICES.md, never icons taken from a Capcom game:
 
 ## Instalar
 
+Para la 0.1.0 publicada:
+
 1. Instala **MHGU Recomp** con tu propio volcado de MHGU 1.4.0.
 2. Instala **[Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition#install)** y después **[Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md)** de 403JT.
 3. Instala **ZZF** después de ellos.
 
-Todos los pasos en [INSTALL.es.md](INSTALL.es.md).
+Todos los pasos en [INSTALL.es.md](INSTALL.es.md). Desde la próxima versión: solo MHGU Recomp y ZZF; el instalador de ZZF consigue él mismo los archivos de Magnet Spike y Tonfa.
 
 > [!WARNING]
 > - **Haz primero una copia de seguridad de tu partida.** Quita ZZF solo con [UNINSTALL.es.md](UNINSTALL.es.md): borrar la carpeta mientras llevas, guardas o tienes equipo de ZZF en un set de equipo hace que el juego se cierre o que el cazador no cargue.
-> - **En línea:** todo el grupo necesita las mismas versiones de Recomp, Definitive Edition, Magnet Spike y ZZF.
+> - **En línea:** todo el grupo necesita las mismas versiones de Recomp y ZZF (con la 0.1.0, también de Definitive Edition y Magnet Spike).
 
 ## Colaborar
 
@@ -68,8 +72,8 @@ Todos los pasos en [INSTALL.es.md](INSTALL.es.md).
 
 ## Créditos
 
-ZZF se apoya en [MHGU Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition) (Scrimas), [MHGU Recomp](https://github.com/morerokk/MHGURecomp) (morerokk), [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) (403JT), [Forge](https://github.com/Fexty12573/forge) (Fexty), [ReFrontier](https://github.com/Houmgaor/ReFrontier) (Houmgaor, mhvuze), el [MHFrontier Blender Add-on](https://github.com/Houmgaor/MHFrontier-Blender-Addon) (Houmgaor) y la comunidad de la [wiki MHGU Modding](https://github.com/RTHKKona/MHGU-Modding/wiki). Detalles en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+ZZF se apoya en [MHGU Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition) (Scrimas; la base propia de ZZF parte de su código GPL), [MHGU Recomp](https://github.com/morerokk/MHGURecomp) (morerokk), [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) (403JT), [Forge](https://github.com/Fexty12573/forge) (Fexty), [ReFrontier](https://github.com/Houmgaor/ReFrontier) (Houmgaor, mhvuze), el [MHFrontier Blender Add-on](https://github.com/Houmgaor/MHFrontier-Blender-Addon) (Houmgaor) y la comunidad de la [wiki MHGU Modding](https://github.com/RTHKKona/MHGU-Modding/wiki). Detalles en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Licencia
 
-GNU General Public License v3.0 o posterior: ver [LICENSE](LICENSE). ZZF es un proyecto de fans sin ánimo de lucro, sin relación con Capcom, Nintendo ni los autores de Definitive Edition y MHGU Recomp. «Monster Hunter» es una marca de Capcom. El repositorio no contiene código, recursos, claves ni partidas del juego; los datos del juego son de sus dueños.
+GNU General Public License v3.0 o posterior: ver [LICENSE](LICENSE). ZZF es un proyecto de fans sin ánimo de lucro, sin relación con Capcom, Nintendo ni los autores de Definitive Edition, MHGU Recomp y Magnet Spike + Tonfa. «Monster Hunter» es una marca de Capcom. El repositorio no contiene código, recursos, claves ni partidas del juego; los datos del juego son de sus dueños.

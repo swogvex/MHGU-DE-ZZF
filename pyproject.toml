@@ -1,7 +1,7 @@
 [project]
 name = "zzf-tools"
 version = "0.0.0"
-description = "Tools for MHGU DE ZZF: checks and converters that run on the player's own files."
+description = "Tools for MHGU ZZF: checks and converters that run on the player's own files."
 requires-python = ">=3.12"
 license = "GPL-3.0-or-later"
 
