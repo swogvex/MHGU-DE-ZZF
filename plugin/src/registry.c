@@ -214,7 +214,7 @@ static void build(void) {
     }
     s_count = GU_N;
 #ifdef ZZF_MONSTER_SPIKE
-    // bench: index 137 = a copy of the donor's entries (DE's CLONE_RATHIAN test); live once every hook is in
+    // bench: index 137 = a copy of the donor's entries (DE's CLONE_RATHIAN test); looked up only once the spike's guards are in too
     const uint32_t d = SPIKE_DONOR_INDEX;
     s_pairs[2U * GU_N] = SPIKE_ID;
     s_pairs[(2U * GU_N) + 1U] = GU_N;
