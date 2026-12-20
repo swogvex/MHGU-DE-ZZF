@@ -7,6 +7,7 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 ### Added
 
 - Support for Definitive Edition 6.0.1: ZZF turns on beside it (5.0.0 still works). CI checks ZZF's IDs against the allocations of both.
+- ZZF's own title screen: the Press A screen shows ZZF's logo over its own background, in place of Definitive Edition's picture (`tools/make_title.py`, in the release zip as `romfs/nativeNX/mhgu_de/title.tex`).
 - ZZF's ID registry, `allocations.toml`, and `tools/check_allocations.py`, which CI runs against Definitive Edition's own allocations: no ZZF ID may touch the game's, Definitive Edition's or Magnet Spike's, and a released ID never moves.
 - Spanish versions of the README and of the install, uninstall and compatibility guides, linked from the English ones.
 - How to play in another language (INSTALL), and a note on Magnet Spike + Tonfa's language: Magnet Spike's shop text shows in Spanish (COMPATIBILITY).

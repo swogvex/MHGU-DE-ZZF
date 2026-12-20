@@ -17,7 +17,7 @@ ZZF adds to the game and never replaces a base-game or Definitive Edition file. 
 | MHGU Definitive Edition | 5.0.0 (ZZF 0.1.0); 6.0.1 from the next ZZF release | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | Magnet Spike + Tonfa (403JT) | v0.5.2 | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 
-**Definitive Edition updates.** ZZF follows Definitive Edition. When a new Definitive Edition comes out, ZZF stays off (and says so in `log.txt`) until a matching ZZF update is tested and released. ZZF recognises each tested release by the code it patches. In `log.txt`, look for:
+**Definitive Edition updates.** ZZF follows Definitive Edition. When a new Definitive Edition comes out, ZZF stays off (and says so in `log.txt`) until a matching ZZF update is tested and released. ZZF recognises each tested release by the code it patches. The one part not switched off is ZZF's title screen picture: it is a plain file, so it still shows. In `log.txt`, look for:
 
 - `zzf: <version> on, beside Definitive Edition <DE version>`: ZZF found the Definitive Edition version it was tested with. It checks only Definitive Edition, so the Recomp and Magnet Spike versions are still up to you: use the ones in the table above.
 - `zzf: <version> off: no tested Definitive Edition found`: Definitive Edition is missing or is a version ZZF was not tested with. ZZF changes nothing until you install the matching versions.
@@ -38,6 +38,7 @@ ZZF can only notice a Definitive Edition update that changes the code Definitive
 | Equipment types 12 and 25 | Magnet Spike and Tonfa | Not used |
 | Records appended to the item, armour and weapon tables | Definitive Edition | Appended **after** Definitive Edition's, for the tested version only |
 | Item Box menu rows | Definitive Edition and other mods | Checked before adding any row |
+| Title screen picture `nativeNX/mhgu_de/title.tex` | Definitive Edition 6.0.0 and later | ZZF ships its own picture at this path, so with ZZF loaded after Definitive Edition the Press A screen shows ZZF's title. Removing ZZF brings Definitive Edition's back |
 
 ZZF's exact ID ranges are published here with the first version that takes them, and never move afterwards. Every ID ZZF takes is first written in [`allocations.toml`](allocations.toml), which CI checks against the game, Definitive Edition and Magnet Spike.
 

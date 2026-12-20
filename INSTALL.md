@@ -51,7 +51,7 @@ Follow [403JT's INSTALL.md](https://github.com/403JT/MHGURecomp-Magnet-Spike/blo
 
 ## 4. ZZF
 
-Extract the `MHGU-DE-ZZF` folder from the release into `mods\`. It holds one file, `romfs\nativeNX\plugins\zzf.nro`. Then make sure `mods\load_order.txt` lists, in this order:
+Extract the `MHGU-DE-ZZF` folder from the release into `mods\`. It holds a `romfs` folder with ZZF's files. Then make sure `mods\load_order.txt` lists, in this order:
 
 ```text
 MHGU Definitive Edition
