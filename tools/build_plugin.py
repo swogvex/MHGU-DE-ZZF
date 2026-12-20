@@ -95,6 +95,7 @@ def build(llvm_bin: Path | None, out: Path, item_spike: bool = False) -> Path:
         PLUGIN / "src" / "zzf.c",
         PLUGIN / "src" / "ms_text.c",
         PLUGIN / "src" / "title.c",
+        PLUGIN / "src" / "registry.c",
     ]
     if item_spike:  # bench only (D59): never in a release
         defines.append("-DZZF_ITEM_SPIKE")

@@ -1,7 +1,8 @@
 // MHGU ZZF's Forge plugin. ZZF stands alone (no Definitive Edition, D74): it turns on over MHGU 1.4.0 as MHGU Recomp
 // runs it, and stays off when Definitive Edition (or another mod that adds monsters) is installed, since both would
 // take the same new monster slots. Content is added only when ZZF is on: today, ZZF's text for Magnet Spike + Tonfa
-// (ms_text.c) and ZZF's title picture (title.c).
+// (ms_text.c), ZZF's title picture (title.c) and ZZF's copies of the monster registry's tables (registry.c, still
+// with the game's monsters only).
 //
 // How DE is told apart: DE's patch raises the monster registry's search bound in GU's id -> index lookup
 // (`cmp rN, #137` at 0x50b94; DE notes/registry.md) to its own count, before plugins start. ZZF reads the number
@@ -10,6 +11,7 @@
 
 #include "forge_api.h"
 #include "ms_text.h"
+#include "registry.h"
 #include "title.h"
 #ifdef ZZF_ITEM_SPIKE
 #include "items.h"
@@ -65,6 +67,7 @@ void forge_onInit(void) {
         forge_log(FORGE_LOG_INFO, "zzf: %s on, stand-alone (no Definitive Edition)", ZZF_VERSION);
         ms_text_init(text);
         title_init(text);
+        registry_init(text);
 #ifdef ZZF_ITEM_SPIKE
         items_init(text);
         items_save_init(text);
