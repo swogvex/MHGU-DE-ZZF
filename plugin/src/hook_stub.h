@@ -1,4 +1,4 @@
-// Forge hook bodies shared by ZZF's hooks (title.c, items.c, items_save.c). Each reads Forge's trampoline from a
+// Forge hook bodies shared by ZZF's hooks (title.c, registry.c, items.c, items_save.c, monster_spike.c). Each reads Forge's trampoline from a
 // global cell pc-relatively, so the plugin carries no data relocations.
 #pragma once
 
@@ -22,11 +22,30 @@
                          "2: .word " cell " - (1b + 8)\n"); \
     }
 
-// Entry hook that only runs the function through Forge's trampoline (its first two words, then the rest): it puts the
-// function in MHGU Recomp's interpreter, so words written into it later take effect. r12 is free at a call (AAPCS).
+// Hook that only runs the two displaced words and the rest through Forge's trampoline. Placed INSIDE a function (not
+// at its entry) it puts that function in MHGU Recomp's interpreter, so words written into it later take effect (an
+// entry hook does not: the bench crashed on it 2026-12-20). Place it where r12 is not live (early in the function:
+// r12 is scratch at a call, AAPCS) and on two words that are not pc-relative, nor the second one a branch target.
 #define ZZF_PASS_STUB(name, cell)                   \
     __attribute__((naked)) static void name(void) { \
         __asm__ volatile("ldr r12, 1f\n"            \
+                         "0: add r12, pc, r12\n"    \
+                         "ldr pc, [r12]\n"          \
+                         "1: .word " cell " - (0b + 8)\n"); \
+    }
+
+// Hook that lets `fn` change r0..r3: fn(uint32_t *regs) gets the saved r0..r3, r12, lr (regs[0..5]), may rewrite
+// them, then the code runs on through Forge's trampoline with them. At an entry, or inside a function where r12 is not
+// live (it then also puts the function in the interpreter, as ZZF_PASS_STUB). fn must be marked used.
+#define ZZF_REGS_STUB(name, fn, cell)               \
+    __attribute__((naked)) static void name(void) { \
+        __asm__ volatile("push {r0-r3, r12, lr}\n"  \
+                         "vpush {d0-d7}\n"          \
+                         "add r0, sp, #64\n"        \
+                         "bl " fn "\n"              \
+                         "vpop {d0-d7}\n"           \
+                         "pop {r0-r3, r12, lr}\n"   \
+                         "ldr r12, 1f\n"            \
                          "0: add r12, pc, r12\n"    \
                          "ldr pc, [r12]\n"          \
                          "1: .word " cell " - (0b + 8)\n"); \

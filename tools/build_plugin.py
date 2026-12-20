@@ -85,7 +85,9 @@ def run(cmd: list[str]) -> None:
     subprocess.run(cmd, check=True)
 
 
-def build(llvm_bin: Path | None, out: Path, item_spike: bool = False) -> Path:
+def build(
+    llvm_bin: Path | None, out: Path, item_spike: bool = False, monster_spike: bool = False
+) -> Path:
     clang = str(find_tool("clang", llvm_bin))
     lld = str(find_tool("ld.lld", llvm_bin))
     out.mkdir(parents=True, exist_ok=True)
@@ -100,6 +102,9 @@ def build(llvm_bin: Path | None, out: Path, item_spike: bool = False) -> Path:
     if item_spike:  # bench only (D59): never in a release
         defines.append("-DZZF_ITEM_SPIKE")
         sources += [PLUGIN / "src" / "items.c", PLUGIN / "src" / "items_save.c"]
+    if monster_spike:  # bench only: never in a release
+        defines.append("-DZZF_MONSTER_SPIKE")
+        sources.append(PLUGIN / "src" / "monster_spike.c")
     objects = []
     for src in sources:
         obj = out / (src.stem + ".o")
@@ -154,10 +159,15 @@ def main(argv: list[str]) -> int:
         action="store_true",
         help="bench only: grow the item table to ID 4000 (D59)",
     )
+    p.add_argument(
+        "--monster-spike",
+        action="store_true",
+        help="bench only: a test monster in the Bulldrome's place, melee damage x10",
+    )
     args = p.parse_args(argv)
-    if args.item_spike and args.package:
-        p.error("--item-spike builds are for the bench only and are never packaged")
-    nro = build(args.llvm_bin, args.out, args.item_spike)
+    if (args.item_spike or args.monster_spike) and args.package:
+        p.error("spike builds are for the bench only and are never packaged")
+    nro = build(args.llvm_bin, args.out, args.item_spike, args.monster_spike)
     if args.package:
         import make_title  # noqa: PLC0415 - Pillow and numpy, needed only for a release
 

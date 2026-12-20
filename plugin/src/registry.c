@@ -10,7 +10,7 @@
 //     CRO name (0x4ed10, its table read at 0x4ed28), the attribute bits (0x6b3fc, read at 0x6b410) and the UI icon
 //     (0x560ca4). Each hook sits on a real entry (a function with `bl` callers), never on a branch target.
 //   - The other users of a table take it from a pc-relative literal: each such function gets a pass-through hook
-//     (it then runs in the interpreter, which reads the literal ZZF writes; bench-proven in S1.3) and its literal is
+//     inside it (it then runs in the interpreter, which reads the literal ZZF writes; hook_stub.h) and its literal is
 //     pointed at ZZF's copy: the factory's DTI (0x4ebcc), three CRO users (0x4ed48, 0x4ed9c, 0x4edec) and the u16
 //     table's user (0xaca40). All are called when a monster loads, not every frame.
 //   - The file manifests and the map icon classes are reached through data words (0x1839618, 0x183fff0), which are
@@ -21,8 +21,11 @@
 
 #include "forge_api.h"
 #include "hook_stub.h"
+#ifdef ZZF_MONSTER_SPIKE
+#include "monster_spike.h"
+#endif
 
-#define GU_N 137U     // the game's registry entries
+#define GU_N REG_GU_N
 #define REG_MAX 256U  // indexes 0..255: the index is a byte in the game's data (DE notes/registry.md)
 #define EM_MAX 256U   // em numbers 0..255
 #define NOT_FOUND 0xffffffffU
@@ -64,18 +67,18 @@ static const Fn REPLACE[REPLACED] = {
 
 // pass-through functions and the literal each takes a table from
 typedef struct {
-    Fn fn;
+    Fn fn;            // the pass-through's site: inside the function (see hook_stub.h), with GU's two words there
     uint32_t lit;     // literal word
     uint32_t gu_lit;  // its GU value
     uint32_t use;     // the `add rN, pc, rM` that uses it (pc = use + 8)
 } Lit;
 #define LITS 5U
 static const Lit LIT[LITS] = {
-    {{0x4ebccU, 0xe92d47f0U, 0xe24dd010U}, 0x4ece8U, 0x016e3228U, 0x4ebfcU},  // DTI
-    {{0x4ed48U, 0xe92d4800U, 0xe3011063U}, 0x4ed94U, 0x016e32dcU, 0x4ed6cU},  // CRO
-    {{0x4ed9cU, 0xe92d4800U, 0xe3011063U}, 0x4ede4U, 0x016e3288U, 0x4edc0U},  // CRO
-    {{0x4edecU, 0xe92d4800U, 0xe3011063U}, 0x4ee38U, 0x016e3238U, 0x4ee10U},  // CRO
-    {{0xaca40U, 0xe92d4010U, 0xe24dd010U}, 0xacba8U, 0x014f2ffaU, 0xacb38U},  // u16
+    {{0x4ebd0U, 0xe24dd010U, 0xe1a09003U}, 0x4ece8U, 0x016e3228U, 0x4ebfcU},  // DTI (factory 0x4ebcc)
+    {{0x4ed4cU, 0xe3011063U, 0xe1500001U}, 0x4ed94U, 0x016e32dcU, 0x4ed6cU},  // CRO (0x4ed48)
+    {{0x4eda0U, 0xe3011063U, 0xe1500001U}, 0x4ede4U, 0x016e3288U, 0x4edc0U},  // CRO (0x4ed9c)
+    {{0x4edf0U, 0xe3011063U, 0xe1500001U}, 0x4ee38U, 0x016e3238U, 0x4ee10U},  // CRO (0x4edec)
+    {{0xaca44U, 0xe24dd010U, 0xe1a04000U}, 0xacba8U, 0x014f2ffaU, 0xacb38U},  // u16 (0xaca40)
 };
 
 static uint32_t s_text;
@@ -92,7 +95,17 @@ static uint32_t s_mapicon[EM_MAX];
 // Forge's trampolines of the pass-through hooks; read by the stubs' asm
 void *zzf_reg_pass[LITS];  // NOLINT(misc-use-internal-linkage)
 
+#ifdef ZZF_MONSTER_SPIKE
+// bench: the factory (id r0) makes the test monster in the Bulldrome's place (monster_spike.c)
+__attribute__((used)) static void zzf_reg_factory(uint32_t *regs) {
+    const uint32_t id = regs[0];
+    regs[0] = monster_spike_swap(id);
+    monster_spike_note("factory", id, regs[0], regs[5]);
+}
+ZZF_REGS_STUB(pass0, "zzf_reg_factory", "zzf_reg_pass + 0")
+#else
 ZZF_PASS_STUB(pass0, "zzf_reg_pass + 0")
+#endif
 ZZF_PASS_STUB(pass1, "zzf_reg_pass + 4")
 ZZF_PASS_STUB(pass2, "zzf_reg_pass + 8")
 ZZF_PASS_STUB(pass3, "zzf_reg_pass + 12")
@@ -200,6 +213,19 @@ static void build(void) {
         s_u16[k] = u16[k];
     }
     s_count = GU_N;
+#ifdef ZZF_MONSTER_SPIKE
+    // bench: index 137 = a copy of the donor's entries (DE's CLONE_RATHIAN test); live once every hook is in
+    const uint32_t d = SPIKE_DONOR_INDEX;
+    s_pairs[2U * GU_N] = SPIKE_ID;
+    s_pairs[(2U * GU_N) + 1U] = GU_N;
+    s_dti[1U + GU_N] = s_dti[1U + d];
+    s_cro[1U + GU_N] = s_cro[1U + d];
+    s_files[1U + GU_N] = s_files[1U + d];
+    s_flags[GU_N] = s_flags[d];
+    s_icon[1U + GU_N] = s_icon[1U + d];
+    s_u16[1U + GU_N] = s_u16[1U + d];
+    s_mapicon[SPIKE_EM] = s_mapicon[SPIKE_DONOR_EM];
+#endif
 }
 
 static uint32_t hook(uint32_t fn, void *detour, void **original) {
@@ -223,11 +249,11 @@ static uint32_t replace(uint32_t k, void *detour) {
     return hook(REPLACE[k].fn, detour, &unused);
 }
 
-void registry_init(uint32_t text) {
+uint32_t registry_init(uint32_t text) {
     s_text = text;
     if (all_ok() == 0U) {
         forge_log(FORGE_LOG_WARN, "zzf: registry: the game's monster tables are not GU 1.4.0's: left as they are");
-        return;
+        return 0U;
     }
     build();  // before any hook: no caller sees a half-built table
     // one call per hook: a table of function pointers would need data relocations (items.c does the same)
@@ -238,9 +264,13 @@ void registry_init(uint32_t text) {
               replace(3U, (void *)flags_of) + replace(4U, (void *)icon_of);
     *at(GOT_FILES) = (uint32_t)(uintptr_t)&s_files[1];
     *at(WORD_MAPICON) = (uint32_t)(uintptr_t)s_mapicon;
-    // shortcut: a partial hook is only logged (the copies equal GU's tables today); ZZF's own entries must turn on
-    // only when every hook is in (S1.4 step B)
-    forge_log(hooked == LITS + REPLACED ? FORGE_LOG_INFO : FORGE_LOG_WARN,
+    // ZZF's own entries turn on only when every hook is in; else the game's 137 stay, read from the copies
+    const uint32_t all = hooked == LITS + REPLACED ? 1U : 0U;
+#ifdef ZZF_MONSTER_SPIKE
+    s_count = all != 0U ? GU_N + 1U : GU_N;
+#endif
+    forge_log(all != 0U ? FORGE_LOG_INFO : FORGE_LOG_WARN,
               "zzf: registry: %u monsters (%u of the game, %u of ZZF), %u of %u functions hooked", (unsigned)s_count,
               GU_N, s_count - GU_N, (unsigned)hooked, LITS + REPLACED);
+    return s_count > GU_N ? 1U : 0U;
 }

@@ -25,6 +25,7 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 - Bench support for Definitive Edition 6.0.1 beside 5.0.0. Replaced by the stand-alone start; it never shipped.
 - A test-bench-only build, `python tools/build_plugin.py --item-spike` (never part of a release): one test item past the game's items, kept out of the game's save in ZZF's own `zzf_<slot>a/b.bin`, across the item box, pouch and item loadouts. It is the groundwork for Frontier items; release builds do not contain it. It runs without Definitive Edition.
 - The game's monster tables are now read from ZZF's own copies, with room for 256 monsters (the groundwork for Frontier monsters). They still hold only the game's monsters: nothing changes in play.
+- A test-bench-only build, `python tools/build_plugin.py --monster-spike` (never part of a release): a test monster, a copy of the Bulldrome under a new monster number, takes the Bulldrome's place in quests, and melee damage is x10 so the test hunt is short. It proves that a new monster can be added past the game's 137.
 
 ### Fixed
 
