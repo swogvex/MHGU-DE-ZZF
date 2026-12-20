@@ -1,4 +1,4 @@
-// MHGU DE ZZF's Forge plugin. It checks that it runs beside a Definitive Edition version ZZF was tested with; on any
+// MHGU ZZF's Forge plugin. It checks that it runs beside a Definitive Edition version ZZF was tested with; on any
 // other it stays off (COMPATIBILITY.md). Content is added only when that check passes: today, ZZF's text for
 // Magnet Spike + Tonfa (ms_text.c).
 //
@@ -27,7 +27,7 @@
 #error "ZZF_VERSION must be set by the build (tools/build_plugin.py)"
 #endif
 
-#define ZZF_NAME "MHGU DE ZZF"
+#define ZZF_NAME "MHGU ZZF"
 #define FORGE_NEEDED_MAJOR 2U
 #define FORGE_NEEDED_MINOR 0U
 #define ARM_LDR_PC_PC_MINUS_4 0xe51ff004U  // Forge's hook: ldr pc, [pc, #-4], then the address

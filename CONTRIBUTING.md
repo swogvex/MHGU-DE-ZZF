@@ -10,9 +10,9 @@
 
 | You can | Start here | Skills needed |
 |---|---|---|
-| Report a bug | [Bug report form](https://github.com/swogvex/MHGU-DE-ZZF/issues/new?template=bug_report.yml) | Play the game, attach `log.txt` |
+| Report a bug | [Bug report form](https://github.com/swogvex/MHGU-ZZF/issues/new?template=bug_report.yml) | Play the game, attach `log.txt` |
 | Test a version | [Tester guide](docs/testing/TESTERS.md) | Follow a short script at 30 and 60 FPS |
-| Suggest an idea | [Feature form](https://github.com/swogvex/MHGU-DE-ZZF/issues/new?template=feature_request.yml) | Describe what you want and why |
+| Suggest an idea | [Feature form](https://github.com/swogvex/MHGU-ZZF/issues/new?template=feature_request.yml) | Describe what you want and why |
 | Translate | An issue first, then the text tables | Fluent English plus the language |
 | Write code | This page | C17 and Python 3.12, other languages when a task needs them |
 
@@ -37,8 +37,8 @@
 ## Set up
 
 ```bash
-git clone https://github.com/swogvex/MHGU-DE-ZZF.git
-cd MHGU-DE-ZZF
+git clone https://github.com/swogvex/MHGU-ZZF.git
+cd MHGU-ZZF
 python -m venv .venv
 .venv\Scripts\activate            # Windows (on Linux: source .venv/bin/activate)
 python -m pip install -r requirements-dev.txt
@@ -53,8 +53,8 @@ cppcheck --enable=warning,style,performance,portability --std=c11 --platform=uni
 clang-tidy plugin/src/zzf.c -- --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -DZZF_VERSION='"dev"'
 ```
 
-Copy `zzf.nro` to `mods/MHGU-DE-ZZF/romfs/nativeNX/plugins/` (and the title picture of `python tools/make_title.py`,
-`build/title/title.tex`, to `mods/MHGU-DE-ZZF/romfs/nativeNX/mhgu_de/`) and add `MHGU-DE-ZZF` as the last line of
+Copy `zzf.nro` to `mods/MHGU-ZZF/romfs/nativeNX/plugins/` (and the title picture of `python tools/make_title.py`,
+`build/title/title.tex`, to `mods/MHGU-ZZF/romfs/nativeNX/mhgu_de/`) and add `MHGU-ZZF` as the last line of
 `mods/load_order.txt`. When a new Definitive Edition release is tested, regenerate the version table with every supported release's patch
 (one left out stops being recognised):
 
@@ -64,7 +64,7 @@ python tools/make_de_table.py plugin/src/de_versions.h <each supported version>=
 
 A release ships the exact `zzf.nro` and `title.tex` that were tested in game (the picture needs the pinned Pillow and
 numpy of `requirements-dev.txt`). `python tools/build_plugin.py --package` builds both and
-writes `build/plugin/MHGU-DE-ZZF-<version>.zip` (the `MHGU-DE-ZZF` folder of [INSTALL.md](INSTALL.md)), then prints
+writes `build/plugin/MHGU-ZZF-<version>.zip` (the `MHGU-ZZF` folder of [INSTALL.md](INSTALL.md)), then prints
 its SHA-256 for the release notes. Check that the `zzf.nro` and `title.tex` hashes match the ones on the test bench. CI builds the plugin
 with Ubuntu's LLVM 18 only to check it; that file differs byte for byte and is never released.
 
@@ -76,6 +76,10 @@ ruff check . && ruff format --check .
 mypy
 pytest -q
 ```
+
+## README diagrams
+
+The roadmap, how-it-works and two-tracks pictures in `assets/readme/` (light and dark, English and Spanish) are written by `python tools/readme_svgs.py`. Change the roadmap there, never by hand.
 
 ## Code style
 

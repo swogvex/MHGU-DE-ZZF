@@ -180,7 +180,7 @@ uint32_t zzf_gui_new_original;  // NOLINT(misc-use-internal-linkage)
 static const char EMPTY[] = "";
 // plain arrays, no table of pointers: the plugin carries no data relocations
 static const char NAME_EN[] = "ZZF test item";
-static const char DESC_EN[] = "A bench test item of MHGU DE ZZF.\r\nNever in a release.";
+static const char DESC_EN[] = "A bench test item of MHGU ZZF.\r\nNever in a release.";
 static const char NAME_ES[] = "Objeto de prueba ZZF";
 static const char DESC_ES[] = "Objeto de prueba del banco de ZZF.\r\nNunca se publica.";
 

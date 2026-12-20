@@ -51,7 +51,7 @@ Sigue el [INSTALL.md de 403JT](https://github.com/403JT/MHGURecomp-Magnet-Spike/
 
 ## 4. ZZF
 
-Extrae la carpeta `MHGU-DE-ZZF` de la versión publicada dentro de `mods\`. Tiene una carpeta `romfs` con los archivos de ZZF. Después comprueba que `mods\load_order.txt` tiene, en este orden:
+Extrae la carpeta `MHGU-DE-ZZF` de la versión publicada dentro de `mods\` (la 0.1.0 usa ese nombre; las siguientes usan `MHGU-ZZF`). Tiene una carpeta `romfs` con los archivos de ZZF. Después comprueba que `mods\load_order.txt` tiene, en este orden:
 
 ```text
 MHGU Definitive Edition

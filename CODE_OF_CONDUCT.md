@@ -23,6 +23,6 @@ The maintainer may edit or remove messages, lock threads or block people who bre
 
 ## Reporting
 
-Write to the maintainer through a [private security advisory](https://github.com/swogvex/MHGU-DE-ZZF/security/advisories/new) and say it is a conduct report. Reports are read privately and answered as soon as possible.
+Write to the maintainer through a [private security advisory](https://github.com/swogvex/MHGU-ZZF/security/advisories/new) and say it is a conduct report. Reports are read privately and answered as soon as possible.
 
 This code is inspired by the [Contributor Covenant](https://www.contributor-covenant.org/), version 2.1.
