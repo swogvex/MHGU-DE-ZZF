@@ -53,7 +53,8 @@ cppcheck --enable=warning,style,performance,portability --std=c11 --platform=uni
 clang-tidy plugin/src/zzf.c -- --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -DZZF_VERSION='"dev"'
 ```
 
-Copy `zzf.nro` to `mods/MHGU-DE-ZZF/romfs/nativeNX/plugins/` and add `MHGU-DE-ZZF` as the last line of
+Copy `zzf.nro` to `mods/MHGU-DE-ZZF/romfs/nativeNX/plugins/` (and the title picture of `python tools/make_title.py`,
+`build/title/title.tex`, to `mods/MHGU-DE-ZZF/romfs/nativeNX/mhgu_de/`) and add `MHGU-DE-ZZF` as the last line of
 `mods/load_order.txt`. When a new Definitive Edition release is tested, regenerate the version table with every supported release's patch
 (one left out stops being recognised):
 
@@ -61,9 +62,10 @@ Copy `zzf.nro` to `mods/MHGU-DE-ZZF/romfs/nativeNX/plugins/` and add `MHGU-DE-ZZ
 python tools/make_de_table.py plugin/src/de_versions.h <each supported version>=<its exefs .ips> ...
 ```
 
-A release ships the exact `zzf.nro` that was tested in game. `python tools/build_plugin.py --package` builds it and
+A release ships the exact `zzf.nro` and `title.tex` that were tested in game (the picture needs the pinned Pillow and
+numpy of `requirements-dev.txt`). `python tools/build_plugin.py --package` builds both and
 writes `build/plugin/MHGU-DE-ZZF-<version>.zip` (the `MHGU-DE-ZZF` folder of [INSTALL.md](INSTALL.md)), then prints
-its SHA-256 for the release notes. Check that the `zzf.nro` hash matches the one on the test bench. CI builds the plugin
+its SHA-256 for the release notes. Check that the `zzf.nro` and `title.tex` hashes match the ones on the test bench. CI builds the plugin
 with Ubuntu's LLVM 18 only to check it; that file differs byte for byte and is never released.
 
 Before every commit, run the same checks as CI:
