@@ -163,6 +163,8 @@ void monster_spike_init(uint32_t text) {
         }
         if (files_hook() != 0U) {
             registry_set_manifest(REG_GU_N, s_manifest);
+        } else {
+            moved = 0U;
         }
         forge_log(FORGE_LOG_INFO, "zzf: monster spike: %u of %u files of the test monster by ZZF file IDs",
                   (unsigned)moved, REG_MANIFEST_IDS);
