@@ -113,7 +113,7 @@ void forge_onInit(void) {
                   (unsigned)best_check.hooked, (unsigned)best_check.moved);
         ms_text_init(text);
 #ifdef ZZF_ITEM_SPIKE
-        items_init(text);
+        items_init(text, best->version);
         items_save_init(text);
 #endif
     } else {

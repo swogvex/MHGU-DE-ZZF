@@ -20,7 +20,7 @@
 // of the slot's bytes as written. At load the file whose hash matches the slot read is the one for that save; else
 // the newest file of the same link and name (played without ZZF, or an older backup: WARN); another character's files
 // are never applied and never written over.
-// File v2 (8260 B): 64-byte header {"ZZF1", u16 version 2, u8 slot, u8 0, u32 sequence, u32 count, u32 DE link,
+// File v2 (8260 B): 64-byte header {"ZFF1", u16 version 2, u8 slot, u8 0, u32 sequence, u32 count, u32 DE link,
 // u32 slot hash, 32-byte hunter name, 8 zero bytes}, 1024 records {u16 where, u16 index, u16 ID, u16 count}, CRC-32
 // of all before it. Version 1 files (the first spike's, box only) are read and replaced.
 // Known limits (spike): ZZF's state counts its file as written before GU's commit; a slot with another character's
@@ -36,7 +36,7 @@
 #define FILE_RECORD 8U
 #define FILE_BODY (FILE_HEADER + (MAX_STACKS * FILE_RECORD))
 #define FILE_SIZE (FILE_BODY + 4U)
-#define FILE_MAGIC 0x3146465aU  // "ZZF1"
+#define FILE_MAGIC 0x3146465aU  // "ZFF1" (its bytes in the file; the name says ZZF, the magic stays as written)
 #define FILE_VERSION 2U
 #define V1_SIZE 532U  // version 1 (the first spike): 16-byte header, 64 x {box slot, id, count, 0}, CRC
 #define V1_STACKS 64U
