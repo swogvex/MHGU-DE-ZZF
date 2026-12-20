@@ -1,4 +1,4 @@
-// Forge hook bodies shared by ZZF's hooks (title.c, items.c, items_save.c). Each reads Forge's trampoline from a
+// Forge hook bodies shared by ZZF's hooks (title.c, registry.c, items.c, items_save.c, monster_spike.c). Each reads Forge's trampoline from a
 // global cell pc-relatively, so the plugin carries no data relocations.
 #pragma once
 

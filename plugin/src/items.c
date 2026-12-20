@@ -9,9 +9,9 @@
 //   - a Forge hook at the load function's entry 0x192340 calls the load, then appends as DE's gear.c tbl_append does:
 //     the class's allocator, a header {element size, count}, the old records copied, the old array freed;
 //   - the bounds are `movw rX, #imm` words in 15 functions. MHGU Recomp runs recompiled code that ignores words
-//     written into main, so each of the 15 gets a pass-through entry hook first (it then runs interpreted and a
-//     direct write takes effect: bench 2026-12-20, the test item shows in the box, pouch and a loadout). An IPS would also apply beside DE, with ZZF
-//     off, and overwrite DE's own bounds. The bounds are raised only once the table is grown, and put back if a later
+//     written into main, so each of the 15 gets a pass-through hook inside it first (it then runs interpreted and a
+//     direct write takes effect; an entry hook does not do that: hook_stub.h). An IPS would also apply beside DE,
+//     with ZZF off, and overwrite DE's own bounds. The bounds are raised only once the table is grown, and put back if a later
 //     load cannot be grown, so no code reads past the table.
 #include "items.h"
 
@@ -336,7 +336,7 @@ uint32_t items_ready(void) {
     return s_raised != 0U && s_text_ok != 0U && __atomic_load_n(&s_text_grown, __ATOMIC_ACQUIRE) != 0U ? 1U : 0U;
 }
 
-// 1: the function's entry is still a `push {..., lr}` (no other mod's hook there) and its pass-through hook is in
+// 1: GU's two words are still at the site (no other mod's hook there) and its pass-through hook is in
 static uint32_t pass(uint32_t k, void (*stub)(void)) {
     if (*at(FUNC[k].site) != FUNC[k].w0 || *at(FUNC[k].site + 4U) != FUNC[k].w1) {
         return 0U;
