@@ -8,6 +8,7 @@
 #define SPIKE_DONOR_ID 0x1eU   // Bulldrome (em030), registry index 26 (DE tools/gulib/monster-index.csv)
 #define SPIKE_DONOR_EM 30U
 #define SPIKE_DONOR_INDEX 26U
+#define SPIKE_FILE_BASE 0x30000U  // bench-only test file IDs (as item 4000): clear of GU's and Magnet Spike's 0x1f000
 
 // The donor's ID becomes the test monster's (the upper 16 bits kept).
 uint32_t monster_spike_swap(uint32_t id);

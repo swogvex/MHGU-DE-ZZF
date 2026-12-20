@@ -58,7 +58,7 @@ jobs:
         run: python tools/build_plugin.py --llvm-bin /usr/lib/llvm-18/bin --out build/spike --item-spike --monster-spike
       - name: clang-tidy (bench-only monster spike)
         run: >
-          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/registry.c plugin/src/monster_spike.c --
+          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/registry.c plugin/src/monster_spike.c plugin/src/files.c --
           --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -nostdlib
           -DZZF_VERSION='"ci"' -DZZF_MONSTER_SPIKE
       - name: clang-tidy

@@ -50,3 +50,23 @@
                          "ldr pc, [r12]\n"          \
                          "1: .word " cell " - (0b + 8)\n"); \
     }
+
+// Hook where `fn` may answer for the function: fn(uint32_t *regs) gets r0..r3, r12, lr as ZZF_REGS_STUB; when it
+// returns non-zero the function returns regs[0] to its caller at once (`bx lr`: only where lr still holds the
+// return address, e.g. in a leaf before anything is pushed), else the code runs on through Forge's trampoline.
+// Flags are not kept: place it before the function's first compare.
+#define ZZF_ANSWER_STUB(name, fn, cell)             \
+    __attribute__((naked)) static void name(void) { \
+        __asm__ volatile("push {r0-r3, r12, lr}\n"  \
+                         "vpush {d0-d7}\n"          \
+                         "add r0, sp, #64\n"        \
+                         "bl " fn "\n"              \
+                         "vpop {d0-d7}\n"           \
+                         "cmp r0, #0\n"             \
+                         "pop {r0-r3, r12, lr}\n"   \
+                         "bxne lr\n"                \
+                         "ldr r12, 1f\n"            \
+                         "0: add r12, pc, r12\n"    \
+                         "ldr pc, [r12]\n"          \
+                         "1: .word " cell " - (0b + 8)\n"); \
+    }

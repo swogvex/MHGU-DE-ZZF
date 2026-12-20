@@ -104,7 +104,7 @@ def build(
         sources += [PLUGIN / "src" / "items.c", PLUGIN / "src" / "items_save.c"]
     if monster_spike:  # bench only: never in a release
         defines.append("-DZZF_MONSTER_SPIKE")
-        sources.append(PLUGIN / "src" / "monster_spike.c")
+        sources += [PLUGIN / "src" / "monster_spike.c", PLUGIN / "src" / "files.c"]
     objects = []
     for src in sources:
         obj = out / (src.stem + ".o")
