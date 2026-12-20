@@ -160,6 +160,7 @@ static uint64_t item_load(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
 #define GU_GUI_LOAD 0xb839a8U   // its load, slot 11 (DE items.c GUI_LOAD)
 #define GUI_NEW_W0 0xe5840064U  // str r0, [r4, #0x64]
 #define GUI_NEW_W1 0xe5841068U  // str r1, [r4, #0x68]
+#define GUI_SLOTS 18U  // GU's rGUIMessage vtable (DE items.c GUI_VT_SLOTS)
 #define GUI_LOAD_SLOT 11U
 #define GUI_PATH 0x8U    // "spa\table\itemData_spa"
 #define GUI_NAME 0x8cU   // "itemData"
@@ -239,18 +240,31 @@ static uint32_t gui_load(void *self, uint32_t a1, uint32_t a2, uint32_t a3) {
 
 // Called by the stub with the new rGUIMessage (r4). The first object that carries DE's copy gets that copy's load
 // slot wrapped (once, one atomic word store: every message using the copy then runs ZZF's text after DE's). An object
-// with GU's own vtable, or one that is not a copy of it with its load replaced (another mod's), is left alone (it
-// only misses ZZF's text).
+// with GU's own vtable, or one that is not a copy of it with its load replaced (another mod's), is left alone: then
+// items_ready() stays 0 and no ZZF stack is put back.
 enum { VT_NONE, VT_WRAPPING, VT_DONE };
 static uint32_t s_vt_state;
+
+// 1: vt is a copy of GU's vtable (offset-to-top, RTTI, every slot) with only its load replaced, as DE's is
+static uint32_t de_copy(uint32_t vt) {
+    const uint32_t *gu = (const uint32_t *)(uintptr_t)(s_text + GU_GUI_VT);
+    const uint32_t *slots = (const uint32_t *)(uintptr_t)vt;
+    if (vt == s_text + GU_GUI_VT || slots[GUI_LOAD_SLOT] == s_text + GU_GUI_LOAD || slots[-1] != gu[-1] ||
+        slots[-2] != gu[-2]) {
+        return 0U;
+    }
+    for (uint32_t k = 0U; k < GUI_SLOTS; k++) {
+        if (k != GUI_LOAD_SLOT && slots[k] != gu[k]) {
+            return 0U;
+        }
+    }
+    return 1U;
+}
 
 __attribute__((used)) static void zzf_gui_new(const uint32_t *obj) {
     const uint32_t vt = obj[0];
     uint32_t expected = VT_NONE;
-    const uint32_t *gu = (const uint32_t *)(uintptr_t)(s_text + GU_GUI_VT);
-    const uint32_t *slots = (const uint32_t *)(uintptr_t)vt;
-    if (vt == s_text + GU_GUI_VT || slots[GUI_ALLOC_SLOT] != gu[GUI_ALLOC_SLOT] ||
-        slots[GUI_LOAD_SLOT] == s_text + GU_GUI_LOAD || __atomic_load_n(&s_vt_state, __ATOMIC_ACQUIRE) != VT_NONE ||
+    if (__atomic_load_n(&s_vt_state, __ATOMIC_ACQUIRE) != VT_NONE || de_copy(vt) == 0U ||
         !__atomic_compare_exchange_n(&s_vt_state, &expected, VT_WRAPPING, false, __ATOMIC_ACQUIRE,
                                      __ATOMIC_RELAXED)) {
         return;
@@ -298,8 +312,9 @@ static void text_init(void) {
     zzf_gui_new_original = (uint32_t)(uintptr_t)original;
 }
 
+// ZZF's stacks go back only with the table grown and the text wrapped: else the game would read past the text array
 uint32_t items_ready(void) {
-    return s_raised;
+    return s_raised != 0U && __atomic_load_n(&s_vt_state, __ATOMIC_ACQUIRE) == VT_DONE ? 1U : 0U;
 }
 
 void items_init(uint32_t text, const char *de_version) {
@@ -310,8 +325,8 @@ void items_init(uint32_t text, const char *de_version) {
             break;
         }
     }
-    if (s_de_count == 0U) {
-        forge_log(FORGE_LOG_WARN, "zzf: items off: no item count known for Definitive Edition %s", de_version);
+    if (s_de_count == 0U || s_de_count > ZZF_ITEM_FIRST) {  // the table copies DE's records below ZZF's
+        forge_log(FORGE_LOG_WARN, "zzf: items off: no usable item count for Definitive Edition %s", de_version);
         return;
     }
     for (uint32_t i = 0U; i < BOUNDS; i++) {
