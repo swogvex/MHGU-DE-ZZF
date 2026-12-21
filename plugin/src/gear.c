@@ -33,6 +33,9 @@ void gear_text(uint8_t *msg, GearAlloc alloc, uint32_t es) {
     (void)alloc;
     (void)es;
 }
+uint32_t gear_ready(void) {
+    return 0U;
+}
 #else
 
 #define TBL_COUNT 0x64U
@@ -60,6 +63,10 @@ enum { T_BASE, T_LEVEL, T_MSG, T_CREATE, T_PROCESS, TABLES };
 static uint32_t s_text;
 static LoadFn s_load[TABLES];
 static uint32_t s_base_in;  // 1 once the base table holds ZZF's weapons
+
+uint32_t gear_ready(void) {
+    return s_base_in;
+}
 
 static uint32_t rd16(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8U);

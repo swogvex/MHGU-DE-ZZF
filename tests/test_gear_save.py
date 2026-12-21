@@ -1,0 +1,232 @@
+"""plugin/src/gear_save.c on a PC: built as a small library (no C library), run on made-up slots."""
+
+# ruff: noqa: PLR2004  (box indexes and IDs of the made-up slots)
+
+import ctypes
+import os
+import subprocess
+import sys
+from collections.abc import Iterator
+from pathlib import Path
+
+import build_plugin
+import pytest
+
+SRC = build_plugin.ROOT / "plugin" / "src"
+API = ("gear_held", "gear_split", "gear_merge", "gear_restore", "gear_valid")
+SLOT = 0x11F8C4
+EQBOX, ENTRY = 0x62EE, 36
+WORN, CLASS_AT = 0x23B39, (0x240, 0x23B47)
+COPIES, CARD, MYSETS = 0x110, 0xC7211, 0x208C8
+NONE = 0xFFFF
+CAP = 16384
+
+
+@pytest.fixture(scope="module")
+def lib(tmp_path_factory: pytest.TempPathFactory) -> Iterator[ctypes.CDLL]:
+    try:
+        llvm = os.environ.get("ZZF_LLVM_BIN")
+        clang = build_plugin.find_tool("clang", Path(llvm) if llvm else None)
+        build_plugin.find_tool("ld.lld", Path(llvm) if llvm else None)
+    except FileNotFoundError:
+        pytest.skip("LLVM not found")
+    out = tmp_path_factory.mktemp("gear") / ("gear.dll" if sys.platform == "win32" else "gear.so")
+    flags = ["-shared", "-nostdlib", "-ffreestanding", "-fno-builtin", "-O1", "-fuse-ld=lld"]
+    flags += ["-DZZF_ITEM_SPIKE", f"-I{SRC}", str(SRC / "gear_save.c"), "-o", str(out)]
+    if sys.platform == "win32":
+        flags += ["-Wl,-noentry"] + [f"-Wl,-export:{f}" for f in API]
+    else:
+        flags += ["-fPIC"]
+    subprocess.run([str(clang), *flags], check=True)
+    yield ctypes.CDLL(str(out))
+
+
+def put_entry(slot: bytearray, i: int, kind: int, wid: int, extra: int = 0) -> None:
+    e = bytearray(ENTRY)
+    e[0:2] = kind.to_bytes(2, "little")
+    e[2:4] = wid.to_bytes(2, "little")
+    e[10] = extra  # anything else in the entry
+    slot[EQBOX + ENTRY * i : EQBOX + ENTRY * (i + 1)] = e
+
+
+def u16(slot: bytearray, at: int) -> int:
+    return int.from_bytes(slot[at : at + 2], "little")
+
+
+def set_u16(slot: bytearray, at: int, v: int) -> None:
+    slot[at : at + 2] = v.to_bytes(2, "little")
+
+
+def hunter(sword_at: int = 5) -> bytearray:
+    """A slot: GU's Great Sword 1 at 2, ZZF's test sword (class 0, ID 137) at sword_at, worn, in
+    My Set 3, on the slot header's copy and the Guild Card."""
+    slot = bytearray(SLOT)
+    put_entry(slot, 2, 7, 1, 9)
+    put_entry(slot, sword_at, 7, 137, 7)
+    for x in range(7):
+        set_u16(slot, WORN + 2 * x, NONE)
+    set_u16(slot, WORN, sword_at)
+    slot[COPIES : COPIES + ENTRY] = slot[EQBOX + ENTRY * sword_at : EQBOX + ENTRY * (sword_at + 1)]
+    slot[CARD : CARD + 4] = slot[COPIES : COPIES + 4]
+    slot[CARD + 10] = 5
+    set_u16(slot, MYSETS + 3 * 0x88 + 0x30, sword_at)
+    slot[MYSETS + 3 * 0x88 + 0x3E] = 44  # a jewel in the sword's copy
+    return slot
+
+
+def split(lib: ctypes.CDLL, slot: bytearray, aside: bytes = b"") -> tuple[bytes, int]:
+    buf = (ctypes.c_uint8 * SLOT).from_buffer(slot)
+    out = (ctypes.c_uint8 * CAP)()
+    left = ctypes.c_uint32()
+    n = lib.gear_split(buf, aside, len(aside), out, ctypes.byref(left))
+    return bytes(out[:n]), left.value
+
+
+def merge(lib: ctypes.CDLL, slot: bytearray, rec: bytes) -> tuple[bytes, list[int]]:
+    buf = (ctypes.c_uint8 * SLOT).from_buffer(slot)
+    before = bytes(slot)
+    aside = (ctypes.c_uint8 * CAP)()
+    aside_n = ctypes.c_uint32()
+    journal = (ctypes.c_uint8 * CAP)()
+    stats = (ctypes.c_uint32 * 4)()
+    jn = lib.gear_merge(buf, rec, len(rec), aside, ctypes.byref(aside_n), journal, stats)
+    after = bytes(slot)
+    lib.gear_restore(buf, journal, jn)  # the journal puts the slot back exactly
+    assert bytes(slot) == before
+    slot[:] = after
+    return bytes(aside[: aside_n.value]), list(stats)
+
+
+def test_vanilla_slot_untouched(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 5, 7, 136)  # GU's last Great Sword
+    before = bytes(slot)
+    assert split(lib, slot) == (b"", 0)
+    assert bytes(slot) == before
+    assert lib.gear_held(bytes(slot)) == 0
+
+
+def test_only_zzf_blocks_are_zzf(lib: ctypes.CDLL) -> None:
+    slot = bytearray(SLOT)
+    put_entry(slot, 0, 12, 200)  # class 5: Magnet Spike's
+    put_entry(slot, 1, 25, 3)  # Tonfa's type
+    put_entry(slot, 2, 7, 256)  # past the u8 upgrade IDs
+    put_entry(slot, 3, 1, 1300)  # armour: no ZZF block yet
+    assert lib.gear_held(bytes(slot)) == 0
+    assert split(lib, slot) == (b"", 0)
+
+
+def test_split_then_merge_is_exact(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    before = bytes(slot)
+    assert lib.gear_held(before) == 1
+    rec, left = split(lib, slot)
+    assert left == 0 and lib.gear_valid(rec, len(rec)) == 1
+    assert not any(slot[EQBOX + ENTRY * 5 : EQBOX + ENTRY * 6])  # the sword is out of GU's slot
+    assert u16(slot, WORN) == 2 and slot[CLASS_AT[0]] == 0  # GU's sword 1 worn instead
+    assert slot[COPIES : COPIES + ENTRY] == slot[EQBOX + ENTRY * 2 : EQBOX + ENTRY * 3]
+    assert not any(slot[CARD : CARD + 44])
+    assert u16(slot, MYSETS + 3 * 0x88 + 0x30) == NONE and slot[MYSETS + 3 * 0x88 + 0x3E] == 0
+    assert lib.gear_held(bytes(slot)) == 0
+    aside, stats = merge(lib, slot, rec)
+    assert aside == b"" and stats[0] == 5 and stats[1:] == [0, 0, 0]  # sword, worn, copy, card, set
+    assert bytes(slot) == before
+
+
+def test_starter_when_no_vanilla_weapon(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 2, 1, 4)  # an armour piece instead of GU's sword
+    slot[CLASS_AT[0]] = slot[CLASS_AT[1]] = 0
+    before = bytes(slot)
+    rec, left = split(lib, slot)
+    assert left == 0
+    assert u16(slot, WORN) == 0  # the starter, in entry 0
+    assert u16(slot, EQBOX) == 8 and u16(slot, EQBOX + 2) == 1
+    assert slot[CLASS_AT[0]] == 1 and slot[CLASS_AT[1]] == 1
+    merge(lib, slot, rec)
+    assert bytes(slot) == before
+
+
+def test_nothing_to_hold_keeps_everything(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    for i in range(2000):
+        if i != 5:
+            put_entry(slot, i, 1, 4)
+    before = bytes(slot)
+    assert split(lib, slot) == (b"", 1)
+    assert bytes(slot) == before
+
+
+def test_taken_entry_moves_and_references_follow(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    rec, _ = split(lib, slot)
+    put_entry(slot, 5, 1, 9)  # played without ZZF: entry 5 now holds an armour piece
+    _, stats = merge(lib, slot, rec)
+    assert stats[1] == 1  # moved
+    assert u16(slot, EQBOX + ENTRY * 0 + 2) == 137  # first empty entry
+    assert u16(slot, WORN) == 0 and u16(slot, MYSETS + 3 * 0x88 + 0x30) == 0
+
+
+def test_changed_without_zzf_is_kept(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    rec, _ = split(lib, slot)
+    set_u16(slot, WORN, NONE)  # the hunter took GU's sword off
+    _, stats = merge(lib, slot, rec)
+    assert stats[2] >= 1 and u16(slot, WORN) == NONE
+
+
+def test_unknown_piece_goes_aside_and_back(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 5, 7, 140)  # a Great Sword this build does not have
+    slot[COPIES : COPIES + 4] = slot[EQBOX + ENTRY * 5 : EQBOX + ENTRY * 5 + 4]
+    rec, _ = split(lib, slot)
+    aside, stats = merge(lib, slot, rec)
+    assert stats[3] == 1 and len(aside) == 4 + 2 + ENTRY
+    assert u16(slot, WORN) == 2 and slot[COPIES : COPIES + 4] == slot[EQBOX + 72 : EQBOX + 76]
+    rec2, _ = split(lib, slot, aside)  # the next save keeps it
+    assert aside in rec2
+
+
+def test_valid_refuses_bad_records(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    rec, _ = split(lib, slot)
+    assert lib.gear_valid(rec, len(rec)) == 1
+    assert lib.gear_valid(rec, len(rec) - 1) == 0
+    assert lib.gear_valid(b"\x09\x00\x00\x00", 4) == 0
+    big = b"\x03\x00" + (8).to_bytes(2, "little") + SLOT.to_bytes(4, "little")  # past the slot
+    assert lib.gear_valid(big + b"\x01\x00\x00\x00", 12) == 0
+
+
+def test_worn_changed_without_zzf_keeps_class_and_starter(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 2, 10, 4)  # a Lance (class 3) is the only other weapon
+    rec, _ = split(lib, slot)
+    assert u16(slot, WORN) == 2 and slot[CLASS_AT[0]] == 3
+    set_u16(slot, WORN + 2, 2)  # played without ZZF: a helmet changed
+    merge(lib, slot, rec)
+    assert u16(slot, WORN) == 2 and slot[CLASS_AT[0]] == 3 and slot[CLASS_AT[1]] == 3
+    slot = hunter()
+    put_entry(slot, 2, 1, 4)  # no other weapon: the starter in entry 0
+    rec, _ = split(lib, slot)
+    set_u16(slot, WORN + 2, 2)
+    merge(lib, slot, rec)
+    assert u16(slot, WORN) == 0 and u16(slot, EQBOX) == 8  # the starter stays where it is worn
+
+
+def test_magnet_spike_weapon_never_the_replacement(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 2, 12, 3)  # only Magnet Spike's weapon besides ZZF's sword
+    split(lib, slot)
+    assert u16(slot, WORN) == 0 and slot[CLASS_AT[0]] == 1  # the starter, not class 5
+
+
+def test_asides_come_first_when_full(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 5, 7, 140)
+    rec, _ = split(lib, slot)
+    aside, _ = merge(lib, slot, rec)
+    full = bytearray(SLOT)
+    for i in range(1000):
+        put_entry(full, i, 7, 137)
+    out, left = split(lib, full, aside)
+    assert out.startswith(aside) and left > 0

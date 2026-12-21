@@ -116,7 +116,8 @@ def build(
     ]
     if item_spike or has_release_items():
         defines.append("-DZZF_ITEMS")
-        sources += [PLUGIN / "src" / name for name in ("items.c", "items_save.c", "gear.c")]
+        names = ("items.c", "items_save.c", "gear.c", "gear_save.c")
+        sources += [PLUGIN / "src" / name for name in names]
     if item_spike:  # bench only (D59): the bench's items and test key, never in a release
         defines.append("-DZZF_ITEM_SPIKE")
     if monster_spike:  # bench only: never in a release
