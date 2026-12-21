@@ -607,6 +607,44 @@ static uint32_t bytes_ok(const uint8_t *p) {
     return 1U;
 }
 
+// ---- the smithy store ----
+
+#define ARMOUR_FIRST 1U
+#define ARMOUR_LAST 5U
+#define ARMOUR_BITS 2304U  // GU's 288-byte arrays per part (0x524980: 4 x record + sub, no bound)
+#define WEAPON_STORE_END 256U
+#define ARMOUR_STORE_END 6400U
+#define WEAPON_STORE_STEP ((WEAPON_STORE_END - SMITHY_BITS) / 8U)
+#define ARMOUR_STORE_STEP ((ARMOUR_STORE_END - ARMOUR_BITS) / 8U)
+_Static_assert((CLASSES * WEAPON_STORE_STEP) + ((ARMOUR_LAST - ARMOUR_FIRST + 1U) * ARMOUR_STORE_STEP) == STORE_BYTES,
+               "store layout");
+
+// NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
+uint32_t store_at(uint32_t cat, uint32_t mark, uint8_t *mask) {
+    uint32_t base = 0U;
+    uint32_t off = 0U;
+    if (cat >= WEAPON_FIRST && cat <= WEAPON_LAST) {
+        if (mark < SMITHY_BITS) {
+            return STORE_GU;
+        }
+        base = (cat - WEAPON_FIRST) * WEAPON_STORE_STEP;
+        off = mark < WEAPON_STORE_END ? mark - SMITHY_BITS : STORE_PAST;
+    } else if (cat >= ARMOUR_FIRST && cat <= ARMOUR_LAST) {
+        if (mark < ARMOUR_BITS) {
+            return STORE_GU;
+        }
+        base = (CLASSES * WEAPON_STORE_STEP) + ((cat - ARMOUR_FIRST) * ARMOUR_STORE_STEP);
+        off = mark < ARMOUR_STORE_END ? mark - ARMOUR_BITS : STORE_PAST;
+    } else {
+        return STORE_GU;  // GU's setters return at once for these (their own bound on the category)
+    }
+    if (off == STORE_PAST) {
+        return STORE_PAST;
+    }
+    *mask = (uint8_t)(1U << (off & 7U));
+    return base + (off >> 3U);
+}
+
 // A bits record inside one map's ZZF bits.
 static uint32_t bits_ok(const uint8_t *p) {
     const uint32_t o = rd32(p);

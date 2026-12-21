@@ -79,10 +79,11 @@ void forge_onInit(void) {
         (void)registry_init(text);
 #endif
 #ifdef ZZF_ITEMS
-        if (items_init(text) != 0U) {
-            gear_init(text);  // weapons need ZZF's items (materials) and the text hook (names)
+        const uint32_t items = items_init(text);
+        // ZZF's gear needs its items (materials), the text hook (names) and the smithy store (marks past GU's arrays)
+        if (items_save_init(text) != 0U && items != 0U) {
+            gear_init(text);
         }
-        items_save_init(text);
 #endif
     } else if (monsters == NOT_CMP) {
         forge_log(FORGE_LOG_WARN,

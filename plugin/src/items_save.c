@@ -25,10 +25,11 @@
 // game keeps no value fixed at a character's creation (unknowns U47): a new character of the same name starts at total
 // 0 and takes no file with a total above 0 (a file of total 0, or a version 2 file, still fits it). Another
 // character's files are never applied and never written over.
-// File v5 (24644 B): 64-byte header {"ZFF1", u16 version 5, u8 slot, u8 0, u32 sequence, u32 count, u32 DE link,
+// File v6 (27384 B): 64-byte header {"ZFF1", u16 version 6, u8 slot, u8 0, u32 sequence, u32 count, u32 DE link,
 // u32 slot hash, 32-byte hunter name, u32 weapon-use total, u32 gear bytes}, 1024 records {u16 where, u16 index, u16 ID,
-// u16 count}, GEAR_CAP bytes of gear records (gear_save.c), CRC-32 of all before it. Version 4: the same, its gear
-// records without smithy bits (S3.2c); version 3 (8260 B: no gear),
+// u16 count}, GEAR_CAP bytes of gear records (gear_save.c), STORE_BYTES of smithy marks past GU's arrays (gear_save.h
+// store_at), CRC-32 of all before it. Version 5 (24644 B): no store; version 4: also no smithy bits records (S3.2c);
+// version 3 (8260 B: no gear),
 // version 2 (no total either: taken as 0) and version 1 files (the first spike's, box only) are read and replaced.
 // ZZF's gear (S3.2b): at GU's write of the image (0x877c58, before GU writes its file) every slot packed since, or
 // holding a ZZF piece, gets its ZZF gear split out (gear_save.c): GU's file holds vanilla gear only, the image stays
@@ -50,12 +51,14 @@
 #define FILE_HEADER 64U
 #define FILE_RECORD 8U
 #define FILE_ITEMS_END (FILE_HEADER + (MAX_STACKS * FILE_RECORD))
-#define FILE_BODY (FILE_ITEMS_END + GEAR_CAP)
+#define FILE_STORE (FILE_ITEMS_END + GEAR_CAP)
+#define FILE_BODY (FILE_STORE + STORE_BYTES)
 #define FILE_SIZE (FILE_BODY + 4U)
+#define V5_SIZE (FILE_STORE + 4U)      // versions 4 and 5: no store
 #define V3_SIZE (FILE_ITEMS_END + 4U)  // versions 2 and 3: no gear
 #define FILE_GEAR_N 60U                // the gear bytes in the header (version 4 on)
 #define FILE_MAGIC 0x3146465aU  // "ZFF1" (its bytes in the file; the name says ZZF, the magic stays as written)
-#define FILE_VERSION 5U
+#define FILE_VERSION 6U
 #define FILE_TOTAL 56U  // the weapon-use total in the header (version 3)
 #define V1_SIZE 532U  // version 1 (the first spike): 16-byte header, 64 x {box slot, id, count, 0}, CRC
 #define V1_STACKS 64U
@@ -152,6 +155,7 @@ typedef struct {  // one file as read
     uint32_t version;
     uint8_t gear[GEAR_CAP];  // gear records (version 4 on)
     uint32_t gear_n;
+    uint8_t store[STORE_BYTES];  // smithy marks past GU's arrays (version 6 on)
 } FileData;
 
 typedef struct {
@@ -172,6 +176,7 @@ typedef struct {
     uint32_t gear_n;
     uint8_t aside[GEAR_CAP];  // records the last merge found no place for: written again by the next split
     uint32_t aside_n;
+    uint8_t store[STORE_BYTES];  // the character's smithy marks past GU's arrays (the live ones while it is s_owner)
 } SlotItems;
 
 static uint32_t s_text;
@@ -495,6 +500,9 @@ static uint32_t parse_v1(uint32_t slot, FileData *out) {
     }
     out->n = n;
     out->gear_n = 0U;
+    for (uint32_t i = 0U; i < STORE_BYTES; i++) {
+        out->store[i] = 0U;
+    }
     out->seq = get32(s_buf + 8);
     out->link = 0U;
     out->hash = 0U;
@@ -503,6 +511,24 @@ static uint32_t parse_v1(uint32_t slot, FileData *out) {
         out->name[i] = 0U;
     }
     return FILE_OK;
+}
+
+// A file's size by its version (2 on).
+static uint32_t file_size(uint32_t version) {
+    if (version >= 6U) {
+        return FILE_SIZE;
+    }
+    return version >= 4U ? V5_SIZE : V3_SIZE;
+}
+
+// The gear records and the store of a checked file in s_buf.
+static void read_body(FileData *out, uint32_t version) {
+    for (uint32_t i = 0U; i < out->gear_n; i++) {
+        out->gear[i] = s_buf[FILE_ITEMS_END + i];
+    }
+    for (uint32_t i = 0U; i < STORE_BYTES; i++) {
+        out->store[i] = version >= 6U ? s_buf[FILE_STORE + i] : 0U;
+    }
 }
 
 static uint32_t read_file(uint32_t slot, uint32_t file, FileData *out) {
@@ -536,16 +562,14 @@ static uint32_t read_file(uint32_t slot, uint32_t file, FileData *out) {
         return size == (int64_t)V1_SIZE && got == V1_SIZE ? parse_v1(slot, out) : FILE_BAD;
     }
     const uint32_t n = get32(s_buf + 12);
-    const uint32_t want = version >= 4U ? FILE_SIZE : V3_SIZE;
+    const uint32_t want = file_size(version);
     out->gear_n = version >= 4U ? get32(s_buf + FILE_GEAR_N) : 0U;
     if (version < 2U || size != (int64_t)want || got != want || s_buf[6] != slot || n > MAX_STACKS ||
         get32(s_buf + want - 4U) != crc32(s_buf, want - 4U) || out->gear_n > GEAR_CAP ||
         gear_valid(s_buf + FILE_ITEMS_END, out->gear_n) == 0U) {
         return FILE_BAD;
     }
-    for (uint32_t i = 0U; i < out->gear_n; i++) {
-        out->gear[i] = s_buf[FILE_ITEMS_END + i];
-    }
+    read_body(out, version);
     for (uint32_t i = 0U; i < n; i++) {
         const uint8_t *p = s_buf + FILE_HEADER + (i * FILE_RECORD);
         const Stack st = {(uint16_t)get16(p), (uint16_t)get16(p + 2), (uint16_t)get16(p + 4), (uint16_t)get16(p + 6)};
@@ -626,6 +650,9 @@ static void take_file(uint32_t k, uint32_t f, uint32_t hash) {
     }
     si->gear_n = fd->gear_n;
     si->aside_n = 0U;
+    for (uint32_t i = 0U; i < STORE_BYTES; i++) {
+        si->store[i] = fd->store[i];
+    }
     si->seq = fd->seq;
     si->next_file = f ^ 1U;
     si->has_file = 1U;
@@ -696,6 +723,9 @@ static uint32_t snapshot(SlotItems *si, uint32_t slot, uint32_t hash, const uint
     for (uint32_t i = 0U; i < si->gear_n; i++) {
         s_buf[FILE_ITEMS_END + i] = si->gear[i];
     }
+    for (uint32_t i = 0U; i < STORE_BYTES; i++) {
+        s_buf[FILE_STORE + i] = si->store[i];
+    }
     for (uint32_t i = 0U; i < n; i++) {
         uint8_t *p = s_buf + FILE_HEADER + (i * FILE_RECORD);
         put16(p, si->stacks[i].where);
@@ -762,6 +792,15 @@ static uint32_t write_slot(uint32_t slot, uint32_t hash, const uint8_t *image_sl
     return r;
 }
 
+static uint32_t store_any(const SlotItems *si) {
+    for (uint32_t i = 0U; i < STORE_BYTES; i++) {
+        if (si->store[i] != 0U) {
+            return 1U;
+        }
+    }
+    return 0U;
+}
+
 // Called by write_stub at 0x877e90 (GU's and DE's files written, GU's commit next) with the save manager.
 __attribute__((used)) static void zzf_save_write(uint32_t mgr) {
     uint8_t *image = image_of(mgr);
@@ -771,7 +810,8 @@ __attribute__((used)) static void zzf_save_write(uint32_t mgr) {
     for (uint32_t k = 0U; k < SLOTS; k++) {
         SlotItems *si = &s_slot[k];
         const uint8_t *slot = image_slot(image, k);
-        if (si->keep != 0U || slot == 0 || (si->n == 0U && si->gear_n == 0U && si->has_file == 0U)) {
+        if (si->keep != 0U || slot == 0 ||
+            (si->n == 0U && si->gear_n == 0U && si->has_file == 0U && store_any(si) == 0U)) {
             continue;  // blocked, no character, or nothing ever to keep
         }
         const uint32_t hash = fnv(slot, SLOT_SIZE);
@@ -1087,6 +1127,9 @@ static uint64_t new_data(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
         s_slot[k].over_n = 0U;
         s_slot[k].gear_n = 0U;
         s_slot[k].aside_n = 0U;
+        for (uint32_t i = 0U; i < STORE_BYTES; i++) {
+            s_slot[k].store[i] = 0U;
+        }
     }
     s_owner = -1;
     forge_log(FORGE_LOG_WARN, "zzf: items: new save data: ZZF files kept untouched, no ZZF items this session");
@@ -1152,6 +1195,90 @@ void items_save_update(void) {
 }
 #endif
 
+// ---- the smithy store (S3.2d) ----
+// GU's smithy bits: weapons set 0x52484c(sUserInfo, category 7..21, bit), read 0x5248c0, NEW clear 0x524904 and read
+// 0x52493c; armour 0x524980, 0x5249f4, 0x524a38, 0x524a70 (categories 1..5). None bounds the bit: past its array GU
+// would write the next arrays (another class's or part's marks). Such a bit never reaches GU's code: a listed mark lives
+// in the character's store (its file), a NEW mark past the arrays is none (as DE's store: NEW is GU's for its own gear).
+
+static Fn s_set_w;
+static Fn s_get_w;
+static Fn s_new_clear_w;
+static Fn s_new_get_w;
+static Fn s_set_a;
+static Fn s_get_a;
+static Fn s_new_clear_a;
+static Fn s_new_get_a;
+static uint32_t s_store_logs;
+
+// The live character's store, or 0 (no character ZZF follows: its marks are not kept).
+static SlotItems *store_of(void) {
+    return s_owner >= 0 && s_slot[s_owner].keep == 0U ? &s_slot[s_owner] : 0;
+}
+
+static uint64_t store_set(Fn original, uint32_t info, uint32_t cat, uint32_t bit, uint32_t d) {
+    uint8_t mask = 0U;
+    const uint32_t at = store_at(cat, bit, &mask);
+    if (at == STORE_GU) {
+        return original(info, cat, bit, d);
+    }
+    SlotItems *si = store_of();
+    const uint32_t kept = at != STORE_PAST && si != 0 ? 1U : 0U;
+    if (kept != 0U && (si->store[at] & mask) == 0U) {
+        __atomic_fetch_add(&si->gen, 1U, __ATOMIC_ACQ_REL);  // odd, as a pack: a write being built tries again
+        si->store[at] |= mask;
+        si->dirty = 1U;
+        __atomic_fetch_add(&si->gen, 1U, __ATOMIC_RELEASE);
+    }
+    if (s_store_logs < 24U && (kept == 0U || (si->store[at] & mask) != 0U)) {
+        s_store_logs++;
+        forge_log(kept != 0U ? FORGE_LOG_INFO : FORGE_LOG_WARN, "zzf: smithy: category %u mark %u %s", (unsigned)cat,
+                  (unsigned)bit, kept != 0U ? "kept in ZZF's file (past the game's)" : "dropped (no ZZF character, or "
+                  "past ZZF's store)");
+    }
+    return 0U;
+}
+
+static uint64_t store_get(Fn original, uint32_t info, uint32_t cat, uint32_t bit, uint32_t d) {
+    uint8_t mask = 0U;
+    const uint32_t at = store_at(cat, bit, &mask);
+    if (at == STORE_GU) {
+        return original(info, cat, bit, d);
+    }
+    const SlotItems *si = store_of();
+    return at != STORE_PAST && si != 0 && (si->store[at] & mask) != 0U ? 1U : 0U;
+}
+
+static uint64_t store_new(Fn original, uint32_t info, uint32_t cat, uint32_t bit, uint32_t d) {
+    uint8_t mask = 0U;
+    return store_at(cat, bit, &mask) == STORE_GU ? original(info, cat, bit, d) : 0U;  // read: not NEW; clear: nothing
+}
+
+static uint64_t set_w(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    return store_set(s_set_w, a, b, c, d);
+}
+static uint64_t get_w(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    return store_get(s_get_w, a, b, c, d);
+}
+static uint64_t new_clear_w(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    return store_new(s_new_clear_w, a, b, c, d);
+}
+static uint64_t new_get_w(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    return store_new(s_new_get_w, a, b, c, d);
+}
+static uint64_t set_a(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    return store_set(s_set_a, a, b, c, d);
+}
+static uint64_t get_a(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    return store_get(s_get_a, a, b, c, d);
+}
+static uint64_t new_clear_a(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    return store_new(s_new_clear_a, a, b, c, d);
+}
+static uint64_t new_get_a(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    return store_new(s_new_get_a, a, b, c, d);
+}
+
 typedef struct {
     uint32_t offset;
     uint32_t w0;
@@ -1182,7 +1309,7 @@ static uint32_t hook_mid(Site s, void (*stub)(void), uint32_t *cell) {
     return orig != 0 ? 1U : 0U;
 }
 
-void items_save_init(uint32_t text) {
+uint32_t items_save_init(uint32_t text) {
     s_text = text;
     const Site mount = {0x878da0U, 0xe92d41f0U, 0xe24dd008U};
     const Site read = {0x8778ccU, 0xe92d4ff0U, 0xe24ddfe1U};
@@ -1196,11 +1323,30 @@ void items_save_init(uint32_t text) {
     const Site sort = {0x199ae4U, 0xe92d4ff0U, 0xe24ddfb1U};
     const Site split = {SPLIT_HOOK, SPLIT_W0, SPLIT_W1};
     const Site parsed = {0x3e0db8U, 0xe92d4ff0U, 0xe24ddfa1U};
+    const Site set_wsite = {0x52484cU, 0xe2413007U, 0xe353000eU};
+    const Site get_wsite = {0x5248c0U, 0xe2411007U, 0xe1a03000U};
+    const Site clr_wsite = {0x524904U, 0xe2411007U, 0xe351000eU};
+    const Site new_wsite = {0x52493cU, 0xe2411007U, 0xe1a03000U};
+    const Site set_asite = {0x524980U, 0xe2411001U, 0xe3510004U};
+    const Site get_asite = {0x5249f4U, 0xe2411001U, 0xe1a03000U};
+    const Site clr_asite = {0x524a38U, 0xe2411001U, 0xe3510004U};
+    const Site new_asite = {0x524a70U, 0xe2411001U, 0xe1a03000U};
     // every word first, nothing hooked on a mismatch; the live loads last, and they put no stack in unless s_ready
     const uint32_t words = words_ok(mount) & words_ok(read) & words_ok(write) & words_ok(packer) & words_ok(flag) &
                            words_ok(chr) & words_ok(fresh) & words_ok(load) & words_ok(step) & words_ok(sort) &
-                           words_ok(split) & words_ok(parsed);
-    const uint32_t ok = words != 0U && hook(mount, (void *)save_mount, &s_mount) != 0U &&
+                           words_ok(split) & words_ok(parsed) & words_ok(set_wsite) & words_ok(get_wsite) &
+                           words_ok(clr_wsite) & words_ok(new_wsite) & words_ok(set_asite) & words_ok(get_asite) &
+                           words_ok(clr_asite) & words_ok(new_asite);
+    // the smithy store first: ZZF's gear (gear_init) comes only with it in
+    const uint32_t ok = words != 0U && hook(set_wsite, (void *)set_w, &s_set_w) != 0U &&
+                        hook(get_wsite, (void *)get_w, &s_get_w) != 0U &&
+                        hook(clr_wsite, (void *)new_clear_w, &s_new_clear_w) != 0U &&
+                        hook(new_wsite, (void *)new_get_w, &s_new_get_w) != 0U &&
+                        hook(set_asite, (void *)set_a, &s_set_a) != 0U &&
+                        hook(get_asite, (void *)get_a, &s_get_a) != 0U &&
+                        hook(clr_asite, (void *)new_clear_a, &s_new_clear_a) != 0U &&
+                        hook(new_asite, (void *)new_get_a, &s_new_get_a) != 0U &&
+                        hook(mount, (void *)save_mount, &s_mount) != 0U &&
                         hook(read, (void *)save_read, &s_read) != 0U &&
                         hook_mid(write, write_stub, &zzf_save_write_original) != 0U &&
                         hook_mid(split, split_stub, &zzf_gear_split_original) != 0U &&
@@ -1214,5 +1360,7 @@ void items_save_init(uint32_t text) {
                         hook(step, (void *)load_step, &s_load_step) != 0U;
     s_ready = ok;
     forge_log(ok != 0U ? FORGE_LOG_INFO : FORGE_LOG_WARN, "zzf: items: own save files %s",
-              ok != 0U ? "ready (v5: box, pouch, loadouts, gear, smithy marks)" : "NOT ready (ZZF items stay out of the box)");
+              ok != 0U ? "ready (v6: box, pouch, loadouts, gear, smithy marks and store)"
+                       : "NOT ready (ZZF items stay out of the box, no ZZF gear)");
+    return ok;
 }

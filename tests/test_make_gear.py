@@ -84,11 +84,8 @@ def test_release_only_header(tmp_path: Path) -> None:
     assert "ZZF_ITEM_SPIKE\n    " not in h  # no bench rows
 
 
-def test_forge_records_stop_at_the_smithy_bits(tmp_path: Path) -> None:
-    assert make_gear.blocks("weapon_create")["w00"] == (95, 159, 95)
-    room = 160 - 95  # Great Sword: GU's 95 forge records of 160 smithy bits
+def test_every_zzf_id_has_a_forge_record(tmp_path: Path) -> None:
+    assert make_gear.blocks("weapon_create")["w00"] == (95, 255, 95)
+    room = 256 - 137  # Great Sword: every ID of ZZF's block (137..255) has a forge record (95..213)
     ok = "".join(f"[weapon.w00.{137 + i}]\nbench = true\n{WEAPON}\n" for i in range(room))
-    assert len(make_gear.load(table(tmp_path, ok), ITEMS)) == room
-    over = ok + f"[weapon.w00.202]\nbench = true\n{WEAPON}\n"
-    with pytest.raises(ValueError, match="65 forgeable weapons at most"):
-        make_gear.load(table(tmp_path, over), ITEMS)
+    assert len(make_gear.load(table(tmp_path, ok), ITEMS)) == room  # the store holds marks past 159
