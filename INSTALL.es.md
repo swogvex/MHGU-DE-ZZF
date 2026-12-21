@@ -42,13 +42,16 @@ En `mhgurecomp.ini`, `Updates = Off` detiene las actualizaciones automáticas. [
 MHGU no tiene opción de idioma dentro del juego: usa el idioma que le da Recomp. Para jugar en español, abre el juego con la variable `MHGU_LANG=es` (por ejemplo, un archivo `.bat` junto a `mhgurecomp.exe` con `set MHGU_LANG=es` y después `mhgurecomp.exe`). Con Magnet Spike + Tonfa v0.5.2, los textos de Magnet Spike en la tienda salen en español, y ZZF pone también en español los nombres y descripciones de las Tonfa, y una descripción propia para cada arma de Magnet Spike.
 </details>
 
-## 2. Magnet Spike + Tonfa
+## 2. ZZF y Magnet Spike + Tonfa
 
-Sigue el [INSTALL.md de 403JT](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md) para la versión que indica [COMPATIBILITY.es.md](COMPATIBILITY.es.md). Su carpeta va en `mods\Magnet-Spike`. Una versión posterior de ZZF lleva este mod dentro y su instalador hará este paso por ti.
+Cierra el juego. Extrae el zip de ZZF entero en una carpeta nueva y vacía (no dentro de `mods\`), haz doble clic en `INSTALL-ZZF.bat` y, cuando lo pida, pega la carpeta de MHGU Recomp (la que tiene `mhgurecomp.exe`). Cuando diga que ha terminado, ya puedes borrar esa carpeta extraída. El instalador:
 
-## 3. ZZF
+- descarga Magnet Spike + Tonfa, en la versión que indica [COMPATIBILITY.es.md](COMPATIBILITY.es.md), desde [la página de versiones de 403JT](https://github.com/403JT/MHGURecomp-Magnet-Spike/releases) y comprueba su huella SHA-256 antes de cambiar nada (se lo salta si esa versión ya está instalada);
+- pone `Magnet-Spike` y `MHGU-ZZF` en `mods\` y las deja como las dos últimas líneas de `mods\load_order.txt`, con los demás mods en su orden;
+- guarda lo que sustituye como `<nombre>.backup-<fecha-hora>` en `mods\` (las carpetas antiguas y una copia de `load_order.txt`); puedes borrarlas cuando el juego funcione;
+- se para sin cambiar nada si el juego está abierto, si Definitive Edition está instalado o si la descarga no es la versión probada, y lo deja todo como estaba si un paso falla a medias.
 
-Extrae la carpeta `MHGU-ZZF` de la versión publicada dentro de `mods\`. Tiene una carpeta `romfs` con los archivos de ZZF. Después comprueba que `mods\load_order.txt` tiene, en este orden:
+Para hacerlo a mano: instala Magnet Spike + Tonfa con el [INSTALL.md de 403JT](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md) en `mods\Magnet-Spike`, extrae la carpeta `MHGU-ZZF` del zip dentro de `mods\` y comprueba que `mods\load_order.txt` tiene, en este orden:
 
 ```text
 Magnet-Spike
@@ -76,7 +79,7 @@ Si pone `off`, mira [COMPATIBILITY.es.md](COMPATIBILITY.es.md): ZZF encontró De
 
 1. Haz una copia de seguridad de tu partida.
 2. Lee las notas de la versión: dicen qué versiones de Recomp y de Magnet Spike + Tonfa necesita la actualización.
-3. Borra la carpeta `MHGU-ZZF` antigua y después extrae la nueva. Nunca copies una versión nueva encima de una antigua.
+3. Extrae el zip nuevo en una carpeta nueva y vacía y abre su `INSTALL-ZZF.bat`: guarda la carpeta `MHGU-ZZF` antigua como copia y pone la nueva en su lugar. A mano: borra la carpeta `MHGU-ZZF` antigua y después extrae la nueva. Nunca copies una versión nueva encima de una antigua.
 
 ## ¿Algo ha ido mal?
 

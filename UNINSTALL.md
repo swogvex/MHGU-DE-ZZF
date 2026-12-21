@@ -41,6 +41,10 @@ ZZF's own save file stays in the save folder: keep it if you plan to come back.
 
 ZZF will ship a tool that makes the backup and removes ZZF gear for you. Until then, use A or B.
 
+## Folders the installer left
+
+`INSTALL-ZZF.bat` keeps what it replaced as `<name>.backup-<date-time>` in `mods\`. To go back to what you had before an install, close the game, delete the new `Magnet-Spike` and `MHGU-ZZF` folders, remove `.backup-<date-time>` from the old folders' names, and do the same with `load_order.txt.backup-<date-time>`. Otherwise you can delete them.
+
 ## Removing Magnet Spike, or going back to Definitive Edition
 
 ZZF needs Magnet Spike + Tonfa: uninstall ZZF first, then follow [403JT's guide](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md).

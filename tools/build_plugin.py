@@ -27,6 +27,8 @@ import elf2nro
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
 VERSION_FILE = PLUGIN / "VERSION"
+INSTALLER = ROOT / "installer"
+INSTALLER_FILES = ("INSTALL-ZZF.bat", "install-zzf.ps1")
 WINDOWS_LLVM = Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")) / "LLVM" / "bin"
 TARGET = "armv7a-none-eabi"
 CFLAGS = [
@@ -136,11 +138,13 @@ def build(
 
 
 def package(nro: Path, title: Path, out: Path, ver: str) -> Path:
-    """Write the release zip: the plugin and the title picture in ``MHGU-ZZF/``, nothing else."""
+    """Write the release zip: plugin and title picture in ``MHGU-ZZF/``, the installer beside it."""
     archive = out / f"{MOD_FOLDER}-{ver}.zip"
+    files = [(f"{MOD_FOLDER}/{PLUGIN_PATH}", nro), (f"{MOD_FOLDER}/{TITLE_PATH}", title)]
+    files += [(name, INSTALLER / name) for name in INSTALLER_FILES]
     with zipfile.ZipFile(archive, "w") as z:
-        for path, src in ((PLUGIN_PATH, nro), (TITLE_PATH, title)):
-            entry = zipfile.ZipInfo(f"{MOD_FOLDER}/{path}", date_time=ZIP_DATE)
+        for path, src in files:
+            entry = zipfile.ZipInfo(path, date_time=ZIP_DATE)
             entry.compress_type = zipfile.ZIP_DEFLATED
             entry.external_attr = 0o644 << 16
             z.writestr(entry, src.read_bytes())
