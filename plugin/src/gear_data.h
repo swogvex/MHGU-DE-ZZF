@@ -15,6 +15,8 @@
 #define GU_W00 137U  // the game's Great Swords (allocations.toml)
 // Per class, GU's weapon count: ZZF's weapons from there (0xFFFF: never ZZF's class).
 static const uint16_t GU_WEAPONS[15] = {137U, 129U, 132U, 127U, 109U, 0xFFFFU, 110U, 127U, 110U, 115U, 108U, 126U, 112U, 83U, 81U};
+// Per class, GU's forge record count: ZZF's records (and their smithy bits) from there.
+static const uint16_t GU_CREATE[15] = {95U, 82U, 84U, 86U, 84U, 0xFFFFU, 98U, 82U, 81U, 80U, 90U, 86U, 75U, 66U, 63U};
 
 #if ZZF_WEAPON_N > 0
 // Class (NN of wNN), ID, and the game weapon of the class whose records it copies.

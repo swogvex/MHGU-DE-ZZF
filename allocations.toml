@@ -128,6 +128,23 @@ note = "Types 0, 6 and 22..24 are not described by any source yet (6 is probably
 "weapon_model.w13" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
 "weapon_model.w14" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
 
+# Weapon forge recipes, per class: a record's number is its smithy bit (S3.2c research).
+"weapon_create.w00" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+"weapon_create.w01" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+"weapon_create.w02" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+"weapon_create.w03" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+"weapon_create.w04" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+"weapon_create.w05" = { status = "blocked", limit = [], source = "[DE] modsave.c GU_WEAPON_CREATE: GU count 0", note = "Magnet Spike's class: ZZF never takes records here" }
+"weapon_create.w06" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+"weapon_create.w07" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+"weapon_create.w08" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+"weapon_create.w09" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+"weapon_create.w10" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+"weapon_create.w11" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+"weapon_create.w12" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+"weapon_create.w13" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+"weapon_create.w14" = { status = "ready", limit = [0, 159], source = "[V disassembly] smithy bits 0x52484c: 160 per class (listed, NEW), no bound: a record past 159 writes the next class's bits" }
+
 [spaces.area_moves]
 status = "research"
 limit = []
@@ -195,10 +212,6 @@ source = "[DE] allocations.toml append tables"
 status = "research"
 limit = []
 source = "[DE] allocations.toml append tables"
-[spaces.weapon_create]
-status = "research"
-limit = []
-source = "[DE] allocations.toml append tables (per class)"
 [spaces.weapon_lines]
 status = "research"
 limit = []
@@ -388,6 +401,78 @@ by = "GU"
 range = [0, 80]
 source = "[DE] COMPATIBILITY.md"
 
+# GU forge recipe counts per class: records 0..count-1 ([DE] modsave.c GU_WEAPON_CREATE; w00 also the bench log).
+[[taken]]
+space = "weapon_create.w00"
+by = "GU"
+range = [0, 94]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+[[taken]]
+space = "weapon_create.w01"
+by = "GU"
+range = [0, 81]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+[[taken]]
+space = "weapon_create.w02"
+by = "GU"
+range = [0, 83]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+[[taken]]
+space = "weapon_create.w03"
+by = "GU"
+range = [0, 85]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+[[taken]]
+space = "weapon_create.w04"
+by = "GU"
+range = [0, 83]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+[[taken]]
+space = "weapon_create.w06"
+by = "GU"
+range = [0, 97]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+[[taken]]
+space = "weapon_create.w07"
+by = "GU"
+range = [0, 81]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+[[taken]]
+space = "weapon_create.w08"
+by = "GU"
+range = [0, 80]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+[[taken]]
+space = "weapon_create.w09"
+by = "GU"
+range = [0, 79]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+[[taken]]
+space = "weapon_create.w10"
+by = "GU"
+range = [0, 89]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+[[taken]]
+space = "weapon_create.w11"
+by = "GU"
+range = [0, 85]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+[[taken]]
+space = "weapon_create.w12"
+by = "GU"
+range = [0, 74]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+[[taken]]
+space = "weapon_create.w13"
+by = "GU"
+range = [0, 65]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+[[taken]]
+space = "weapon_create.w14"
+by = "GU"
+range = [0, 62]
+source = "[DE] modsave.c GU_WEAPON_CREATE"
+
 # ----------------------------------------------------------------------------------------------------------------
 # ZZF's own numbers. Each new entry needs the owner's approval (CLAUDE.md rule 7).
 
@@ -494,4 +579,102 @@ space = "weapon.w14"
 name = "ZZF weapons of class 14"
 range = [81, 255]
 source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w00"
+name = "ZZF forge recipes of class 00"
+range = [95, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w01"
+name = "ZZF forge recipes of class 01"
+range = [82, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w02"
+name = "ZZF forge recipes of class 02"
+range = [84, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w03"
+name = "ZZF forge recipes of class 03"
+range = [86, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w04"
+name = "ZZF forge recipes of class 04"
+range = [84, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w06"
+name = "ZZF forge recipes of class 06"
+range = [98, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w07"
+name = "ZZF forge recipes of class 07"
+range = [82, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w08"
+name = "ZZF forge recipes of class 08"
+range = [81, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w09"
+name = "ZZF forge recipes of class 09"
+range = [80, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w10"
+name = "ZZF forge recipes of class 10"
+range = [90, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w11"
+name = "ZZF forge recipes of class 11"
+range = [86, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w12"
+name = "ZZF forge recipes of class 12"
+range = [75, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w13"
+name = "ZZF forge recipes of class 13"
+range = [66, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
+released = false
+
+[[zzf]]
+space = "weapon_create.w14"
+name = "ZZF forge recipes of class 14"
+range = [63, 159]
+source = "owner S3.2c 2026-12-21: past GU's count up to the 160 smithy bits of the class (no bound in GU's setter)"
 released = false
