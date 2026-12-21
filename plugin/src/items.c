@@ -19,6 +19,7 @@
 #include <stdbool.h>
 
 #include "forge_api.h"
+#include "gear.h"
 #include "hook_stub.h"
 #include "items_data.h"
 
@@ -300,6 +301,8 @@ static void item_text(uint8_t *msg) {
 static uint32_t gui_load(void *self, uint32_t a1, uint32_t a2, uint32_t a3) {
     const uint32_t r = ((GuiLoad)(uintptr_t)(s_text + GU_GUI_LOAD))(self, a1, a2, a3);
     item_text((uint8_t *)self);
+    gear_text((uint8_t *)self, (GearAlloc)(uintptr_t)s_vt[2U + GUI_ALLOC_SLOT],
+              spanish((const char *)self + GUI_PATH));
     return r;
 }
 
@@ -347,19 +350,19 @@ static uint32_t pass(uint32_t k, void (*stub)(void)) {
     return zzf_pass[k] != 0 ? 1U : 0U;
 }
 
-void items_init(uint32_t text) {
+uint32_t items_init(uint32_t text) {
     s_text = text;
     for (uint32_t i = 0U; i < BOUNDS; i++) {
         const uint32_t w = *at(BOUND[i].site);
         if (w != BOUND[i].gu_word) {
             forge_log(FORGE_LOG_WARN, "zzf: items off: main+%x holds %08x, not GU's item bound %08x",
                       (unsigned)BOUND[i].site, (unsigned)w, (unsigned)BOUND[i].gu_word);
-            return;
+            return 0U;
         }
     }
     if (*at(ITEM_LOAD) != ITEM_LOAD_W0 || *at(ITEM_LOAD + 4U) != ITEM_LOAD_W1) {
         forge_log(FORGE_LOG_WARN, "zzf: items off: the item table load is not GU 1.4.0's (another mod hooked it?)");
-        return;
+        return 0U;
     }
     // one call per stub: a table of their addresses would need data relocations
     const uint32_t passed = pass(0U, pass0) + pass(1U, pass1) + pass(2U, pass2) + pass(3U, pass3) + pass(4U, pass4) +
@@ -370,16 +373,17 @@ void items_init(uint32_t text) {
         // a pass-through hook that is in only runs the function: harmless; no bound is ever raised
         forge_log(FORGE_LOG_WARN, "zzf: items off: %u of %u bound functions could be hooked", (unsigned)passed,
                   (unsigned)FUNCS);
-        return;
+        return 0U;
     }
     void *original = 0;
     (void)forge_hook_create((void *)(uintptr_t)(s_text + ITEM_LOAD), (void *)item_load, &original);
     if (original == 0) {
         forge_log(FORGE_LOG_WARN, "zzf: items off: Forge could not hook the item table load");
-        return;
+        return 0U;
     }
     s_load = (LoadFn)original;
     text_init();
     forge_log(FORGE_LOG_INFO, "zzf: items ready: %u ZZF item(s), table to ID %u once loaded, %u functions "
               "interpreted for the bounds", (unsigned)ZZF_ITEM_N, (ZZF_COUNT - 1U), (unsigned)FUNCS);
+    return s_text_ok;
 }

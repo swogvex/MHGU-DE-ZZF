@@ -1,0 +1,22 @@
+# ZZF's own weapons: IDs inside ZZF's block of each class (allocations.toml, [[zzf]] spaces "weapon.wNN", D79).
+# tools/make_gear.py turns this file into plugin/src/gear_data.h (CI runs --check).
+#
+# [weapon.wNN.ID]   the weapon's class (w00 Great Sword ... w14 Charge Blade; only w00 today) and ID
+#   template        a game weapon of the class whose records ZZF copies at run time: stats, levels, sharpness,
+#                   model, sound and price come from it (no upgrade tree: the weapon is forged)
+#   materials       1..3 forge materials, [item, count]: a game item or one of items/items.toml. The template's
+#                   first material stays first, as the recipe's key (the smithy lists a recipe once its key is held)
+#   name_en, description_en, name_es, description_es
+#                   ZZF's own text; "\n" starts a new line
+#   bench           true: only in the bench build (build_plugin.py --item-spike), never released
+
+format = 1
+
+[weapon.w00.137]
+template = 1
+bench = true
+materials = [[4000, 1], [4001, 1]]
+name_en = "ZZF Test Sword"
+description_en = "A bench test weapon of MHGU ZZF.\nNever in a release."
+name_es = "Espadón de prueba ZZF"
+description_es = "Arma de prueba del banco de ZZF.\nNunca se publica."

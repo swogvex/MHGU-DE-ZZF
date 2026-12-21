@@ -23,6 +23,7 @@ import zipfile
 from pathlib import Path
 
 import elf2nro
+import make_gear
 import make_items
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -88,7 +89,10 @@ def has_release_items() -> bool:
     items = make_items.load(make_items.TABLE, *make_items.block())
     if make_items.HEADER.read_text(encoding="utf-8") != make_items.header(items):
         raise ValueError(f"{make_items.HEADER} is out of date: run python tools/make_items.py")
-    return make_items.release_count(items) > 0
+    weapons = make_gear.load_all()
+    if make_gear.HEADER.read_text(encoding="utf-8") != make_gear.header(weapons):
+        raise ValueError(f"{make_gear.HEADER} is out of date: run python tools/make_gear.py")
+    return make_items.release_count(items) > 0 or any(not w.bench for w in weapons)
 
 
 def run(cmd: list[str]) -> None:
@@ -112,7 +116,7 @@ def build(
     ]
     if item_spike or has_release_items():
         defines.append("-DZZF_ITEMS")
-        sources += [PLUGIN / "src" / "items.c", PLUGIN / "src" / "items_save.c"]
+        sources += [PLUGIN / "src" / name for name in ("items.c", "items_save.c", "gear.c")]
     if item_spike:  # bench only (D59): the bench's items and test key, never in a release
         defines.append("-DZZF_ITEM_SPIKE")
     if monster_spike:  # bench only: never in a release

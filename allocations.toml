@@ -95,21 +95,21 @@ note = "Types 0, 6 and 22..24 are not described by any source yet (6 is probably
 
 [spaces]
 # Weapon tables, one per class (box type = class + 7). GU's counts: [DE] COMPATIBILITY.md "IDs".
-"weapon.w00" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 137" }
-"weapon.w01" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 129" }
-"weapon.w02" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 132" }
-"weapon.w03" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 127" }
-"weapon.w04" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 109" }
+"weapon.w00" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 137; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
+"weapon.w01" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 129; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
+"weapon.w02" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 132; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
+"weapon.w03" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 127; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
+"weapon.w04" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 109; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
 "weapon.w05" = { status = "blocked", limit = [], source = "[DE] GU count 0 (unused class); [MS] INSTALL.md: Magnet Spike is equipment type 12 = this class", note = "Magnet Spike's class: ZZF never takes IDs here" }
-"weapon.w06" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 110" }
-"weapon.w07" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 127" }
-"weapon.w08" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 110" }
-"weapon.w09" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 115" }
-"weapon.w10" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 108" }
-"weapon.w11" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 126" }
-"weapon.w12" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 112" }
-"weapon.w13" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 83" }
-"weapon.w14" = { status = "research", limit = [], source = "[DE] COMPATIBILITY.md: GU count 81" }
+"weapon.w06" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 110; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
+"weapon.w07" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 127; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
+"weapon.w08" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 110; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
+"weapon.w09" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 115; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
+"weapon.w10" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 108; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
+"weapon.w11" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 126; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
+"weapon.w12" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 112; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
+"weapon.w13" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 83; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
+"weapon.w14" = { status = "ready", limit = [0, 255], source = "[DE] COMPATIBILITY.md: GU count 81; limit: upgrade-tree IDs are u8 (DE notes/gear-weapons.md mDeriveID)" }
 
 # Weapon models, per class ([DE] allocations.toml weapon_models: wNN / gNN = class NN; GU's used set not listed).
 "weapon_model.w00" = { status = "research", limit = [], source = "[DE] allocations.toml weapon_models" }
@@ -396,4 +396,102 @@ space = "item"
 name = "ZZF items (Frontier materials and other items)"
 range = [3000, 4095]
 source = "owner D76 2026-12-21: above GU's 0..2990 with a margin, up to the 12-bit limit"
+released = false
+
+[[zzf]]
+space = "weapon.w00"
+name = "ZZF weapons of class 00"
+range = [137, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon.w01"
+name = "ZZF weapons of class 01"
+range = [129, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon.w02"
+name = "ZZF weapons of class 02"
+range = [132, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon.w03"
+name = "ZZF weapons of class 03"
+range = [127, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon.w04"
+name = "ZZF weapons of class 04"
+range = [109, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon.w06"
+name = "ZZF weapons of class 06"
+range = [110, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon.w07"
+name = "ZZF weapons of class 07"
+range = [127, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon.w08"
+name = "ZZF weapons of class 08"
+range = [110, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon.w09"
+name = "ZZF weapons of class 09"
+range = [115, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon.w10"
+name = "ZZF weapons of class 10"
+range = [108, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon.w11"
+name = "ZZF weapons of class 11"
+range = [126, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon.w12"
+name = "ZZF weapons of class 12"
+range = [112, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon.w13"
+name = "ZZF weapons of class 13"
+range = [83, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
+released = false
+
+[[zzf]]
+space = "weapon.w14"
+name = "ZZF weapons of class 14"
+range = [81, 255]
+source = "owner D79 2026-12-21: past GU's count up to 255 (upgrade-tree IDs are u8: DE notes/gear-weapons.md mDeriveID)"
 released = false
