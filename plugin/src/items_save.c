@@ -787,21 +787,21 @@ static uint64_t box_sort(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
     slots = slots > BOX_CAP ? BOX_CAP : slots;
     uint32_t n = 0U;
     for (uint32_t k = 0U; k < slots; k++) {
-        *(uint32_t *)(void *)(box + BOX_DST + (4U * k)) = 0U;
-        *(uint16_t *)(void *)(box + BOX_FLAGS + (2U * k)) = 0xffffU;
+        put32(box + BOX_DST + (4U * k), 0U);
+        put16(box + BOX_FLAGS + (2U * k), 0xffffU);
     }
     for (uint32_t i = 0U; i < BOX_IDS; i++) {
         s_box_sum[i] = 0U;
     }
     for (uint32_t k = 0U; k < slots; k++) {
-        const uint32_t id = *(const uint16_t *)(const void *)(box + BOX_ENTRIES + (4U * k));
+        const uint32_t id = get16(box + BOX_ENTRIES + (4U * k));
         if (id < BOX_IDS) {
-            s_box_sum[id] += (uint32_t)(int32_t) * (const int16_t *)(const void *)(box + BOX_ENTRIES + (4U * k) + 2U);
+            s_box_sum[id] += (uint32_t)(int32_t)(int16_t)get16(box + BOX_ENTRIES + (4U * k) + 2U);
         }
     }
     for (uint32_t id = 0U; id < BOX_IDS; id++) {
         const uint8_t *rec = s_box_sum[id] != 0U ? ((RecordFn)main_at(ITEM_RECORD))(mgr, id) : 0;
-        const uint32_t key = rec != 0 ? *(const uint16_t *)(const void *)(rec + SORT_KEY) : 0x10000U + id;
+        const uint32_t key = rec != 0 ? get16(rec + SORT_KEY) : 0x10000U + id;
         for (uint32_t left = s_box_sum[id]; left != 0U && n < slots; n++) {
             const uint32_t q = left >= STACK_FULL ? STACK_FULL : left;
             s_box_ent[n] = id | (q << 16U);
@@ -821,8 +821,8 @@ static uint64_t box_sort(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
         s_box_key[j] = key;
     }
     for (uint32_t k = 0U; k < n; k++) {
-        *(uint16_t *)(void *)(box + BOX_DST + (4U * k)) = (uint16_t)s_box_ent[k];
-        *(uint16_t *)(void *)(box + BOX_DST + (4U * k) + 2U) = (uint16_t)(s_box_ent[k] >> 16U);
+        put16(box + BOX_DST + (4U * k), s_box_ent[k]);
+        put16(box + BOX_DST + (4U * k) + 2U, s_box_ent[k] >> 16U);
     }
     return 0U;
 }
