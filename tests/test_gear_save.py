@@ -20,6 +20,7 @@ WORN, CLASS_AT = 0x23B39, (0x240, 0x23B47)
 COPIES, CARD, MYSETS = 0x110, 0xC7211, 0x208C8
 NONE = 0xFFFF
 CAP = 16384
+JOURNAL = CAP + 45 * 38
 
 
 @pytest.fixture(scope="module")
@@ -87,7 +88,7 @@ def merge(lib: ctypes.CDLL, slot: bytearray, rec: bytes) -> tuple[bytes, list[in
     before = bytes(slot)
     aside = (ctypes.c_uint8 * CAP)()
     aside_n = ctypes.c_uint32()
-    journal = (ctypes.c_uint8 * CAP)()
+    journal = (ctypes.c_uint8 * JOURNAL)()
     stats = (ctypes.c_uint32 * 4)()
     jn = lib.gear_merge(buf, rec, len(rec), aside, ctypes.byref(aside_n), journal, stats)
     after = bytes(slot)
@@ -230,3 +231,64 @@ def test_asides_come_first_when_full(lib: ctypes.CDLL) -> None:
         put_entry(full, i, 7, 137)
     out, left = split(lib, full, aside)
     assert out.startswith(aside) and left > 0
+
+
+SMITHY, BY_ID = 0x36AF, 0x45DF  # per class: listed + NEW (40 B), by ID (128 B)
+
+
+def set_bit(slot: bytearray, at: int, b: int) -> None:
+    slot[at + b // 8] |= 1 << (b % 8)
+
+
+def bits_rec(at: int, first: int, n: int) -> bytes:
+    payload = at.to_bytes(4, "little") + first.to_bytes(2, "little") + n.to_bytes(2, "little")
+    return b"\x04\x00\x08\x00" + payload
+
+
+def test_smithy_bits_out_and_back(lib: ctypes.CDLL) -> None:
+    slot = bytearray(SLOT)  # no gear held: the marks still go
+    for b in (94, 95, 96, 159):
+        set_bit(slot, SMITHY, b)  # w00 listed: GU's records 0..94
+    for b in (136, 137):
+        set_bit(slot, SMITHY + 20, b)  # w00 NEW: ZZF's from 137
+        set_bit(slot, BY_ID, b)  # w00 by ID: ZZF's from 137
+    set_bit(slot, BY_ID, 255)
+    set_bit(slot, SMITHY + 40 * 5, 120)  # Magnet Spike's class: never touched
+    set_bit(slot, BY_ID + 128 * 5, 200)
+    before = bytes(slot)
+    rec, left = split(lib, slot)
+    assert left == 0 and lib.gear_valid(rec, len(rec)) == 1
+    assert rec.count(b"\x04\x00\x08\x00") == 5  # 95..96, 159, NEW 137, by ID 137, 255
+    vanilla = bytearray(SLOT)
+    for at, b in ((SMITHY, 94), (SMITHY + 20, 136), (BY_ID, 136)):
+        set_bit(vanilla, at, b)
+    set_bit(vanilla, SMITHY + 40 * 5, 120)
+    set_bit(vanilla, BY_ID + 128 * 5, 200)
+    assert bytes(slot) == bytes(vanilla)
+    aside, stats = merge(lib, slot, rec)
+    assert aside == b"" and stats == [0, 0, 0, 0]  # marks are not pieces
+    assert bytes(slot) == before
+
+
+def test_bits_sharing_a_byte_restore_exactly(lib: ctypes.CDLL) -> None:
+    slot = bytearray(SLOT)
+    for b in (96, 98):  # two runs in one byte
+        set_bit(slot, SMITHY, b)
+    before = bytes(slot)
+    rec, _ = split(lib, slot)
+    assert rec.count(b"\x04\x00\x08\x00") == 2
+    merge(lib, slot, rec)  # checks the journal puts the slot back exactly
+    assert bytes(slot) == before
+
+
+def test_valid_refuses_bits_outside_zzf(lib: ctypes.CDLL) -> None:
+    assert lib.gear_valid(bits_rec(SMITHY, 95, 65), 12) == 1  # ZZF's whole w00 listed block
+    for bad in (
+        bits_rec(SMITHY, 94, 1),  # GU's record 94
+        bits_rec(SMITHY, 95, 66),  # past bit 159
+        bits_rec(BY_ID, 136, 1),  # GU's weapon 136
+        bits_rec(BY_ID, 137, 0),
+        bits_rec(SMITHY + 40 * 5, 100, 1),  # Magnet Spike's class
+        bits_rec(SMITHY + 1, 100, 1),  # not a map
+    ):
+        assert lib.gear_valid(bad, 12) == 0
