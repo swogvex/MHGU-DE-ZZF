@@ -890,6 +890,7 @@ static void preview_read(uint8_t *image) {
         uint32_t exact = 0U;
         const int pick = slot != 0 && s_slot[k].keep == 0U ? pick_one(k, slot, fnv(slot, SLOT_SIZE), &exact) : -1;
         if (pick < 0 || exact == 0U || s_file[k][pick].gear_n == 0U) {
+            __atomic_store_n(&s_preview_n[k], 0U, __ATOMIC_RELEASE);  // no stale look survives a read
             continue;
         }
         gear_kinds(kinds);
@@ -907,8 +908,11 @@ __attribute__((used)) static void zzf_gear_split(uint32_t mgr) {
     uint8_t *image = image_of(mgr);
     for (uint32_t k = 0U; image != 0 && image == s_preview_image && k < SLOTS; k++) {
         uint8_t *slot = image_slot(image, k);
-        for (uint32_t j = 0U; slot != 0 && j < SLOTS; j++) {  // a slot GU copied from a previewed one, in memory
-            const uint32_t c = j != k && s_preview_n[j] != 0U && s_preview_slot[j] != slot
+        const uint32_t packed_k = __atomic_load_n(&s_slot[k].gear_packed, __ATOMIC_ACQUIRE) & GEAR_PACKED;
+        for (uint32_t j = 0U; slot != 0 && packed_k == 0U && j < SLOTS; j++) {  // a copy of a previewed slot, in memory
+            // a packed slot (k: its own live pieces; j: no longer the look) is GU's, never compared
+            const uint32_t packed_j = __atomic_load_n(&s_slot[j].gear_packed, __ATOMIC_ACQUIRE) & GEAR_PACKED;
+            const uint32_t c = j != k && packed_j == 0U && s_preview_n[j] != 0U && s_preview_slot[j] != slot
                                    ? gear_scrub(slot, s_preview_slot[j])
                                    : 0U;
             if (c != 0U) {

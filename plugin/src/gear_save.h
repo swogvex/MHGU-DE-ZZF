@@ -42,7 +42,7 @@ uint32_t gear_merge(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *aside
 // split found them, where the slot still holds what the split left and the piece is one this session's tables hold.
 // Every change goes into journal (GEAR_PREVIEW_JOURNAL bytes: offset, length, the bytes before and after); returns
 // its bytes. Undo with gear_unpreview before GU writes or parses the slot.
-#define GEAR_PREVIEW_JOURNAL ((7U * (6U + 72U)) + (6U + 2U))
+#define GEAR_PREVIEW_JOURNAL ((7U * (6U + 72U)) + (6U + 2U))  // 7 copies (2 x 36 B) and the class byte (2 x 1 B)
 uint32_t gear_preview(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *journal);
 
 // The slot select's look undone where the slot still shows it: bytes GU wrote since (a pack of the live character

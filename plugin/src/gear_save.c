@@ -719,7 +719,9 @@ uint32_t gear_valid(const uint8_t *in, uint32_t n) {
 // ---- the slot select's look ----
 
 // A header bytes record of this pass (0: a copy, 1: the class byte) put back as the split found it; 1 when it was.
-// Journal entry: u32 offset, u16 m, the m bytes before, the m bytes after.
+// Journal entry (not gear_restore's: the bytes after too, for gear_unpreview): u32 offset, u16 m, the m bytes before,
+// the m bytes after.
+_Static_assert(GEAR_PREVIEW_JOURNAL == (WORN_N * (6U + (2U * ENTRY))) + (6U + 2U), "preview journal room");
 static uint32_t preview_one(Merge *mg, const uint8_t *p, uint32_t pass) {
     const uint32_t at = rd32(p);
     const uint32_t m = rd16(p + 4);
