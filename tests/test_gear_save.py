@@ -18,6 +18,7 @@ API = (
     "gear_kinds",
     "gear_preview",
     "gear_scrub",
+    "gear_unpreview",
     "gear_held",
     "gear_split",
     "gear_merge",
@@ -32,7 +33,7 @@ COPIES, CARD, MYSETS = 0x110, 0xC7211, 0x208C8
 NONE = 0xFFFF
 CAP = 16384
 JOURNAL = CAP + 30 * 26 + 5 * 42 + 5 * 134
-PREVIEW = 7 * 42 + 7
+PREVIEW = 7 * 78 + 8
 
 
 @pytest.fixture(scope="module")
@@ -418,7 +419,7 @@ def preview(lib: ctypes.CDLL, slot: bytearray, rec: bytes) -> int:
     before = bytes(slot)
     n = int(lib.gear_preview(buf, rec, len(rec), journal))
     after = bytes(slot)
-    lib.gear_restore(buf, journal, n)  # undone exactly
+    lib.gear_unpreview(buf, journal, n)  # undone exactly
     assert bytes(slot) == before
     slot[:] = after
     return n
@@ -473,3 +474,19 @@ def test_preview_class_byte_with_the_weapon(lib: ctypes.CDLL) -> None:
     preview(lib, slot, rec)
     assert slot[CLASS_AT[0]] == original[CLASS_AT[0]] == 0  # back with the sword's copy
     assert slot[CLASS_AT[1]] == 1  # the player record's: not the slot select's
+
+
+def test_unpreview_keeps_what_gu_wrote_since(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 8, 1, 1287)
+    set_u16(slot, WORN + 2, 8)
+    slot[COPIES + 44 : COPIES + 44 + ENTRY] = slot[EQBOX + ENTRY * 8 : EQBOX + ENTRY * 9]
+    original = bytes(slot)
+    rec, _ = split(lib, slot)
+    buf = (ctypes.c_uint8 * SLOT).from_buffer(slot)
+    journal = (ctypes.c_uint8 * PREVIEW)()
+    n = lib.gear_preview(buf, rec, len(rec), journal)
+    set_u16(slot, COPIES + 44 + 2, 5)  # GU wrote the head's copy since (another head): it stays
+    assert lib.gear_unpreview(buf, journal, n) == 1  # only the sword's copy is undone
+    assert u16(slot, COPIES + 44 + 2) == 5 and u16(slot, COPIES + 2) != 137
+    assert original[COPIES + 2 : COPIES + 4] == (137).to_bytes(2, "little")

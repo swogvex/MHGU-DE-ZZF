@@ -719,6 +719,7 @@ uint32_t gear_valid(const uint8_t *in, uint32_t n) {
 // ---- the slot select's look ----
 
 // A header bytes record of this pass (0: a copy, 1: the class byte) put back as the split found it; 1 when it was.
+// Journal entry: u32 offset, u16 m, the m bytes before, the m bytes after.
 static uint32_t preview_one(Merge *mg, const uint8_t *p, uint32_t pass) {
     const uint32_t at = rd32(p);
     const uint32_t m = rd16(p + 4);
@@ -726,14 +727,33 @@ static uint32_t preview_one(Merge *mg, const uint8_t *p, uint32_t pass) {
     const uint32_t cls = m == 1U && at == CLASS_AT0 ? 1U : 0U;
     const uint32_t mine = pass == 0U ? copy : cls;
     if (mine == 0U || follows(at, m) == NONE || same(mg->slot + at, p + 6 + m, m) == 0U ||
-        same(mg->slot + at, p + 6, m) != 0U || mg->n + 6U + m > GEAR_PREVIEW_JOURNAL) {
+        same(mg->slot + at, p + 6, m) != 0U || mg->n + 6U + (2U * m) > GEAR_PREVIEW_JOURNAL) {
         return 0U;  // not this pass's, GU's slot changed it since, already so, or no journal room
     }
     if (copy != 0U && is_added(p + 6) != 0U && is_defined(p + 6) == 0U) {
         return 0U;  // a piece this session's tables lack: never drawn
     }
-    change(mg, at, p + 6, m);
+    wr32(mg->j + mg->n, at);
+    wr16(mg->j + mg->n + 4, m);
+    cpy(mg->j + mg->n + 6, mg->slot + at, m);
+    cpy(mg->j + mg->n + 6 + m, p + 6, m);
+    cpy(mg->slot + at, p + 6, m);
+    mg->n += 6U + (2U * m);
     return 1U;
+}
+
+uint32_t gear_unpreview(uint8_t *slot, const uint8_t *journal, uint32_t n) {
+    uint32_t c = 0U;
+    for (uint32_t o = 0U; o + 6U <= n && o + 6U + (2U * rd16(journal + o + 4)) <= n;
+         o += 6U + (2U * rd16(journal + o + 4))) {
+        const uint32_t m = rd16(journal + o + 4);
+        uint8_t *at = slot + rd32(journal + o);
+        if (same(at, journal + o + 6 + m, m) != 0U) {
+            cpy(at, journal + o + 6, m);
+            c++;
+        }
+    }
+    return c;
 }
 
 uint32_t gear_preview(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *journal) {

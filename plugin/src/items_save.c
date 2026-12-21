@@ -868,12 +868,15 @@ static void split_slot(SlotItems *si, uint32_t k, uint8_t *slot) {
 // ---- the slot select's look (U51) ----
 
 // Every slot's look undone (the image back as GU read it), only on the image it was made in: another buffer's read or
-// write leaves it as it is.
+// write leaves it as it is. A slot GU packed since (the live character written over its header) is GU's: only its
+// journal goes (bench 2026-12-21: undoing it put the read's stand-ins over the pack's copies, and the split then kept
+// no copy records).
 static void preview_undo(const uint8_t *image) {
     for (uint32_t k = 0U; image != 0 && image == s_preview_image && k < SLOTS; k++) {
         const uint32_t n = __atomic_exchange_n(&s_preview_n[k], 0U, __ATOMIC_ACQ_REL);
-        if (n != 0U && s_preview_slot[k] != 0) {
-            gear_restore(s_preview_slot[k], s_preview[k], n);
+        const uint32_t packed = __atomic_load_n(&s_slot[k].gear_packed, __ATOMIC_ACQUIRE) & GEAR_PACKED;
+        if (n != 0U && s_preview_slot[k] != 0 && packed == 0U) {
+            (void)gear_unpreview(s_preview_slot[k], s_preview[k], n);
         }
     }
 }
