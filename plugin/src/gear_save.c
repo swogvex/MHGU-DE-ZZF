@@ -11,10 +11,13 @@
 //   the own Guild Card's equipment (shown to other players): a ZZF piece zeroed.
 //   My Sets: a ZZF piece's index none, its jewel copies zero.
 //   the equipment box: each ZZF piece as a gear record, its entry zeroed.
+//   the smithy marks (S3.2c, DE's bit_range): per weapon class, the listed and NEW bits of ZZF's forge records, each
+//     run of set bits a bits record, the bits cleared. Not the by-ID map (0x45DF): a save that never ran a mod holds
+//     bits there past GU's weapon counts (unknowns U49), so its bits are not known to be ZZF's.
 // Records: {u8 kind, u8 0, u16 length, payload}. Gear (2): u16 box index, the 36-byte entry. Bytes (3): u32 offset,
-// u16 n, the n original bytes, the n bytes GU's slot got. The merge puts gear back first (its own entry when empty,
-// else the first empty one; the worn gear and My Sets follow it), then each byte record whose bytes GU's slot still
-// holds as the split left them.
+// u16 n, the n original bytes, the n bytes GU's slot got. Bits (4): u32 offset, u16 first bit, u16 bits. The merge puts
+// gear back first (its own entry when empty, else the first empty one; the worn gear and My Sets follow it), then each
+// byte record whose bytes GU's slot still holds as the split left them, then sets the bits again.
 #include "gear_save.h"
 
 #include "gear_data.h"
@@ -49,8 +52,17 @@
 #define UNPLACED 0xFFFEU
 #define REC 4U
 #define GEAR_REC (2U + ENTRY)
+#define BITS_REC 8U
+#define SMITHY 0x36AFU  // per class 40 B: listed bits (by forge record), then NEW bits (DE: by weapon ID)
+#define SMITHY_STEP 40U
+#define SMITHY_NEW 20U
+#define SMITHY_BITS 160U  // GU's setter 0x52484c has no bound: a class's records stop at 159 (allocations.toml)
+#define SMITHY_SPAN (SMITHY_BITS / 8U)
+#define CLASSES 15U
+#define MAPS 2U
+_Static_assert(CLASSES * MAPS * (6U + SMITHY_SPAN) <= GEAR_JOURNAL - GEAR_CAP, "journal room for the smithy maps");
 
-enum { K_GEAR = 2, K_BYTES = 3 };
+enum { K_GEAR = 2, K_BYTES = 3, K_BITS = 4 };
 
 static uint8_t s_added[EQBOX_N];      // split: entry i holds a ZZF piece
 static uint16_t s_moved[EQBOX_N];     // merge: where record i's piece went (NONE: no record, UNPLACED: aside)
@@ -152,6 +164,26 @@ uint32_t gear_held(const uint8_t *slot) {
         }
     }
     return 0U;
+}
+
+// Smithy bit map k (class k / 2; listed, NEW): its offset and ZZF's bits first..last (DE's bit_range: never a
+// vanilla bit). 0 for Magnet Spike's class.
+static uint32_t bit_map(uint32_t k, uint32_t *first, uint32_t *last) {
+    const uint32_t t = k / MAPS;
+    if (t >= CLASSES || GU_WEAPONS[t] == NONE) {
+        return 0U;
+    }
+    *last = SMITHY_BITS - 1U;
+    if (k % MAPS == 0U) {
+        *first = GU_CREATE[t];
+        return SMITHY + (SMITHY_STEP * t);
+    }
+    *first = GU_WEAPONS[t] > GU_CREATE[t] ? GU_WEAPONS[t] : GU_CREATE[t];
+    return SMITHY + (SMITHY_STEP * t) + SMITHY_NEW;
+}
+
+static uint32_t bit(const uint8_t *slot, uint32_t o, uint32_t b) {
+    return ((uint32_t)slot[o + (b >> 3U)] >> (b & 7U)) & 1U;
 }
 
 // ---- split ----
@@ -308,6 +340,31 @@ static void split_box(Out *w) {
     }
 }
 
+// Each run of ZZF's set smithy bits as a bits record, the bits cleared.
+static void split_bits(Out *w) {
+    for (uint32_t k = 0U; k < CLASSES * MAPS; k++) {
+        uint32_t b = 0U;
+        uint32_t last = 0U;
+        const uint32_t o = bit_map(k, &b, &last);
+        while (o != 0U && b <= last) {
+            uint32_t x = b;
+            while (x <= last && bit(w->slot, o, x) != 0U) {
+                x++;
+            }
+            uint8_t *p = x != b ? put(w, K_BITS, BITS_REC) : 0;
+            if (p != 0) {
+                wr32(p, o);
+                wr16(p + 4, b);
+                wr16(p + 6, x - b);
+                for (uint32_t y = b; y < x; y++) {
+                    w->slot[o + (y >> 3U)] &= (uint8_t)~(1U << (y & 7U));
+                }
+            }
+            b = x + 1U;
+        }
+    }
+}
+
 uint32_t gear_split(uint8_t *slot, const uint8_t *aside, uint32_t aside_n, uint8_t *out, uint32_t *left) {
     Out w = {out, 0U, 0U, slot};
     uint32_t held = 0U;
@@ -335,7 +392,9 @@ uint32_t gear_split(uint8_t *slot, const uint8_t *aside, uint32_t aside_n, uint8
             split_box(&w);
         }
     }
-    *left = stuck + w.left;
+    const uint32_t pieces_left = w.left;
+    split_bits(&w);  // marks, not pieces (not counted in left): a run past the budget stays in GU's slot, unused by it
+    *left = stuck + pieces_left;
     return w.n;
 }
 
@@ -347,15 +406,16 @@ typedef struct {
     uint32_t n;
 } Merge;
 
-// The slot's bytes at..at+m become `to`, the old ones into the journal (it never overflows: each change is smaller
-// than the record it comes from, and the journal is as large as the records).
+// The slot's bytes at..at+m become `to`, the old ones into the journal (it never overflows: gear and bytes changes are
+// each no larger than their record, plus one change per smithy map: GEAR_JOURNAL).
 static void change(Merge *mg, uint32_t at, const uint8_t *to, uint32_t m) {
-    if (mg->n + 6U + m <= GEAR_CAP) {
-        wr32(mg->j + mg->n, at);
-        wr16(mg->j + mg->n + 4, m);
-        cpy(mg->j + mg->n + 6, mg->slot + at, m);
-        mg->n += 6U + m;
+    if (mg->n + 6U + m > GEAR_JOURNAL) {
+        return;  // not reached (above); a change the journal could not undo is never made
     }
+    wr32(mg->j + mg->n, at);
+    wr16(mg->j + mg->n + 4, m);
+    cpy(mg->j + mg->n + 6, mg->slot + at, m);
+    mg->n += 6U + m;
     cpy(mg->slot + at, to, m);
 }
 
@@ -471,6 +531,38 @@ static void merge_bytes(Merge *mg, const uint8_t *p, GearStats *st) {
     st->placed++;
 }
 
+// Every bits record of the file set again, one change per map (records of one map may share a byte: one journal entry
+// keeps gear_restore exact). Only gear_valid's records reach here; a record outside the map's ZZF bits is skipped.
+static void merge_bits(Merge *mg, const uint8_t *in, uint32_t n) {
+    for (uint32_t k = 0U; k < CLASSES * MAPS; k++) {
+        uint32_t first = 0U;
+        uint32_t last = 0U;
+        const uint32_t o = bit_map(k, &first, &last);
+        const uint32_t lo = first >> 3U;
+        const uint32_t span = (last >> 3U) + 1U - lo;
+        uint8_t to[SMITHY_SPAN];
+        if (o == 0U) {
+            continue;
+        }
+        zero(to, sizeof to);
+        cpy(to, mg->slot + o + lo, span);
+        for (uint32_t r = 0U; r + REC <= n && r + REC + rd16(in + r + 2) <= n; r += REC + rd16(in + r + 2)) {
+            const uint8_t *p = in + r + REC;
+            const uint32_t b = rd16(p + 4);
+            const uint32_t m = rd16(p + 6);
+            if (in[r] != K_BITS || rd16(in + r + 2) != BITS_REC || rd32(p) != o || b < first || b + m > last + 1U) {
+                continue;
+            }
+            for (uint32_t x = b; x < b + m; x++) {
+                to[(x >> 3U) - lo] |= (uint8_t)(1U << (x & 7U));
+            }
+        }
+        if (same(mg->slot + o + lo, to, span) == 0U) {
+            change(mg, o + lo, to, span);
+        }
+    }
+}
+
 // NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
 uint32_t gear_merge(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *aside, uint32_t *aside_n, uint8_t *journal,
                     GearStats *st) {
@@ -494,6 +586,7 @@ uint32_t gear_merge(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *aside
             merge_bytes(&mg, in + o + REC, st);
         }
     }
+    merge_bits(&mg, in, n);  // last: marks, not pieces (not counted in st)
     return mg.n;
 }
 
@@ -514,6 +607,21 @@ static uint32_t bytes_ok(const uint8_t *p) {
     return 1U;
 }
 
+// A bits record inside one map's ZZF bits.
+static uint32_t bits_ok(const uint8_t *p) {
+    const uint32_t o = rd32(p);
+    const uint32_t b = rd16(p + 4);
+    const uint32_t m = rd16(p + 6);
+    for (uint32_t k = 0U; k < CLASSES * MAPS; k++) {
+        uint32_t first = 0U;
+        uint32_t last = 0U;
+        if (bit_map(k, &first, &last) == o && o != 0U) {
+            return m != 0U && b >= first && b + m - 1U <= last ? 1U : 0U;
+        }
+    }
+    return 0U;
+}
+
 uint32_t gear_valid(const uint8_t *in, uint32_t n) {
     for (uint32_t o = 0U; o < n;) {
         if (n - o < REC || rd16(in + o + 2) > n - o - REC || in[o + 1] != 0U) {
@@ -523,6 +631,10 @@ uint32_t gear_valid(const uint8_t *in, uint32_t n) {
         const uint8_t *p = in + o + REC;
         if (in[o] == K_GEAR) {
             if (len != GEAR_REC || rd16(p) >= EQBOX_N) {
+                return 0U;
+            }
+        } else if (in[o] == K_BITS) {
+            if (len != BITS_REC || bits_ok(p) == 0U) {
                 return 0U;
             }
         } else if (in[o] != K_BYTES || len < 6U || len != 6U + (2U * rd16(p + 4)) || bytes_ok(p) == 0U) {

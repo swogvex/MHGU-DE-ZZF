@@ -176,6 +176,9 @@ static uint32_t added(const View *v) {
     if (v->n == 0U || s_base_in == 0U) {
         return 0U;  // the other tables only once the base holds ZZF's weapons: no recipe without stats
     }
+    if (v->k == T_CREATE && v->n != GU_CREATE[0]) {
+        return 0U;  // a recipe's number is its smithy bit: only onto GU's exact table, so ZZF's stay below 160
+    }
     uint32_t add = 0U;
     for (uint32_t w = 0U; w < ZZF_WEAPON_N; w++) {
         if (count_of(v, WEAPON_ID[w]) != 0U) {
