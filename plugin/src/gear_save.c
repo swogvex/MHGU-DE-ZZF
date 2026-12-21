@@ -715,3 +715,56 @@ uint32_t gear_valid(const uint8_t *in, uint32_t n) {
     }
     return 1U;
 }
+
+// ---- the slot select's look ----
+
+// A header bytes record of this pass (0: a copy, 1: the class byte) put back as the split found it; 1 when it was.
+static uint32_t preview_one(Merge *mg, const uint8_t *p, uint32_t pass) {
+    const uint32_t at = rd32(p);
+    const uint32_t m = rd16(p + 4);
+    const uint32_t copy = m == ENTRY && at >= COPIES && at < COPIES + (COPY_STEP * WORN_N) ? 1U : 0U;
+    const uint32_t cls = m == 1U && at == CLASS_AT0 ? 1U : 0U;
+    const uint32_t mine = pass == 0U ? copy : cls;
+    if (mine == 0U || follows(at, m) == NONE || same(mg->slot + at, p + 6 + m, m) == 0U ||
+        same(mg->slot + at, p + 6, m) != 0U || mg->n + 6U + m > GEAR_PREVIEW_JOURNAL) {
+        return 0U;  // not this pass's, GU's slot changed it since, already so, or no journal room
+    }
+    if (copy != 0U && is_added(p + 6) != 0U && is_defined(p + 6) == 0U) {
+        return 0U;  // a piece this session's tables lack: never drawn
+    }
+    change(mg, at, p + 6, m);
+    return 1U;
+}
+
+uint32_t gear_preview(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *journal) {
+    Merge mg = {slot, journal, 0U};
+    uint32_t weapon = 0U;
+    for (uint32_t o = 0U; o + REC <= n && o + REC + rd16(in + o + 2) <= n; o += REC + rd16(in + o + 2)) {
+        if (in[o] == K_BYTES && preview_one(&mg, in + o + REC, 0U) != 0U && rd32(in + o + REC) == COPIES) {
+            weapon = 1U;
+        }
+    }
+    for (uint32_t o = 0U; weapon != 0U && o + REC <= n && o + REC + rd16(in + o + 2) <= n;
+         o += REC + rd16(in + o + 2)) {
+        if (in[o] == K_BYTES) {
+            (void)preview_one(&mg, in + o + REC, 1U);  // the class byte only with the weapon's copy
+        }
+    }
+    return mg.n;
+}
+
+uint32_t gear_scrub(uint8_t *slot) {
+    uint32_t c = 0U;
+    for (uint32_t k = 0U; k < WORN_N; k++) {
+        uint8_t *e = slot + COPIES + (COPY_STEP * k);
+        if (is_added(e) == 0U) {
+            continue;
+        }
+        zero(e, ENTRY);
+        wr16(e, k == 0U ? WEAPON_FIRST + STARTER_CLASS : k);
+        wr16(e + 2, k == 0U ? STARTER_ID : 0U);
+        slot[CLASS_AT0] = k == 0U ? (uint8_t)STARTER_CLASS : slot[CLASS_AT0];
+        c++;
+    }
+    return c;
+}

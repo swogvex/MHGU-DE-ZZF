@@ -16,6 +16,8 @@ import pytest
 SRC = build_plugin.ROOT / "plugin" / "src"
 API = (
     "gear_kinds",
+    "gear_preview",
+    "gear_scrub",
     "gear_held",
     "gear_split",
     "gear_merge",
@@ -30,6 +32,7 @@ COPIES, CARD, MYSETS = 0x110, 0xC7211, 0x208C8
 NONE = 0xFFFF
 CAP = 16384
 JOURNAL = CAP + 30 * 26 + 5 * 42 + 5 * 134
+PREVIEW = 7 * 42 + 7
 
 
 @pytest.fixture(scope="module")
@@ -407,3 +410,48 @@ def test_valid_refuses_armour_bits_outside_zzf(lib: ctypes.CDLL) -> None:
     assert lib.gear_valid(bits_rec(ARMOUR_SMITHY + 288, 1286, 1), 12) == 0  # GU's NEW
     assert lib.gear_valid(bits_rec(ARMOUR_SMITHY, 2303, 2), 12) == 0  # past the map
     assert lib.gear_valid(bits_rec(ARMOUR_BY_ID, 1287, 1), 12) == 0
+
+
+def preview(lib: ctypes.CDLL, slot: bytearray, rec: bytes) -> int:
+    buf = (ctypes.c_uint8 * SLOT).from_buffer(slot)
+    journal = (ctypes.c_uint8 * PREVIEW)()
+    before = bytes(slot)
+    n = lib.gear_preview(buf, rec, len(rec), journal)
+    after = bytes(slot)
+    lib.gear_restore(buf, journal, n)  # undone exactly
+    assert bytes(slot) == before
+    slot[:] = after
+    return n
+
+
+def test_preview_shows_only_the_header(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 8, 1, 1287)  # ZZF's test head, worn, on the header copy
+    set_u16(slot, WORN + 2, 8)
+    slot[COPIES + 44 : COPIES + 44 + ENTRY] = slot[EQBOX + ENTRY * 8 : EQBOX + ENTRY * 9]
+    original = bytes(slot)
+    rec, _ = split(lib, slot)
+    stand_in = bytes(slot)
+    assert preview(lib, slot, rec) > 0
+    for k in (0, 1):  # the sword's and the head's copies as before the split
+        at = COPIES + 44 * k
+        assert slot[at : at + ENTRY] == original[at : at + ENTRY]
+    assert slot[CLASS_AT[0]] == original[CLASS_AT[0]]
+    changed = [i for i in range(SLOT) if slot[i] != stand_in[i]]
+    assert all(COPIES <= i < COPIES + 7 * 44 or i == CLASS_AT[0] for i in changed)  # nothing else
+    assert (
+        lib.gear_scrub((ctypes.c_uint8 * SLOT).from_buffer(slot)) == 2
+    )  # a copied slot: made the game's own
+    assert u16(slot, COPIES) == 8 and u16(slot, COPIES + 44) == 1 and u16(slot, COPIES + 46) == 0
+
+
+def test_preview_skips_what_is_not_in(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    rec, _ = split(lib, slot)
+    lib.gear_kinds(2)  # the weapon tables do not hold ZZF's this session
+    try:
+        assert preview(lib, slot, rec) == 0
+    finally:
+        lib.gear_kinds(3)
+    set_u16(slot, COPIES + 2, 3)  # GU changed the copy since the split
+    assert preview(lib, slot, rec) == 0

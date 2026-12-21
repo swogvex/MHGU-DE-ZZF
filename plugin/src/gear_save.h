@@ -38,6 +38,18 @@ uint32_t gear_split(uint8_t *slot, const uint8_t *aside, uint32_t aside_n, uint8
 uint32_t gear_merge(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *aside, uint32_t *aside_n, uint8_t *journal,
                     GearStats *st);
 
+// The slot select's look only (U51): the slot header's copies of the worn pieces and its weapon class byte as the
+// split found them, where the slot still holds what the split left and the piece is one this session's tables hold.
+// Every change goes into journal (GEAR_PREVIEW_JOURNAL bytes); returns its bytes. Undo with gear_restore before GU
+// writes or parses the slot.
+#define GEAR_PREVIEW_JOURNAL ((7U * (6U + 36U)) + (6U + 1U))
+uint32_t gear_preview(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *journal);
+
+// A slot GU did not pack this session but may write (a copy of a previewed slot): each header copy of a ZZF piece
+// becomes GU's empty piece of the part, the weapon's the starter weapon (and the class byte its class). Returns how
+// many copies changed.
+uint32_t gear_scrub(uint8_t *slot);
+
 // The slot back as it was before gear_merge (its journal).
 void gear_restore(uint8_t *slot, const uint8_t *journal, uint32_t n);
 
