@@ -2,14 +2,15 @@
 
 #include <stdint.h>
 
-// Bench spike only (build_plugin.py --item-spike, D59): ZZF's own items.
-#define ZZF_ITEM_FIRST 4000U  // the test item (bench only, never released)
-#define ZZF_ITEM_LAST 4000U
+// ZZF's own items (S3.1): built in only when items/items.toml lists an item for this build (tools/build_plugin.py).
+// ZZF's item block (allocations.toml, D76): every ID here is ZZF's, listed in items_data.h or not.
+#define ZZF_ITEM_FIRST 3000U
+#define ZZF_ITEM_LAST 4095U
 
 // items.c: grow GU's item table and its text.
 void items_init(uint32_t text);
 uint32_t items_ready(void);  // 1 once the table holds ZZF's IDs
 
-// items_save.c: ZZF's own save files; the '.' test key.
+// items_save.c: ZZF's own save files; the bench's test key.
 void items_save_init(uint32_t text);
 void items_save_update(void);
