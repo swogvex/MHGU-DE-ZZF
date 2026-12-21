@@ -20,7 +20,7 @@ WORN, CLASS_AT = 0x23B39, (0x240, 0x23B47)
 COPIES, CARD, MYSETS = 0x110, 0xC7211, 0x208C8
 NONE = 0xFFFF
 CAP = 16384
-JOURNAL = CAP + 45 * 38
+JOURNAL = CAP + 30 * 26
 
 
 @pytest.fixture(scope="module")
@@ -233,7 +233,7 @@ def test_asides_come_first_when_full(lib: ctypes.CDLL) -> None:
     assert out.startswith(aside) and left > 0
 
 
-SMITHY, BY_ID = 0x36AF, 0x45DF  # per class: listed + NEW (40 B), by ID (128 B)
+SMITHY, BY_ID = 0x36AF, 0x45DF  # per class: listed + NEW (40 B), by ID (128 B, never split)
 
 
 def set_bit(slot: bytearray, at: int, b: int) -> None:
@@ -251,16 +251,17 @@ def test_smithy_bits_out_and_back(lib: ctypes.CDLL) -> None:
         set_bit(slot, SMITHY, b)  # w00 listed: GU's records 0..94
     for b in (136, 137):
         set_bit(slot, SMITHY + 20, b)  # w00 NEW: ZZF's from 137
-        set_bit(slot, BY_ID, b)  # w00 by ID: ZZF's from 137
-    set_bit(slot, BY_ID, 255)
+    for b in (136, 188, 252, 922):
+        set_bit(slot, BY_ID, b)  # by ID: a save that never ran a mod has bits past GU's count here
     set_bit(slot, SMITHY + 40 * 5, 120)  # Magnet Spike's class: never touched
     set_bit(slot, BY_ID + 128 * 5, 200)
     before = bytes(slot)
     rec, left = split(lib, slot)
     assert left == 0 and lib.gear_valid(rec, len(rec)) == 1
-    assert rec.count(b"\x04\x00\x08\x00") == 5  # 95..96, 159, NEW 137, by ID 137, 255
+    assert rec.count(b"\x04\x00\x08\x00") == 3  # 95..96, 159, NEW 137
     vanilla = bytearray(SLOT)
-    for at, b in ((SMITHY, 94), (SMITHY + 20, 136), (BY_ID, 136)):
+    marks = [(SMITHY, 94), (SMITHY + 20, 136), *((BY_ID, b) for b in (136, 188, 252, 922))]
+    for at, b in marks:
         set_bit(vanilla, at, b)
     set_bit(vanilla, SMITHY + 40 * 5, 120)
     set_bit(vanilla, BY_ID + 128 * 5, 200)
@@ -286,8 +287,8 @@ def test_valid_refuses_bits_outside_zzf(lib: ctypes.CDLL) -> None:
     for bad in (
         bits_rec(SMITHY, 94, 1),  # GU's record 94
         bits_rec(SMITHY, 95, 66),  # past bit 159
-        bits_rec(BY_ID, 136, 1),  # GU's weapon 136
-        bits_rec(BY_ID, 137, 0),
+        bits_rec(BY_ID, 137, 1),  # the by-ID map is never split
+        bits_rec(SMITHY, 95, 0),
         bits_rec(SMITHY + 40 * 5, 100, 1),  # Magnet Spike's class
         bits_rec(SMITHY + 1, 100, 1),  # not a map
     ):

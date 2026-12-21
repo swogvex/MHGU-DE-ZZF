@@ -11,8 +11,9 @@
 //   the own Guild Card's equipment (shown to other players): a ZZF piece zeroed.
 //   My Sets: a ZZF piece's index none, its jewel copies zero.
 //   the equipment box: each ZZF piece as a gear record, its entry zeroed.
-//   the smithy marks (S3.2c, DE's bit_range): per weapon class, the listed and NEW bits of ZZF's forge records and the
-//     by-ID bits of ZZF's weapon IDs, each run of set bits a bits record, the bits cleared.
+//   the smithy marks (S3.2c, DE's bit_range): per weapon class, the listed and NEW bits of ZZF's forge records, each
+//     run of set bits a bits record, the bits cleared. Not the by-ID map (0x45DF): a save that never ran a mod holds
+//     bits there past GU's weapon counts (unknowns U49), so its bits are not known to be ZZF's.
 // Records: {u8 kind, u8 0, u16 length, payload}. Gear (2): u16 box index, the 36-byte entry. Bytes (3): u32 offset,
 // u16 n, the n original bytes, the n bytes GU's slot got. Bits (4): u32 offset, u16 first bit, u16 bits. The merge puts
 // gear back first (its own entry when empty, else the first empty one; the worn gear and My Sets follow it), then each
@@ -56,11 +57,10 @@
 #define SMITHY_STEP 40U
 #define SMITHY_NEW 20U
 #define SMITHY_BITS 160U  // GU's setter 0x52484c has no bound: a class's records stop at 159 (allocations.toml)
-#define BY_ID 0x45DFU     // per class 128 B: bits by weapon ID
-#define BY_ID_STEP 128U
+#define SMITHY_SPAN (SMITHY_BITS / 8U)
 #define CLASSES 15U
-#define MAPS 3U
-_Static_assert(CLASSES * MAPS * (6U + 32U) <= GEAR_JOURNAL - GEAR_CAP, "journal room for the smithy maps");
+#define MAPS 2U
+_Static_assert(CLASSES * MAPS * (6U + SMITHY_SPAN) <= GEAR_JOURNAL - GEAR_CAP, "journal room for the smithy maps");
 
 enum { K_GEAR = 2, K_BYTES = 3, K_BITS = 4 };
 
@@ -166,27 +166,20 @@ uint32_t gear_held(const uint8_t *slot) {
     return 0U;
 }
 
-// Smithy bit map k (class k / 3; listed, NEW, by ID): its offset and ZZF's bits first..last (DE's bit_range: never a
+// Smithy bit map k (class k / 2; listed, NEW): its offset and ZZF's bits first..last (DE's bit_range: never a
 // vanilla bit). 0 for Magnet Spike's class.
 static uint32_t bit_map(uint32_t k, uint32_t *first, uint32_t *last) {
     const uint32_t t = k / MAPS;
     if (t >= CLASSES || GU_WEAPONS[t] == NONE) {
         return 0U;
     }
-    switch (k % MAPS) {
-    case 0U:
+    *last = SMITHY_BITS - 1U;
+    if (k % MAPS == 0U) {
         *first = GU_CREATE[t];
-        *last = SMITHY_BITS - 1U;
         return SMITHY + (SMITHY_STEP * t);
-    case 1U:
-        *first = GU_WEAPONS[t] > GU_CREATE[t] ? GU_WEAPONS[t] : GU_CREATE[t];
-        *last = SMITHY_BITS - 1U;
-        return SMITHY + (SMITHY_STEP * t) + SMITHY_NEW;
-    default:
-        *first = GU_WEAPONS[t];
-        *last = WEAPON_ID_LAST;
-        return BY_ID + (BY_ID_STEP * t);
     }
+    *first = GU_WEAPONS[t] > GU_CREATE[t] ? GU_WEAPONS[t] : GU_CREATE[t];
+    return SMITHY + (SMITHY_STEP * t) + SMITHY_NEW;
 }
 
 static uint32_t bit(const uint8_t *slot, uint32_t o, uint32_t b) {
@@ -547,7 +540,7 @@ static void merge_bits(Merge *mg, const uint8_t *in, uint32_t n) {
         const uint32_t o = bit_map(k, &first, &last);
         const uint32_t lo = first >> 3U;
         const uint32_t span = (last >> 3U) + 1U - lo;
-        uint8_t to[(WEAPON_ID_LAST + 1U) / 8U];  // the largest map
+        uint8_t to[SMITHY_SPAN];
         if (o == 0U) {
             continue;
         }
