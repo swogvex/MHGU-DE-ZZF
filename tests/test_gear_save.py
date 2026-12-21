@@ -16,6 +16,9 @@ import pytest
 SRC = build_plugin.ROOT / "plugin" / "src"
 API = (
     "gear_kinds",
+    "gear_preview",
+    "gear_scrub",
+    "gear_unpreview",
     "gear_held",
     "gear_split",
     "gear_merge",
@@ -30,6 +33,7 @@ COPIES, CARD, MYSETS = 0x110, 0xC7211, 0x208C8
 NONE = 0xFFFF
 CAP = 16384
 JOURNAL = CAP + 30 * 26 + 5 * 42 + 5 * 134
+PREVIEW = 7 * 78 + 8
 
 
 @pytest.fixture(scope="module")
@@ -407,3 +411,82 @@ def test_valid_refuses_armour_bits_outside_zzf(lib: ctypes.CDLL) -> None:
     assert lib.gear_valid(bits_rec(ARMOUR_SMITHY + 288, 1286, 1), 12) == 0  # GU's NEW
     assert lib.gear_valid(bits_rec(ARMOUR_SMITHY, 2303, 2), 12) == 0  # past the map
     assert lib.gear_valid(bits_rec(ARMOUR_BY_ID, 1287, 1), 12) == 0
+
+
+def preview(lib: ctypes.CDLL, slot: bytearray, rec: bytes) -> int:
+    buf = (ctypes.c_uint8 * SLOT).from_buffer(slot)
+    journal = (ctypes.c_uint8 * PREVIEW)()
+    before = bytes(slot)
+    n = int(lib.gear_preview(buf, rec, len(rec), journal))
+    after = bytes(slot)
+    lib.gear_unpreview(buf, journal, n)  # undone exactly
+    assert bytes(slot) == before
+    slot[:] = after
+    return n
+
+
+def test_preview_shows_only_the_header(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 8, 1, 1287)  # ZZF's test head, worn, on the header copy
+    set_u16(slot, WORN + 2, 8)
+    slot[COPIES + 44 : COPIES + 44 + ENTRY] = slot[EQBOX + ENTRY * 8 : EQBOX + ENTRY * 9]
+    original = bytes(slot)
+    rec, _ = split(lib, slot)
+    stand_in = bytes(slot)
+    assert preview(lib, slot, rec) > 0
+    for k in (0, 1):  # the sword's and the head's copies as before the split
+        at = COPIES + 44 * k
+        assert slot[at : at + ENTRY] == original[at : at + ENTRY]
+    assert slot[CLASS_AT[0]] == original[CLASS_AT[0]]
+    changed = [i for i in range(SLOT) if slot[i] != stand_in[i]]
+    assert all(COPIES <= i < COPIES + 7 * 44 or i == CLASS_AT[0] for i in changed)  # nothing else
+    copied = bytearray(slot)  # GU copied the previewed slot in memory
+    other = bytearray(slot)
+    set_u16(
+        other, COPIES + 2, 138
+    )  # another ZZF sword than the previewed one: not ZZF's look, never touched
+    src = bytes(slot)
+    assert lib.gear_scrub((ctypes.c_uint8 * SLOT).from_buffer(copied), src) == 2
+    assert (
+        u16(copied, COPIES) == 8 and u16(copied, COPIES + 44) == 1 and u16(copied, COPIES + 46) == 0
+    )
+    assert lib.gear_scrub((ctypes.c_uint8 * SLOT).from_buffer(other), src) == 1  # only the head
+
+
+def test_preview_skips_what_is_not_in(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    rec, _ = split(lib, slot)
+    lib.gear_kinds(2)  # the weapon tables do not hold ZZF's this session
+    try:
+        assert preview(lib, slot, rec) == 0
+    finally:
+        lib.gear_kinds(3)
+    set_u16(slot, COPIES + 2, 3)  # GU changed the copy since the split
+    assert preview(lib, slot, rec) == 0
+
+
+def test_preview_class_byte_with_the_weapon(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 2, 1, 4)  # no GU weapon: the split's stand-in is the starter (class 1)
+    original = bytes(slot)
+    rec, _ = split(lib, slot)
+    assert slot[CLASS_AT[0]] == 1
+    preview(lib, slot, rec)
+    assert slot[CLASS_AT[0]] == original[CLASS_AT[0]] == 0  # back with the sword's copy
+    assert slot[CLASS_AT[1]] == 1  # the player record's: not the slot select's
+
+
+def test_unpreview_keeps_what_gu_wrote_since(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 8, 1, 1287)
+    set_u16(slot, WORN + 2, 8)
+    slot[COPIES + 44 : COPIES + 44 + ENTRY] = slot[EQBOX + ENTRY * 8 : EQBOX + ENTRY * 9]
+    original = bytes(slot)
+    rec, _ = split(lib, slot)
+    buf = (ctypes.c_uint8 * SLOT).from_buffer(slot)
+    journal = (ctypes.c_uint8 * PREVIEW)()
+    n = lib.gear_preview(buf, rec, len(rec), journal)
+    set_u16(slot, COPIES + 44 + 2, 5)  # GU wrote the head's copy since (another head): it stays
+    assert lib.gear_unpreview(buf, journal, n) == 1  # only the sword's copy is undone
+    assert u16(slot, COPIES + 44 + 2) == 5 and u16(slot, COPIES + 2) != 137
+    assert original[COPIES + 2 : COPIES + 4] == (137).to_bytes(2, "little")
