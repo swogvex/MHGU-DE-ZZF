@@ -500,6 +500,9 @@ static uint32_t parse_v1(uint32_t slot, FileData *out) {
     }
     out->n = n;
     out->gear_n = 0U;
+    for (uint32_t i = 0U; i < STORE_BYTES; i++) {
+        out->store[i] = 0U;
+    }
     out->seq = get32(s_buf + 8);
     out->link = 0U;
     out->hash = 0U;
@@ -1222,9 +1225,10 @@ static uint64_t store_set(Fn original, uint32_t info, uint32_t cat, uint32_t bit
     SlotItems *si = store_of();
     const uint32_t kept = at != STORE_PAST && si != 0 ? 1U : 0U;
     if (kept != 0U && (si->store[at] & mask) == 0U) {
-        __atomic_fetch_add(&si->gen, 2U, __ATOMIC_ACQ_REL);  // a write being built takes this mark too, or tries again
+        __atomic_fetch_add(&si->gen, 1U, __ATOMIC_ACQ_REL);  // odd, as a pack: a write being built tries again
         si->store[at] |= mask;
         si->dirty = 1U;
+        __atomic_fetch_add(&si->gen, 1U, __ATOMIC_RELEASE);
     }
     if (s_store_logs < 24U && (kept == 0U || (si->store[at] & mask) != 0U)) {
         s_store_logs++;
