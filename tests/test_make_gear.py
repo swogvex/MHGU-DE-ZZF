@@ -60,8 +60,25 @@ def test_release_first_and_ids_without_gap(tmp_path: Path) -> None:
         ),
         (f"[weapon.w00.137]\nbench = true\n{WEAPON.replace('[[4000, 1]]', '[]')}", "materials"),
         (f"[weapon.w00.137]\nbench = true\n{WEAPON}\nprice = 1", "needs"),
+        (
+            f"[weapon.w00.137]\nbench = true\n{WEAPON.replace('"B"', '"' + 'x' * 39 + '"')}",
+            "38 characters",
+        ),
+        (
+            f"[weapon.w00.137]\nbench = true\n"
+            f"{WEAPON.replace('[[4000, 1]]', '[[1, 1], [2, 1], [3, 1], [4, 1]]')}",
+            "materials",
+        ),
+        (f"[weapon.w00.137]\nbench = 1\n{WEAPON}", "bench"),
     ],
 )
 def test_refuses(tmp_path: Path, body: str, message: str) -> None:
     with pytest.raises(ValueError, match=message):
         make_gear.load(table(tmp_path, body), ITEMS)
+
+
+def test_release_only_header(tmp_path: Path) -> None:
+    body = f"[weapon.w00.137]\n{WEAPON.replace('4000', '3000')}"
+    h = make_gear.header(make_gear.load(table(tmp_path, body), ITEMS))
+    assert "#define GU_W00 137U" in h
+    assert "ZZF_ITEM_SPIKE\n    " not in h  # no bench rows

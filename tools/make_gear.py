@@ -30,6 +30,7 @@ CLASSES = ("w00",)  # the classes plugin/src/gear.c knows the tables of (S3.2a: 
 MATERIALS = 3  # create record slots 1..3 (slot 0 keeps the template's key material: gear.c)
 MAX_COUNT = 99
 PAIR = 2  # [item, count]
+DESC_LINE = 38  # the smithy box (CONTRIBUTING.md)
 
 
 @dataclass(frozen=True)
@@ -61,8 +62,8 @@ def item_ok(item: object, zzf_items: dict[int, bool], bench: bool) -> bool:
 
 
 def load(table: Path, zzf_items: dict[int, bool]) -> list[Weapon]:
-    """zzf_items: ZZF's item IDs -> bench."""
-    """The list, release weapons first. Refuses anything unexpected."""
+    """The list, release weapons first (zzf_items: ZZF's item IDs -> bench). Refuses anything
+    unexpected."""
     data = tomllib.loads(table.read_text(encoding="utf-8"))
     if data.get("format") != 1 or not set(data) <= {"format", "weapon"}:
         raise ValueError(f"{table}: expected format = 1 and [weapon.wNN.ID] entries only")
@@ -104,6 +105,8 @@ def load(table: Path, zzf_items: dict[int, bool]) -> list[Weapon]:
                     f"count 1..{MAX_COUNT}"
                 )
             text = tuple(make_items.text_value(where, f, entry[f]) for f in make_items.TEXT_FIELDS)
+            if any(len(line) > DESC_LINE for s in text[1::2] for line in s.splitlines()):
+                raise ValueError(f"{where}: description lines: {DESC_LINE} characters at most")
             weapons.append(
                 Weapon(int(cls[1:]), int(key), template, bench, tuple(map(tuple, mats)), text)  # type: ignore[arg-type]
             )
@@ -156,15 +159,14 @@ def header(weapons: list[Weapon]) -> str:
         f"#define ZZF_WEAPON_N {len(weapons)}U  // release weapons, then the bench's\n"
         "#else\n#define ZZF_WEAPON_N WEAPONS_RELEASE_N\n#endif\n"
         f"#define WEAPON_MATERIALS {MATERIALS}U\n"
+        f"#define GU_W00 {blocks()['w00'][2]}U  // the game's Great Swords (allocations.toml)\n"
     )
     if not weapons:
         return out
     return out + (
         "\n#if ZZF_WEAPON_N > 0\n"
-        "// Class (NN of wNN), ID, and the game weapon of the class whose records it copies.\n"
-        "static const uint8_t WEAPON_CLASS[ZZF_WEAPON_N] = {\n"
-        + lines([(w.bench, f"{w.cls}U,") for w, _ in rows])
-        + "\n};\nstatic const uint8_t WEAPON_ID[ZZF_WEAPON_N] = {\n"
+        "// ID, and the game weapon of the class whose records it copies.\n"
+        "static const uint8_t WEAPON_ID[ZZF_WEAPON_N] = {\n"
         + lines([(w.bench, f"{w.id}U,") for w, _ in rows])
         + "\n};\nstatic const uint8_t WEAPON_TEMPLATE[ZZF_WEAPON_N] = {\n"
         + lines([(w.bench, f"{w.template}U,") for w, _ in rows])

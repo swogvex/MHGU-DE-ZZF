@@ -8,7 +8,7 @@
 #define ZZF_ITEM_LAST 4095U
 
 // items.c: grow GU's item table and its text.
-void items_init(uint32_t text);
+uint32_t items_init(uint32_t text);  // 1: the item table and text hooks are in
 uint32_t items_ready(void);  // 1 once the table holds ZZF's IDs
 
 // items_save.c: ZZF's own save files; the bench's test key.

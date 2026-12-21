@@ -41,7 +41,6 @@ void gear_text(uint8_t *msg, GearAlloc alloc, uint32_t es) {
 #define HEADER 8U
 #define LOAD_W0 0xe92d41f0U  // push {r4-r8, lr}
 #define LOAD_W1 0xe24dd018U  // sub sp, sp, #24
-#define GU_W00 137U          // GU's Great Swords, IDs 0..136 (allocations.toml)
 #define MSG_STRINGS 6U       // per weapon: name and description at three levels (DE notes/gear-weapons.md 5)
 #define PATH_SCAN 64U
 
@@ -60,6 +59,7 @@ enum { T_BASE, T_LEVEL, T_MSG, T_CREATE, T_PROCESS, TABLES };
 
 static uint32_t s_text;
 static LoadFn s_load[TABLES];
+static uint32_t s_base_in;  // 1 once the base table holds ZZF's weapons
 
 static uint32_t rd16(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8U);
@@ -166,6 +166,9 @@ static uint32_t added(const View *v) {
     if (v->k == T_BASE || v->k == T_MSG) {
         return v->n == GU_W00 ? ZZF_WEAPON_N : 0U;  // a record per ID: only onto GU's exact table
     }
+    if (v->n == 0U || s_base_in == 0U) {
+        return 0U;  // the other tables only once the base holds ZZF's weapons: no recipe without stats
+    }
     uint32_t add = 0U;
     for (uint32_t w = 0U; w < ZZF_WEAPON_N; w++) {
         if (count_of(v, WEAPON_ID[w]) != 0U) {
@@ -256,6 +259,9 @@ static void append(uint32_t k, uint8_t *res) {
         return;
     }
     const View v = {k, old, n, t.size};
+    if (k == T_BASE && n == GU_W00 + ZZF_WEAPON_N) {
+        s_base_in = 1U;  // a reload that kept the resource
+    }
     const uint32_t add = added(&v);
     if (add == 0U) {
         forge_log(FORGE_LOG_INFO, "zzf: gear: %s: %u records, nothing added (ZZF's already in, or not GU's count)",
@@ -277,6 +283,9 @@ static void append(uint32_t k, uint8_t *res) {
     }
     *(uint8_t **)(res + TBL_ARRAY) = arr;
     *(uint32_t *)(res + TBL_COUNT) = at;
+    if (k == T_BASE) {
+        s_base_in = 1U;
+    }
     ((FreeFn)(uintptr_t)(s_text + t.free))(old - HEADER);
     forge_log(FORGE_LOG_INFO, "zzf: gear: %s: %u -> %u records (weapon %u copies weapon %u)", t.path, (unsigned)n,
               (unsigned)at, (unsigned)WEAPON_ID[0], (unsigned)WEAPON_TEMPLATE[0]);
@@ -328,6 +337,7 @@ void gear_text(uint8_t *msg, GearAlloc alloc, uint32_t es) {
     }
     const char **arr = alloc(msg, want * sizeof(char *));
     if (arr == 0) {
+        forge_log(FORGE_LOG_WARN, "zzf: gear: weapon00 names: no memory: none added");
         return;
     }
     for (uint32_t i = 0U; i < count; i++) {
@@ -352,7 +362,6 @@ void gear_text(uint8_t *msg, GearAlloc alloc, uint32_t es) {
 
 void gear_init(uint32_t text) {
     s_text = text;
-    uint32_t ok = 0U;
     for (uint32_t k = 0U; k < TABLES; k++) {
         const Table t = table(k);
         const volatile uint32_t *p = (const volatile uint32_t *)(uintptr_t)(s_text + t.load);
@@ -361,20 +370,28 @@ void gear_init(uint32_t text) {
             return;
         }
     }
-    // one call per loader: a table of their addresses would need data relocations
+    // one call per loader: a table of their addresses would need data relocations. The base last, and only with
+    // the others in: without its records no other table gets ZZF's weapons (no recipe for a weapon with no stats)
     void *orig[TABLES] = {0, 0, 0, 0, 0};
-    (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_BASE).load), (void *)load_base, &orig[T_BASE]);
     (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_LEVEL).load), (void *)load_level, &orig[T_LEVEL]);
     (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_MSG).load), (void *)load_msg, &orig[T_MSG]);
     (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_CREATE).load), (void *)load_create,
                             &orig[T_CREATE]);
     (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_PROCESS).load), (void *)load_process,
                             &orig[T_PROCESS]);
+    uint32_t ok = 0U;
     for (uint32_t k = 0U; k < TABLES; k++) {
         s_load[k] = (LoadFn)orig[k];
         ok += orig[k] != 0 ? 1U : 0U;
     }
-    forge_log(ok == TABLES ? FORGE_LOG_INFO : FORGE_LOG_WARN, "zzf: gear: %u weapon(s), %u of %u table loads hooked",
-              (unsigned)ZZF_WEAPON_N, (unsigned)ok, (unsigned)TABLES);
+    if (ok == TABLES - 1U) {
+        (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_BASE).load), (void *)load_base,
+                                &orig[T_BASE]);
+        s_load[T_BASE] = (LoadFn)orig[T_BASE];
+        ok += orig[T_BASE] != 0 ? 1U : 0U;
+    }
+    // a hooked table without the base only runs the game's load: nothing is added
+    forge_log(ok == TABLES ? FORGE_LOG_INFO : FORGE_LOG_WARN, "zzf: gear%s: %u weapon(s), %u of %u table loads hooked",
+              ok == TABLES ? "" : " off", (unsigned)ZZF_WEAPON_N, (unsigned)ok, (unsigned)TABLES);
 }
 #endif

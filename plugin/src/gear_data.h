@@ -12,14 +12,10 @@
 #define ZZF_WEAPON_N WEAPONS_RELEASE_N
 #endif
 #define WEAPON_MATERIALS 3U
+#define GU_W00 137U  // the game's Great Swords (allocations.toml)
 
 #if ZZF_WEAPON_N > 0
-// Class (NN of wNN), ID, and the game weapon of the class whose records it copies.
-static const uint8_t WEAPON_CLASS[ZZF_WEAPON_N] = {
-#ifdef ZZF_ITEM_SPIKE
-    0U,
-#endif
-};
+// ID, and the game weapon of the class whose records it copies.
 static const uint8_t WEAPON_ID[ZZF_WEAPON_N] = {
 #ifdef ZZF_ITEM_SPIKE
     137U,

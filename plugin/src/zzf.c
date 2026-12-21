@@ -79,8 +79,9 @@ void forge_onInit(void) {
         (void)registry_init(text);
 #endif
 #ifdef ZZF_ITEMS
-        items_init(text);
-        gear_init(text);
+        if (items_init(text) != 0U) {
+            gear_init(text);  // weapons need ZZF's items (materials) and the text hook (names)
+        }
         items_save_init(text);
 #endif
     } else if (monsters == NOT_CMP) {
