@@ -104,6 +104,7 @@ enum { IN_BOX, IN_POUCH, IN_LOADOUT };
 #define SCENE_SLOT 0x40U  // the load scene's slot index (read there before its parse)
 
 typedef struct {
+    // cppcheck-suppress unusedStructMember ; nn::fs's file handle, passed by value to the fs calls
     void *h;
 } FsFile;
 typedef uint32_t (*FsOpen)(FsFile *out, const char *path, int mode);
@@ -781,22 +782,22 @@ static uint64_t box_sort(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
     (void)b;
     (void)c;
     (void)d;
-    uint8_t *box = (uint8_t *)(uintptr_t)a;
+    uint8_t *bx = (uint8_t *)(uintptr_t)a;
     void *mgr = *(void **)main_at(ITEM_MGR);
     uint32_t slots = ((SlotsFn)main_at(BOX_SLOTS))();
     slots = slots > BOX_CAP ? BOX_CAP : slots;
     uint32_t n = 0U;
     for (uint32_t k = 0U; k < slots; k++) {
-        put32(box + BOX_DST + (4U * k), 0U);
-        put16(box + BOX_FLAGS + (2U * k), 0xffffU);
+        put32(bx + BOX_DST + (4U * k), 0U);
+        put16(bx + BOX_FLAGS + (2U * k), 0xffffU);
     }
     for (uint32_t i = 0U; i < BOX_IDS; i++) {
         s_box_sum[i] = 0U;
     }
     for (uint32_t k = 0U; k < slots; k++) {
-        const uint32_t id = get16(box + BOX_ENTRIES + (4U * k));
+        const uint32_t id = get16(bx + BOX_ENTRIES + (4U * k));
         if (id < BOX_IDS) {
-            s_box_sum[id] += (uint32_t)(int32_t)(int16_t)get16(box + BOX_ENTRIES + (4U * k) + 2U);
+            s_box_sum[id] += (uint32_t)(int32_t)(int16_t)get16(bx + BOX_ENTRIES + (4U * k) + 2U);
         }
     }
     for (uint32_t id = 0U; id < BOX_IDS; id++) {
@@ -821,8 +822,8 @@ static uint64_t box_sort(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
         s_box_key[j] = key;
     }
     for (uint32_t k = 0U; k < n; k++) {
-        put16(box + BOX_DST + (4U * k), s_box_ent[k]);
-        put16(box + BOX_DST + (4U * k) + 2U, s_box_ent[k] >> 16U);
+        put16(bx + BOX_DST + (4U * k), s_box_ent[k]);
+        put16(bx + BOX_DST + (4U * k) + 2U, s_box_ent[k] >> 16U);
     }
     return 0U;
 }
@@ -1052,7 +1053,7 @@ void items_save_init(uint32_t text) {
     const Site mount = {0x878da0U, 0xe92d41f0U, 0xe24dd008U};
     const Site read = {0x8778ccU, 0xe92d4ff0U, 0xe24ddfe1U};
     const Site write = {WRITE_HOOK, WRITE_W0, WRITE_W1};
-    const Site live = {0x3e0980U, 0xe92d41f0U, 0xe24dd018U};
+    const Site packer = {0x3e0980U, 0xe92d41f0U, 0xe24dd018U};
     const Site flag = {0x3e11a8U, 0xe92d4800U, 0xe24dd018U};
     const Site chr = {0x51dbb4U, 0xe92d4070U, 0xe1a04001U};
     const Site fresh = {0x3e798cU, 0xe92d48f0U, 0xe24dd038U};
@@ -1060,11 +1061,11 @@ void items_save_init(uint32_t text) {
     const Site step = {0x3e21b8U, 0xe92d41f0U, 0xe24dd020U};
     const Site sort = {0x199ae4U, 0xe92d4ff0U, 0xe24ddfb1U};
     // every word first, nothing hooked on a mismatch; the live loads last, and they put no stack in unless s_ready
-    const uint32_t words = words_ok(mount) & words_ok(read) & words_ok(write) & words_ok(live) & words_ok(flag) &
+    const uint32_t words = words_ok(mount) & words_ok(read) & words_ok(write) & words_ok(packer) & words_ok(flag) &
                            words_ok(chr) & words_ok(fresh) & words_ok(load) & words_ok(step) & words_ok(sort);
     const uint32_t ok = words != 0U && hook(mount, (void *)save_mount, &s_mount) != 0U &&
                         hook(read, (void *)save_read, &s_read) != 0U && hook_write(write) != 0U &&
-                        hook(live, (void *)pack_live, &s_pack_live) != 0U &&
+                        hook(packer, (void *)pack_live, &s_pack_live) != 0U &&
                         hook(flag, (void *)pack_flag, &s_pack_flag) != 0U &&
                         hook(chr, (void *)char_load, &s_char_load) != 0U &&
                         hook(fresh, (void *)new_data, &s_new_data) != 0U &&
