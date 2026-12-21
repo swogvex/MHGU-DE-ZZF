@@ -14,6 +14,7 @@
 #include "registry.h"
 #include "title.h"
 #ifdef ZZF_ITEMS
+#include "gear.h"
 #include "items.h"
 #endif
 #ifdef ZZF_MONSTER_SPIKE
@@ -79,6 +80,7 @@ void forge_onInit(void) {
 #endif
 #ifdef ZZF_ITEMS
         items_init(text);
+        gear_init(text);
         items_save_init(text);
 #endif
     } else if (monsters == NOT_CMP) {

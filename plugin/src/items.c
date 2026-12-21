@@ -19,6 +19,7 @@
 #include <stdbool.h>
 
 #include "forge_api.h"
+#include "gear.h"
 #include "hook_stub.h"
 #include "items_data.h"
 
@@ -300,6 +301,8 @@ static void item_text(uint8_t *msg) {
 static uint32_t gui_load(void *self, uint32_t a1, uint32_t a2, uint32_t a3) {
     const uint32_t r = ((GuiLoad)(uintptr_t)(s_text + GU_GUI_LOAD))(self, a1, a2, a3);
     item_text((uint8_t *)self);
+    gear_text((uint8_t *)self, (GearAlloc)(uintptr_t)s_vt[2U + GUI_ALLOC_SLOT],
+              spanish((const char *)self + GUI_PATH));
     return r;
 }
 

@@ -14,6 +14,7 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ### Added
 
+- ZZF's own weapons, first step: `gear/weapons.toml` lists each weapon (class, ID in ZZF's block of that class, the game weapon whose stats, levels and model it copies, forge materials, English and Spanish text); `tools/make_gear.py` turns it into `plugin/src/gear_data.h`. Weapon IDs past the game's up to 255 per class are ZZF's (Magnet Spike's class excluded, `allocations.toml`). Only Great Swords so far, and only a bench test weapon: the release carries none.
 - ZZF's own items, ready for the first Frontier monster: item IDs 3000-4095 are ZZF's (`allocations.toml`); `items/items.toml` lists each item, the game item whose look and stats it copies, and its English and Spanish text (`tools/make_items.py` turns it into `plugin/src/items_data.h`). The release carries no item yet, and no item code until it does. ZZF's own save file (version 3) also keeps the character's Guild Card weapon-use total: a new character with an old character's name does not get the old character's ZZF items.
 - ZZF's own title screen: the Press A screen shows ZZF's logo over its own background, in place of the game's picture, in every language (`tools/make_title.py`, in the release zip as `romfs/nativeNX/zzf/title.tex`; `plugin/src/title.c`, ported from Definitive Edition's title swap).
 - ZZF's ID registry, `allocations.toml`, and `tools/check_allocations.py`, which CI runs: no ZZF ID may touch the game's or Magnet Spike's, and a released ID never moves.
