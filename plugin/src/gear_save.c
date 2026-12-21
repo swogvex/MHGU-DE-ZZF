@@ -459,8 +459,8 @@ static void merge_bytes(Merge *mg, const uint8_t *p, GearStats *st) {
         st->kept++;  // the worn gear is not the split's (changed without ZZF, or its piece aside): its copies stay
         return;
     }
-    uint8_t to[MYSET_SPAN];  // the largest record a merge changes refs in; others are copied whole
     if (worn != 0U || is_set(at, m) != 0U) {
+        uint8_t to[MYSET_SPAN];  // the largest record a merge changes refs in; others are copied whole
         cpy(to, orig, m);
         merge_refs(to, van, worn != 0U ? 0U : MYSET_JEWELS, worn);
         change(mg, at, to, m);
