@@ -25,15 +25,21 @@
 // game keeps no value fixed at a character's creation (unknowns U47): a new character of the same name starts at total
 // 0 and takes no file with a total above 0 (a file of total 0, or a version 2 file, still fits it). Another
 // character's files are never applied and never written over.
-// File v3 (8260 B): 64-byte header {"ZFF1", u16 version 3, u8 slot, u8 0, u32 sequence, u32 count, u32 DE link,
-// u32 slot hash, 32-byte hunter name, u32 weapon-use total, 4 zero bytes}, 1024 records {u16 where, u16 index, u16 ID,
-// u16 count}, CRC-32 of all before it. Version 2 (the same, no total: taken as 0) and version 1 files (the first
-// spike's, box only) are read and replaced.
+// File v4 (16452 B): 64-byte header {"ZFF1", u16 version 4, u8 slot, u8 0, u32 sequence, u32 count, u32 DE link,
+// u32 slot hash, 32-byte hunter name, u32 weapon-use total, u32 gear bytes}, 1024 records {u16 where, u16 index, u16 ID,
+// u16 count}, GEAR_CAP bytes of gear records (gear_save.c), CRC-32 of all before it. Version 3 (8260 B: no gear),
+// version 2 (no total either: taken as 0) and version 1 files (the first spike's, box only) are read and replaced.
+// ZZF's gear (S3.2b): at GU's write of the image (0x877c58, before GU writes its file) every slot packed since, or
+// holding a ZZF piece, gets its ZZF gear split out (gear_save.c): GU's file holds vanilla gear only, the image stays
+// so (the live game keeps everything). At a slot's parse (0x3e0db8) the slot picks its ZZF file, then that file's gear
+// goes back into the image before GU reads it.
 // Known limits: ZZF's state counts its file as written before GU's commit; a slot with another character's
 // files holds no ZZF items while those files exist.
 #include <stdbool.h>
 
 #include "forge_api.h"
+#include "gear.h"
+#include "gear_save.h"
 #include "hook_stub.h"
 #include "items.h"
 #include "items_data.h"
@@ -42,10 +48,13 @@
 #define MAX_STACKS 1024U  // shortcut: one character's ZZF stacks in all containers; size from the real items later
 #define FILE_HEADER 64U
 #define FILE_RECORD 8U
-#define FILE_BODY (FILE_HEADER + (MAX_STACKS * FILE_RECORD))
+#define FILE_ITEMS_END (FILE_HEADER + (MAX_STACKS * FILE_RECORD))
+#define FILE_BODY (FILE_ITEMS_END + GEAR_CAP)
 #define FILE_SIZE (FILE_BODY + 4U)
+#define V3_SIZE (FILE_ITEMS_END + 4U)  // versions 2 and 3: no gear
+#define FILE_GEAR_N 60U                // the gear bytes in the header (version 4)
 #define FILE_MAGIC 0x3146465aU  // "ZFF1" (its bytes in the file; the name says ZZF, the magic stays as written)
-#define FILE_VERSION 3U
+#define FILE_VERSION 4U
 #define FILE_TOTAL 56U  // the weapon-use total in the header (version 3)
 #define V1_SIZE 532U  // version 1 (the first spike): 16-byte header, 64 x {box slot, id, count, 0}, CRC
 #define V1_STACKS 64U
@@ -97,6 +106,11 @@ enum { IN_BOX, IN_POUCH, IN_LOADOUT };
 #define WRITE_HOOK 0x877e90U  // `ldr r0, [r4, #0xf1c]; cmp r0, #1` before GU's commit; r4 = the save manager
 #define WRITE_W0 0xe5940f1cU
 #define WRITE_W1 0xe3500001U
+#define SPLIT_HOOK 0x877c58U  // `mov r3, r4; ldrb r0, [r3, #0xe98]!`: GU about to write its file, mounted; r4 = the manager
+#define SPLIT_W0 0xe1a03004U
+#define SPLIT_W1 0xe5f30e98U
+#define STREAM_AT 8U      // GU's parse 0x3e0db8(scene, stream): stream +8 the slot's bytes, +12 the image
+#define STREAM_IMAGE 12U
 
 #define KEY_TEST 55  // Forge input.h ForgeKey_Period: the '.' key (same place on US and Spanish keyboards)
 #define BUTTON_STICK_L 4  // ForgeButton_StickL / StickR: both sticks pressed in (L3 + R3) on a controller
@@ -135,6 +149,8 @@ typedef struct {  // one file as read
     uint8_t name[NAME_LEN];
     uint32_t total;  // the slot's weapon-use total when written (0 before version 3)
     uint32_t version;
+    uint8_t gear[GEAR_CAP];  // gear records (version 4)
+    uint32_t gear_n;
 } FileData;
 
 typedef struct {
@@ -150,6 +166,11 @@ typedef struct {
     uint32_t dirty;      // changed since the last file
     uint8_t keep;        // files that are not this character's or cannot be read: never written this session
     uint8_t fresh;       // the files were read since the last pick or write: the next load may pick from them
+    uint8_t gear_packed;  // packed since the last split: the next write splits it (gear_split)
+    uint8_t gear[GEAR_CAP];   // the character's ZZF gear (gear_save.c records), as its file holds it
+    uint32_t gear_n;
+    uint8_t aside[GEAR_CAP];  // records the last merge found no place for: written again by the next split
+    uint32_t aside_n;
 } SlotItems;
 
 static uint32_t s_text;
@@ -168,6 +189,9 @@ static Stack s_left[MAX_STACKS];
 
 // Forge's trampoline for WRITE_HOOK (the two displaced words, then 0x877e98); read by write_stub's asm
 uint32_t zzf_save_write_original;  // NOLINT(misc-use-internal-linkage)
+// The same for SPLIT_HOOK (then 0x877c60); read by split_stub's asm
+uint32_t zzf_gear_split_original;  // NOLINT(misc-use-internal-linkage)
+static uint8_t s_gear_out[GEAR_CAP];
 
 static Fn s_pack_live;
 static Fn s_pack_flag;
@@ -178,6 +202,7 @@ static Fn s_new_data;
 static Fn s_read;
 static Fn s_mount;
 static Fn s_box_sort;  // GU's sort: never called (box_sort replaces it)
+static Fn s_parse;
 
 static void *main_at(uint32_t offset) {
     return (void *)(uintptr_t)(s_text + offset);
@@ -290,7 +315,7 @@ static uint8_t *image_of(uint32_t mgr) {
 }
 
 // Slot k's bytes in the image, or 0 for an unused slot.
-static const uint8_t *image_slot(const uint8_t *image, uint32_t k) {
+static uint8_t *image_slot(uint8_t *image, uint32_t k) {
     const uint32_t off = get32(image + 0x10U + (4U * k));
     if (image[4U + k] == 0U || off > IMAGE_SIZE - SLOT_SIZE) {
         return 0;
@@ -464,6 +489,7 @@ static uint32_t parse_v1(uint32_t slot, FileData *out) {
         out->stacks[i] = st;
     }
     out->n = n;
+    out->gear_n = 0U;
     out->seq = get32(s_buf + 8);
     out->link = 0U;
     out->hash = 0U;
@@ -489,7 +515,7 @@ static uint32_t read_file(uint32_t slot, uint32_t file, FileData *out) {
     int64_t size = 0;
     uint32_t got = 0U;
     r = ((FsSize)main_at(FS_SIZE))(&size, f);
-    if (r == 0U && size >= 16) {  // the header first: a newer version may have another size
+    if (r == 0U && size >= 16) {  // the header first: a newer or older version has another size
         r = ((FsRead)main_at(FS_READ))(&got, f, 0, s_buf, size < (int64_t)FILE_SIZE ? (uint32_t)size : FILE_SIZE);
     }
     ((FsClose)main_at(FS_CLOSE))(f);
@@ -505,9 +531,15 @@ static uint32_t read_file(uint32_t slot, uint32_t file, FileData *out) {
         return size == (int64_t)V1_SIZE && got == V1_SIZE ? parse_v1(slot, out) : FILE_BAD;
     }
     const uint32_t n = get32(s_buf + 12);
-    if (version < 2U || size != (int64_t)FILE_SIZE || got != FILE_SIZE || s_buf[6] != slot ||
-        n > MAX_STACKS || get32(s_buf + FILE_BODY) != crc32(s_buf, FILE_BODY)) {
+    const uint32_t want = version >= 4U ? FILE_SIZE : V3_SIZE;
+    out->gear_n = version >= 4U ? get32(s_buf + FILE_GEAR_N) : 0U;
+    if (version < 2U || size != (int64_t)want || got != want || s_buf[6] != slot || n > MAX_STACKS ||
+        get32(s_buf + want - 4U) != crc32(s_buf, want - 4U) || out->gear_n > GEAR_CAP ||
+        gear_valid(s_buf + FILE_ITEMS_END, out->gear_n) == 0U) {
         return FILE_BAD;
+    }
+    for (uint32_t i = 0U; i < out->gear_n; i++) {
+        out->gear[i] = s_buf[FILE_ITEMS_END + i];
     }
     for (uint32_t i = 0U; i < n; i++) {
         const uint8_t *p = s_buf + FILE_HEADER + (i * FILE_RECORD);
@@ -584,6 +616,11 @@ static void take_file(uint32_t k, uint32_t f, uint32_t hash) {
     const FileData *fd = &s_file[k][f];
     copy_stacks(si->stacks, fd->stacks, fd->n);
     si->n = fd->n;
+    for (uint32_t i = 0U; i < fd->gear_n; i++) {
+        si->gear[i] = fd->gear[i];
+    }
+    si->gear_n = fd->gear_n;
+    si->aside_n = 0U;
     si->seq = fd->seq;
     si->next_file = f ^ 1U;
     si->has_file = 1U;
@@ -596,7 +633,7 @@ static void take_file(uint32_t k, uint32_t f, uint32_t hash) {
 
 // At a live load of slot k (the image as parsed): the slot picks its file from the last read's. Not at the read
 // itself: right after GU's boot reads the image could show the slot empty or as another character (bench, 60 FPS).
-static void pick_slot(const uint8_t *image, uint32_t k) {
+static void pick_slot(uint8_t *image, uint32_t k) {
     SlotItems *si = &s_slot[k];
     const uint32_t ra = s_file_state[k][0];
     const uint32_t rb = s_file_state[k][1];
@@ -650,6 +687,10 @@ static uint32_t snapshot(SlotItems *si, uint32_t slot, uint32_t hash, const uint
         s_buf[24U + i] = image_slot_bytes[i];
     }
     put32(s_buf + FILE_TOTAL, weapon_total(image_slot_bytes));
+    put32(s_buf + FILE_GEAR_N, si->gear_n);
+    for (uint32_t i = 0U; i < si->gear_n; i++) {
+        s_buf[FILE_ITEMS_END + i] = si->gear[i];
+    }
     for (uint32_t i = 0U; i < n; i++) {
         uint8_t *p = s_buf + FILE_HEADER + (i * FILE_RECORD);
         put16(p, si->stacks[i].where);
@@ -718,14 +759,14 @@ static uint32_t write_slot(uint32_t slot, uint32_t hash, const uint8_t *image_sl
 
 // Called by write_stub at 0x877e90 (GU's and DE's files written, GU's commit next) with the save manager.
 __attribute__((used)) static void zzf_save_write(uint32_t mgr) {
-    const uint8_t *image = image_of(mgr);
+    uint8_t *image = image_of(mgr);
     if (image == 0 || s_ready == 0U) {
         return;
     }
     for (uint32_t k = 0U; k < SLOTS; k++) {
         SlotItems *si = &s_slot[k];
         const uint8_t *slot = image_slot(image, k);
-        if (si->keep != 0U || slot == 0 || (si->n == 0U && si->has_file == 0U)) {
+        if (si->keep != 0U || slot == 0 || (si->n == 0U && si->gear_n == 0U && si->has_file == 0U)) {
             continue;  // blocked, no character, or nothing ever to keep
         }
         const uint32_t hash = fnv(slot, SLOT_SIZE);
@@ -750,6 +791,82 @@ __attribute__((used)) static void zzf_save_write(uint32_t mgr) {
 
 // Mid-function hook body at 0x877e90: zzf_save_write(r4), then the two displaced words and 0x877e98.
 ZZF_MID_STUB(write_stub, "mov r0, r4\n", "zzf_save_write", "zzf_save_write_original")
+
+// ---- ZZF's gear out of GU's file (gear_save.c) ----
+
+// Slot k's ZZF gear out of the image: kept as the character's when the live character is that slot's (as its items),
+// else only out of GU's file (a character ZZF does not follow: like its items, not saved).
+static void split_slot(SlotItems *si, uint32_t k, uint8_t *slot) {
+    const uint32_t mine = si->keep == 0U && s_owner == (int)k ? 1U : 0U;
+    uint32_t left = 0U;
+    const uint32_t n = gear_split(slot, si->aside, mine != 0U ? si->aside_n : 0U, s_gear_out, &left);
+    if (left != 0U) {
+        forge_log(FORGE_LOG_WARN, "zzf: gear: slot %u: %u ZZF piece(s) stay in the game's save (no room in ZZF's file, "
+                  "or no other weapon to hold)", k + 1U, (unsigned)left);
+    }
+    if (mine == 0U) {
+        if (n != 0U) {
+            forge_log(FORGE_LOG_WARN, "zzf: gear: slot %u saved while ZZF follows slot %d: its ZZF gear kept out of "
+                      "the game's save, its ZZF file not changed", k + 1U, s_owner + 1);
+        }
+        return;
+    }
+    si->aside_n = 0U;  // written again in s_gear_out
+    if (n != si->gear_n || same_bytes(s_gear_out, si->gear, n) == 0U) {
+        for (uint32_t i = 0U; i < n; i++) {
+            si->gear[i] = s_gear_out[i];
+        }
+        si->gear_n = n;
+        si->dirty = 1U;
+    }
+    forge_log(FORGE_LOG_INFO, "zzf: gear: slot %u: ZZF gear out of the game's save (%u bytes of records)", k + 1U,
+              (unsigned)n);
+}
+
+// Called by split_stub at 0x877c58 (GU about to write its file from the image) with the save manager.
+__attribute__((used)) static void zzf_gear_split(uint32_t mgr) {
+    uint8_t *image = image_of(mgr);
+    if (image == 0 || s_ready == 0U || gear_ready() == 0U) {
+        return;  // gear off: ZZF's files keep their gear, the image holds none of it
+    }
+    for (uint32_t k = 0U; k < SLOTS; k++) {
+        uint8_t *slot = image_slot(image, k);
+        SlotItems *si = &s_slot[k];
+        if (slot == 0 || (si->gear_packed == 0U && gear_held(slot) == 0U)) {
+            continue;
+        }
+        si->gear_packed = 0U;
+        split_slot(si, k, slot);
+    }
+}
+
+ZZF_MID_STUB(split_stub, "mov r0, r4\n", "zzf_gear_split", "zzf_gear_split_original")
+
+// GU's parse of one slot into the live character: the slot picks its ZZF file first (by the bytes as read), then its
+// ZZF gear goes back into the image, where GU reads it.
+static uint64_t parse(uint32_t scene, uint32_t stream, uint32_t c, uint32_t d) {
+    uint8_t *image = stream != 0U ? *(uint8_t **)(uintptr_t)(stream + STREAM_IMAGE) : 0;
+    const uint32_t at = stream != 0U ? *(const uint32_t *)(uintptr_t)(stream + STREAM_AT) : 0U;
+    for (uint32_t k = 0U; image != 0 && s_ready != 0U && k < SLOTS; k++) {
+        uint8_t *slot = image_slot(image, k);
+        if (slot == 0 || (uint32_t)(uintptr_t)slot != at) {
+            continue;
+        }
+        pick_slot(image, k);
+        SlotItems *si = &s_slot[k];
+        if (si->gear_n == 0U || si->keep != 0U || gear_ready() == 0U || items_ready() == 0U) {
+            break;
+        }
+        GearStats st;
+        gear_merge(slot, si->gear, si->gear_n, si->aside, &si->aside_n, &st);
+        forge_log(st.aside != 0U ? FORGE_LOG_WARN : FORGE_LOG_INFO,
+                  "zzf: gear: slot %u: ZZF gear back in (%u placed, %u moved, %u left as the game has them, %u kept "
+                  "aside for later)", k + 1U, (unsigned)st.placed, (unsigned)st.moved, (unsigned)st.kept,
+                  (unsigned)st.aside);
+        break;
+    }
+    return s_parse(scene, stream, c, d);
+}
 
 // ---- the Item Box sort ----
 // GU 0x199ae4(box) (Y in the box; 6 other callers): box +0x1a {u16 id, s16 count} x slots, its sorted copy +0x240a (same
@@ -838,6 +955,9 @@ static void count_in(const Stack *s, uint32_t n, uint32_t in[3]) {
 
 static uint64_t pack(Fn original, uint32_t scene, uint32_t slot, uint32_t c, uint32_t d) {
     const uint32_t mine = slot < SLOTS && s_owner == (int)slot ? 1U : 0U;
+    if (slot < SLOTS) {
+        s_slot[slot].gear_packed = 1U;
+    }
     const uint32_t n = take_out(s_aside, mine != 0U ? MAX_STACKS - s_slot[slot].over_n : MAX_STACKS);
     if (mine != 0U) {
         SlotItems *si = &s_slot[slot];
@@ -892,7 +1012,7 @@ static uint64_t char_load(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
 
 // After a live load that loaded a character: that slot's stacks go back in.
 static void loaded(uint32_t slot) {
-    const uint8_t *image = image_of(s_mgr);
+    uint8_t *image = image_of(s_mgr);
     if (slot < SLOTS && image != 0) {
         pick_slot(image, slot);
     }
@@ -953,6 +1073,8 @@ static uint64_t new_data(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
         s_slot[k].keep = 1U;
         s_slot[k].n = 0U;
         s_slot[k].over_n = 0U;
+        s_slot[k].gear_n = 0U;
+        s_slot[k].aside_n = 0U;
     }
     s_owner = -1;
     forge_log(FORGE_LOG_WARN, "zzf: items: new save data: ZZF files kept untouched, no ZZF items this session");
@@ -1041,10 +1163,10 @@ static uint32_t hook(Site s, void *detour, Fn *original) {
     return orig != 0 ? 1U : 0U;
 }
 
-static uint32_t hook_write(Site s) {
+static uint32_t hook_mid(Site s, void (*stub)(void), uint32_t *cell) {
     void *orig = 0;
-    (void)forge_hook_create(main_at(s.offset), (void *)write_stub, &orig);
-    zzf_save_write_original = (uint32_t)(uintptr_t)orig;
+    (void)forge_hook_create(main_at(s.offset), (void *)stub, &orig);
+    *cell = (uint32_t)(uintptr_t)orig;
     return orig != 0 ? 1U : 0U;
 }
 
@@ -1060,11 +1182,17 @@ void items_save_init(uint32_t text) {
     const Site load = {0x3e0d58U, 0xe92d4800U, 0xe24dd018U};
     const Site step = {0x3e21b8U, 0xe92d41f0U, 0xe24dd020U};
     const Site sort = {0x199ae4U, 0xe92d4ff0U, 0xe24ddfb1U};
+    const Site split = {SPLIT_HOOK, SPLIT_W0, SPLIT_W1};
+    const Site parsed = {0x3e0db8U, 0xe92d4ff0U, 0xe24ddfa1U};
     // every word first, nothing hooked on a mismatch; the live loads last, and they put no stack in unless s_ready
     const uint32_t words = words_ok(mount) & words_ok(read) & words_ok(write) & words_ok(packer) & words_ok(flag) &
-                           words_ok(chr) & words_ok(fresh) & words_ok(load) & words_ok(step) & words_ok(sort);
+                           words_ok(chr) & words_ok(fresh) & words_ok(load) & words_ok(step) & words_ok(sort) &
+                           words_ok(split) & words_ok(parsed);
     const uint32_t ok = words != 0U && hook(mount, (void *)save_mount, &s_mount) != 0U &&
-                        hook(read, (void *)save_read, &s_read) != 0U && hook_write(write) != 0U &&
+                        hook(read, (void *)save_read, &s_read) != 0U &&
+                        hook_mid(write, write_stub, &zzf_save_write_original) != 0U &&
+                        hook_mid(split, split_stub, &zzf_gear_split_original) != 0U &&
+                        hook(parsed, (void *)parse, &s_parse) != 0U &&
                         hook(packer, (void *)pack_live, &s_pack_live) != 0U &&
                         hook(flag, (void *)pack_flag, &s_pack_flag) != 0U &&
                         hook(chr, (void *)char_load, &s_char_load) != 0U &&
@@ -1074,5 +1202,5 @@ void items_save_init(uint32_t text) {
                         hook(step, (void *)load_step, &s_load_step) != 0U;
     s_ready = ok;
     forge_log(ok != 0U ? FORGE_LOG_INFO : FORGE_LOG_WARN, "zzf: items: own save files %s",
-              ok != 0U ? "ready (v3: box, pouch, loadouts)" : "NOT ready (ZZF items stay out of the box)");
+              ok != 0U ? "ready (v4: box, pouch, loadouts, gear)" : "NOT ready (ZZF items stay out of the box)");
 }

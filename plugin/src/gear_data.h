@@ -13,9 +13,17 @@
 #endif
 #define WEAPON_MATERIALS 3U
 #define GU_W00 137U  // the game's Great Swords (allocations.toml)
+#define GU_ARMOR 1287U  // ZZF's armour from here (gear_save.c)
+// Per class, GU's weapon count: ZZF's weapons from there (0xFFFF: never ZZF's class).
+static const uint16_t GU_WEAPONS[15] = {137U, 129U, 132U, 127U, 109U, 0xFFFFU, 110U, 127U, 110U, 115U, 108U, 126U, 112U, 83U, 81U};
 
 #if ZZF_WEAPON_N > 0
-// ID, and the game weapon of the class whose records it copies.
+// Class (NN of wNN), ID, and the game weapon of the class whose records it copies.
+static const uint8_t WEAPON_CLASS[ZZF_WEAPON_N] = {
+#ifdef ZZF_ITEM_SPIKE
+    0U,
+#endif
+};
 static const uint8_t WEAPON_ID[ZZF_WEAPON_N] = {
 #ifdef ZZF_ITEM_SPIKE
     137U,

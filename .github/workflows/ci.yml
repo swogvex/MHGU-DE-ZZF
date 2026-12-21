@@ -60,6 +60,10 @@ jobs:
         run: python tools/build_plugin.py --llvm-bin /usr/lib/llvm-18/bin
       - name: Build the bench-only spikes (warnings are errors; never released)
         run: python tools/build_plugin.py --llvm-bin /usr/lib/llvm-18/bin --out build/spike --item-spike --monster-spike
+      - name: Gear save split and merge, run on the PC
+        run: python -m pip install -r requirements-dev.txt && pytest -q tests/test_gear_save.py
+        env:
+          ZZF_LLVM_BIN: /usr/lib/llvm-18/bin
       - name: clang-tidy (bench-only monster spike)
         run: >
           /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/registry.c plugin/src/monster_spike.c plugin/src/files.c --
@@ -67,7 +71,7 @@ jobs:
           -DZZF_VERSION='"ci"' -DZZF_MONSTER_SPIKE
       - name: clang-tidy (ZZF's items, bench build)
         run: >
-          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c --
+          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c plugin/src/gear_save.c --
           --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -nostdlib
           -DZZF_VERSION='"ci"' -DZZF_ITEMS -DZZF_ITEM_SPIKE
       - name: clang-tidy
@@ -84,7 +88,7 @@ jobs:
         run: >
           cppcheck --enable=warning,style,performance,portability --std=c11 --platform=unix32
           --inline-suppr --error-exitcode=1 --suppress=missingIncludeSystem --quiet
-          -DZZF_VERSION='"ci"' -DZZF_ITEMS -DZZF_ITEM_SPIKE -I plugin/src plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c
+          -DZZF_VERSION='"ci"' -DZZF_ITEMS -DZZF_ITEM_SPIKE -I plugin/src plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c plugin/src/gear_save.c
 
   secrets:
     runs-on: ubuntu-latest

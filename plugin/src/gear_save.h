@@ -1,0 +1,29 @@
+// ZZF's gear out of GU's save and back (S3.2b): pure code on one character's slot bytes (no game call), so the tests
+// can run it on a PC (tests/test_gear_save.py).
+#pragma once
+
+#include <stdint.h>
+
+#define GEAR_CAP 8192U  // bytes of gear records per character in ZZF's file (about 200 pieces)
+
+typedef struct {
+    uint32_t placed;  // records put back
+    uint32_t moved;   // pieces put back in another box entry (theirs was taken)
+    uint32_t kept;    // byte records left as GU's slot has them (changed without ZZF)
+    uint32_t aside;   // records with no place now: kept for the next save
+} GearStats;
+
+// 1 when the slot's equipment box holds a ZZF piece.
+uint32_t gear_held(const uint8_t *slot);
+
+// Takes ZZF's pieces out of the slot: each into a record of out (at most GEAR_CAP bytes), the slot getting vanilla
+// bytes. aside: records an earlier merge could not place, written again. Returns the bytes used; *left counts the
+// pieces that found no room (they stay in the slot).
+uint32_t gear_split(uint8_t *slot, const uint8_t *aside, uint32_t aside_n, uint8_t *out, uint32_t *left);
+
+// Puts the records of a split back into the slot. Records with no place now (box full, or a piece this build does not
+// have) go to aside (GEAR_CAP bytes), *aside_n bytes.
+void gear_merge(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *aside, uint32_t *aside_n, GearStats *st);
+
+// 1 when in[0..n) is a list of well-formed records (a file's, before any merge).
+uint32_t gear_valid(const uint8_t *in, uint32_t n);
