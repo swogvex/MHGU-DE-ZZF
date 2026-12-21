@@ -13,7 +13,15 @@ import build_plugin
 import pytest
 
 SRC = build_plugin.ROOT / "plugin" / "src"
-API = ("gear_held", "gear_split", "gear_merge", "gear_restore", "gear_valid", "store_at")
+API = (
+    "gear_kinds",
+    "gear_held",
+    "gear_split",
+    "gear_merge",
+    "gear_restore",
+    "gear_valid",
+    "store_at",
+)
 SLOT = 0x11F8C4
 EQBOX, ENTRY = 0x62EE, 36
 WORN, CLASS_AT = 0x23B39, (0x240, 0x23B47)
@@ -112,7 +120,9 @@ def test_only_zzf_blocks_are_zzf(lib: ctypes.CDLL) -> None:
     put_entry(slot, 0, 12, 200)  # class 5: Magnet Spike's
     put_entry(slot, 1, 25, 3)  # Tonfa's type
     put_entry(slot, 2, 7, 256)  # past the u8 upgrade IDs
-    put_entry(slot, 3, 1, 1300)  # armour: no ZZF block yet
+    put_entry(slot, 3, 1, 1286)  # GU's last armour series
+    put_entry(slot, 4, 5, 2304)  # past ZZF's armour block
+    put_entry(slot, 6, 6, 1287)  # type 6: not an armour part
     assert lib.gear_held(bytes(slot)) == 0
     assert split(lib, slot) == (b"", 0)
 
@@ -312,3 +322,42 @@ def test_store_takes_only_marks_past_the_game_arrays(lib: ctypes.CDLL) -> None:
     seen = {store(lib, c, b) for c in range(1, 22) for b in range(0, 6400)} - {(gu, 0), (past, 0)}
     assert len(seen) == 15 * 96 + 5 * 4096  # one place per mark, none shared
     assert max(at for at, _ in seen) == 2740 - 1  # STORE_BYTES
+
+
+def test_armour_split_then_merge_is_exact(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 5, 7, 1, 9)  # no ZZF sword: only the armour
+    put_entry(slot, 6, 1, 4)  # GU's head piece
+    put_entry(slot, 8, 1, 1287, 3)  # ZZF's test head, worn
+    set_u16(slot, WORN + 2, 8)
+    before = bytes(slot)
+    assert lib.gear_held(before) == 1
+    rec, left = split(lib, slot)
+    assert left == 0 and lib.gear_valid(rec, len(rec)) == 1
+    assert not any(slot[EQBOX + ENTRY * 8 : EQBOX + ENTRY * 9])  # out of GU's box
+    assert u16(slot, WORN + 2) != 8  # not worn in GU's save
+    merge(lib, slot, rec)
+    assert bytes(slot) == before
+
+
+def test_undefined_armour_goes_aside(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 8, 2, 1300)  # a ZZF series this build does not have
+    rec, _ = split(lib, slot)
+    aside, stats = merge(lib, slot, rec)
+    assert stats[3] >= 1 and len(aside) >= 4 + 2 + ENTRY
+
+
+def test_armour_aside_when_its_tables_are_not_in(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 8, 1, 1287)  # ZZF's test head
+    rec, _ = split(lib, slot)
+    lib.gear_kinds(1)  # only the weapon tables hold ZZF's this session
+    try:
+        aside, stats = merge(lib, slot, rec)
+    finally:
+        lib.gear_kinds(3)
+    assert (
+        stats[3] == 1 and len(aside) == 4 + 2 + ENTRY
+    )  # the head waits aside, the sword goes back
+    assert u16(slot, EQBOX + ENTRY * 5 + 2) == 137

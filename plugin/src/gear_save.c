@@ -44,6 +44,8 @@
 #define JEWEL_COPY 6U
 #define TYPE_MASK 0x1FU
 #define WEAPON_ID_LAST 255U  // upgrade-tree IDs are u8 (allocations.toml)
+#define ARMOUR_TYPE_FIRST 1U  // box types 1..5: head, body, arms, waist, legs
+#define ARMOUR_TYPE_LAST 5U
 #define WEAPON_FIRST 7U
 #define WEAPON_LAST 21U
 #define STARTER_CLASS 1U
@@ -122,7 +124,7 @@ static uint8_t *entry(uint8_t *slot, uint32_t i) {
 }
 
 // A piece of ZZF's ID blocks (allocations.toml): a weapon from GU's count of its class to 255, never Magnet Spike's
-// class. Armour has no ZZF block yet (its limit is still being researched): none is ZZF's.
+// class; an armour part (box types 1..5) of a series from GU's count to ZZF_ARMOR_LAST.
 static uint32_t is_added(const uint8_t *e) {
     const uint32_t t = rd16(e) & TYPE_MASK;
     const uint32_t id = rd16(e + 2);
@@ -130,21 +132,35 @@ static uint32_t is_added(const uint8_t *e) {
         return GU_WEAPONS[t - WEAPON_FIRST] != NONE && id >= GU_WEAPONS[t - WEAPON_FIRST] && id <= WEAPON_ID_LAST ? 1U
                                                                                                                   : 0U;
     }
-    return 0U;
+    return t >= ARMOUR_TYPE_FIRST && t <= ARMOUR_TYPE_LAST && id >= GU_ARMOR && id <= ZZF_ARMOR_LAST ? 1U : 0U;
 }
 
-// A ZZF piece this build's tables hold (only those may go back into the game).
+static uint32_t s_kinds = GEAR_WEAPONS | GEAR_ARMOUR;  // set before every merge (gear_kinds)
+
+void gear_kinds(uint32_t kinds) {
+    s_kinds = kinds;
+}
+
+// A ZZF piece this build's tables hold this session (only those may go back into the game).
 static uint32_t is_defined(const uint8_t *e) {
-#if ZZF_WEAPON_N > 0
     const uint32_t t = rd16(e) & TYPE_MASK;
-    for (uint32_t w = 0U; w < ZZF_WEAPON_N; w++) {
-        if (t == WEAPON_FIRST + WEAPON_CLASS[w] && rd16(e + 2) == WEAPON_ID[w]) {
+    const uint32_t id = rd16(e + 2);
+#if ZZF_WEAPON_N > 0
+    for (uint32_t w = 0U; (s_kinds & GEAR_WEAPONS) != 0U && w < ZZF_WEAPON_N; w++) {
+        if (t == WEAPON_FIRST + WEAPON_CLASS[w] && id == WEAPON_ID[w]) {
             return 1U;
         }
     }
-#else
-    (void)e;
 #endif
+#if ZZF_ARMOR_N > 0
+    for (uint32_t w = 0U; (s_kinds & GEAR_ARMOUR) != 0U && w < ZZF_ARMOR_N; w++) {
+        if (t >= ARMOUR_TYPE_FIRST && t <= ARMOUR_TYPE_LAST && id == ARMOR_ID[w]) {
+            return 1U;  // a part the template lacks has no recipe: such a piece cannot be held
+        }
+    }
+#endif
+    (void)t;
+    (void)id;
     return 0U;
 }
 
