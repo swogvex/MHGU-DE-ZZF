@@ -67,7 +67,7 @@
 #define ARMOUR_STEP 576U
 #define ARMOUR_NEW 288U
 #define ARMOUR_MARK_LAST 2303U  // GU's 288-byte maps
-#define ARMOUR_LISTED_SPAN 36U  // ZZF's listed bytes of a part: GU's smallest count, 517, leaves 30
+#define ARMOUR_LISTED_SPAN 36U  // ZZF's listed bytes of a part: 30 at most today (count 517), 6 spare
 #define MAP_SPAN 128U           // the widest map's ZZF bytes: armour NEW, bits 1287..2303
 #define ALL_MAPS ((CLASSES + PARTS) * MAPS)
 _Static_assert((CLASSES * MAPS * (6U + SMITHY_SPAN)) + (PARTS * ((6U + ARMOUR_LISTED_SPAN) + (6U + MAP_SPAN))) <=
@@ -574,7 +574,7 @@ static void merge_bits(Merge *mg, const uint8_t *in, uint32_t n) {
         const uint32_t lo = first >> 3U;
         const uint32_t span = (last >> 3U) + 1U - lo;
         uint8_t to[MAP_SPAN];
-        if (o == 0U || span > MAP_SPAN) {
+        if (o == 0U || span > MAP_SPAN) {  // never with GU's counts (test_armour_journal_room): no overflow of to
             continue;
         }
         zero(to, sizeof to);

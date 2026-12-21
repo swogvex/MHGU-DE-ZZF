@@ -377,12 +377,13 @@ def test_armour_marks_out_and_back(lib: ctypes.CDLL) -> None:
         set_bit(slot, at, 2303)
         set_bit(slot, at + 288, 1286)  # NEW of GU's last series: stays
         set_bit(slot, at + 288, 1287)  # NEW of ZZF's first series
+        set_bit(slot, at + 288, 2303)  # NEW's last bit, beside the next part's map
     for b in (2052, 3267):
         set_bit(slot, ARMOUR_BY_ID, b)  # vanilla bits past 1287 (U49)
     before = bytes(slot)
     rec, left = split(lib, slot)
     assert left == 0 and lib.gear_valid(rec, len(rec)) == 1
-    assert rec.count(b"\x04\x00\x08\x00") == 15
+    assert rec.count(b"\x04\x00\x08\x00") == 20
     vanilla = bytearray(SLOT)
     for p, c in enumerate(GU_ACREATE):
         set_bit(vanilla, ARMOUR_SMITHY + 576 * p, 4 * c - 1)
