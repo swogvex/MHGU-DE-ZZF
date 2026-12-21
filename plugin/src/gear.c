@@ -1,5 +1,5 @@
-// ZZF's own weapons (S3.2a, D79): built in with items.c (tools/build_plugin.py), the weapons of gear/weapons.toml
-// (gear_data.h). Today only the Great Sword (class 00).
+// ZZF's own weapons (S3.2a, D79) and armour (S3.2e, D83): built in with items.c (tools/build_plugin.py), the pieces of
+// gear/weapons.toml and gear/armor.toml (gear_data.h). Weapons: today only the Great Sword (class 00).
 //
 // GU's weapon tables share the generic table loader items.c grows the item table through (the same code, checked
 // in gumain: push {r4-r8, lr}; sub sp, sp, #24; 9 calls, the 7th the element allocator, the 5th its free; count at
@@ -14,8 +14,13 @@
 //   weaponCreateW00    the forge recipe: the template's (its first material kept as the recipe's key), ZZF's
 //                      materials in slots 1..3;
 //   weaponProcessW00   one record per level: the template's, level 1 without materials (no parent).
-// Record layouts in memory: DE notes/gear-weapons.md sections 1, 2, 4 and 5 (from GU's parse functions). The names
-// (weapon00MsgData_<lang> GMD, 6 strings per ID) come through items.c's text hook (gear_text).
+//   armorSeriesData    one record per series ID: the template's, its ID and sort set;
+//   armorCreateA00..04 per part, the forge recipe: the template's (key material kept), ZZF's materials in slots
+//                      1..3 (a part the template has no recipe for gets none);
+//   armorProcessA00    the template's level rows with ZZF's ID.
+// Record layouts in memory: DE notes/gear-weapons.md sections 1, 2, 4 and 5, and for armour GU's parse functions
+// 0xd75fc, 0x4a8c68, 0x4aa02c (research-s3.2.md, S3.2e). The names (weapon00MsgData_<lang> GMD, 6 strings per ID;
+// armorSeriesData_<lang>, 10 per series) come through items.c's text hook (gear_text).
 #include "gear.h"
 
 #include <stdint.h>
@@ -23,8 +28,8 @@
 #include "forge_api.h"
 #include "gear_data.h"
 
-#if ZZF_WEAPON_N == 0
-// a build with ZZF items but no weapon of its own
+#if ZZF_WEAPON_N == 0 && ZZF_ARMOR_N == 0
+// a build with ZZF items but no gear of its own
 void gear_init(uint32_t text) {
     (void)text;
 }
@@ -45,6 +50,8 @@ uint32_t gear_ready(void) {
 #define LOAD_W0 0xe92d41f0U  // push {r4-r8, lr}
 #define LOAD_W1 0xe24dd018U  // sub sp, sp, #24
 #define MSG_STRINGS 6U       // per weapon: name and description at three levels (DE notes/gear-weapons.md 5)
+#define SERIES_STRINGS 10U   // per armour series: 5 part names, then 5 descriptions ([V] armorSeriesData_spa)
+#define PARTS 5U
 #define PATH_SCAN 64U
 
 typedef struct {
@@ -58,14 +65,15 @@ typedef uint64_t (*LoadFn)(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 typedef uint8_t *(*AllocFn)(uint32_t size, uint32_t align);
 typedef void (*FreeFn)(uint8_t *base);
 
-enum { T_BASE, T_LEVEL, T_MSG, T_CREATE, T_PROCESS, TABLES };
+enum { T_BASE, T_LEVEL, T_MSG, T_CREATE, T_PROCESS, T_SERIES, T_ACREATE, T_APROCESS, TABLES };
 
 static uint32_t s_text;
 static LoadFn s_load[TABLES];
-static uint32_t s_base_in;  // 1 once the base table holds ZZF's weapons
+static uint32_t s_base_in;    // 1 once the base table holds ZZF's weapons
+static uint32_t s_series_in;  // 1 once the armour series table holds ZZF's armour
 
 uint32_t gear_ready(void) {
-    return s_base_in;
+    return (ZZF_WEAPON_N == 0U || s_base_in != 0U) && (ZZF_ARMOR_N == 0U || s_series_in != 0U) ? 1U : 0U;
 }
 
 static uint32_t rd16(const uint8_t *p) {
@@ -103,8 +111,30 @@ static Table table(uint32_t k) {
             return (Table){0x12ff5cU, 0xf7aecU, 0xf7b28U, 8U, "table\\weapon00MsgData"};
         case T_CREATE:
             return (Table){0x4ca0c4U, 0x4bd8a4U, 0x4bd8e0U, 44U, "table\\weaponCreateW00"};
-        default:
+        case T_PROCESS:
             return (Table){0x4ca540U, 0x4bed0cU, 0x4bed48U, 36U, "table\\weaponProcessW00"};
+        case T_SERIES:
+            return (Table){0x129958U, 0xd4768U, 0xd47a4U, 140U, "table\\armorSeriesData"};
+        case T_ACREATE:  // one loader for the five parts' files (part_of)
+            return (Table){0x4bfea4U, 0x4a7f4cU, 0x4a7f88U, 48U, "table\\armorCreateA0"};
+        default:
+            return (Table){0x4c0324U, 0x4a94f8U, 0x4a9534U, 44U, "table\\armorProcessA00"};
+    }
+}
+
+// The part (0 head .. 4 legs) of an armorCreateA0N resource, PARTS when another file.
+static const char *create_path(uint32_t part) {
+    switch (part) {
+        case 0U:
+            return "table\\armorCreateA00";
+        case 1U:
+            return "table\\armorCreateA01";
+        case 2U:
+            return "table\\armorCreateA02";
+        case 3U:
+            return "table\\armorCreateA03";
+        default:
+            return "table\\armorCreateA04";
     }
 }
 
@@ -130,20 +160,82 @@ static uint32_t path_ends(const uint8_t *res, const char *suffix) {
     return 1U;
 }
 
-// A loaded table as GU left it: which table, its records, how many, bytes each.
+// A loaded table as GU left it: which table, its records, how many, bytes each (and an armour recipe file's part).
 typedef struct {
     uint32_t k;
     const uint8_t *arr;
     uint32_t n;
     uint32_t size;
+    uint32_t part;
 } View;
 
-// The weapon field of record r (create: +6 u16 mNo; process: +4 u16 mNo; level: +8 u8 mNo).
+static uint32_t is_armor(uint32_t k) {
+    return k >= T_SERIES ? 1U : 0U;
+}
+
+// ZZF's pieces of a table's kind: how many, piece w's ID, its template.
+static uint32_t pieces(uint32_t k) {
+    return is_armor(k) != 0U ? ZZF_ARMOR_N : ZZF_WEAPON_N;  // NOLINT(bugprone-branch-clone): equal in some builds
+}
+
+static uint32_t id_at(uint32_t k, uint32_t w) {
+#if ZZF_ARMOR_N > 0
+    if (is_armor(k) != 0U) {
+        return ARMOR_ID[w];
+    }
+#endif
+#if ZZF_WEAPON_N > 0
+    return is_armor(k) == 0U ? WEAPON_ID[w] : 0U;
+#else
+    (void)k;
+    (void)w;
+    return 0U;
+#endif
+}
+
+static uint32_t template_at(uint32_t k, uint32_t w) {
+#if ZZF_ARMOR_N > 0
+    if (is_armor(k) != 0U) {
+        return ARMOR_TEMPLATE[w];
+    }
+#endif
+#if ZZF_WEAPON_N > 0
+    return is_armor(k) == 0U ? WEAPON_TEMPLATE[w] : 0U;
+#else
+    (void)k;
+    (void)w;
+    return 0U;
+#endif
+}
+
+// Forge material m of piece w: j 0 the item, 1 the count.
+static uint32_t material(uint32_t k, uint32_t w, uint32_t m, uint32_t j) {
+#if ZZF_ARMOR_N > 0
+    if (is_armor(k) != 0U) {
+        return ARMOR_MATERIAL[w][m][j];
+    }
+#endif
+#if ZZF_WEAPON_N > 0
+    return is_armor(k) == 0U ? WEAPON_MATERIAL[w][m][j] : 0U;
+#else
+    (void)k;
+    (void)w;
+    (void)m;
+    (void)j;
+    return 0U;
+#endif
+}
+
+// The piece a record is of (weapon create: +6 u16 mNo; weapon process, armour recipe and level rows: +4 u16, the first
+// of the record's four armour IDs; series: +4 u32; weapon level: +8 u8 mNo).
 static uint32_t weapon_of(uint32_t k, const uint8_t *r) {
     if (k == T_CREATE) {
         return rd16(r + 6);
     }
-    return k == T_PROCESS ? rd16(r + 4) : r[8];
+    if (k == T_SERIES) {
+        return rd32(r + 4);
+    }
+    return k == T_PROCESS || k == T_ACREATE || k == T_APROCESS ? rd16(r + 4) : r[8];
 }
 
 static const uint8_t *rec(const View *v, uint32_t i) {
@@ -168,31 +260,56 @@ static const uint8_t *first_of(const View *v, uint32_t id) {
     return 0;
 }
 
-// How many records ZZF adds (its own weapons' and the templates' records), 0 when the table holds ours already.
+// GU's exact record count for a table whose record number means something (an ID, a smithy mark), else 0.
+static uint32_t exact_count(const View *v) {
+    switch (v->k) {
+        case T_BASE:
+        case T_MSG:
+            return GU_W00;
+        case T_CREATE:
+            return GU_CREATE[0];
+        case T_SERIES:
+            return GU_ARMOR;
+        case T_ACREATE:
+            return GU_ACREATE[v->part];
+        default:
+            return 0U;
+    }
+}
+
+// How many records ZZF adds (its own pieces' and the templates' records), 0 when the table holds ours already.
 static uint32_t added(const View *v) {
-    if (v->k == T_BASE || v->k == T_MSG) {
-        return v->n == GU_W00 ? ZZF_WEAPON_N : 0U;  // a record per ID: only onto GU's exact table
+    const uint32_t exact = exact_count(v);
+    if (exact != 0U && v->n != exact) {
+        return 0U;  // a record number is an ID or a smithy mark: only onto GU's exact table
     }
-    if (v->n == 0U || s_base_in == 0U) {
-        return 0U;  // the other tables only once the base holds ZZF's weapons: no recipe without stats
+    if (v->k == T_BASE || v->k == T_MSG || v->k == T_SERIES) {
+        return pieces(v->k);  // a record per ID
     }
-    if (v->k == T_CREATE && v->n != GU_CREATE[0]) {
-        return 0U;  // a recipe's number is its smithy bit: only onto GU's exact table, so ZZF's stay below 160
+    if (v->n == 0U || (is_armor(v->k) != 0U ? s_series_in : s_base_in) == 0U) {
+        return 0U;  // the other tables only once the base holds ZZF's pieces: no recipe without stats
     }
     uint32_t add = 0U;
-    for (uint32_t w = 0U; w < ZZF_WEAPON_N; w++) {
-        if (count_of(v, WEAPON_ID[w]) != 0U) {
+    for (uint32_t w = 0U; w < pieces(v->k); w++) {
+        if (count_of(v, id_at(v->k, w)) != 0U) {
             return 0U;  // a reload that kept the resource
         }
-        add += v->k == T_CREATE ? 1U : count_of(v, WEAPON_TEMPLATE[w]);
+        const uint32_t from = count_of(v, template_at(v->k, w));
+        if (v->k == T_CREATE) {
+            add += 1U;  // a recipe for every weapon
+        } else if (v->k == T_ACREATE) {
+            add += from != 0U ? 1U : 0U;  // a part's recipe only when the template has one
+        } else {
+            add += from;
+        }
     }
     return add;
 }
 
 // Base and name index: the template's record with weapon w's ID.
 static void fill_one(const View *v, uint32_t w, uint8_t *to) {
-    copy(to, rec(v, WEAPON_TEMPLATE[w]), v->size);
-    wr32(to + 4, WEAPON_ID[w]);  // mIndex
+    copy(to, rec(v, template_at(v->k, w)), v->size);
+    wr32(to + 4, id_at(v->k, w));  // mIndex
     if (v->k == T_BASE) {
         for (uint32_t i = 28U; i < 38U; i++) {
             to[i] = 0U;  // mDeriveLv[5], mDeriveID[5]: no upgrade from this weapon
@@ -203,10 +320,10 @@ static void fill_one(const View *v, uint32_t w, uint8_t *to) {
 // The forge recipe: the template's (or, for a weapon only upgraded into, record 0 without materials), weapon w's
 // materials in slots 1..3.
 static void fill_create(const View *v, uint32_t w, uint8_t *to) {
-    const uint8_t *src = first_of(v, WEAPON_TEMPLATE[w]);
+    const uint8_t *src = first_of(v, template_at(v->k, w));
     copy(to, src != 0 ? src : v->arr, v->size);
-    wr16(to + 4, 1U);            // mLv
-    wr16(to + 6, WEAPON_ID[w]);  // mNo
+    wr16(to + 4, 1U);                 // mLv
+    wr16(to + 6, id_at(v->k, w));  // mNo
     wr16(to + 8, 0U);            // mDispFlag
     if (src == 0) {
         for (uint32_t i = 10U; i < 26U; i++) {
@@ -214,10 +331,53 @@ static void fill_create(const View *v, uint32_t w, uint8_t *to) {
         }
     }
     for (uint32_t m = 0U; m < WEAPON_MATERIALS; m++) {
-        wr16(to + 12U + (2U * m), WEAPON_MATERIAL[w][m][0]);  // mItem[1..3]
-        to[19U + m] = (uint8_t)WEAPON_MATERIAL[w][m][1];       // mNum[1..3]
-        to[23U + m] = 0U;                                       // mKey[1..3]
+        wr16(to + 12U + (2U * m), material(T_CREATE, w, m, 0U));  // mItem[1..3]
+        to[19U + m] = (uint8_t)material(T_CREATE, w, m, 1U);       // mNum[1..3]
+        to[23U + m] = 0U;                                           // mKey[1..3]
     }
+}
+
+// An armour recipe or level row names up to four series at +4..+10: ZZF's alone, so no game series gets a second row.
+static void set_ids(uint8_t *r, uint32_t id) {
+    for (uint32_t s = 0U; s < 4U; s++) {
+        wr16(r + 4U + (2U * s), s == 0U ? id : 0U);
+    }
+}
+
+// Armour: the series record (ID and sort set), a part's recipe (IDs {ID, 0, 0, 0}, ZZF's materials in slots 1..3 at
+// +16.. / counts +0x17.. / keys +0x1b..) or the level rows (IDs {ID, 0, 0, 0}). Returns how many records.
+static uint32_t fill_armor(const View *v, uint32_t w, uint8_t *to) {
+    const uint32_t id = id_at(v->k, w);
+    const uint8_t *src = first_of(v, template_at(v->k, w));
+    if (v->k == T_SERIES) {
+        copy(to, src != 0 ? src : v->arr, v->size);  // never short: a series record per ID
+        wr32(to + 4, id);
+        wr16(to + 8, id);  // sort = ID, as DE's
+        return 1U;
+    }
+    if (v->k == T_ACREATE) {
+        if (src == 0) {
+            return 0U;
+        }
+        copy(to, src, v->size);
+        set_ids(to, id);
+        for (uint32_t m = 0U; m < WEAPON_MATERIALS; m++) {
+            wr16(to + 16U + (2U * m), material(T_ACREATE, w, m, 0U));
+            to[0x17U + m] = (uint8_t)material(T_ACREATE, w, m, 1U);
+            to[0x1bU + m] = 0U;
+        }
+        return 1U;
+    }
+    uint32_t c = 0U;
+    for (uint32_t i = 0U; i < v->n; i++) {
+        if (weapon_of(v->k, rec(v, i)) == template_at(v->k, w)) {
+            uint8_t *e = to + (c * v->size);
+            copy(e, rec(v, i), v->size);
+            set_ids(e, id);
+            c++;
+        }
+    }
+    return c;
 }
 
 // Levels and upgrades: the template's rows with weapon w's ID (levels: row numbers from `row`; upgrades: level 1
@@ -225,7 +385,7 @@ static void fill_create(const View *v, uint32_t w, uint8_t *to) {
 static uint32_t fill_rows(const View *v, uint32_t w, uint8_t *to, uint32_t row) {
     uint32_t c = 0U;
     for (uint32_t i = 0U; i < v->n; i++) {
-        if (weapon_of(v->k, rec(v, i)) != WEAPON_TEMPLATE[w]) {
+        if (weapon_of(v->k, rec(v, i)) != template_at(v->k, w)) {
             continue;
         }
         uint8_t *e = to + (c * v->size);
@@ -233,10 +393,10 @@ static uint32_t fill_rows(const View *v, uint32_t w, uint8_t *to, uint32_t row) 
         c++;
         if (v->k == T_LEVEL) {
             wr32(e + 4, row + c - 1U);  // mIndex = row number
-            e[8] = WEAPON_ID[w];
+            e[8] = (uint8_t)id_at(v->k, w);
             continue;
         }
-        wr16(e + 4, WEAPON_ID[w]);
+        wr16(e + 4, id_at(v->k, w));
         for (uint32_t b = 8U; rd16(e + 6) == 1U && b < 20U; b++) {
             e[b] = 0U;  // level 1: mItem[4], mNum[4]
         }
@@ -244,8 +404,11 @@ static uint32_t fill_rows(const View *v, uint32_t w, uint8_t *to, uint32_t row) 
     return c;
 }
 
-// Weapon w's records, written from `to` on (row: the first one's record number); returns how many.
+// Piece w's records, written from `to` on (row: the first one's record number); returns how many.
 static uint32_t fill(const View *v, uint32_t w, uint8_t *to, uint32_t row) {
+    if (is_armor(v->k) != 0U) {
+        return fill_armor(v, w, to);
+    }
     if (v->k == T_BASE || v->k == T_MSG) {
         fill_one(v, w, to);
         return 1U;
@@ -259,7 +422,11 @@ static uint32_t fill(const View *v, uint32_t w, uint8_t *to, uint32_t row) {
 
 static void append(uint32_t k, uint8_t *res) {
     const Table t = table(k);
-    if (path_ends(res, t.path) == 0U) {
+    uint32_t part = 0U;
+    while (k == T_ACREATE && part < PARTS && path_ends(res, create_path(part)) == 0U) {
+        part++;
+    }
+    if (part == PARTS || (k != T_ACREATE && path_ends(res, t.path) == 0U)) {
         return;  // another file of the class (another weapon class's create or process table)
     }
     const uint32_t n = *(uint32_t *)(res + TBL_COUNT);
@@ -268,9 +435,12 @@ static void append(uint32_t k, uint8_t *res) {
         forge_log(FORGE_LOG_WARN, "zzf: gear: %s: not the table ZZF expects: nothing added", t.path);
         return;
     }
-    const View v = {k, old, n, t.size};
+    const View v = {k, old, n, t.size, part};
     if (k == T_BASE && n == GU_W00 + ZZF_WEAPON_N) {
         s_base_in = 1U;  // a reload that kept the resource
+    }
+    if (k == T_SERIES && n == GU_ARMOR + ZZF_ARMOR_N) {
+        s_series_in = 1U;
     }
     const uint32_t add = added(&v);
     if (add == 0U) {
@@ -288,17 +458,17 @@ static void append(uint32_t k, uint8_t *res) {
     uint8_t *arr = base + HEADER;
     copy(arr, old, n * t.size);
     uint32_t at = n;
-    for (uint32_t w = 0U; w < ZZF_WEAPON_N; w++) {
+    for (uint32_t w = 0U; w < pieces(k); w++) {
         at += fill(&v, w, arr + (at * t.size), at);
     }
     *(uint8_t **)(res + TBL_ARRAY) = arr;
     *(uint32_t *)(res + TBL_COUNT) = at;
-    if (k == T_BASE) {
-        s_base_in = 1U;
-    }
+    s_base_in = k == T_BASE ? 1U : s_base_in;
+    s_series_in = k == T_SERIES ? 1U : s_series_in;
     ((FreeFn)(uintptr_t)(s_text + t.free))(old - HEADER);
-    forge_log(FORGE_LOG_INFO, "zzf: gear: %s: %u -> %u records (weapon %u copies weapon %u)", t.path, (unsigned)n,
-              (unsigned)at, (unsigned)WEAPON_ID[0], (unsigned)WEAPON_TEMPLATE[0]);
+    forge_log(FORGE_LOG_INFO, "zzf: gear: %s: %u -> %u records (%s %u copies %u)",
+              k == T_ACREATE ? create_path(part) : t.path, (unsigned)n, (unsigned)at,
+              is_armor(k) != 0U ? "armour" : "weapon", (unsigned)id_at(k, 0U), (unsigned)template_at(k, 0U));
 }
 
 #define LOADER(name, k)                                                    \
@@ -312,6 +482,9 @@ LOADER(load_level, T_LEVEL)
 LOADER(load_msg, T_MSG)
 LOADER(load_create, T_CREATE)
 LOADER(load_process, T_PROCESS)
+LOADER(load_series, T_SERIES)
+LOADER(load_acreate, T_ACREATE)
+LOADER(load_aprocess, T_APROCESS)
 
 // ---- names: weapon00MsgData_<lang> GMD, 6 strings per weapon ID (an rGUIMessage: items.c's text hook) ----
 #define GUI_COUNT 0x88U
@@ -333,21 +506,22 @@ static uint32_t path_has(const uint8_t *res, const char *part) {
     return 0U;
 }
 
-void gear_text(uint8_t *msg, GearAlloc alloc, uint32_t es) {
-    if (path_has(msg, "weapon00MsgData_") == 0U) {
-        return;
-    }
+// GU's name list of a kind grown by ZZF's IDs (per ID `per` strings, each set by put), or left alone.
+typedef void (*PutFn)(const char **arr, uint32_t w, uint32_t es);
+
+static void grow_text(uint8_t *msg, GearAlloc alloc, const char *what, uint32_t gu, uint32_t n, uint32_t per,
+                      PutFn put, uint32_t es) {
     const uint32_t count = *(uint32_t *)(msg + GUI_COUNT);
     const char **old = *(const char ***)(msg + GUI_STRINGS);
-    const uint32_t want = MSG_STRINGS * (GU_W00 + ZZF_WEAPON_N);
-    if (count != MSG_STRINGS * GU_W00 || old == 0) {
-        forge_log(FORGE_LOG_INFO, "zzf: gear: weapon00 names: %u strings, not GU's %u: none added", (unsigned)count,
-                  MSG_STRINGS * GU_W00);
+    const uint32_t want = per * (gu + n);
+    if (count != per * gu || old == 0) {
+        forge_log(FORGE_LOG_INFO, "zzf: gear: %s names: %u strings, not GU's %u: none added", what, (unsigned)count,
+                  (unsigned)(per * gu));
         return;
     }
     const char **arr = alloc(msg, want * sizeof(char *));
     if (arr == 0) {
-        forge_log(FORGE_LOG_WARN, "zzf: gear: weapon00 names: no memory: none added");
+        forge_log(FORGE_LOG_WARN, "zzf: gear: %s names: no memory: none added", what);
         return;
     }
     for (uint32_t i = 0U; i < count; i++) {
@@ -356,18 +530,48 @@ void gear_text(uint8_t *msg, GearAlloc alloc, uint32_t es) {
     for (uint32_t i = count; i < want; i++) {
         arr[i] = EMPTY;
     }
-    for (uint32_t w = 0U; w < ZZF_WEAPON_N; w++) {
-        const uint32_t at = MSG_STRINGS * WEAPON_ID[w];
-        const char *name = WEAPON_TEXT + WEAPON_TEXT_AT[w][es != 0U ? 2U : 0U];
-        const char *desc = WEAPON_TEXT + WEAPON_TEXT_AT[w][es != 0U ? 3U : 1U];
-        for (uint32_t s = 0U; at + s < want && s < MSG_STRINGS; s++) {
-            arr[at + s] = (s & 1U) == 0U ? name : desc;  // the same name at every level (A, B, C)
-        }
+    for (uint32_t w = 0U; w < n; w++) {
+        put(arr, w, es);
     }
     *(const char ***)(msg + GUI_STRINGS) = arr;  // the old array stays allocated, as items.c and DE do
     *(uint32_t *)(msg + GUI_COUNT) = want;
-    forge_log(FORGE_LOG_INFO, "zzf: gear: weapon00 names %u -> %u strings (%s)", (unsigned)count, (unsigned)want,
+    forge_log(FORGE_LOG_INFO, "zzf: gear: %s names %u -> %u strings (%s)", what, (unsigned)count, (unsigned)want,
               es != 0U ? "Spanish" : "English");
+}
+
+#if ZZF_WEAPON_N > 0
+// IDs run from GU's count with no gap (make_gear.py): weapon w's strings are inside the grown list.
+static void put_weapon(const char **arr, uint32_t w, uint32_t es) {
+    const uint32_t at = MSG_STRINGS * WEAPON_ID[w];
+    const char *name = WEAPON_TEXT + WEAPON_TEXT_AT[w][es != 0U ? 2U : 0U];
+    const char *desc = WEAPON_TEXT + WEAPON_TEXT_AT[w][es != 0U ? 3U : 1U];
+    for (uint32_t s = 0U; s < MSG_STRINGS; s++) {
+        arr[at + s] = (s & 1U) == 0U ? name : desc;  // the same name at every level (A, B, C)
+    }
+}
+#endif
+
+#if ZZF_ARMOR_N > 0
+static void put_armor(const char **arr, uint32_t w, uint32_t es) {
+    const uint32_t at = SERIES_STRINGS * ARMOR_ID[w];
+    for (uint32_t p = 0U; p < PARTS; p++) {
+        arr[at + p] = ARMOR_TEXT + ARMOR_TEXT_AT[w][es != 0U ? 2U : 0U][p];
+        arr[at + PARTS + p] = ARMOR_TEXT + ARMOR_TEXT_AT[w][es != 0U ? 3U : 1U][p];
+    }
+}
+#endif
+
+void gear_text(uint8_t *msg, GearAlloc alloc, uint32_t es) {
+#if ZZF_WEAPON_N > 0
+    if (path_has(msg, "weapon00MsgData_") != 0U) {
+        grow_text(msg, alloc, "weapon00", GU_W00, ZZF_WEAPON_N, MSG_STRINGS, put_weapon, es);
+    }
+#endif
+#if ZZF_ARMOR_N > 0
+    if (path_has(msg, "armorSeriesData_") != 0U) {
+        grow_text(msg, alloc, "armour", GU_ARMOR, ZZF_ARMOR_N, SERIES_STRINGS, put_armor, es);
+    }
+#endif
 }
 
 void gear_init(uint32_t text) {
@@ -380,28 +584,37 @@ void gear_init(uint32_t text) {
             return;
         }
     }
-    // one call per loader: a table of their addresses would need data relocations. The base last, and only with
-    // the others in: without its records no other table gets ZZF's weapons (no recipe for a weapon with no stats)
-    void *orig[TABLES] = {0, 0, 0, 0, 0};
+    // one call per loader: a table of their addresses would need data relocations. The two ID tables (weapon base,
+    // armour series) last, and only with every other in: without their records no other table gets ZZF's pieces (no
+    // recipe for a piece with no stats)
+    void *orig[TABLES] = {0, 0, 0, 0, 0, 0, 0, 0};
     (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_LEVEL).load), (void *)load_level, &orig[T_LEVEL]);
     (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_MSG).load), (void *)load_msg, &orig[T_MSG]);
     (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_CREATE).load), (void *)load_create,
                             &orig[T_CREATE]);
     (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_PROCESS).load), (void *)load_process,
                             &orig[T_PROCESS]);
+    (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_ACREATE).load), (void *)load_acreate,
+                            &orig[T_ACREATE]);
+    (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_APROCESS).load), (void *)load_aprocess,
+                            &orig[T_APROCESS]);
     uint32_t ok = 0U;
     for (uint32_t k = 0U; k < TABLES; k++) {
         s_load[k] = (LoadFn)orig[k];
         ok += orig[k] != 0 ? 1U : 0U;
     }
-    if (ok == TABLES - 1U) {
+    if (ok == TABLES - 2U) {
         (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_BASE).load), (void *)load_base,
                                 &orig[T_BASE]);
+        (void)forge_hook_create((void *)(uintptr_t)(s_text + table(T_SERIES).load), (void *)load_series,
+                                &orig[T_SERIES]);
         s_load[T_BASE] = (LoadFn)orig[T_BASE];
-        ok += orig[T_BASE] != 0 ? 1U : 0U;
+        s_load[T_SERIES] = (LoadFn)orig[T_SERIES];
+        ok += (orig[T_BASE] != 0 ? 1U : 0U) + (orig[T_SERIES] != 0 ? 1U : 0U);
     }
-    // a hooked table without the base only runs the game's load: nothing is added
-    forge_log(ok == TABLES ? FORGE_LOG_INFO : FORGE_LOG_WARN, "zzf: gear%s: %u weapon(s), %u of %u table loads hooked",
-              ok == TABLES ? "" : " off", (unsigned)ZZF_WEAPON_N, (unsigned)ok, (unsigned)TABLES);
+    // a hooked table without its ID table only runs the game's load: nothing is added
+    forge_log(ok == TABLES ? FORGE_LOG_INFO : FORGE_LOG_WARN,
+              "zzf: gear%s: %u weapon(s), %u armour series, %u of %u table loads hooked", ok == TABLES ? "" : " off",
+              (unsigned)ZZF_WEAPON_N, (unsigned)ZZF_ARMOR_N, (unsigned)ok, (unsigned)TABLES);
 }
 #endif

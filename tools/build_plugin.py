@@ -89,10 +89,11 @@ def has_release_items() -> bool:
     items = make_items.load(make_items.TABLE, *make_items.block())
     if make_items.HEADER.read_text(encoding="utf-8") != make_items.header(items):
         raise ValueError(f"{make_items.HEADER} is out of date: run python tools/make_items.py")
-    weapons = make_gear.load_all()
-    if make_gear.HEADER.read_text(encoding="utf-8") != make_gear.header(weapons):
+    weapons, armors = make_gear.load_all()
+    if make_gear.HEADER.read_text(encoding="utf-8") != make_gear.header(weapons, armors):
         raise ValueError(f"{make_gear.HEADER} is out of date: run python tools/make_gear.py")
-    return make_items.release_count(items) > 0 or any(not w.bench for w in weapons)
+    gear = any(not w.bench for w in weapons) or any(not a.bench for a in armors)
+    return make_items.release_count(items) > 0 or gear
 
 
 def run(cmd: list[str]) -> None:

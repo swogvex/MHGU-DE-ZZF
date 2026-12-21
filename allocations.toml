@@ -78,9 +78,9 @@ limit = []
 source = "[DE] allocations.toml pools: each free ID checked by hand (no q%07d.arc, no quest_group entry, not in the event catalog 0x1595e98)"
 
 [spaces.armor_series]
-status = "research"
-limit = []
-source = "[DE] notes/mod-save-format.md: added armor is ID 1287 and up"
+status = "ready"
+limit = [0, 2303]
+source = "[V dump] armorSeriesData_spa: 1287 series (0..1286); [V disassembly] NEW mark 0x524a70 / clear 0x524a38 by ID, 2304 bits per part, no bound: an ID past 2303 would clear the next part's marks (S3.2d research)"
 
 [spaces.armor_model]
 status = "research"
@@ -144,6 +144,12 @@ note = "Types 0, 6 and 22..24 are not described by any source yet (6 is probably
 "weapon_create.w12" = { status = "ready", limit = [0, 255], source = "[V disassembly] smithy bits 0x52484c: 160 per class in GU's arrays, no bound; ZZF's store keeps marks 160..255 (S3.2d)" }
 "weapon_create.w13" = { status = "ready", limit = [0, 255], source = "[V disassembly] smithy bits 0x52484c: 160 per class in GU's arrays, no bound; ZZF's store keeps marks 160..255 (S3.2d)" }
 "weapon_create.w14" = { status = "ready", limit = [0, 255], source = "[V disassembly] smithy bits 0x52484c: 160 per class in GU's arrays, no bound; ZZF's store keeps marks 160..255 (S3.2d)" }
+# Armour forge recipes, per part (armorCreateA00..A04): a record's listed mark is 4 x record + slot (S3.2d research).
+"armor_create.a00" = { status = "ready", limit = [0, 1599], source = "[V disassembly] 0x524980: 2304 marks per part in GU's arrays, no bound; ZZF's store keeps marks up to 6399 (record 1599, S3.2d)", note = "head" }
+"armor_create.a01" = { status = "ready", limit = [0, 1599], source = "[V disassembly] 0x524980: 2304 marks per part in GU's arrays, no bound; ZZF's store keeps marks up to 6399 (record 1599, S3.2d)", note = "body" }
+"armor_create.a02" = { status = "ready", limit = [0, 1599], source = "[V disassembly] 0x524980: 2304 marks per part in GU's arrays, no bound; ZZF's store keeps marks up to 6399 (record 1599, S3.2d)", note = "arms" }
+"armor_create.a03" = { status = "ready", limit = [0, 1599], source = "[V disassembly] 0x524980: 2304 marks per part in GU's arrays, no bound; ZZF's store keeps marks up to 6399 (record 1599, S3.2d)", note = "waist" }
+"armor_create.a04" = { status = "ready", limit = [0, 1599], source = "[V disassembly] 0x524980: 2304 marks per part in GU's arrays, no bound; ZZF's store keeps marks up to 6399 (record 1599, S3.2d)", note = "legs" }
 
 [spaces.area_moves]
 status = "research"
@@ -164,10 +170,6 @@ source = "[DE] main allocations.toml append tables (Palico weapon recipes)"
 
 # Tables DE appends to whose GU count is not listed anywhere yet: ZZF needs each count before taking a record.
 # Names as in DE's [monster.append] blocks.
-[spaces.armor_create]
-status = "research"
-limit = []
-source = "[DE] allocations.toml append tables"
 [spaces.armor_process]
 status = "research"
 limit = []
@@ -473,6 +475,33 @@ by = "GU"
 range = [0, 62]
 source = "[DE] modsave.c GU_WEAPON_CREATE"
 
+# GU armour recipe counts per part ([V dump] armorCreateA00..A04 headers; [DE] modsave.c GU_ARMOR_CREATE).
+[[taken]]
+space = "armor_create.a00"
+by = "GU"
+range = [0, 562]
+source = "[V dump] armorCreateA00 header; [DE] modsave.c GU_ARMOR_CREATE"
+[[taken]]
+space = "armor_create.a01"
+by = "GU"
+range = [0, 553]
+source = "[V dump] armorCreateA01 header; [DE] modsave.c GU_ARMOR_CREATE"
+[[taken]]
+space = "armor_create.a02"
+by = "GU"
+range = [0, 537]
+source = "[V dump] armorCreateA02 header; [DE] modsave.c GU_ARMOR_CREATE"
+[[taken]]
+space = "armor_create.a03"
+by = "GU"
+range = [0, 516]
+source = "[V dump] armorCreateA03 header; [DE] modsave.c GU_ARMOR_CREATE"
+[[taken]]
+space = "armor_create.a04"
+by = "GU"
+range = [0, 547]
+source = "[V dump] armorCreateA04 header; [DE] modsave.c GU_ARMOR_CREATE"
+
 # ----------------------------------------------------------------------------------------------------------------
 # ZZF's own numbers. Each new entry needs the owner's approval (CLAUDE.md rule 7).
 
@@ -677,4 +706,46 @@ space = "weapon_create.w14"
 name = "ZZF forge recipes of class 14"
 range = [63, 255]
 source = "owner S3.2c / S3.2d 2026-12-21: past GU's count; marks past 159 in ZZF's store (gear_save.h store_at)"
+released = false
+
+[[zzf]]
+space = "armor_series"
+name = "ZZF armour"
+range = [1287, 2303]
+source = "owner D83 2026-12-21: past GU's 1287 series up to the NEW mark's 2304 IDs per part"
+released = false
+
+[[zzf]]
+space = "armor_create.a00"
+name = "ZZF armour recipes, head"
+range = [563, 1599]
+source = "owner S3.2e 2026-12-21: past GU's count up to ZZF's store (marks to 6399)"
+released = false
+
+[[zzf]]
+space = "armor_create.a01"
+name = "ZZF armour recipes, body"
+range = [554, 1599]
+source = "owner S3.2e 2026-12-21: past GU's count up to ZZF's store (marks to 6399)"
+released = false
+
+[[zzf]]
+space = "armor_create.a02"
+name = "ZZF armour recipes, arms"
+range = [538, 1599]
+source = "owner S3.2e 2026-12-21: past GU's count up to ZZF's store (marks to 6399)"
+released = false
+
+[[zzf]]
+space = "armor_create.a03"
+name = "ZZF armour recipes, waist"
+range = [517, 1599]
+source = "owner S3.2e 2026-12-21: past GU's count up to ZZF's store (marks to 6399)"
+released = false
+
+[[zzf]]
+space = "armor_create.a04"
+name = "ZZF armour recipes, legs"
+range = [548, 1599]
+source = "owner S3.2e 2026-12-21: past GU's count up to ZZF's store (marks to 6399)"
 released = false
