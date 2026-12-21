@@ -201,6 +201,7 @@ static uint8_t s_gear_out[GEAR_CAP];
 static uint8_t s_journal[GEAR_JOURNAL];  // a parse's merge, put back right after it (game thread)
 static uint8_t s_preview[SLOTS][GEAR_PREVIEW_JOURNAL];  // the slot select's look per slot (U51), undone before
 static uint8_t *s_preview_slot[SLOTS];                  // GU writes or parses the image
+static uint8_t *s_preview_image;                        // the image they are in
 static uint32_t s_preview_n[SLOTS];
 static uint8_t s_gear_in[SLOTS];     // the slot's last parse had its character's ZZF gear in (or none to put in)
 #define GEAR_PACKED 1U
@@ -866,9 +867,10 @@ static void split_slot(SlotItems *si, uint32_t k, uint8_t *slot) {
 
 // ---- the slot select's look (U51) ----
 
-// Every slot's look undone: the image back as GU read it.
-static void preview_undo(void) {
-    for (uint32_t k = 0U; k < SLOTS; k++) {
+// Every slot's look undone (the image back as GU read it), only on the image it was made in: another buffer's read or
+// write leaves it as it is.
+static void preview_undo(const uint8_t *image) {
+    for (uint32_t k = 0U; image != 0 && image == s_preview_image && k < SLOTS; k++) {
         const uint32_t n = __atomic_exchange_n(&s_preview_n[k], 0U, __ATOMIC_ACQ_REL);
         if (n != 0U && s_preview_slot[k] != 0) {
             gear_restore(s_preview_slot[k], s_preview[k], n);
@@ -890,6 +892,7 @@ static void preview_read(uint8_t *image) {
         gear_kinds(kinds);
         const FileData *fd = &s_file[k][pick];
         s_preview_slot[k] = slot;
+        s_preview_image = image;
         __atomic_store_n(&s_preview_n[k], gear_preview(slot, fd->gear, fd->gear_n, s_preview[k]), __ATOMIC_RELEASE);
         forge_log(FORGE_LOG_INFO, "zzf: gear: slot %u: ZZF gear shown on the slot select (%u bytes changed in memory)",
                   k + 1U, (unsigned)s_preview_n[k]);
@@ -899,7 +902,19 @@ static void preview_read(uint8_t *image) {
 // Called by split_stub at 0x877c58 (GU about to write its file from the image) with the save manager.
 __attribute__((used)) static void zzf_gear_split(uint32_t mgr) {
     uint8_t *image = image_of(mgr);
-    preview_undo();  // first: the look never reaches GU's file
+    for (uint32_t k = 0U; image != 0 && image == s_preview_image && k < SLOTS; k++) {
+        uint8_t *slot = image_slot(image, k);
+        for (uint32_t j = 0U; slot != 0 && j < SLOTS; j++) {  // a slot GU copied from a previewed one, in memory
+            const uint32_t c = j != k && s_preview_n[j] != 0U && s_preview_slot[j] != slot
+                                   ? gear_scrub(slot, s_preview_slot[j])
+                                   : 0U;
+            if (c != 0U) {
+                forge_log(FORGE_LOG_WARN, "zzf: gear: slot %u: %u ZZF piece(s) of slot %u's slot select look made the "
+                          "game's own before writing", k + 1U, (unsigned)c, j + 1U);
+            }
+        }
+    }
+    preview_undo(image);  // then the look itself: it never reaches GU's file
     if (image == 0 || s_ready == 0U || gear_ready() == 0U) {
         return;  // gear off: ZZF's files keep their gear, the image holds none of it
     }
@@ -908,12 +923,7 @@ __attribute__((used)) static void zzf_gear_split(uint32_t mgr) {
         SlotItems *si = &s_slot[k];
         const uint32_t packed = __atomic_exchange_n(&si->gear_packed, 0U, __ATOMIC_ACQ_REL);
         if (slot == 0 || (packed & GEAR_PACKED) == 0U) {
-            const uint32_t c = slot != 0 ? gear_scrub(slot) : 0U;  // a slot GU copied from a previewed one
-            if (c != 0U) {
-                forge_log(FORGE_LOG_WARN, "zzf: gear: slot %u: %u ZZF piece(s) on its slot select look made the "
-                          "game's own before writing", k + 1U, (unsigned)c);
-            }
-            continue;  // the image is as read (a parse puts it back): nothing else of ZZF's in it
+            continue;  // the image is as read (a parse puts it back): nothing of ZZF's in it
         }
         if ((packed & GEAR_MINE) != 0U) {
             split_slot(si, k, slot);
@@ -930,9 +940,7 @@ ZZF_MID_STUB(split_stub, "mov r0, r4\n", "zzf_gear_split", "zzf_gear_split_origi
 // read), its ZZF gear goes into the image for GU to read, and the image is put back as read right after.
 static uint64_t parse(uint32_t scene, uint32_t stream, uint32_t c, uint32_t d) {
     uint8_t *image = stream != 0U ? *(uint8_t **)(uintptr_t)(stream + STREAM_IMAGE) : 0;
-    if (image != 0 && image == image_of(s_mgr)) {
-        preview_undo();  // the slot as read: its file pick (hash) and merge see GU's bytes
-    }
+    preview_undo(image);  // the slot as read: its file pick (hash) and merge see GU's bytes
     const uint32_t at = stream != 0U ? *(const uint32_t *)(uintptr_t)(stream + STREAM_AT) : 0U;
     uint8_t *slot = 0;
     uint32_t k = 0U;
@@ -1186,9 +1194,7 @@ static uint64_t save_read(uint32_t mgr, uint32_t b, uint32_t c, uint32_t d) {
         s_file_state[k][0] = FILE_NONE;
         s_file_state[k][1] = FILE_NONE;
     }
-    for (uint32_t k = 0U; k < SLOTS; k++) {
-        __atomic_store_n(&s_preview_n[k], 0U, __ATOMIC_RELEASE);  // the read replaces the image: nothing to undo
-    }
+    preview_undo(image_of(mgr));  // before the read: always the right bytes, whatever the read then does
     s_reading = 1U;
     const uint64_t r = s_read(mgr, b, c, d);
     s_reading = 0U;

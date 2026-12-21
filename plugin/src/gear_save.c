@@ -753,11 +753,11 @@ uint32_t gear_preview(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *jou
     return mg.n;
 }
 
-uint32_t gear_scrub(uint8_t *slot) {
+uint32_t gear_scrub(uint8_t *slot, const uint8_t *previewed) {
     uint32_t c = 0U;
     for (uint32_t k = 0U; k < WORN_N; k++) {
         uint8_t *e = slot + COPIES + (COPY_STEP * k);
-        if (is_added(e) == 0U) {
+        if (is_added(e) == 0U || same(e, previewed + COPIES + (COPY_STEP * k), ENTRY) == 0U) {
             continue;
         }
         zero(e, ENTRY);

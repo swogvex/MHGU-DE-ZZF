@@ -45,10 +45,10 @@ uint32_t gear_merge(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *aside
 #define GEAR_PREVIEW_JOURNAL ((7U * (6U + 36U)) + (6U + 1U))
 uint32_t gear_preview(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *journal);
 
-// A slot GU did not pack this session but may write (a copy of a previewed slot): each header copy of a ZZF piece
-// becomes GU's empty piece of the part, the weapon's the starter weapon (and the class byte its class). Returns how
-// many copies changed.
-uint32_t gear_scrub(uint8_t *slot);
+// Another slot holding a previewed slot's look (GU copied it in memory): each header copy that is a ZZF piece and the
+// same as the previewed slot's copy k becomes GU's empty piece of the part, the weapon's the starter weapon (and the
+// class byte its class). Never touches a piece ZZF did not put there. Returns how many copies changed.
+uint32_t gear_scrub(uint8_t *slot, const uint8_t *previewed);
 
 // The slot back as it was before gear_merge (its journal).
 void gear_restore(uint8_t *slot, const uint8_t *journal, uint32_t n);

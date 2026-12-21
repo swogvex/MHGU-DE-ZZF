@@ -416,7 +416,7 @@ def preview(lib: ctypes.CDLL, slot: bytearray, rec: bytes) -> int:
     buf = (ctypes.c_uint8 * SLOT).from_buffer(slot)
     journal = (ctypes.c_uint8 * PREVIEW)()
     before = bytes(slot)
-    n = lib.gear_preview(buf, rec, len(rec), journal)
+    n = int(lib.gear_preview(buf, rec, len(rec), journal))
     after = bytes(slot)
     lib.gear_restore(buf, journal, n)  # undone exactly
     assert bytes(slot) == before
@@ -439,10 +439,17 @@ def test_preview_shows_only_the_header(lib: ctypes.CDLL) -> None:
     assert slot[CLASS_AT[0]] == original[CLASS_AT[0]]
     changed = [i for i in range(SLOT) if slot[i] != stand_in[i]]
     assert all(COPIES <= i < COPIES + 7 * 44 or i == CLASS_AT[0] for i in changed)  # nothing else
+    copied = bytearray(slot)  # GU copied the previewed slot in memory
+    other = bytearray(slot)
+    set_u16(
+        other, COPIES + 2, 138
+    )  # another ZZF sword than the previewed one: not ZZF's look, never touched
+    src = bytes(slot)
+    assert lib.gear_scrub((ctypes.c_uint8 * SLOT).from_buffer(copied), src) == 2
     assert (
-        lib.gear_scrub((ctypes.c_uint8 * SLOT).from_buffer(slot)) == 2
-    )  # a copied slot: made the game's own
-    assert u16(slot, COPIES) == 8 and u16(slot, COPIES + 44) == 1 and u16(slot, COPIES + 46) == 0
+        u16(copied, COPIES) == 8 and u16(copied, COPIES + 44) == 1 and u16(copied, COPIES + 46) == 0
+    )
+    assert lib.gear_scrub((ctypes.c_uint8 * SLOT).from_buffer(other), src) == 1  # only the head
 
 
 def test_preview_skips_what_is_not_in(lib: ctypes.CDLL) -> None:
@@ -455,3 +462,14 @@ def test_preview_skips_what_is_not_in(lib: ctypes.CDLL) -> None:
         lib.gear_kinds(3)
     set_u16(slot, COPIES + 2, 3)  # GU changed the copy since the split
     assert preview(lib, slot, rec) == 0
+
+
+def test_preview_class_byte_with_the_weapon(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 2, 1, 4)  # no GU weapon: the split's stand-in is the starter (class 1)
+    original = bytes(slot)
+    rec, _ = split(lib, slot)
+    assert slot[CLASS_AT[0]] == 1
+    preview(lib, slot, rec)
+    assert slot[CLASS_AT[0]] == original[CLASS_AT[0]] == 0  # back with the sword's copy
+    assert slot[CLASS_AT[1]] == 1  # the player record's: not the slot select's
