@@ -13,13 +13,13 @@ import build_plugin
 import pytest
 
 SRC = build_plugin.ROOT / "plugin" / "src"
-API = ("gear_held", "gear_split", "gear_merge", "gear_valid")
+API = ("gear_held", "gear_split", "gear_merge", "gear_restore", "gear_valid")
 SLOT = 0x11F8C4
 EQBOX, ENTRY = 0x62EE, 36
 WORN, CLASS_AT = 0x23B39, (0x240, 0x23B47)
 COPIES, CARD, MYSETS = 0x110, 0xC7211, 0x208C8
 NONE = 0xFFFF
-CAP = 8192
+CAP = 16384
 
 
 @pytest.fixture(scope="module")
@@ -84,10 +84,16 @@ def split(lib: ctypes.CDLL, slot: bytearray, aside: bytes = b"") -> tuple[bytes,
 
 def merge(lib: ctypes.CDLL, slot: bytearray, rec: bytes) -> tuple[bytes, list[int]]:
     buf = (ctypes.c_uint8 * SLOT).from_buffer(slot)
+    before = bytes(slot)
     aside = (ctypes.c_uint8 * CAP)()
     aside_n = ctypes.c_uint32()
+    journal = (ctypes.c_uint8 * CAP)()
     stats = (ctypes.c_uint32 * 4)()
-    lib.gear_merge(buf, rec, len(rec), aside, ctypes.byref(aside_n), stats)
+    jn = lib.gear_merge(buf, rec, len(rec), aside, ctypes.byref(aside_n), journal, stats)
+    after = bytes(slot)
+    lib.gear_restore(buf, journal, jn)  # the journal puts the slot back exactly
+    assert bytes(slot) == before
+    slot[:] = after
     return bytes(aside[: aside_n.value]), list(stats)
 
 
@@ -100,10 +106,12 @@ def test_vanilla_slot_untouched(lib: ctypes.CDLL) -> None:
     assert lib.gear_held(bytes(slot)) == 0
 
 
-def test_magnet_spike_class_never_touched(lib: ctypes.CDLL) -> None:
+def test_only_zzf_blocks_are_zzf(lib: ctypes.CDLL) -> None:
     slot = bytearray(SLOT)
-    put_entry(slot, 0, 12, 200)  # class 5
+    put_entry(slot, 0, 12, 200)  # class 5: Magnet Spike's
     put_entry(slot, 1, 25, 3)  # Tonfa's type
+    put_entry(slot, 2, 7, 256)  # past the u8 upgrade IDs
+    put_entry(slot, 3, 1, 1300)  # armour: no ZZF block yet
     assert lib.gear_held(bytes(slot)) == 0
     assert split(lib, slot) == (b"", 0)
 
@@ -187,3 +195,38 @@ def test_valid_refuses_bad_records(lib: ctypes.CDLL) -> None:
     assert lib.gear_valid(b"\x09\x00\x00\x00", 4) == 0
     big = b"\x03\x00" + (8).to_bytes(2, "little") + SLOT.to_bytes(4, "little")  # past the slot
     assert lib.gear_valid(big + b"\x01\x00\x00\x00", 12) == 0
+
+
+def test_worn_changed_without_zzf_keeps_class_and_starter(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 2, 10, 4)  # a Lance (class 3) is the only other weapon
+    rec, _ = split(lib, slot)
+    assert u16(slot, WORN) == 2 and slot[CLASS_AT[0]] == 3
+    set_u16(slot, WORN + 2, 2)  # played without ZZF: a helmet changed
+    merge(lib, slot, rec)
+    assert u16(slot, WORN) == 2 and slot[CLASS_AT[0]] == 3 and slot[CLASS_AT[1]] == 3
+    slot = hunter()
+    put_entry(slot, 2, 1, 4)  # no other weapon: the starter in entry 0
+    rec, _ = split(lib, slot)
+    set_u16(slot, WORN + 2, 2)
+    merge(lib, slot, rec)
+    assert u16(slot, WORN) == 0 and u16(slot, EQBOX) == 8  # the starter stays where it is worn
+
+
+def test_magnet_spike_weapon_never_the_replacement(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 2, 12, 3)  # only Magnet Spike's weapon besides ZZF's sword
+    split(lib, slot)
+    assert u16(slot, WORN) == 0 and slot[CLASS_AT[0]] == 1  # the starter, not class 5
+
+
+def test_asides_come_first_when_full(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 5, 7, 140)
+    rec, _ = split(lib, slot)
+    aside, _ = merge(lib, slot, rec)
+    full = bytearray(SLOT)
+    for i in range(1000):
+        put_entry(full, i, 7, 137)
+    out, left = split(lib, full, aside)
+    assert out.startswith(aside) and left > 0

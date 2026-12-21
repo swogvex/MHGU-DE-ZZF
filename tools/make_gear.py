@@ -44,13 +44,6 @@ class Weapon:
     text: tuple[str, str, str, str]  # make_items.TEXT_FIELDS order, CR LF line ends
 
 
-def gu_armor() -> int:
-    """GU's armour series count: ZZF's armour starts there (allocations.toml)."""
-    data = tomllib.loads(make_items.ALLOCATIONS.read_text(encoding="utf-8"))
-    taken = [t for t in data["taken"] if t["by"] == "GU" and t["space"] == "armor_series"]
-    return int(taken[0]["range"][1]) + 1
-
-
 def blocks() -> dict[str, tuple[int, int, int]]:
     """Per class: (ZZF's first ID, last ID, GU's count), from allocations.toml."""
     data = tomllib.loads(make_items.ALLOCATIONS.read_text(encoding="utf-8"))
@@ -172,7 +165,6 @@ def header(weapons: list[Weapon]) -> str:
         "#else\n#define ZZF_WEAPON_N WEAPONS_RELEASE_N\n#endif\n"
         f"#define WEAPON_MATERIALS {MATERIALS}U\n"
         f"#define GU_W00 {known['w00'][2]}U  // the game's Great Swords (allocations.toml)\n"
-        f"#define GU_ARMOR {gu_armor()}U  // ZZF's armour from here (gear_save.c)\n"
         "// Per class, GU's weapon count: ZZF's weapons from there (0xFFFF: never ZZF's class).\n"
         f"static const uint16_t GU_WEAPONS[{N_CLASSES}] = {{{gu_weapons}}};\n"
     )

@@ -166,7 +166,7 @@ typedef struct {
     uint32_t dirty;      // changed since the last file
     uint8_t keep;        // files that are not this character's or cannot be read: never written this session
     uint8_t fresh;       // the files were read since the last pick or write: the next load may pick from them
-    uint8_t gear_packed;  // packed since the last split: the next write splits it (gear_split)
+    uint8_t gear_packed;  // GEAR_PACKED | GEAR_MINE since the last split (set by a pack, taken by the save thread)
     uint8_t gear[GEAR_CAP];   // the character's ZZF gear (gear_save.c records), as its file holds it
     uint32_t gear_n;
     uint8_t aside[GEAR_CAP];  // records the last merge found no place for: written again by the next split
@@ -192,6 +192,10 @@ uint32_t zzf_save_write_original;  // NOLINT(misc-use-internal-linkage)
 // The same for SPLIT_HOOK (then 0x877c60); read by split_stub's asm
 uint32_t zzf_gear_split_original;  // NOLINT(misc-use-internal-linkage)
 static uint8_t s_gear_out[GEAR_CAP];
+static uint8_t s_journal[GEAR_CAP];  // a parse's merge, put back right after it (game thread)
+static uint8_t s_gear_in[SLOTS];     // the slot's last parse had its character's ZZF gear in (or none to put in)
+#define GEAR_PACKED 1U
+#define GEAR_MINE 2U  // the pack was of the character ZZF follows, with its gear in
 
 static Fn s_pack_live;
 static Fn s_pack_flag;
@@ -794,24 +798,17 @@ ZZF_MID_STUB(write_stub, "mov r0, r4\n", "zzf_save_write", "zzf_save_write_origi
 
 // ---- ZZF's gear out of GU's file (gear_save.c) ----
 
-// Slot k's ZZF gear out of the image: kept as the character's when the live character is that slot's (as its items),
-// else only out of GU's file (a character ZZF does not follow: like its items, not saved).
+// Slot k's ZZF gear out of the image, kept as the character's. Only for a pack of the character ZZF followed with its
+// gear back in (else a split could replace its file's gear with none): another pack leaves the image as it is (a ZZF
+// piece then stays in GU's file, WARN), so no piece is ever thrown away.
 static void split_slot(SlotItems *si, uint32_t k, uint8_t *slot) {
-    const uint32_t mine = si->keep == 0U && s_owner == (int)k ? 1U : 0U;
     uint32_t left = 0U;
-    const uint32_t n = gear_split(slot, si->aside, mine != 0U ? si->aside_n : 0U, s_gear_out, &left);
+    const uint32_t n = gear_split(slot, si->aside, si->aside_n, s_gear_out, &left);
     if (left != 0U) {
         forge_log(FORGE_LOG_WARN, "zzf: gear: slot %u: %u ZZF piece(s) stay in the game's save (no room in ZZF's file, "
                   "or no other weapon to hold)", k + 1U, (unsigned)left);
     }
-    if (mine == 0U) {
-        if (n != 0U) {
-            forge_log(FORGE_LOG_WARN, "zzf: gear: slot %u saved while ZZF follows slot %d: its ZZF gear kept out of "
-                      "the game's save, its ZZF file not changed", k + 1U, s_owner + 1);
-        }
-        return;
-    }
-    si->aside_n = 0U;  // written again in s_gear_out
+    si->aside_n = 0U;  // written again in s_gear_out (first: never cut)
     if (n != si->gear_n || same_bytes(s_gear_out, si->gear, n) == 0U) {
         for (uint32_t i = 0U; i < n; i++) {
             si->gear[i] = s_gear_out[i];
@@ -832,40 +829,52 @@ __attribute__((used)) static void zzf_gear_split(uint32_t mgr) {
     for (uint32_t k = 0U; k < SLOTS; k++) {
         uint8_t *slot = image_slot(image, k);
         SlotItems *si = &s_slot[k];
-        if (slot == 0 || (si->gear_packed == 0U && gear_held(slot) == 0U)) {
-            continue;
+        const uint32_t packed = __atomic_exchange_n(&si->gear_packed, 0U, __ATOMIC_ACQ_REL);
+        if (slot == 0 || (packed & GEAR_PACKED) == 0U) {
+            continue;  // the image is as read (a parse puts it back): nothing of ZZF's in it
         }
-        si->gear_packed = 0U;
-        split_slot(si, k, slot);
+        if ((packed & GEAR_MINE) != 0U) {
+            split_slot(si, k, slot);
+        } else if (gear_held(slot) != 0U) {
+            forge_log(FORGE_LOG_WARN, "zzf: gear: slot %u packed while ZZF does not follow its character: its ZZF gear "
+                      "stays in the game's save (needs ZZF to load)", k + 1U);
+        }
     }
 }
 
 ZZF_MID_STUB(split_stub, "mov r0, r4\n", "zzf_gear_split", "zzf_gear_split_original")
 
-// GU's parse of one slot into the live character: the slot picks its ZZF file first (by the bytes as read), then its
-// ZZF gear goes back into the image, where GU reads it.
+// GU's parse of one slot of the save image into the live character: the slot picks its ZZF file first (by the bytes as
+// read), its ZZF gear goes into the image for GU to read, and the image is put back as read right after.
 static uint64_t parse(uint32_t scene, uint32_t stream, uint32_t c, uint32_t d) {
     uint8_t *image = stream != 0U ? *(uint8_t **)(uintptr_t)(stream + STREAM_IMAGE) : 0;
     const uint32_t at = stream != 0U ? *(const uint32_t *)(uintptr_t)(stream + STREAM_AT) : 0U;
-    for (uint32_t k = 0U; image != 0 && s_ready != 0U && k < SLOTS; k++) {
-        uint8_t *slot = image_slot(image, k);
-        if (slot == 0 || (uint32_t)(uintptr_t)slot != at) {
-            continue;
-        }
-        pick_slot(image, k);
-        SlotItems *si = &s_slot[k];
-        if (si->gear_n == 0U || si->keep != 0U || gear_ready() == 0U || items_ready() == 0U) {
-            break;
-        }
+    uint8_t *slot = 0;
+    uint32_t k = 0U;
+    // only the save image's slots: 0x3e0db8 has other callers over other buffers (0x3e7d10, 0x3e7f90, 0x3e8254)
+    for (; image != 0 && image == image_of(s_mgr) && s_ready != 0U && k < SLOTS && slot == 0; k++) {
+        slot = (uint32_t)(uintptr_t)image_slot(image, k) == at ? image_slot(image, k) : 0;
+    }
+    if (slot == 0) {
+        return s_parse(scene, stream, c, d);
+    }
+    k--;
+    pick_slot(image, k);
+    SlotItems *si = &s_slot[k];
+    const uint32_t ok = si->keep == 0U && gear_ready() != 0U && items_ready() != 0U ? 1U : 0U;
+    s_gear_in[k] = ok;  // the character's gear is in (or it has none): its packs may split
+    uint32_t journal = 0U;
+    if (ok != 0U && si->gear_n != 0U) {
         GearStats st;
-        gear_merge(slot, si->gear, si->gear_n, si->aside, &si->aside_n, &st);
+        journal = gear_merge(slot, si->gear, si->gear_n, si->aside, &si->aside_n, s_journal, &st);
         forge_log(st.aside != 0U ? FORGE_LOG_WARN : FORGE_LOG_INFO,
                   "zzf: gear: slot %u: ZZF gear back in (%u placed, %u moved, %u left as the game has them, %u kept "
                   "aside for later)", k + 1U, (unsigned)st.placed, (unsigned)st.moved, (unsigned)st.kept,
                   (unsigned)st.aside);
-        break;
     }
-    return s_parse(scene, stream, c, d);
+    const uint64_t r = s_parse(scene, stream, c, d);
+    gear_restore(slot, s_journal, journal);  // the image as read: a later write of it holds no ZZF piece
+    return r;
 }
 
 // ---- the Item Box sort ----
@@ -956,7 +965,9 @@ static void count_in(const Stack *s, uint32_t n, uint32_t in[3]) {
 static uint64_t pack(Fn original, uint32_t scene, uint32_t slot, uint32_t c, uint32_t d) {
     const uint32_t mine = slot < SLOTS && s_owner == (int)slot ? 1U : 0U;
     if (slot < SLOTS) {
-        s_slot[slot].gear_packed = 1U;
+        const uint8_t mark = mine != 0U && s_slot[slot].keep == 0U && s_gear_in[slot] != 0U ? GEAR_PACKED | GEAR_MINE
+                                                                                         : GEAR_PACKED;
+        __atomic_store_n(&s_slot[slot].gear_packed, mark, __ATOMIC_RELEASE);
     }
     const uint32_t n = take_out(s_aside, mine != 0U ? MAX_STACKS - s_slot[slot].over_n : MAX_STACKS);
     if (mine != 0U) {

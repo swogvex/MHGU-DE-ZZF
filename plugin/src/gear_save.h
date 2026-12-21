@@ -4,7 +4,9 @@
 
 #include <stdint.h>
 
-#define GEAR_CAP 8192U  // bytes of gear records per character in ZZF's file (about 200 pieces)
+// shortcut: 16 KiB of records per character: about 300 pieces when every My Set uses them (records past it leave the
+// pieces in GU's save, WARN); grow with the file version when real Frontier gear fills it
+#define GEAR_CAP 16384U
 
 typedef struct {
     uint32_t placed;  // records put back
@@ -22,8 +24,13 @@ uint32_t gear_held(const uint8_t *slot);
 uint32_t gear_split(uint8_t *slot, const uint8_t *aside, uint32_t aside_n, uint8_t *out, uint32_t *left);
 
 // Puts the records of a split back into the slot. Records with no place now (box full, or a piece this build does not
-// have) go to aside (GEAR_CAP bytes), *aside_n bytes.
-void gear_merge(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *aside, uint32_t *aside_n, GearStats *st);
+// have) go to aside (GEAR_CAP bytes), *aside_n bytes. Every change goes into journal (GEAR_CAP bytes); returns its
+// bytes, for gear_restore.
+uint32_t gear_merge(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *aside, uint32_t *aside_n, uint8_t *journal,
+                    GearStats *st);
+
+// The slot back as it was before gear_merge (its journal).
+void gear_restore(uint8_t *slot, const uint8_t *journal, uint32_t n);
 
 // 1 when in[0..n) is a list of well-formed records (a file's, before any merge).
 uint32_t gear_valid(const uint8_t *in, uint32_t n);

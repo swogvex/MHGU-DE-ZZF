@@ -4,7 +4,7 @@
 //
 // The split, in this order (the worn gear first, so a piece the budget leaves in the box is just not worn):
 //   worn gear (7 x u16 box index): a worn ZZF weapon becomes a vanilla weapon of the box (its class first), else a
-//     starter weapon (class 1, ID 1) in the first empty entry; a worn ZZF armour piece becomes none; the two weapon
+//     starter weapon (class 1, ID 1) in the first empty entry; any other worn ZZF piece becomes none; the two weapon
 //     class bytes follow the replacement. A hunter with nothing to hold keeps everything in GU's slot (no record).
 //   the slot header's copies of the worn pieces (the slot select's hunter): the replacement, or GU's empty piece of
 //     the part (type k, the rest zero: a zero copy left that hunter unfinished, DE bench).
@@ -40,7 +40,7 @@
 #define MYSET_SPAN 56U
 #define JEWEL_COPY 6U
 #define TYPE_MASK 0x1FU
-#define ARMOUR_LAST 5U
+#define WEAPON_ID_LAST 255U  // upgrade-tree IDs are u8 (allocations.toml)
 #define WEAPON_FIRST 7U
 #define WEAPON_LAST 21U
 #define STARTER_CLASS 1U
@@ -55,6 +55,7 @@ enum { K_GEAR = 2, K_BYTES = 3 };
 static uint8_t s_added[EQBOX_N];      // split: entry i holds a ZZF piece
 static uint16_t s_moved[EQBOX_N];     // merge: where record i's piece went (NONE: no record, UNPLACED: aside)
 static uint8_t s_unplaced[WORN_N];    // merge: the piece worn at x is aside, so its copies stay as GU has them
+static uint32_t s_worn_back;          // merge: the worn gear is the split's again (its copies may follow it)
 
 static uint32_t rd16(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8U);
@@ -108,16 +109,14 @@ static uint8_t *entry(uint8_t *slot, uint32_t i) {
     return slot + EQBOX + (ENTRY * i);
 }
 
-// A piece of ZZF's ID blocks (allocations.toml): a weapon at or past GU's count of its class (never Magnet Spike's
-// class), an armour piece at or past GU's armour count.
+// A piece of ZZF's ID blocks (allocations.toml): a weapon from GU's count of its class to 255, never Magnet Spike's
+// class. Armour has no ZZF block yet (its limit is still being researched): none is ZZF's.
 static uint32_t is_added(const uint8_t *e) {
     const uint32_t t = rd16(e) & TYPE_MASK;
     const uint32_t id = rd16(e + 2);
-    if (t >= 1U && t <= ARMOUR_LAST) {
-        return id >= GU_ARMOR ? 1U : 0U;
-    }
     if (t >= WEAPON_FIRST && t <= WEAPON_LAST) {
-        return GU_WEAPONS[t - WEAPON_FIRST] != NONE && id >= GU_WEAPONS[t - WEAPON_FIRST] ? 1U : 0U;
+        return GU_WEAPONS[t - WEAPON_FIRST] != NONE && id >= GU_WEAPONS[t - WEAPON_FIRST] && id <= WEAPON_ID_LAST ? 1U
+                                                                                                                  : 0U;
     }
     return 0U;
 }
@@ -197,7 +196,9 @@ static uint32_t replacement(uint8_t *slot, uint32_t cls) {
     for (uint32_t pass = 0U; pass < 2U; pass++) {
         for (uint32_t j = 0U; j < EQBOX_N; j++) {
             const uint32_t t = rd16(entry(slot, j)) & TYPE_MASK;
-            if (t >= WEAPON_FIRST && t <= WEAPON_LAST && s_added[j] == 0U && (pass != 0U || t - WEAPON_FIRST == cls)) {
+            // a game weapon: never Magnet Spike's class (GU's save would then need that mod)
+            if (t >= WEAPON_FIRST && t <= WEAPON_LAST && GU_WEAPONS[t - WEAPON_FIRST] != NONE && s_added[j] == 0U &&
+                (pass != 0U || t - WEAPON_FIRST == cls)) {
                 return j;
             }
         }
@@ -314,6 +315,15 @@ uint32_t gear_split(uint8_t *slot, const uint8_t *aside, uint32_t aside_n, uint8
         s_added[i] = (uint8_t)is_added(entry(slot, i));
         held += s_added[i];
     }
+    // asides first, as they were: they live nowhere else
+    for (uint32_t o = 0U; o + REC <= aside_n && o + REC + rd16(aside + o + 2) <= aside_n;) {
+        const uint32_t len = rd16(aside + o + 2);
+        uint8_t *p = put(&w, aside[o], len);
+        if (p != 0) {
+            cpy(p, aside + o + REC, len);
+        }
+        o += REC + len;
+    }
     uint32_t stuck = 0U;
     if (held != 0U) {
         const uint32_t got = split_worn(&w);
@@ -325,19 +335,35 @@ uint32_t gear_split(uint8_t *slot, const uint8_t *aside, uint32_t aside_n, uint8
             split_box(&w);
         }
     }
-    for (uint32_t o = 0U; o + REC <= aside_n && o + REC + rd16(aside + o + 2) <= aside_n;) {  // asides, as they were
-        const uint32_t len = rd16(aside + o + 2);
-        uint8_t *p = put(&w, aside[o], len);
-        if (p != 0) {
-            cpy(p, aside + o + REC, len);
-        }
-        o += REC + len;
-    }
     *left = stuck + w.left;
     return w.n;
 }
 
 // ---- merge ----
+
+typedef struct {
+    uint8_t *slot;
+    uint8_t *j;  // {u32 offset, u16 n, the n bytes before} per change: gear_restore puts them back
+    uint32_t n;
+} Merge;
+
+// The slot's bytes at..at+m become `to`, the old ones into the journal (it never overflows: each change is smaller
+// than the record it comes from, and the journal is as large as the records).
+static void change(Merge *mg, uint32_t at, const uint8_t *to, uint32_t m) {
+    if (mg->n + 6U + m <= GEAR_CAP) {
+        wr32(mg->j + mg->n, at);
+        wr16(mg->j + mg->n + 4, m);
+        cpy(mg->j + mg->n + 6, mg->slot + at, m);
+        mg->n += 6U + m;
+    }
+    cpy(mg->slot + at, to, m);
+}
+
+void gear_restore(uint8_t *slot, const uint8_t *journal, uint32_t n) {
+    for (uint32_t o = 0U; o + 6U <= n && o + 6U + rd16(journal + o + 4) <= n; o += 6U + rd16(journal + o + 4)) {
+        cpy(slot + rd32(journal + o), journal + o + 6, rd16(journal + o + 4));  // changes never overlap: any order
+    }
+}
 
 static void put_aside(uint8_t *aside, uint32_t *aside_n, const uint8_t *rec, GearStats *st) {
     const uint32_t len = REC + rd16(rec + 2);
@@ -349,7 +375,8 @@ static void put_aside(uint8_t *aside, uint32_t *aside_n, const uint8_t *rec, Gea
 }
 
 // NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-static void merge_gear(uint8_t *slot, const uint8_t *rec, uint8_t *aside, uint32_t *aside_n, GearStats *st) {
+static void merge_gear(Merge *mg, const uint8_t *rec, uint8_t *aside, uint32_t *aside_n, GearStats *st) {
+    uint8_t *slot = mg->slot;
     const uint32_t i = rd16(rec + REC);
     const uint8_t *e = rec + REC + 2;
     if (i >= EQBOX_N) {
@@ -366,7 +393,7 @@ static void merge_gear(uint8_t *slot, const uint8_t *rec, uint8_t *aside, uint32
         put_aside(aside, aside_n, rec, st);
         return;
     }
-    cpy(entry(slot, j), e, ENTRY);
+    change(mg, EQBOX + (ENTRY * j), e, ENTRY);
     s_moved[i] = (uint16_t)j;
     st->placed++;
     st->moved += j != i ? 1U : 0U;
@@ -407,51 +434,84 @@ static void merge_refs(uint8_t *to, const uint8_t *van, uint32_t jewels, uint32_
     }
 }
 
-static void merge_bytes(uint8_t *slot, const uint8_t *p, GearStats *st) {
+static uint32_t is_set(uint32_t at, uint32_t m) {
+    return m == MYSET_SPAN && at >= MYSETS && at < MYSETS + (MYSET * MYSET_N) && (at - MYSETS) % MYSET == MYSET_REFS
+               ? 1U
+               : 0U;
+}
+
+static void merge_bytes(Merge *mg, const uint8_t *p, GearStats *st) {
     const uint32_t at = rd32(p);
     const uint32_t m = rd16(p + 4);
     const uint8_t *orig = p + 6;
     const uint8_t *van = p + 6 + m;
-    if (same(slot + at, orig, m) != 0U) {
+    const uint32_t worn = at == WORN && m == WORN_BYTES ? 1U : 0U;
+    const uint32_t x = follows(at, m);
+    if (same(mg->slot + at, orig, m) != 0U) {
+        s_worn_back = worn != 0U ? 1U : s_worn_back;
         return;
     }
-    if (same(slot + at, van, m) == 0U) {
+    if (same(mg->slot + at, van, m) == 0U) {
         st->kept++;  // changed without ZZF: GU's slot is the truth
         return;
     }
-    const uint32_t x = follows(at, m);
-    if (x != NONE && s_unplaced[x] != 0U) {
-        return;  // the piece worn there is aside: the replacement stays
+    if (x != NONE && (s_worn_back == 0U || s_unplaced[x] != 0U)) {
+        st->kept++;  // the worn gear is not the split's (changed without ZZF, or its piece aside): its copies stay
+        return;
     }
-    cpy(slot + at, orig, m);
-    if (at == WORN && m == WORN_BYTES) {
-        merge_refs(slot + at, van, 0U, 1U);
-    } else if (m == MYSET_SPAN && at >= MYSETS && (at - MYSETS) % MYSET == MYSET_REFS && at < MYSETS + (MYSET * MYSET_N)) {
-        merge_refs(slot + at, van, MYSET_JEWELS, 0U);
+    uint8_t to[MYSET_SPAN];  // the largest record a merge changes refs in; others are copied whole
+    if (worn != 0U || is_set(at, m) != 0U) {
+        cpy(to, orig, m);
+        merge_refs(to, van, worn != 0U ? 0U : MYSET_JEWELS, worn);
+        change(mg, at, to, m);
+        s_worn_back = worn != 0U ? 1U : s_worn_back;
+    } else {
+        change(mg, at, orig, m);
     }
     st->placed++;
 }
 
 // NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
-void gear_merge(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *aside, uint32_t *aside_n, GearStats *st) {
+uint32_t gear_merge(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *aside, uint32_t *aside_n, uint8_t *journal,
+                    GearStats *st) {
+    Merge mg = {slot, journal, 0U};
     for (uint32_t i = 0U; i < EQBOX_N; i++) {
         s_moved[i] = NONE;
     }
     for (uint32_t x = 0U; x < WORN_N; x++) {
         s_unplaced[x] = 0U;
     }
+    s_worn_back = 0U;
     *aside_n = 0U;
     *st = (GearStats){0U, 0U, 0U, 0U};
     for (uint32_t o = 0U; o + REC <= n && o + REC + rd16(in + o + 2) <= n; o += REC + rd16(in + o + 2)) {
         if (in[o] == K_GEAR) {
-            merge_gear(slot, in + o, aside, aside_n, st);  // gear first: the references follow a piece that moved
+            merge_gear(&mg, in + o, aside, aside_n, st);  // gear first: the references follow a piece that moved
         }
     }
     for (uint32_t o = 0U; o + REC <= n && o + REC + rd16(in + o + 2) <= n; o += REC + rd16(in + o + 2)) {
         if (in[o] == K_BYTES) {
-            merge_bytes(slot, in + o + REC, st);
+            merge_bytes(&mg, in + o + REC, st);
         }
     }
+    return mg.n;
+}
+
+// A bytes record only where the split writes one, its box indexes inside the box.
+static uint32_t bytes_ok(const uint8_t *p) {
+    const uint32_t at = rd32(p);
+    const uint32_t m = rd16(p + 4);
+    const uint32_t refs = (at == WORN && m == WORN_BYTES) || is_set(at, m) != 0U ? 1U : 0U;
+    if (refs == 0U && follows(at, m) == NONE) {
+        return 0U;
+    }
+    for (uint32_t x = 0U; refs != 0U && x < WORN_N; x++) {
+        const uint32_t b = rd16(p + 6 + (2U * x));
+        if (b != NONE && b >= EQBOX_N) {
+            return 0U;
+        }
+    }
+    return 1U;
 }
 
 uint32_t gear_valid(const uint8_t *in, uint32_t n) {
@@ -465,8 +525,7 @@ uint32_t gear_valid(const uint8_t *in, uint32_t n) {
             if (len != GEAR_REC || rd16(p) >= EQBOX_N) {
                 return 0U;
             }
-        } else if (in[o] != K_BYTES || len < 6U || len != 6U + (2U * rd16(p + 4)) || rd16(p + 4) == 0U ||
-                   rd32(p) > SLOT_BYTES || rd16(p + 4) > SLOT_BYTES - rd32(p)) {
+        } else if (in[o] != K_BYTES || len < 6U || len != 6U + (2U * rd16(p + 4)) || bytes_ok(p) == 0U) {
             return 0U;
         }
         o += REC + len;
