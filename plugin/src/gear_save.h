@@ -8,8 +8,8 @@
 // pieces in GU's save, WARN); grow with the file version when real Frontier gear fills it
 #define GEAR_CAP 16384U
 // A merge's journal: its gear and bytes changes (no larger than their records), and one change per smithy map
-// (15 classes x 2 maps, each at most 6 + 20 B).
-#define GEAR_JOURNAL (GEAR_CAP + (30U * 26U))
+// (15 weapon classes x 2 maps, each at most 6 + 20 B; 5 armour parts: listed at most 6 + 36 B, NEW 6 + 128 B).
+#define GEAR_JOURNAL (GEAR_CAP + (30U * 26U) + (5U * 42U) + (5U * 134U))
 
 typedef struct {  // pieces and byte records only: smithy marks are not counted
     uint32_t placed;  // records put back

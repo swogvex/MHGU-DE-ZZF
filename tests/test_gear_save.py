@@ -10,6 +10,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import build_plugin
+import make_gear
 import pytest
 
 SRC = build_plugin.ROOT / "plugin" / "src"
@@ -28,7 +29,7 @@ WORN, CLASS_AT = 0x23B39, (0x240, 0x23B47)
 COPIES, CARD, MYSETS = 0x110, 0xC7211, 0x208C8
 NONE = 0xFFFF
 CAP = 16384
-JOURNAL = CAP + 30 * 26
+JOURNAL = CAP + 30 * 26 + 5 * 42 + 5 * 134
 
 
 @pytest.fixture(scope="module")
@@ -361,3 +362,48 @@ def test_armour_aside_when_its_tables_are_not_in(lib: ctypes.CDLL) -> None:
         stats[3] == 1 and len(aside) == 4 + 2 + ENTRY
     )  # the head waits aside, the sword goes back
     assert u16(slot, EQBOX + ENTRY * 5 + 2) == 137
+
+
+ARMOUR_SMITHY, ARMOUR_BY_ID = 0x3907, 0x4D5F  # per part: listed + NEW (576 B); by ID (never split)
+GU_ACREATE = (563, 554, 538, 517, 548)
+
+
+def test_armour_marks_out_and_back(lib: ctypes.CDLL) -> None:
+    slot = bytearray(SLOT)
+    for p, c in enumerate(GU_ACREATE):
+        at = ARMOUR_SMITHY + 576 * p
+        set_bit(slot, at, 4 * c - 1)  # GU's last record's last sub: stays
+        set_bit(slot, at, 4 * c)  # ZZF's first record ([V] the bench save: 2252 for heads)
+        set_bit(slot, at, 2303)
+        set_bit(slot, at + 288, 1286)  # NEW of GU's last series: stays
+        set_bit(slot, at + 288, 1287)  # NEW of ZZF's first series
+        set_bit(slot, at + 288, 2303)  # NEW's last bit, beside the next part's map
+    for b in (2052, 3267):
+        set_bit(slot, ARMOUR_BY_ID, b)  # vanilla bits past 1287 (U49)
+    before = bytes(slot)
+    rec, left = split(lib, slot)
+    assert left == 0 and lib.gear_valid(rec, len(rec)) == 1
+    assert rec.count(b"\x04\x00\x08\x00") == 20
+    vanilla = bytearray(SLOT)
+    for p, c in enumerate(GU_ACREATE):
+        set_bit(vanilla, ARMOUR_SMITHY + 576 * p, 4 * c - 1)
+        set_bit(vanilla, ARMOUR_SMITHY + 576 * p + 288, 1286)
+    for b in (2052, 3267):
+        set_bit(vanilla, ARMOUR_BY_ID, b)
+    assert bytes(slot) == bytes(vanilla)
+    merge(lib, slot, rec)  # the journal (sized for every map) puts it back exactly
+    assert bytes(slot) == before
+
+
+def test_armour_journal_room() -> None:
+    gu = make_gear.blocks("armor_create")
+    assert tuple(gu[f"a{p:02d}"][2] for p in range(5)) == GU_ACREATE
+    assert all(288 - (4 * c) // 8 <= 36 for c in GU_ACREATE)  # gear_save.h's 5 x (6 + 36)
+
+
+def test_valid_refuses_armour_bits_outside_zzf(lib: ctypes.CDLL) -> None:
+    assert lib.gear_valid(bits_rec(ARMOUR_SMITHY, 2252, 52), 12) == 1
+    assert lib.gear_valid(bits_rec(ARMOUR_SMITHY, 2251, 1), 12) == 0  # GU's
+    assert lib.gear_valid(bits_rec(ARMOUR_SMITHY + 288, 1286, 1), 12) == 0  # GU's NEW
+    assert lib.gear_valid(bits_rec(ARMOUR_SMITHY, 2303, 2), 12) == 0  # past the map
+    assert lib.gear_valid(bits_rec(ARMOUR_BY_ID, 1287, 1), 12) == 0

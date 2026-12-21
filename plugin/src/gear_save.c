@@ -11,9 +11,9 @@
 //   the own Guild Card's equipment (shown to other players): a ZZF piece zeroed.
 //   My Sets: a ZZF piece's index none, its jewel copies zero.
 //   the equipment box: each ZZF piece as a gear record, its entry zeroed.
-//   the smithy marks (S3.2c, DE's bit_range): per weapon class, the listed and NEW bits of ZZF's forge records, each
-//     run of set bits a bits record, the bits cleared. Not the by-ID map (0x45DF): a save that never ran a mod holds
-//     bits there past GU's weapon counts (unknowns U49), so its bits are not known to be ZZF's.
+//   the smithy marks (S3.2c, DE's bit_range): per weapon class and armour part (S3.2f), the listed and NEW bits of
+//     ZZF's forge records, each run of set bits a bits record, the bits cleared. Not the by-ID maps (0x45DF, 0x4D5F): a
+//     save that never ran a mod holds bits there past GU's counts (unknowns U49), so its bits are not known to be ZZF's.
 // Records: {u8 kind, u8 0, u16 length, payload}. Gear (2): u16 box index, the 36-byte entry. Bytes (3): u32 offset,
 // u16 n, the n original bytes, the n bytes GU's slot got. Bits (4): u32 offset, u16 first bit, u16 bits. The merge puts
 // gear back first (its own entry when empty, else the first empty one; the worn gear and My Sets follow it), then each
@@ -61,8 +61,18 @@
 #define SMITHY_BITS 160U  // GU's setter 0x52484c has no bound: a class's records stop at 159 (allocations.toml)
 #define SMITHY_SPAN (SMITHY_BITS / 8U)
 #define CLASSES 15U
+#define PARTS 5U
 #define MAPS 2U
-_Static_assert(CLASSES * MAPS * (6U + SMITHY_SPAN) <= GEAR_JOURNAL - GEAR_CAP, "journal room for the smithy maps");
+#define ARMOUR_SMITHY 0x3907U  // per part 576 B: listed bits (4 x forge record + sub), then NEW bits (by armour ID)
+#define ARMOUR_STEP 576U
+#define ARMOUR_NEW 288U
+#define ARMOUR_MARK_LAST 2303U  // GU's 288-byte maps
+#define ARMOUR_LISTED_SPAN 36U  // ZZF's listed bytes of a part: 30 at most today (count 517), 6 spare
+#define MAP_SPAN 128U           // the widest map's ZZF bytes: armour NEW, bits 1287..2303
+#define ALL_MAPS ((CLASSES + PARTS) * MAPS)
+_Static_assert((CLASSES * MAPS * (6U + SMITHY_SPAN)) + (PARTS * ((6U + ARMOUR_LISTED_SPAN) + (6U + MAP_SPAN))) <=
+                   GEAR_JOURNAL - GEAR_CAP,
+               "journal room for the smithy maps");
 
 enum { K_GEAR = 2, K_BYTES = 3, K_BITS = 4 };
 
@@ -182,10 +192,17 @@ uint32_t gear_held(const uint8_t *slot) {
     return 0U;
 }
 
-// Smithy bit map k (class k / 2; listed, NEW): its offset and ZZF's bits first..last (DE's bit_range: never a
-// vanilla bit). 0 for Magnet Spike's class.
+// Smithy bit map k (weapon class k / 2, then armour part k / 2 - 15; listed, NEW): its offset and ZZF's bits
+// first..last (DE's bit_range: never a vanilla bit). 0 for Magnet Spike's class.
 static uint32_t bit_map(uint32_t k, uint32_t *first, uint32_t *last) {
     const uint32_t t = k / MAPS;
+    if (t >= CLASSES && t < CLASSES + PARTS) {
+        const uint32_t p = t - CLASSES;
+        *last = ARMOUR_MARK_LAST;
+        // NEW: by armour ID, ZZF's from GU's count ([V] a played GU save: none past 1057)
+        *first = k % MAPS == 0U ? 4U * GU_ACREATE[p] : GU_ARMOR;
+        return ARMOUR_SMITHY + (ARMOUR_STEP * p) + (k % MAPS == 0U ? 0U : ARMOUR_NEW);
+    }
     if (t >= CLASSES || GU_WEAPONS[t] == NONE) {
         return 0U;
     }
@@ -358,7 +375,7 @@ static void split_box(Out *w) {
 
 // Each run of ZZF's set smithy bits as a bits record, the bits cleared.
 static void split_bits(Out *w) {
-    for (uint32_t k = 0U; k < CLASSES * MAPS; k++) {
+    for (uint32_t k = 0U; k < ALL_MAPS; k++) {
         uint32_t b = 0U;
         uint32_t last = 0U;
         const uint32_t o = bit_map(k, &b, &last);
@@ -550,14 +567,14 @@ static void merge_bytes(Merge *mg, const uint8_t *p, GearStats *st) {
 // Every bits record of the file set again, one change per map (records of one map may share a byte: one journal entry
 // keeps gear_restore exact). Only gear_valid's records reach here; a record outside the map's ZZF bits is skipped.
 static void merge_bits(Merge *mg, const uint8_t *in, uint32_t n) {
-    for (uint32_t k = 0U; k < CLASSES * MAPS; k++) {
+    for (uint32_t k = 0U; k < ALL_MAPS; k++) {
         uint32_t first = 0U;
         uint32_t last = 0U;
         const uint32_t o = bit_map(k, &first, &last);
         const uint32_t lo = first >> 3U;
         const uint32_t span = (last >> 3U) + 1U - lo;
-        uint8_t to[SMITHY_SPAN];
-        if (o == 0U) {
+        uint8_t to[MAP_SPAN];
+        if (o == 0U || span > MAP_SPAN) {  // never with GU's counts (test_armour_journal_room): no overflow of to
             continue;
         }
         zero(to, sizeof to);
@@ -666,7 +683,7 @@ static uint32_t bits_ok(const uint8_t *p) {
     const uint32_t o = rd32(p);
     const uint32_t b = rd16(p + 4);
     const uint32_t m = rd16(p + 6);
-    for (uint32_t k = 0U; k < CLASSES * MAPS; k++) {
+    for (uint32_t k = 0U; k < ALL_MAPS; k++) {
         uint32_t first = 0U;
         uint32_t last = 0U;
         if (bit_map(k, &first, &last) == o && o != 0U) {
