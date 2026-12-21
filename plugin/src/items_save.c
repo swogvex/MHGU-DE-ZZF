@@ -1,4 +1,4 @@
-// ZZF's own items, save v2 (bench spike, D59/D66-D69; built only with build_plugin.py --item-spike, never released):
+// ZZF's own items, save v3 (S3.1; first built as the bench spike, D59/D66-D69, D77; built in with items.c):
 // ZZF's item stacks never reach GU's save. They live in ZZF's own pair of files per character slot,
 // savedata:\zzf_<slot>a.bin / zzf_<slot>b.bin, and are taken out of the live Item Box, the pouch and the item
 // loadouts around every pack of the live character, put back after it and after a load (docs/ai/design-items.md
@@ -17,20 +17,26 @@
 //   0x199ae4                                      the Item Box sort, replaced (box_sort: every 12-bit ID)
 //   0x877e90 (mid-function, in the save write)    GU's files written, not committed: ZZF's file written
 //                                                 there, so GU's commit 0x877ea4 covers all three
-// Identity (D69, read only): a file holds DE's link of the slot (always 0 since ZZF stands alone, D74), the hunter name and the FNV-1a
-// of the slot's bytes as written. At load the file whose hash matches the slot read is the one for that save; else
-// the newest file of the same link and name (played without ZZF, or an older backup: WARN); another character's files
-// are never applied and never written over.
-// File v2 (8260 B): 64-byte header {"ZFF1", u16 version 2, u8 slot, u8 0, u32 sequence, u32 count, u32 DE link,
-// u32 slot hash, 32-byte hunter name, 8 zero bytes}, 1024 records {u16 where, u16 index, u16 ID, u16 count}, CRC-32
-// of all before it. Version 1 files (the first spike's, box only) are read and replaced.
-// Known limits (spike): ZZF's state counts its file as written before GU's commit; a slot with another character's
+// Identity (D69, D77; read only): a file holds DE's link of the slot (always 0 since ZZF stands alone, D74), the hunter
+// name, the FNV-1a of the slot's bytes as written and the slot's weapon-use total. At load the file whose hash matches
+// the slot read is the one for that save; else the newest file of the same link and name whose weapon-use total is not
+// above the slot's (played without ZZF: WARN). A GU save restored without ZZF's files can fit only the older ZZF file:
+// it is taken and the next save writes over the newer one; fitting neither, the slot keeps its files untouched. The
+// game keeps no value fixed at a character's creation (unknowns U47): a new character of the same name starts at total
+// 0 and takes no file with a total above 0 (a file of total 0, or a version 2 file, still fits it). Another
+// character's files are never applied and never written over.
+// File v3 (8260 B): 64-byte header {"ZFF1", u16 version 3, u8 slot, u8 0, u32 sequence, u32 count, u32 DE link,
+// u32 slot hash, 32-byte hunter name, u32 weapon-use total, 4 zero bytes}, 1024 records {u16 where, u16 index, u16 ID,
+// u16 count}, CRC-32 of all before it. Version 2 (the same, no total: taken as 0) and version 1 files (the first
+// spike's, box only) are read and replaced.
+// Known limits: ZZF's state counts its file as written before GU's commit; a slot with another character's
 // files holds no ZZF items while those files exist.
 #include <stdbool.h>
 
 #include "forge_api.h"
 #include "hook_stub.h"
 #include "items.h"
+#include "items_data.h"
 
 #define SLOTS 3U
 #define MAX_STACKS 1024U  // shortcut: one character's ZZF stacks in all containers; size from the real items later
@@ -39,7 +45,8 @@
 #define FILE_BODY (FILE_HEADER + (MAX_STACKS * FILE_RECORD))
 #define FILE_SIZE (FILE_BODY + 4U)
 #define FILE_MAGIC 0x3146465aU  // "ZFF1" (its bytes in the file; the name says ZZF, the magic stays as written)
-#define FILE_VERSION 2U
+#define FILE_VERSION 3U
+#define FILE_TOTAL 56U  // the weapon-use total in the header (version 3)
 #define V1_SIZE 532U  // version 1 (the first spike): 16-byte header, 64 x {box slot, id, count, 0}, CRC
 #define V1_STACKS 64U
 #define NAME_LEN 32U
@@ -66,6 +73,14 @@ enum { IN_BOX, IN_POUCH, IN_LOADOUT };
 #define IMAGE_KIND 0xcU
 #define SLOT_SIZE 0x11F8C4U  // one character's bytes (DE modsave.h)
 #define SLOT_LINK 0x50BEU    // DE's link record "MHDL", u32 link, u32 generation, u8 state (DE modsave.h)
+// The Guild Card's weapon-use counts: 3 rows (village, hub, arena) of 15 u16, unaligned, 0x1E apart (bench
+// 2026-12-21, unknowns U47). The village row's entries 0..6 are skipped: 3..6 hold other data (non-zero on a new
+// character), 0..2 never moved in any bench save and sit just before it.
+#define SLOT_USE 0xC7A67U
+#define USE_ROW 0x1EU
+#define USE_ROWS 3U
+#define USE_N 15U
+#define USE_VILLAGE_SKIP 7U
 
 #define FS_OPEN 0x13f04b4U  // nn::fs entries in GU's import table (DE savefile.c)
 #define FS_CREATE 0x13f04a8U
@@ -117,6 +132,7 @@ typedef struct {  // one file as read
     uint32_t link;
     uint32_t hash;
     uint8_t name[NAME_LEN];
+    uint32_t total;  // the slot's weapon-use total when written (0 before version 3)
     uint32_t version;
 } FileData;
 
@@ -143,8 +159,6 @@ static uint32_t s_file_state[SLOTS][2];
 static int s_owner = -1;  // the slot whose character the live box is (with its ZZF stacks back), -1 none
 static uint32_t s_live_load;
 static uint32_t s_char_loaded;  // a character load ran inside the live load
-static uint32_t s_update_seen;
-static uint32_t s_key_was_down;  // the test key's state at the last update: one add per press
 static volatile uint32_t s_reading;
 static volatile uint32_t s_mgr;  // the save manager of the last read of the character image (its files picked at load)
 static uint8_t s_buf[FILE_SIZE];
@@ -288,6 +302,17 @@ static uint32_t slot_link(const uint8_t *slot) {
     return p[0] == 'M' && p[1] == 'H' && p[2] == 'D' && p[3] == 'L' ? get32(p + 4) : 0U;
 }
 
+// How many quests the character has played, by the Guild Card's weapon-use counts: never falls, 0 when created.
+static uint32_t weapon_total(const uint8_t *slot) {
+    uint32_t t = 0U;
+    for (uint32_t r = 0U; r < USE_ROWS; r++) {
+        for (uint32_t i = r == 0U ? USE_VILLAGE_SKIP : 0U; i < USE_N; i++) {
+            t += get16(slot + SLOT_USE + (r * USE_ROW) + (2U * i));
+        }
+    }
+    return t;
+}
+
 // ---- the live containers ----
 
 // Takes up to `limit` ZZF stacks out of the live box, pouch and loadouts. More can only come through a way the test
@@ -356,7 +381,8 @@ static uint16_t *pouch_place(uint8_t *p, const Stack *st) {
     return 0;
 }
 
-// How many ZZF stacks the live box, pouch and loadouts hold.
+#ifdef ZZF_ITEM_SPIKE
+// How many ZZF stacks the live box, pouch and loadouts hold (the test key's limit).
 static uint32_t zzf_count(void) {
     uint8_t *b = box();
     uint8_t *p = pouch();
@@ -373,6 +399,7 @@ static uint32_t zzf_count(void) {
     }
     return n;
 }
+#endif
 
 // A box place: the stack's own box slot when empty, else the first free one, else none.
 static uint16_t *box_place(uint8_t *b, uint32_t slots, const Stack *st) {
@@ -439,6 +466,7 @@ static uint32_t parse_v1(uint32_t slot, FileData *out) {
     out->seq = get32(s_buf + 8);
     out->link = 0U;
     out->hash = 0U;
+    out->total = 0U;
     for (uint32_t i = 0U; i < NAME_LEN; i++) {
         out->name[i] = 0U;
     }
@@ -476,7 +504,7 @@ static uint32_t read_file(uint32_t slot, uint32_t file, FileData *out) {
         return size == (int64_t)V1_SIZE && got == V1_SIZE ? parse_v1(slot, out) : FILE_BAD;
     }
     const uint32_t n = get32(s_buf + 12);
-    if (version != FILE_VERSION || size != (int64_t)FILE_SIZE || got != FILE_SIZE || s_buf[6] != slot ||
+    if (version < 2U || size != (int64_t)FILE_SIZE || got != FILE_SIZE || s_buf[6] != slot ||
         n > MAX_STACKS || get32(s_buf + FILE_BODY) != crc32(s_buf, FILE_BODY)) {
         return FILE_BAD;
     }
@@ -492,6 +520,7 @@ static uint32_t read_file(uint32_t slot, uint32_t file, FileData *out) {
     out->seq = get32(s_buf + 8);
     out->link = get32(s_buf + 16);
     out->hash = get32(s_buf + 20);
+    out->total = version >= 3U ? get32(s_buf + FILE_TOTAL) : 0U;
     for (uint32_t i = 0U; i < NAME_LEN; i++) {
         out->name[i] = s_buf[24U + i];
     }
@@ -522,9 +551,11 @@ static uint32_t same_char(const FileData *f, uint32_t link, const uint8_t *name)
 }
 
 // The file for this slot's bytes: the newest whose hash matches (*exact = 1), else the newest of the same
-// character, else -1. (A pack that changed only ZZF's stacks writes the same hash again: the newer one wins.)
+// character with a weapon-use total not above the slot's (D77), else -1. (A pack that changed only ZZF's stacks writes
+// the same hash again: the newer one wins.)
 static int pick_one(uint32_t k, const uint8_t *slot, uint32_t hash, uint32_t *exact) {
     const uint32_t link = slot_link(slot);
+    const uint32_t total = weapon_total(slot);
     int pick = -1;
     *exact = 0U;
     for (uint32_t f = 0U; f < 2U; f++) {
@@ -532,7 +563,10 @@ static int pick_one(uint32_t k, const uint8_t *slot, uint32_t hash, uint32_t *ex
         if (s_file_state[k][f] != FILE_OK || same_char(fd, link, slot) == 0U) {
             continue;
         }
-        const uint32_t hit = fd->version == FILE_VERSION && fd->hash == hash ? 1U : 0U;
+        const uint32_t hit = fd->version >= 2U && fd->hash == hash ? 1U : 0U;
+        if (hit == 0U && fd->total > total) {
+            continue;  // a character that has played less than the file's: a new one of the same name
+        }
         if (pick < 0 || hit > *exact || (hit == *exact && fd->seq > s_file[k][pick].seq)) {
             pick = (int)f;
             *exact = hit;
@@ -583,10 +617,11 @@ static void pick_slot(const uint8_t *image, uint32_t k) {
     if (pick < 0) {
         si->keep = 1U;  // another character's files, or none valid: never applied, never written over
         forge_log(FORGE_LOG_WARN,
-                  "zzf: items: slot %u: ZZF files %s: kept as they are, never written over (slot link %08x name %.8s, "
-                  "files' links %08x %08x)", k + 1U,
+                  "zzf: items: slot %u: ZZF files %s: kept as they are, never written over (slot link %08x name %.8s "
+                  "weapon use %u, files' links %08x %08x, weapon use %u %u)", k + 1U,
                   ra == FILE_OK || rb == FILE_OK ? "of another character" : "damaged", (unsigned)slot_link(slot),
-                  (const char *)slot, (unsigned)s_file[k][0].link, (unsigned)s_file[k][1].link);
+                  (const char *)slot, (unsigned)weapon_total(slot), (unsigned)s_file[k][0].link,
+                  (unsigned)s_file[k][1].link, (unsigned)s_file[k][0].total, (unsigned)s_file[k][1].total);
         return;
     }
     take_file(k, (uint32_t)pick, exact != 0U ? hash : 0U);
@@ -613,6 +648,7 @@ static uint32_t snapshot(SlotItems *si, uint32_t slot, uint32_t hash, const uint
     for (uint32_t i = 0U; i < NAME_LEN; i++) {
         s_buf[24U + i] = image_slot_bytes[i];
     }
+    put32(s_buf + FILE_TOTAL, weapon_total(image_slot_bytes));
     for (uint32_t i = 0U; i < n; i++) {
         uint8_t *p = s_buf + FILE_HEADER + (i * FILE_RECORD);
         put16(p, si->stacks[i].where);
@@ -944,7 +980,11 @@ static uint64_t save_mount(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
     return r;
 }
 
-// Bench only: the '.' key, or L3 + R3 on a controller, adds one test item 4000 to the live box.
+#ifdef ZZF_ITEM_SPIKE
+// Bench only: the '.' key, or L3 + R3 on a controller, adds one of each ZZF item in turn to the live box.
+static uint32_t s_key_item;
+static uint32_t s_update_seen;
+static uint32_t s_key_was_down;  // the test key's state at the last update: one add per press
 void items_save_update(void) {
     if (s_update_seen == 0U) {
         s_update_seen = 1U;
@@ -969,10 +1009,13 @@ void items_save_update(void) {
     }
     const uint32_t held = s_slot[owner].over_n + zzf_count();
     uint32_t slot = 0U;
-    const uint32_t r = held >= MAX_STACKS ? 5U : ((AddFn)main_at(BOX_ADD))(b, ZZF_ITEM_FIRST, 1U, &slot);
-    forge_log(FORGE_LOG_INFO, "zzf: items: test key: test item %u %s (box slot %u)", (unsigned)ZZF_ITEM_FIRST,
+    const uint32_t id = ITEM_ID[s_key_item];
+    s_key_item = (s_key_item + 1U) % ZZF_ITEM_N;
+    const uint32_t r = held >= MAX_STACKS ? 5U : ((AddFn)main_at(BOX_ADD))(b, id, 1U, &slot);
+    forge_log(FORGE_LOG_INFO, "zzf: items: test key: item %u %s (box slot %u)", (unsigned)id,
               r <= 1U ? "added" : "NOT added (box full)", (unsigned)slot);
 }
+#endif
 
 typedef struct {
     uint32_t offset;
@@ -1030,5 +1073,5 @@ void items_save_init(uint32_t text) {
                         hook(step, (void *)load_step, &s_load_step) != 0U;
     s_ready = ok;
     forge_log(ok != 0U ? FORGE_LOG_INFO : FORGE_LOG_WARN, "zzf: items: own save files %s",
-              ok != 0U ? "ready (v2: box, pouch, loadouts)" : "NOT ready (ZZF items stay out of the box)");
+              ok != 0U ? "ready (v3: box, pouch, loadouts)" : "NOT ready (ZZF items stay out of the box)");
 }

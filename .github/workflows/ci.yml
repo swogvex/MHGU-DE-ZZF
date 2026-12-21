@@ -52,6 +52,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang-18 lld-18 clang-tidy-18 cppcheck
       - name: Spanish text header is up to date
         run: python tools/make_lang.py --check
+      - name: Item header is up to date
+        run: python tools/make_items.py --check
       - name: Build the plugin (warnings are errors)
         run: python tools/build_plugin.py --llvm-bin /usr/lib/llvm-18/bin
       - name: Build the bench-only spikes (warnings are errors; never released)
@@ -61,6 +63,11 @@ jobs:
           /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/registry.c plugin/src/monster_spike.c plugin/src/files.c --
           --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -nostdlib
           -DZZF_VERSION='"ci"' -DZZF_MONSTER_SPIKE
+      - name: clang-tidy (ZZF's items, bench build)
+        run: >
+          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/items.c plugin/src/items_save.c --
+          --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -nostdlib
+          -DZZF_VERSION='"ci"' -DZZF_ITEMS -DZZF_ITEM_SPIKE
       - name: clang-tidy
         run: >
           /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/ms_text.c plugin/src/title.c plugin/src/registry.c --
@@ -71,6 +78,11 @@ jobs:
           cppcheck --enable=warning,style,performance,portability --std=c11 --platform=unix32
           --inline-suppr --error-exitcode=1 --suppress=missingIncludeSystem --quiet
           -DZZF_VERSION='"ci"' -I plugin/src plugin/src/zzf.c plugin/src/ms_text.c plugin/src/title.c plugin/src/registry.c
+      - name: cppcheck (ZZF's items, bench build)
+        run: >
+          cppcheck --enable=warning,style,performance,portability --std=c11 --platform=unix32
+          --inline-suppr --error-exitcode=1 --suppress=missingIncludeSystem --quiet
+          -DZZF_VERSION='"ci"' -DZZF_ITEMS -DZZF_ITEM_SPIKE -I plugin/src plugin/src/items.c plugin/src/items_save.c
 
   secrets:
     runs-on: ubuntu-latest

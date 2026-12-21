@@ -1,7 +1,8 @@
-// ZZF's own items, parts 1 and 2 (bench spike, D59/D65; built only with build_plugin.py --item-spike, never released).
-// ZZF grows GU's item table (rItemData, IDs 0..2990) to ID 4000 and raises GU's 27 item bounds to match. The new
-// records up to 3999 are byte copies of record 0 ("none"); the test item 4000 copies GU's item 1 (a real item, "Libro combos 1"
-// in Spanish: bench log 2026-12-20; the Item Box shows no "none" item; its name is logged at each itemData load). Made at run time: no game
+// ZZF's own items (S3.1; first built as the bench spike, D59/D65). Built in only when items/items.toml lists an item
+// for this build (tools/build_plugin.py): items_data.h.
+// ZZF grows GU's item table (rItemData, IDs 0..2990) to the end of ZZF's block, ID 4095 (D76), and raises GU's 27
+// item bounds to match. The new records are byte copies of record 0 ("none"; the Item Box shows no "none" item),
+// except ZZF's items: each copies the record of its game item (`template`), with its own ID. Made at run time: no game
 // data ships with ZZF. Part 2 (below) adds the item texts; items_save.c keeps the stacks in ZZF's own files
 // (docs/ai/design-items.md). Stand-alone (D74): no Definitive Edition.
 //
@@ -19,6 +20,7 @@
 
 #include "forge_api.h"
 #include "hook_stub.h"
+#include "items_data.h"
 
 #define ITEM_LOAD 0x192340U
 #define ITEM_LOAD_W0 0xe92d41f0U  // push {r4-r8, lr}
@@ -27,11 +29,10 @@
 #define TBL_FREE 0x184934U        // its free (the array's header)
 #define TBL_COUNT 0x64U           // resource offsets (DE gear.c tbl_append)
 #define TBL_ARRAY 0x6cU
-#define TEMPLATE 1U               // GU's item copied by the test item ("Libro combos 1", name logged)
 #define RECORD 0x38U              // bytes per record in memory
 #define HEADER 8U                 // {element size, count} before the array
 #define GU_COUNT 2991U            // GU's item IDs 0..2990
-#define ZZF_COUNT 4001U           // IDs 0..4000
+#define ZZF_COUNT (ZZF_ITEM_LAST + 1U)
 #define BOUNDS 27U
 #define FUNCS 15U
 
@@ -122,13 +123,12 @@ static void set_bounds(uint32_t raise) {
     s_raised = raise;
 }
 
-// The test item gets its own ID in its copied record. The memory layout of a record is not mapped (the file's: u32
+// Each ZZF item gets its own ID in its copied record. The memory layout of a record is not mapped (the file's: u32
 // ID at +0, u16 sort = ID + 1 at +7, DE tools/items4u.py), so the fields are found in GU's own records: a word equal
 // to the item's ID in records 0..PROBE-1 is the ID, one equal to ID + 1 the sort value. Logged; none found, none set.
 #define PROBE 8U
 #define WORDS (RECORD / 4U)
 static void retag(uint8_t *arr) {
-    uint32_t *rec = (uint32_t *)(arr + (ZZF_ITEM_FIRST * RECORD));
     int id_at = -1;
     int sort_at = -1;
     for (uint32_t w = 0U; w < WORDS; w++) {
@@ -142,13 +142,16 @@ static void retag(uint8_t *arr) {
         id_at = is_id != 0U && id_at < 0 ? (int)w : id_at;
         sort_at = is_sort != 0U && sort_at < 0 ? (int)w : sort_at;
     }
-    if (id_at >= 0) {
-        rec[id_at] = ZZF_ITEM_FIRST;
+    for (uint32_t k = 0U; k < ZZF_ITEM_N; k++) {
+        uint32_t *rec = (uint32_t *)(arr + (ITEM_ID[k] * RECORD));
+        if (id_at >= 0) {
+            rec[id_at] = ITEM_ID[k];
+        }
+        if (sort_at >= 0) {
+            rec[sort_at] = ITEM_ID[k] + 1U;
+        }
     }
-    if (sort_at >= 0) {
-        rec[sort_at] = ZZF_ITEM_FIRST + 1U;
-    }
-    forge_log(FORGE_LOG_INFO, "zzf: items: test item record: ID word at +%x, sort word at +%x (fffffffc: not found)",
+    forge_log(FORGE_LOG_INFO, "zzf: items: item records: ID word at +%x, sort word at +%x (fffffffc: not found)",
               (unsigned)(id_at * 4), (unsigned)(sort_at * 4));
 }
 
@@ -179,8 +182,10 @@ static uint32_t grow(uint8_t *res) {
     for (uint32_t i = GU_COUNT * RECORD; i < ZZF_COUNT * RECORD; i++) {
         arr[i] = old[i % RECORD];  // record 0, "none"
     }
-    for (uint32_t i = 0U; i < RECORD; i++) {
-        arr[(ZZF_ITEM_FIRST * RECORD) + i] = old[(TEMPLATE * RECORD) + i];
+    for (uint32_t k = 0U; k < ZZF_ITEM_N; k++) {
+        for (uint32_t i = 0U; i < RECORD; i++) {
+            arr[(ITEM_ID[k] * RECORD) + i] = old[(ITEM_TEMPLATE[k] * RECORD) + i];
+        }
     }
     retag(arr);
     *(uint8_t **)(res + TBL_ARRAY) = arr;
@@ -238,11 +243,6 @@ static uint32_t s_text_grown;  // the last itemData load got ZZF's strings
 void *zzf_gui_new_original;  // NOLINT(misc-use-internal-linkage)
 
 static const char EMPTY[] = "";
-// plain arrays, no table of pointers: the plugin carries no data relocations
-static const char NAME_EN[] = "ZZF test item";
-static const char DESC_EN[] = "A bench test item of MHGU ZZF.\r\nNever in a release.";
-static const char NAME_ES[] = "Objeto de prueba ZZF";
-static const char DESC_ES[] = "Objeto de prueba del banco de ZZF.\r\nNunca se publica.";
 
 static uint32_t same(const char *a, const char *b) {
     for (; *a != '\0' && *a == *b; a++, b++) {
@@ -281,18 +281,20 @@ static void item_text(uint8_t *msg) {
     for (uint32_t i = 0U; i < count; i++) {
         arr[i] = old[i];
     }
-    for (uint32_t i = count; i < 2U * (ZZF_COUNT - 1U); i++) {
-        arr[i] = EMPTY;  // IDs past GU's up to 3999: never obtainable
+    for (uint32_t i = count; i < 2U * ZZF_COUNT; i++) {
+        arr[i] = EMPTY;  // IDs with no ZZF item: never obtainable
     }
-    const uint32_t es = spanish((const char *)(msg + GUI_PATH));
-    arr[2U * (ZZF_COUNT - 1U)] = es != 0U ? NAME_ES : NAME_EN;
-    arr[(2U * (ZZF_COUNT - 1U)) + 1U] = es != 0U ? DESC_ES : DESC_EN;
+    const uint32_t es = spanish((const char *)(msg + GUI_PATH)) != 0U ? 2U : 0U;
+    for (uint32_t k = 0U; k < ZZF_ITEM_N; k++) {
+        arr[2U * ITEM_ID[k]] = ITEM_TEXT + ITEM_TEXT_AT[k][es];
+        arr[(2U * ITEM_ID[k]) + 1U] = ITEM_TEXT + ITEM_TEXT_AT[k][es + 1U];
+    }
     *(const char ***)(msg + GUI_STRINGS) = arr;  // the old array stays allocated, as DE does (resident tables)
     *(uint32_t *)(msg + GUI_COUNT) = 2U * ZZF_COUNT;
     __atomic_store_n(&s_text_grown, 1U, __ATOMIC_RELEASE);
-    forge_log(FORGE_LOG_INFO, "zzf: items: item text %u -> %u strings (%s); test item copies item %u, \"%s\"",
-              (unsigned)count, (2U * ZZF_COUNT), es != 0U ? "Spanish" : "English", (unsigned)TEMPLATE,
-              old[2U * TEMPLATE]);
+    forge_log(FORGE_LOG_INFO, "zzf: items: item text %u -> %u strings (%s), %u ZZF item(s); item %u copies item %u, "
+              "\"%s\"", (unsigned)count, (2U * ZZF_COUNT), es != 0U ? "Spanish" : "English", (unsigned)ZZF_ITEM_N,
+              (unsigned)ITEM_ID[0], (unsigned)ITEM_TEMPLATE[0], old[2U * ITEM_TEMPLATE[0]]);
 }
 
 static uint32_t gui_load(void *self, uint32_t a1, uint32_t a2, uint32_t a3) {
@@ -378,6 +380,6 @@ void items_init(uint32_t text) {
     }
     s_load = (LoadFn)original;
     text_init();
-    forge_log(FORGE_LOG_INFO, "zzf: items spike ready (bench only): table to ID %u once loaded, %u functions "
-              "interpreted for the bounds", (ZZF_COUNT - 1U), (unsigned)FUNCS);
+    forge_log(FORGE_LOG_INFO, "zzf: items ready: %u ZZF item(s), table to ID %u once loaded, %u functions "
+              "interpreted for the bounds", (unsigned)ZZF_ITEM_N, (ZZF_COUNT - 1U), (unsigned)FUNCS);
 }

@@ -23,6 +23,7 @@ import zipfile
 from pathlib import Path
 
 import elf2nro
+import make_items
 
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
@@ -54,7 +55,7 @@ CFLAGS = [
 # memcpy the compiler adds or a misspelt name, would only fail when the game loads the plugin: the
 # build refuses it instead.
 ALLOWED_IMPORTS = frozenset({"forge_log", "forge_mem_getMainTextAddr", "forge_hook_create"})
-# The bench spike (--item-spike) also reads the keyboard and the controller for its test key.
+# The bench build (--item-spike) also reads the keyboard and the controller for its test key.
 SPIKE_IMPORTS = frozenset({"forge_input_isKeyDown", "forge_input_isDown"})
 # The release folder and where the plugin sits in it (INSTALL.md, section 4).
 MOD_FOLDER = "MHGU-ZZF"
@@ -82,6 +83,14 @@ def version() -> str:
     return text
 
 
+def has_release_items() -> bool:
+    """ZZF's item code goes in a release only once items/items.toml lists a release item."""
+    items = make_items.load(make_items.TABLE, *make_items.block())
+    if make_items.HEADER.read_text(encoding="utf-8") != make_items.header(items):
+        raise ValueError(f"{make_items.HEADER} is out of date: run python tools/make_items.py")
+    return make_items.release_count(items) > 0
+
+
 def run(cmd: list[str]) -> None:
     print(" ".join(cmd))
     subprocess.run(cmd, check=True)
@@ -101,9 +110,11 @@ def build(
         PLUGIN / "src" / "title.c",
         PLUGIN / "src" / "registry.c",
     ]
-    if item_spike:  # bench only (D59): never in a release
-        defines.append("-DZZF_ITEM_SPIKE")
+    if item_spike or has_release_items():
+        defines.append("-DZZF_ITEMS")
         sources += [PLUGIN / "src" / "items.c", PLUGIN / "src" / "items_save.c"]
+    if item_spike:  # bench only (D59): the bench's items and test key, never in a release
+        defines.append("-DZZF_ITEM_SPIKE")
     if monster_spike:  # bench only: never in a release
         defines.append("-DZZF_MONSTER_SPIKE")
         sources += [PLUGIN / "src" / "monster_spike.c", PLUGIN / "src" / "files.c"]
@@ -161,7 +172,7 @@ def main(argv: list[str]) -> int:
     p.add_argument(
         "--item-spike",
         action="store_true",
-        help="bench only: grow the item table to ID 4000 (D59)",
+        help="bench only: ZZF's items with the bench's test items and test key",
     )
     p.add_argument(
         "--monster-spike",
