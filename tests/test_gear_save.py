@@ -13,7 +13,15 @@ import build_plugin
 import pytest
 
 SRC = build_plugin.ROOT / "plugin" / "src"
-API = ("gear_held", "gear_split", "gear_merge", "gear_restore", "gear_valid", "store_at")
+API = (
+    "gear_kinds",
+    "gear_held",
+    "gear_split",
+    "gear_merge",
+    "gear_restore",
+    "gear_valid",
+    "store_at",
+)
 SLOT = 0x11F8C4
 EQBOX, ENTRY = 0x62EE, 36
 WORN, CLASS_AT = 0x23B39, (0x240, 0x23B47)
@@ -338,3 +346,18 @@ def test_undefined_armour_goes_aside(lib: ctypes.CDLL) -> None:
     rec, _ = split(lib, slot)
     aside, stats = merge(lib, slot, rec)
     assert stats[3] >= 1 and len(aside) >= 4 + 2 + ENTRY
+
+
+def test_armour_aside_when_its_tables_are_not_in(lib: ctypes.CDLL) -> None:
+    slot = hunter()
+    put_entry(slot, 8, 1, 1287)  # ZZF's test head
+    rec, _ = split(lib, slot)
+    lib.gear_kinds(1)  # only the weapon tables hold ZZF's this session
+    try:
+        aside, stats = merge(lib, slot, rec)
+    finally:
+        lib.gear_kinds(3)
+    assert (
+        stats[3] == 1 and len(aside) == 4 + 2 + ENTRY
+    )  # the head waits aside, the sword goes back
+    assert u16(slot, EQBOX + ENTRY * 5 + 2) == 137

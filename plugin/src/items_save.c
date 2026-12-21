@@ -907,6 +907,7 @@ static uint64_t parse(uint32_t scene, uint32_t stream, uint32_t c, uint32_t d) {
     uint32_t journal = 0U;
     if (ok != 0U && si->gear_n != 0U) {
         GearStats st;
+        gear_kinds(gear_ready());
         journal = gear_merge(slot, si->gear, si->gear_n, si->aside, &si->aside_n, s_journal, &st);
         forge_log(st.aside != 0U ? FORGE_LOG_WARN : FORGE_LOG_INFO,
                   "zzf: gear: slot %u: ZZF gear back in (%u placed, %u moved, %u left as the game has them, %u kept "

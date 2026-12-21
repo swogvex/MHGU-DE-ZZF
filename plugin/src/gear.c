@@ -27,6 +27,7 @@
 
 #include "forge_api.h"
 #include "gear_data.h"
+#include "gear_save.h"
 
 #if ZZF_WEAPON_N == 0 && ZZF_ARMOR_N == 0
 // a build with ZZF items but no gear of its own
@@ -73,7 +74,7 @@ static uint32_t s_base_in;    // 1 once the base table holds ZZF's weapons
 static uint32_t s_series_in;  // 1 once the armour series table holds ZZF's armour
 
 uint32_t gear_ready(void) {
-    return (ZZF_WEAPON_N == 0U || s_base_in != 0U) && (ZZF_ARMOR_N == 0U || s_series_in != 0U) ? 1U : 0U;
+    return (s_base_in != 0U ? GEAR_WEAPONS : 0U) | (s_series_in != 0U ? GEAR_ARMOUR : 0U);
 }
 
 static uint32_t rd16(const uint8_t *p) {
@@ -226,6 +227,8 @@ static uint32_t material(uint32_t k, uint32_t w, uint32_t m, uint32_t j) {
 #endif
 }
 
+// shortcut: an armour recipe or level row is the template's only when the template is its first series ID (true of
+// Leather, [V] dump); a template named in slots 2..4 gets no copy, add a match on all four before such a template.
 // The piece a record is of (weapon create: +6 u16 mNo; weapon process, armour recipe and level rows: +4 u16, the first
 // of the record's four armour IDs; series: +4 u32; weapon level: +8 u8 mNo).
 static uint32_t weapon_of(uint32_t k, const uint8_t *r) {
@@ -429,10 +432,11 @@ static void append(uint32_t k, uint8_t *res) {
     if (part == PARTS || (k != T_ACREATE && path_ends(res, t.path) == 0U)) {
         return;  // another file of the class (another weapon class's create or process table)
     }
+    const char *name = k == T_ACREATE ? create_path(part) : t.path;
     const uint32_t n = *(uint32_t *)(res + TBL_COUNT);
     uint8_t *old = *(uint8_t **)(res + TBL_ARRAY);
     if (old == 0 || rd32(old - HEADER) != t.size || rd32(old - HEADER + 4U) != n) {
-        forge_log(FORGE_LOG_WARN, "zzf: gear: %s: not the table ZZF expects: nothing added", t.path);
+        forge_log(FORGE_LOG_WARN, "zzf: gear: %s: not the table ZZF expects: nothing added", name);
         return;
     }
     const View v = {k, old, n, t.size, part};
@@ -445,12 +449,12 @@ static void append(uint32_t k, uint8_t *res) {
     const uint32_t add = added(&v);
     if (add == 0U) {
         forge_log(FORGE_LOG_INFO, "zzf: gear: %s: %u records, nothing added (ZZF's already in, or not GU's count)",
-                  t.path, (unsigned)n);
+                  name, (unsigned)n);
         return;
     }
     uint8_t *base = ((AllocFn)(uintptr_t)(s_text + t.alloc))(((n + add) * t.size) + HEADER, 16U);
     if (base == 0) {
-        forge_log(FORGE_LOG_WARN, "zzf: gear: %s: no memory: nothing added", t.path);
+        forge_log(FORGE_LOG_WARN, "zzf: gear: %s: no memory: nothing added", name);
         return;
     }
     wr32(base, t.size);
@@ -467,7 +471,7 @@ static void append(uint32_t k, uint8_t *res) {
     s_series_in = k == T_SERIES ? 1U : s_series_in;
     ((FreeFn)(uintptr_t)(s_text + t.free))(old - HEADER);
     forge_log(FORGE_LOG_INFO, "zzf: gear: %s: %u -> %u records (%s %u copies %u)",
-              k == T_ACREATE ? create_path(part) : t.path, (unsigned)n, (unsigned)at,
+              name, (unsigned)n, (unsigned)at,
               is_armor(k) != 0U ? "armour" : "weapon", (unsigned)id_at(k, 0U), (unsigned)template_at(k, 0U));
 }
 
@@ -612,7 +616,7 @@ void gear_init(uint32_t text) {
         s_load[T_SERIES] = (LoadFn)orig[T_SERIES];
         ok += (orig[T_BASE] != 0 ? 1U : 0U) + (orig[T_SERIES] != 0 ? 1U : 0U);
     }
-    // a hooked table without its ID table only runs the game's load: nothing is added
+    // a hooked table without its kind's ID table in adds nothing; the save split works per kind (gear_kinds)
     forge_log(ok == TABLES ? FORGE_LOG_INFO : FORGE_LOG_WARN,
               "zzf: gear%s: %u weapon(s), %u armour series, %u of %u table loads hooked", ok == TABLES ? "" : " off",
               (unsigned)ZZF_WEAPON_N, (unsigned)ZZF_ARMOR_N, (unsigned)ok, (unsigned)TABLES);

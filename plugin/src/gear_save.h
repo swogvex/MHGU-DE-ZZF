@@ -18,6 +18,12 @@ typedef struct {  // pieces and byte records only: smithy marks are not counted
     uint32_t aside;   // records with no place now: kept for the next save
 } GearStats;
 
+#define GEAR_WEAPONS 1U
+#define GEAR_ARMOUR 2U
+
+// The kinds the game's tables hold this session (gear_ready); a piece of another kind goes aside in gear_merge.
+void gear_kinds(uint32_t kinds);
+
 // 1 when the slot's equipment box holds a ZZF piece.
 uint32_t gear_held(const uint8_t *slot);
 

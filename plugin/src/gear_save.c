@@ -135,19 +135,25 @@ static uint32_t is_added(const uint8_t *e) {
     return t >= ARMOUR_TYPE_FIRST && t <= ARMOUR_TYPE_LAST && id >= GU_ARMOR && id <= ZZF_ARMOR_LAST ? 1U : 0U;
 }
 
-// A ZZF piece this build's tables hold (only those may go back into the game).
+static uint32_t s_kinds = GEAR_WEAPONS | GEAR_ARMOUR;  // set before every merge (gear_kinds)
+
+void gear_kinds(uint32_t kinds) {
+    s_kinds = kinds;
+}
+
+// A ZZF piece this build's tables hold this session (only those may go back into the game).
 static uint32_t is_defined(const uint8_t *e) {
     const uint32_t t = rd16(e) & TYPE_MASK;
     const uint32_t id = rd16(e + 2);
 #if ZZF_WEAPON_N > 0
-    for (uint32_t w = 0U; w < ZZF_WEAPON_N; w++) {
+    for (uint32_t w = 0U; (s_kinds & GEAR_WEAPONS) != 0U && w < ZZF_WEAPON_N; w++) {
         if (t == WEAPON_FIRST + WEAPON_CLASS[w] && id == WEAPON_ID[w]) {
             return 1U;
         }
     }
 #endif
 #if ZZF_ARMOR_N > 0
-    for (uint32_t w = 0U; w < ZZF_ARMOR_N; w++) {
+    for (uint32_t w = 0U; (s_kinds & GEAR_ARMOUR) != 0U && w < ZZF_ARMOR_N; w++) {
         if (t >= ARMOUR_TYPE_FIRST && t <= ARMOUR_TYPE_LAST && id == ARMOR_ID[w]) {
             return 1U;  // a part the template lacks has no recipe: such a piece cannot be held
         }
