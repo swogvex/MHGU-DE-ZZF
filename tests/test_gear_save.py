@@ -13,7 +13,7 @@ import build_plugin
 import pytest
 
 SRC = build_plugin.ROOT / "plugin" / "src"
-API = ("gear_held", "gear_split", "gear_merge", "gear_restore", "gear_valid")
+API = ("gear_held", "gear_split", "gear_merge", "gear_restore", "gear_valid", "store_at")
 SLOT = 0x11F8C4
 EQBOX, ENTRY = 0x62EE, 36
 WORN, CLASS_AT = 0x23B39, (0x240, 0x23B47)
@@ -293,3 +293,22 @@ def test_valid_refuses_bits_outside_zzf(lib: ctypes.CDLL) -> None:
         bits_rec(SMITHY + 1, 100, 1),  # not a map
     ):
         assert lib.gear_valid(bad, 12) == 0
+
+
+def store(lib: ctypes.CDLL, cat: int, bit: int) -> tuple[int, int]:
+    mask = ctypes.c_uint8()
+    return lib.store_at(cat, bit, ctypes.byref(mask)) & 0xFFFFFFFF, mask.value
+
+
+def test_store_takes_only_marks_past_the_game_arrays(lib: ctypes.CDLL) -> None:
+    gu, past = 0xFFFFFFFF, 0xFFFFFFFE
+    assert store(lib, 7, 159)[0] == gu and store(lib, 1, 2303)[0] == gu
+    # categories GU's setters refuse
+    assert store(lib, 0, 9000)[0] == gu and store(lib, 22, 9000)[0] == gu
+    assert store(lib, 7, 160) == (0, 1) and store(lib, 7, 255) == (11, 0x80)
+    assert store(lib, 21, 160) == (14 * 12, 1)  # class 14
+    assert store(lib, 1, 2304) == (180, 1) and store(lib, 5, 6399) == (180 + 4 * 512 + 511, 0x80)
+    assert store(lib, 7, 256)[0] == past and store(lib, 3, 6400)[0] == past
+    seen = {store(lib, c, b) for c in range(1, 22) for b in range(0, 6400)} - {(gu, 0), (past, 0)}
+    assert len(seen) == 15 * 96 + 5 * 4096  # one place per mark, none shared
+    assert max(at for at, _ in seen) == 2740 - 1  # STORE_BYTES

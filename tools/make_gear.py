@@ -121,7 +121,8 @@ def check_classes(
     table: Path, weapons: list[Weapon], known: dict[str, tuple[int, int, int]]
 ) -> None:
     """gear.c appends one weapon and one forge record per ID in list order: no gap, and the forge
-    records (each one smithy bit) inside ZZF's weapon_create block."""
+    records (each one smithy mark: GU's arrays, then ZZF's store) inside ZZF's weapon_create
+    block."""
     create = blocks("weapon_create")
     for cls in {w.cls for w in weapons}:
         ids = [w.id for w in weapons if w.cls == cls]
@@ -134,7 +135,7 @@ def check_classes(
         if len(ids) > last - first + 1:
             raise ValueError(
                 f"{table}: w{cls:02d}: {last - first + 1} forgeable weapons at most "
-                f"(forge records {first}..{last}: GU keeps 160 smithy bits per class)"
+                f"(forge records {first}..{last}: the smithy marks reach record {last})"
             )
 
 

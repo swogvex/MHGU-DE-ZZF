@@ -37,3 +37,12 @@ void gear_restore(uint8_t *slot, const uint8_t *journal, uint32_t n);
 
 // 1 when in[0..n) is a list of well-formed records (a file's, before any merge).
 uint32_t gear_valid(const uint8_t *in, uint32_t n);
+
+// ZZF's store of smithy "listed" marks past GU's arrays (S3.2d; DE's gear_listed_set_c, kept in ZZF's file instead of
+// DE's store): weapons (categories 7..21) bits 160..255, armour (categories 1..5) bits 2304..6399, a bitmap each.
+#define STORE_BYTES ((15U * 12U) + (5U * 512U))
+#define STORE_GU 0xFFFFFFFFU    // a bit inside GU's arrays (or a category the setters do not take): GU's own
+#define STORE_PAST 0xFFFFFFFEU  // past the store too: never written anywhere
+
+// Where GU's smithy bit (category, bit) lives: its byte in the store (*mask its bit), STORE_GU or STORE_PAST.
+uint32_t store_at(uint32_t cat, uint32_t mark, uint8_t *mask);
