@@ -25,6 +25,7 @@ from pathlib import Path
 import elf2nro
 import make_gear
 import make_items
+import make_notes
 import make_quests
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,6 +98,10 @@ def has_release_items() -> bool:
     quests = make_quests.load(make_quests.TABLE, make_quests.blocks())
     if make_quests.HEADER.read_text(encoding="utf-8") != make_quests.header(quests):
         raise ValueError(f"{make_quests.HEADER} is out of date: run python tools/make_quests.py")
+    notes = make_notes.load_all()
+    if make_notes.HEADER.read_text(encoding="utf-8") != make_notes.header(notes):
+        raise ValueError(f"{make_notes.HEADER} is out of date: run python tools/make_notes.py")
+    # a release page needs a release quest, so the quests' count covers the pages
     return make_items.release_count(items) + make_quests.release_count(quests) > 0 or gear
 
 
@@ -121,7 +126,7 @@ def build(
     ]
     if item_spike or has_release_items():
         defines.append("-DZZF_ITEMS")
-        names = ("items.c", "items_save.c", "gear.c", "gear_save.c", "quest.c")
+        names = ("items.c", "items_save.c", "gear.c", "gear_save.c", "quest.c", "notes.c")
         sources += [PLUGIN / "src" / name for name in names]
     if item_spike:  # bench only (D59): the bench's items and test key, never in a release
         defines.append("-DZZF_ITEM_SPIKE")

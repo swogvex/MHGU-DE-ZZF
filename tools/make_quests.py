@@ -46,9 +46,9 @@ def blocks() -> list[tuple[int, int]]:
     return [tuple(z["range"]) for z in data.get("zzf", []) if z.get("space") == "quest_id"]
 
 
-def text_value(where: str, field: str, value: object) -> str:
+def text_value(where: str, field: str, value: object, limits: dict[str, tuple[int, int]]) -> str:
     text = make_items.text_value(where, field, value)
-    width, count = LIMITS[field.rsplit("_", 1)[0]]
+    width, count = limits[field.rsplit("_", 1)[0]]
     lines = text.split("\r\n")
     if len(lines) > count or max(map(len, lines)) > width:
         raise ValueError(f"{where}: {field} must fit {count} line(s) of {width} characters")
@@ -80,7 +80,7 @@ def load(table: Path, allowed: list[tuple[int, int]]) -> list[Quest]:
             raise ValueError(f"{where}: after must be a quest ID, or 0")
         if not isinstance(bench, bool):
             raise ValueError(f"{where}: bench must be true or false")
-        text = tuple(text_value(where, f, entry[f]) for f in TEXT_FIELDS)
+        text = tuple(text_value(where, f, entry[f], LIMITS) for f in TEXT_FIELDS)
         quests.append(Quest(int(key), template, after, bench, text))
     if len(quests) > ROOM:
         raise ValueError(f"{table}: more than {ROOM} quests do not fit the game's quest marks")

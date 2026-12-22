@@ -13,3 +13,5 @@
 void quest_init(uint32_t text);
 // items.c's text hook, for every rGUIMessage load: ZZF's quest texts (es: 1 for a Spanish file)
 void quest_text(uint8_t *msg, uint32_t es);
+// 1 when ZZF's quest is cleared in the character being played, in a quest too (the game's own lookup is not there)
+uint32_t quest_done(uint32_t id);

@@ -58,6 +58,8 @@ jobs:
         run: python tools/make_gear.py --check
       - name: Quest header is up to date
         run: python tools/make_quests.py --check
+      - name: Hunter's Notes header is up to date
+        run: python tools/make_notes.py --check
       - name: Build the plugin (warnings are errors)
         run: python tools/build_plugin.py --llvm-bin /usr/lib/llvm-18/bin
       - name: Build the bench-only spikes (warnings are errors; never released)
@@ -73,7 +75,7 @@ jobs:
           -DZZF_VERSION='"ci"' -DZZF_MONSTER_SPIKE
       - name: clang-tidy (ZZF's items, bench build)
         run: >
-          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c plugin/src/gear_save.c plugin/src/quest.c --
+          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c plugin/src/gear_save.c plugin/src/quest.c plugin/src/notes.c --
           --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -nostdlib
           -DZZF_VERSION='"ci"' -DZZF_ITEMS -DZZF_ITEM_SPIKE
       - name: clang-tidy
@@ -90,7 +92,7 @@ jobs:
         run: >
           cppcheck --enable=warning,style,performance,portability --std=c11 --platform=unix32
           --inline-suppr --error-exitcode=1 --suppress=missingIncludeSystem --quiet
-          -DZZF_VERSION='"ci"' -DZZF_ITEMS -DZZF_ITEM_SPIKE -I plugin/src plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c plugin/src/gear_save.c plugin/src/quest.c
+          -DZZF_VERSION='"ci"' -DZZF_ITEMS -DZZF_ITEM_SPIKE -I plugin/src plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c plugin/src/gear_save.c plugin/src/quest.c plugin/src/notes.c
 
   secrets:
     runs-on: ubuntu-latest

@@ -1,0 +1,21 @@
+# ZZF's own pages in the Hunter's Notes, large-monster list: entries inside ZZF's block (allocations.toml, [[zzf]]
+# space "notes_entry"). tools/make_notes.py turns this file into plugin/src/notes_data.h (CI runs --check).
+#
+# [entry.N]     the entry's number: consecutive from the first of the block
+#   template    a game entry (0..122) whose record ZZF copies at run time: monster (icon, hunt counts, sizes), type,
+#               threat; ZZF's entry is listed right after it
+#   quest       the ZZF quest (quests/quests.toml) whose clear opens the page
+#   name_en, description_en, name_es, description_es
+#               ZZF's own text (Spanish game: the Spanish one; every other language: English); "\n" starts a new line
+#   bench       true: only in the bench build (build_plugin.py --item-spike), never released
+
+format = 1
+
+[entry.123]
+template = 34
+quest = 199
+bench = true
+name_en = "ZZF: Test Page"
+description_en = "A bench test page of MHGU ZZF.\nIt opens once \"ZZF: Test Hunt\" is cleared.\nIcon and hunt counts: the Great Maccao's.\nNever in a release."
+name_es = "ZZF: página prueba"
+description_es = "Página de prueba de ZZF.\nSe abre al completar \"ZZF: caza de prueba\".\nEl icono y las cazas son los del Gran Maccao.\nNunca se publica."
