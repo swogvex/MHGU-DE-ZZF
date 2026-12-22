@@ -854,7 +854,7 @@ static void split_slot(SlotItems *si, uint32_t k, uint8_t *slot) {
         forge_log(FORGE_LOG_WARN, "zzf: gear: slot %u: %u ZZF piece(s) stay in the game's save (no room in ZZF's file, "
                   "or no other weapon to hold)", k + 1U, (unsigned)left);
     }
-    si->aside_n = 0U;  // written again in s_gear_out (first: never cut)
+    // the asides stay for the next save too: only a load (gear_merge) can place them
     if (n != si->gear_n || same_bytes(s_gear_out, si->gear, n) == 0U) {
         for (uint32_t i = 0U; i < n; i++) {
             si->gear[i] = s_gear_out[i];

@@ -357,7 +357,6 @@ __attribute__((used)) static void zzf_quest_run(uint32_t *regs) {
 
 ZZF_REGS_STUB(run_stub, "zzf_quest_run", "zzf_quest_run_original")
 
-
 // Called by check_stub with r0..r3, r12, lr of a script check.
 __attribute__((used)) static uint32_t zzf_quest_check(uint32_t *regs) {
     if (regs[2] != ZZF_TEST_QUEST) {

@@ -11,8 +11,9 @@
 #define GEAR_CAP 16384U
 // A merge's journal: its gear and bytes changes (no larger than their records), and one change per smithy map
 // (15 weapon classes x 2 maps, each at most 6 + 20 B; 5 armour parts: listed at most 6 + 36 B, NEW 6 + 128 B), and
-// one 1-byte change per ZZF quest and quest map (3 maps: cleared, seen, failed).
-#define GEAR_JOURNAL (GEAR_CAP + (30U * 26U) + (5U * 42U) + (5U * 134U) + (3U * ZZF_QUEST_N * 7U))
+// one change per quest map (3: cleared, seen, failed), the bytes that hold ZZF's quests.
+#define QUEST_SPAN (((GU_QUESTS + ZZF_QUEST_N + 7U) / 8U) - (GU_QUESTS / 8U))
+#define GEAR_JOURNAL (GEAR_CAP + (30U * 26U) + (5U * 42U) + (5U * 134U) + (3U * (6U + QUEST_SPAN)))
 
 typedef struct {  // pieces and byte records, and quests aside: smithy marks and quest bits are not counted
     uint32_t placed;  // records put back
@@ -28,7 +29,7 @@ typedef struct {  // pieces and byte records, and quests aside: smithy marks and
 void gear_kinds(uint32_t kinds);
 
 // 1 once quest.c has put ZZF's quests at list index GU_QUESTS this session: until then (and never in a list that
-// is not GU's) the split and merge leave the quest maps alone and keep quests records aside.
+// is not GU's) the split and merge leave the quest maps alone and keep the records of ZZF's quests aside.
 void gear_quests_in(uint32_t in);
 
 // 1 when the slot's equipment box holds a ZZF piece.

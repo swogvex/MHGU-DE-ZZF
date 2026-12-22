@@ -6,7 +6,6 @@ import ctypes
 import os
 import subprocess
 import sys
-from collections.abc import Iterator
 from pathlib import Path
 
 import build_plugin
@@ -33,27 +32,31 @@ WORN, CLASS_AT = 0x23B39, (0x240, 0x23B47)
 COPIES, CARD, MYSETS = 0x110, 0xC7211, 0x208C8
 NONE = 0xFFFF
 CAP = 16384
-JOURNAL = CAP + 30 * 26 + 5 * 42 + 5 * 134 + 3 * 1 * 7  # one ZZF quest in the bench build
+JOURNAL = CAP + 30 * 26 + 5 * 42 + 5 * 134 + 3 * 7  # ZZF's quests in one byte of each quest map
 PREVIEW = 7 * 78 + 8
 
 
-@pytest.fixture(scope="module")
-def lib(tmp_path_factory: pytest.TempPathFactory) -> Iterator[ctypes.CDLL]:
+def build(out: Path, *extra: str) -> ctypes.CDLL:
     try:
         llvm = os.environ.get("ZZF_LLVM_BIN")
         clang = build_plugin.find_tool("clang", Path(llvm) if llvm else None)
         build_plugin.find_tool("ld.lld", Path(llvm) if llvm else None)
     except FileNotFoundError:
         pytest.skip("LLVM not found")
-    out = tmp_path_factory.mktemp("gear") / ("gear.dll" if sys.platform == "win32" else "gear.so")
+    out /= "gear.dll" if sys.platform == "win32" else "gear.so"
     flags = ["-shared", "-nostdlib", "-ffreestanding", "-fno-builtin", "-O1", "-fuse-ld=lld"]
-    flags += ["-DZZF_ITEM_SPIKE", f"-I{SRC}", str(SRC / "gear_save.c"), "-o", str(out)]
+    flags += ["-DZZF_ITEM_SPIKE", f"-I{SRC}", *extra, str(SRC / "gear_save.c"), "-o", str(out)]
     if sys.platform == "win32":
         flags += ["-Wl,-noentry"] + [f"-Wl,-export:{f}" for f in API]
     else:
         flags += ["-fPIC"]
     subprocess.run([str(clang), *flags], check=True)
-    yield ctypes.CDLL(str(out))
+    return ctypes.CDLL(str(out))
+
+
+@pytest.fixture(scope="module")
+def lib(tmp_path_factory: pytest.TempPathFactory) -> ctypes.CDLL:
+    return build(tmp_path_factory.mktemp("gear"))
 
 
 def put_entry(slot: bytearray, i: int, kind: int, wid: int, extra: int = 0) -> None:
@@ -542,6 +545,32 @@ def test_unknown_quest_goes_aside(lib: ctypes.CDLL) -> None:
     assert rec.startswith(quests_rec(2, 11131)) and quests_rec(2, ZZF_QUEST) in rec
 
 
+def test_items_save_keeps_the_asides_after_a_save() -> None:
+    # a second save with no load between must write them again: nothing in a pack may drop them
+    src = (SRC / "items_save.c").read_text(encoding="utf-8")
+    body = src[src.index("static void split_slot(") :]
+    assert "aside_n = " not in body[: body.index("\n}\n")]
+
+
+def test_quests_sharing_a_byte_restore_exactly(tmp_path: Path) -> None:
+    two = tmp_path / "two.h"  # the bench quest and a second one, bits 1509 and 1510
+    two.write_text(
+        '#include "quest.h"\n#undef ZZF_QUEST_N\n#undef ZZF_QUEST_IDS\n'
+        "#define ZZF_QUEST_N 2U\n#define ZZF_QUEST_IDS {199U, 11131U}\n",
+        encoding="utf-8",
+    )
+    lib2 = build(tmp_path, "-include", str(two))
+    lib2.gear_quests_in(1)
+    slot = bytearray(SLOT)
+    for b in (ZZF_INDEX, ZZF_INDEX + 1):
+        set_bit(slot, QUESTS, b)
+    before = bytes(slot)
+    rec, _ = split(lib2, slot)
+    assert rec == quests_rec(0, ZZF_QUEST, 11131) and not any(slot)
+    merge(lib2, slot, rec)  # checks the journal puts the slot back exactly
+    assert bytes(slot) == before
+
+
 def test_valid_refuses_bad_quest_records(lib: ctypes.CDLL) -> None:
     assert lib.gear_valid(quests_rec(1, ZZF_QUEST), 12) == 1
     for bad in (
@@ -563,5 +592,11 @@ def test_quests_left_alone_until_zzf_quests_are_in(lib: ctypes.CDLL) -> None:
         assert bytes(slot) == before
         aside, stats = merge(lib, bytearray(SLOT), quests_rec(1, ZZF_QUEST))
         assert aside == quests_rec(1, ZZF_QUEST) and stats[3] == 1  # kept, not set
+        lib.gear_quests_in(1)
+        rec, _ = split(lib, slot)  # its history record: aside too, never in the slot
+        lib.gear_quests_in(0)
+        target = bytearray(SLOT)
+        aside, stats = merge(lib, target, rec)
+        assert aside == rec and stats[3] == 2 and not any(target)
     finally:
         lib.gear_quests_in(1)

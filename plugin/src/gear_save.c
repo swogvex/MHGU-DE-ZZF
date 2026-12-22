@@ -522,7 +522,7 @@ typedef struct {
 } Merge;
 
 // The slot's bytes at..at+m become `to`, the old ones into the journal (it never overflows: gear and bytes changes are
-// each no larger than their record, plus one change per smithy map and one per ZZF quest and quest map: GEAR_JOURNAL).
+// each no larger than their record, plus one change per smithy map and one per quest map: GEAR_JOURNAL).
 static void change(Merge *mg, uint32_t at, const uint8_t *to, uint32_t m) {
     if (mg->n + 6U + m > GEAR_JOURNAL) {
         return;  // not reached (above); a change the journal could not undo is never made
@@ -679,9 +679,13 @@ static void merge_bits(Merge *mg, const uint8_t *in, uint32_t n) {
 }
 
 // Every quests record's bits set again; the quests this build does not have (or not in the list) go aside as one
-// record. A bit already set is not changed: one change per quest and map at most (GEAR_JOURNAL).
+// record. One change per map, made first: quests share bytes, and one journal entry keeps gear_restore exact.
 // NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
 static void merge_quests(Merge *mg, const uint8_t *in, uint32_t n, uint8_t *aside, uint32_t *aside_n, GearStats *st) {
+    for (uint32_t m = 0U; m < QUEST_MAP_N; m++) {
+        const uint32_t at = QUEST_MAPS + (QUEST_MAP * m) + (GU_QUESTS >> 3U);
+        change(mg, at, mg->slot + at, QUEST_SPAN);
+    }
     for (uint32_t r = 0U; r + REC <= n && r + REC + rd16(in + r + 2) <= n; r += REC + rd16(in + r + 2)) {
         const uint8_t *p = in + r + REC;
         if (in[r] != K_QUESTS) {
@@ -700,9 +704,8 @@ static void merge_quests(Merge *mg, const uint8_t *in, uint32_t n, uint8_t *asid
                     wr32(a + REC + 4 + (4U * u), id);
                 }
                 u++;
-            } else if (bit(mg->slot, o, b) == 0U) {
-                const uint8_t to = (uint8_t)(mg->slot[o + (b >> 3U)] | (1U << (b & 7U)));
-                change(mg, o + (b >> 3U), &to, 1U);
+            } else {
+                mg->slot[o + (b >> 3U)] |= (uint8_t)(1U << (b & 7U));
             }
         }
         if (u != 0U) {
@@ -739,8 +742,14 @@ uint32_t gear_merge(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *aside
         }
     }
     for (uint32_t o = 0U; o + REC <= n && o + REC + rd16(in + o + 2) <= n; o += REC + rd16(in + o + 2)) {
-        if (in[o] == K_BYTES) {
-            merge_bytes(&mg, in + o + REC, st);
+        if (in[o] != K_BYTES) {
+            continue;
+        }
+        const uint8_t *p = in + o + REC;
+        if (is_history(rd32(p), rd16(p + 4)) != 0U && quest_index(rd16(p + 6 + HISTORY_ID)) == NONE) {
+            put_aside(aside, aside_n, in + o, st);  // in the slot, the next split would leave it in GU's save
+        } else {
+            merge_bytes(&mg, p, st);
         }
     }
     merge_bits(&mg, in, n);  // last: marks, not pieces (not counted in st)
