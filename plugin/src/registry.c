@@ -249,6 +249,17 @@ static uint32_t replace(uint32_t k, void *detour) {
     return hook(REPLACE[k].fn, detour, &unused);
 }
 
+#ifdef ZZF_ITEMS
+// NOLINTNEXTLINE(bugprone-easily-swappable-parameters): an ID and its icon
+void registry_set_icon(uint32_t id, uint32_t icon) {
+    for (uint32_t k = 0U; k < s_count; k++) {
+        if (s_pairs[2U * k] == id) {
+            s_icon[1U + s_pairs[(2U * k) + 1U]] = icon;
+        }
+    }
+}
+#endif
+
 #ifdef ZZF_MONSTER_SPIKE
 const uint32_t *registry_manifest(uint32_t index) {
     return (const uint32_t *)(uintptr_t)s_files[1U + index];

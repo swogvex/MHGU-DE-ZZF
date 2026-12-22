@@ -29,6 +29,7 @@
 #include "quest.h"
 
 #include "gear_save.h"
+#include "icons.h"
 
 #include <stdint.h>
 
@@ -57,6 +58,7 @@
 #define QD_COUNT 0x64U
 #define QD_RECORDS 0x6cU
 #define QD_ID 8U
+#define QD_ICONS 0xe0U  // 5 bytes: the board's monster icons (0x6135fc)
 #define CLEARED_FN 0x523da4U
 #define SAVE_CELL 0x1838d88U
 #define CLEARED_MAP 0x42cU
@@ -354,8 +356,14 @@ static uint8_t *record_of(uint8_t *res, uint32_t *id) {
     return (uint8_t *)(uintptr_t)rd32(res + QD_RECORDS);
 }
 
-// ZZF's ID and texts into its quest data's record (it holds the template's)
+// ZZF's ID, icon and texts into its quest data's record (it holds the template's)
 static void own_record(uint8_t *rec, uint32_t id) {
+    const uint32_t icon = QUEST_ICON[quest_of(id)];
+    if (icon != 0U && icons_ready() != 0U && rec[QD_ICONS] != icon) {
+        forge_log(FORGE_LOG_INFO, "zzf: quests: quest %u's icon byte %u -> %u", (unsigned)id, (unsigned)rec[QD_ICONS],
+                  (unsigned)icon);
+        rec[QD_ICONS] = (uint8_t)icon;
+    }
     wr32(rec + QD_ID, id);
     own_text(rec, id);
 }
