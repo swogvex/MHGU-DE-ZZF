@@ -29,9 +29,11 @@
 #define GU_NOTES 123U
 #define NOTES_MAX 128U
 #define LIST_WORD 0x183ec4cU  // data word -> the list (every reader goes through it)
-#define REC_WORDS 4U          // a record: u32 name, u16 monster ID, u8 type, u8 threat, u16 description, u16 tips, 4 x u8
+#define REC_WORDS 4U          // a record: u32 name, u16 monster ID, u8 type, u8 threat, u16 description, u16 tips, u8 tabs, 3 x u8
 #define REC_TEXT 2U           // its word of description and tips
 #define NO_TIPS 0xffff0000U
+#define REC_TABS 3U  // its word of the page's tabs (low byte): 3 in GU with tips, 2 without
+#define TABS_NO_TIPS 2U
 #define GU_NAMES 268U  // monsterName's strings
 #define GU_PAGES 220U  // HN_MonsterListMsg's strings
 
@@ -115,6 +117,7 @@ static void build(void) {
         }
         rec[0] = GU_NAMES + w;
         rec[REC_TEXT] = NO_TIPS | (GU_PAGES + w);
+        rec[REC_TABS] = (rec[REC_TABS] & ~0xffU) | TABS_NO_TIPS;
         uint32_t k = GU_NOTES + w;  // its place: the entries after its template move down one
         for (; k > 0U && s_order[k - 1U] != NOTES_TEMPLATE[w]; k--) {
             s_order[k] = s_order[k - 1U];
