@@ -73,9 +73,10 @@ limit = []
 source = "[DE] allocations.toml pools: unused registry slots dummy1..7 = 105..111, all taken by DE"
 
 [spaces.quest_id]
-status = "research"
-limit = []
-source = "[DE] allocations.toml pools: each free ID checked by hand (no q%07d.arc, no quest_group entry, not in the event catalog 0x1595e98)"
+status = "ready"
+limit = [0, 9999999]
+source = "[GU-dump] quest files are named q%07d.arc (7 digits); [DE] allocations.toml pools: each free ID checked by hand (no q%07d.arc, no quest_group entry, not in the event catalog 0x1595e98)"
+note = "GU's IDs are scattered (101..1120013, the board in the number: hub G-star N = 11N00 + quest): only the boards ZZF uses are listed as taken"
 
 [spaces.armor_series]
 status = "ready"
@@ -299,6 +300,18 @@ space = "monster_name_entry"
 by = "GU"
 range = [0, 267]
 source = "[DE] allocations.toml pools (the dummies inside are DE's)"
+
+[[taken]]
+space = "quest_id"
+by = "GU"
+range = [101, 107]
+source = "[GU-dump] village 1-star board: q0000101.arc .. q0000107.arc, none above up to 199"
+
+[[taken]]
+space = "quest_id"
+by = "GU"
+range = [11101, 11130]
+source = "[GU-dump] hub G1 board: q0011101.arc .. q0011130.arc, none above up to 11199"
 
 [[taken]]
 space = "armor_series"
@@ -748,4 +761,18 @@ space = "armor_create.a04"
 name = "ZZF armour recipes, legs"
 range = [548, 1599]
 source = "owner S3.2e 2026-12-21: past GU's count up to ZZF's store (marks to 6399)"
+released = false
+
+[[zzf]]
+space = "quest_id"
+name = "ZZF quests, hub G1 board"
+range = [11131, 11199]
+source = "owner D84 2026-12-21: the free end of GU's hub G1 board (no arc, no quest_group entry)"
+released = false
+
+[[zzf]]
+space = "quest_id"
+name = "ZZF bench test quest, village 1-star board"
+range = [199, 199]
+source = "owner 2026-12-22: bench spike S3.3a on a board open from the start (no 1xx in GU above 107, none in DE)"
 released = false

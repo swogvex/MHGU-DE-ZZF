@@ -71,7 +71,7 @@ jobs:
           -DZZF_VERSION='"ci"' -DZZF_MONSTER_SPIKE
       - name: clang-tidy (ZZF's items, bench build)
         run: >
-          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c plugin/src/gear_save.c --
+          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c plugin/src/gear_save.c plugin/src/quest.c --
           --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -nostdlib
           -DZZF_VERSION='"ci"' -DZZF_ITEMS -DZZF_ITEM_SPIKE
       - name: clang-tidy
@@ -88,7 +88,7 @@ jobs:
         run: >
           cppcheck --enable=warning,style,performance,portability --std=c11 --platform=unix32
           --inline-suppr --error-exitcode=1 --suppress=missingIncludeSystem --quiet
-          -DZZF_VERSION='"ci"' -DZZF_ITEMS -DZZF_ITEM_SPIKE -I plugin/src plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c plugin/src/gear_save.c
+          -DZZF_VERSION='"ci"' -DZZF_ITEMS -DZZF_ITEM_SPIKE -I plugin/src plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c plugin/src/gear_save.c plugin/src/quest.c
 
   secrets:
     runs-on: ubuntu-latest
