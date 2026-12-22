@@ -121,6 +121,7 @@ def build(
         sources += [PLUGIN / "src" / name for name in names]
     if item_spike:  # bench only (D59): the bench's items and test key, never in a release
         defines.append("-DZZF_ITEM_SPIKE")
+        sources.append(PLUGIN / "src" / "quest.c")  # S3.3a quest spike
     if monster_spike:  # bench only: never in a release
         defines.append("-DZZF_MONSTER_SPIKE")
         sources += [PLUGIN / "src" / "monster_spike.c", PLUGIN / "src" / "files.c"]

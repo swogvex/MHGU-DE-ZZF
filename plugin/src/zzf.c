@@ -15,6 +15,7 @@
 #include "title.h"
 #ifdef ZZF_ITEMS
 #include "gear.h"
+#include "quest.h"
 #include "items.h"
 #endif
 #ifdef ZZF_MONSTER_SPIKE
@@ -84,6 +85,9 @@ void forge_onInit(void) {
         if (items_save_init(text) != 0U && items != 0U) {
             gear_init(text);
         }
+#endif
+#ifdef ZZF_ITEM_SPIKE
+        quest_init(text);
 #endif
     } else if (monsters == NOT_CMP) {
         forge_log(FORGE_LOG_WARN,
