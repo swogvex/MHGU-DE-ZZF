@@ -206,6 +206,20 @@ __attribute__((used)) static void zzf_quest_open(char *path) {
 
 ZZF_MID_STUB(open_stub, "add r0, sp, #100\n", "zzf_quest_open", "zzf_quest_open_original")
 
+// A warning for each `after` quest that the quest list (n entries) does not hold: a mistake in quests.toml.
+static void check_after(const uint8_t *list, uint32_t n) {
+    for (uint32_t k = 0U; k < ZZF_QUEST_N; k++) {
+        uint32_t i = 0U;
+        while (i < n && rd32(list + (QG_ENTRY * i) + 4U) != QUEST_AFTER[k]) {
+            i++;
+        }
+        if (QUEST_AFTER[k] != 0U && i == n) {
+            forge_log(FORGE_LOG_WARN, "zzf: quests: quest %u waits for %u, which is not in the quest list",
+                      (unsigned)QUEST_ID[k], (unsigned)QUEST_AFTER[k]);
+        }
+    }
+}
+
 // Called by group_stub with quest_group (r4) once its parser has loaded GU's entries.
 __attribute__((used)) static void zzf_quest_group(uint8_t *grp) {
     const uint32_t n = rd32(grp + QG_COUNT);
@@ -262,6 +276,7 @@ __attribute__((used)) static void zzf_quest_group(uint8_t *grp) {
         return;
     }
     s_lists++;
+    check_after(ne, total);
     forge_log(FORGE_LOG_INFO, "zzf: quests: quest list %u entries + %u of ZZF's", (unsigned)n, ZZF_QUEST_N);
 }
 
@@ -270,9 +285,12 @@ ZZF_MID_STUB(group_stub, "mov r0, r4\n", "zzf_quest_group", "zzf_quest_group_ori
 // ---- the quests' texts ----
 
 // The text tables of a quest's record become those of quest `want` (ZZF's quest, or its template).
+// shortcut: loads all 5 languages, one is shown: with dozens of ZZF quests, trade only the game's language
 static void own_text(uint8_t *rec, uint32_t want) {
     uint32_t traded = 0U;
-    for (uint32_t i = 0U; i < LANGS && s_no_text == 0U; i++) {
+    const uint32_t ours = quest_of(want) != NONE ? 1U : 0U;
+    // after a failed load ZZF's texts are not tried again; GU's still go back
+    for (uint32_t i = 0U; i < LANGS && (ours == 0U || s_no_text == 0U); i++) {
         uint8_t *slot = rec + REC_TEXTS + (4U * i);
         uint8_t *msg = (uint8_t *)(uintptr_t)rd32(slot);
         uint32_t id = 0U;
@@ -364,7 +382,8 @@ __attribute__((used)) static void zzf_quest_build(const uint8_t *boards) {
 
 ZZF_MID_STUB(build_stub, "mov r0, r4\n", "zzf_quest_build", "zzf_quest_build_original")
 
-// 1 when GU's (or ZZF's) quest is cleared in the character being played (0x523da4; an ID in no list reads as not)
+// 1 when GU's (or ZZF's) quest is cleared in the character being played (0x523da4; an ID in no list reads the bit of
+// entry 0, a dummy: zzf_quest_group warns about one)
 static uint32_t cleared(uint32_t id) {
     const uint8_t *cell = (const uint8_t *)(uintptr_t)rd32((const uint8_t *)main_at(SAVE_CELL));
     const uint8_t *save = cell != 0 ? (const uint8_t *)(uintptr_t)rd32(cell) : 0;
