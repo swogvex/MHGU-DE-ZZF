@@ -31,9 +31,11 @@ def compose(folder: Path = ICONS) -> Image.Image:
     for path in sorted(folder.glob("*.png")):
         cell = int(path.stem) - FIRST
         with Image.open(path) as art:
-            if not 0 <= cell < CELLS or art.size != (CELL, CELL):
-                raise ValueError(f"{path}: needs a {CELL} x {CELL} picture named {FIRST}..")
-            atlas.paste(art.convert("RGB"), (cell % COLUMNS * CELL, cell // COLUMNS * CELL))
+            if not 0 <= cell < CELLS or (art.size, art.mode) != ((CELL, CELL), "RGB"):
+                raise ValueError(
+                    f"{path}: needs a {CELL} x {CELL} picture, RGB without alpha, named {FIRST}.."
+                )
+            atlas.paste(art, (cell % COLUMNS * CELL, cell // COLUMNS * CELL))
     return atlas
 
 
