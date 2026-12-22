@@ -25,6 +25,7 @@ from pathlib import Path
 import elf2nro
 import make_gear
 import make_items
+import make_quests
 
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
@@ -85,7 +86,7 @@ def version() -> str:
 
 
 def has_release_items() -> bool:
-    """ZZF's item code goes in a release only once items/items.toml lists a release item."""
+    """ZZF's item, gear and quest code goes in a release once one of its lists has one."""
     items = make_items.load(make_items.TABLE, *make_items.block())
     if make_items.HEADER.read_text(encoding="utf-8") != make_items.header(items):
         raise ValueError(f"{make_items.HEADER} is out of date: run python tools/make_items.py")
@@ -93,7 +94,10 @@ def has_release_items() -> bool:
     if make_gear.HEADER.read_text(encoding="utf-8") != make_gear.header(weapons, armors):
         raise ValueError(f"{make_gear.HEADER} is out of date: run python tools/make_gear.py")
     gear = any(not w.bench for w in weapons) or any(not a.bench for a in armors)
-    return make_items.release_count(items) > 0 or gear
+    quests = make_quests.load(make_quests.TABLE, make_quests.blocks())
+    if make_quests.HEADER.read_text(encoding="utf-8") != make_quests.header(quests):
+        raise ValueError(f"{make_quests.HEADER} is out of date: run python tools/make_quests.py")
+    return make_items.release_count(items) + make_quests.release_count(quests) > 0 or gear
 
 
 def run(cmd: list[str]) -> None:
@@ -117,11 +121,10 @@ def build(
     ]
     if item_spike or has_release_items():
         defines.append("-DZZF_ITEMS")
-        names = ("items.c", "items_save.c", "gear.c", "gear_save.c")
+        names = ("items.c", "items_save.c", "gear.c", "gear_save.c", "quest.c")
         sources += [PLUGIN / "src" / name for name in names]
     if item_spike:  # bench only (D59): the bench's items and test key, never in a release
         defines.append("-DZZF_ITEM_SPIKE")
-        sources.append(PLUGIN / "src" / "quest.c")  # S3.3a quest spike
     if monster_spike:  # bench only: never in a release
         defines.append("-DZZF_MONSTER_SPIKE")
         sources += [PLUGIN / "src" / "monster_spike.c", PLUGIN / "src" / "files.c"]

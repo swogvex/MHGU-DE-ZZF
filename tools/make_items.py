@@ -87,6 +87,19 @@ def release_count(items: list[Item]) -> int:
     return sum(not i.bench for i in items)
 
 
+def bench_lines(values: list[tuple[bool, str]]) -> str:
+    """The (bench, line) pairs as C lines, the bench's (they come last) in an #ifdef."""
+    out, in_bench = [], False
+    for bench, line in values:
+        if bench and not in_bench:
+            out.append("#ifdef ZZF_ITEM_SPIKE")
+            in_bench = True
+        out.append("    " + line)
+    if in_bench:
+        out.append("#endif")
+    return "\n".join(out)
+
+
 def header(items: list[Item]) -> str:
     blob, pieces, rows = 0, [], []
     for item in items:
@@ -99,17 +112,7 @@ def header(items: list[Item]) -> str:
     if blob >= NO_OFFSET:
         raise ValueError(f"the text is {blob} bytes: offsets are 16-bit")
 
-    def lines(values: list[tuple[bool, str]]) -> str:
-        out, in_bench = [], False
-        for bench, line in values:
-            if bench and not in_bench:
-                out.append("#ifdef ZZF_ITEM_SPIKE")
-                in_bench = True
-            out.append("    " + line)
-        if in_bench:
-            out.append("#endif")
-        return "\n".join(out)
-
+    lines = bench_lines
     ids = lines([(i.bench, f"{i.id}U,") for i, _ in rows])
     templates = lines([(i.bench, f"{i.template}U,") for i, _ in rows])
     text_at = lines([(i.bench, "{" + ", ".join(f"{v}U" for v in at) + "},") for i, at in rows])

@@ -36,7 +36,7 @@ JOURNAL = CAP + 30 * 26 + 5 * 42 + 5 * 134 + 3 * 7  # ZZF's quests in one byte o
 PREVIEW = 7 * 78 + 8
 
 
-def build(out: Path, *extra: str) -> ctypes.CDLL:
+def build(out: Path) -> ctypes.CDLL:
     try:
         llvm = os.environ.get("ZZF_LLVM_BIN")
         clang = build_plugin.find_tool("clang", Path(llvm) if llvm else None)
@@ -45,7 +45,7 @@ def build(out: Path, *extra: str) -> ctypes.CDLL:
         pytest.skip("LLVM not found")
     out /= "gear.dll" if sys.platform == "win32" else "gear.so"
     flags = ["-shared", "-nostdlib", "-ffreestanding", "-fno-builtin", "-O1", "-fuse-ld=lld"]
-    flags += ["-DZZF_ITEM_SPIKE", f"-I{SRC}", *extra, str(SRC / "gear_save.c"), "-o", str(out)]
+    flags += ["-DZZF_ITEM_SPIKE", f"-I{SRC}", str(SRC / "gear_save.c"), "-o", str(out)]
     if sys.platform == "win32":
         flags += ["-Wl,-noentry"] + [f"-Wl,-export:{f}" for f in API]
     else:
@@ -498,7 +498,7 @@ def test_unpreview_keeps_what_gu_wrote_since(lib: ctypes.CDLL) -> None:
 
 QUESTS = 0x2C77  # the cleared, seen and failed maps, 0x100 B each
 HISTORY = 0xC7AD5  # the card's quest history, 10 x 160 B
-ZZF_INDEX, ZZF_QUEST = 1509, 199  # the bench build's quest: GU's 1509 entries, then ZZF's
+ZZF_INDEX, ZZF_QUEST = 1509, 199  # GU's 1509 entries, then the bench build's quests: 199, 11131
 
 
 def quests_rec(m: int, *ids: int) -> bytes:
@@ -513,7 +513,7 @@ def test_quest_bits_out_and_back(lib: ctypes.CDLL) -> None:
     for m in (0, 1):  # cleared and seen
         set_bit(slot, QUESTS + 0x100 * m, ZZF_INDEX)
         set_bit(slot, QUESTS + 0x100 * m, 1508)  # GU's last quest: never touched
-        set_bit(slot, QUESTS + 0x100 * m, 1510)  # past ZZF's quests: not known to be ZZF's
+        set_bit(slot, QUESTS + 0x100 * m, 1511)  # past ZZF's quests: not known to be ZZF's
     set_u16(slot, HISTORY + 160 * 3 + 6, ZZF_QUEST)
     slot[HISTORY + 160 * 3 + 20] = 7  # something else in that history record
     set_u16(slot, HISTORY + 160 * 4 + 6, 106)  # GU's quest: stays
@@ -535,14 +535,14 @@ def test_unknown_quest_goes_aside(lib: ctypes.CDLL) -> None:
     lib.gear_quests_in(1)
     slot = bytearray(SLOT)
     before = bytes(slot)
-    # 11131: a quest this build lacks
-    aside, stats = merge(lib, slot, quests_rec(2, 11131, ZZF_QUEST, ZZF_QUEST))
-    assert aside == quests_rec(2, 11131) and stats[3] == 1
+    # 11132: a quest this build lacks
+    aside, stats = merge(lib, slot, quests_rec(2, 11132, ZZF_QUEST, ZZF_QUEST))
+    assert aside == quests_rec(2, 11132) and stats[3] == 1
     after = bytearray(before)
     set_bit(after, QUESTS + 0x200, ZZF_INDEX)  # failed: set once, the second ID changes nothing
     assert bytes(slot) == bytes(after)
     rec, _ = split(lib, slot, aside)  # the aside is written again, first
-    assert rec.startswith(quests_rec(2, 11131)) and quests_rec(2, ZZF_QUEST) in rec
+    assert rec.startswith(quests_rec(2, 11132)) and quests_rec(2, ZZF_QUEST) in rec
 
 
 def test_items_save_keeps_the_asides_after_a_save() -> None:
@@ -552,22 +552,15 @@ def test_items_save_keeps_the_asides_after_a_save() -> None:
     assert "aside_n = " not in body[: body.index("\n}\n")]
 
 
-def test_quests_sharing_a_byte_restore_exactly(tmp_path: Path) -> None:
-    two = tmp_path / "two.h"  # the bench quest and a second one, bits 1509 and 1510
-    two.write_text(
-        '#include "quest.h"\n#undef ZZF_QUEST_N\n#undef ZZF_QUEST_IDS\n'
-        "#define ZZF_QUEST_N 2U\n#define ZZF_QUEST_IDS {199U, 11131U}\n",
-        encoding="utf-8",
-    )
-    lib2 = build(tmp_path, "-include", str(two))
-    lib2.gear_quests_in(1)
+def test_quests_sharing_a_byte_restore_exactly(lib: ctypes.CDLL) -> None:
+    lib.gear_quests_in(1)
     slot = bytearray(SLOT)
     for b in (ZZF_INDEX, ZZF_INDEX + 1):
         set_bit(slot, QUESTS, b)
     before = bytes(slot)
-    rec, _ = split(lib2, slot)
+    rec, _ = split(lib, slot)
     assert rec == quests_rec(0, ZZF_QUEST, 11131) and not any(slot)
-    merge(lib2, slot, rec)  # checks the journal puts the slot back exactly
+    merge(lib, slot, rec)  # checks the journal puts the slot back exactly
     assert bytes(slot) == before
 
 
