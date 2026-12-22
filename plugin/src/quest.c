@@ -22,10 +22,10 @@
 //     questData record +8): the template's ID becomes ZZF's while ZZF's quest is the one accepted ([[main+0x188ae38]]
 //     +0xd68, Definitive Edition's notes), so the results scene clears ZZF's quest, not the template.
 // The texts: a quest's record holds its text table in 7 languages (rGUIMessage pointers at +0xec, loaded and released
-// by the record: parser 0x37539c, destructor 0x37094c). Where ZZF puts its ID in, it also trades those for the same
-// files under ZZF's ID (the open hook reads the template's), and quest_text puts ZZF's strings into them as they
-// load. GU's own quest keeps its texts: should the game share one record between the two, its texts go back when
-// GU's quest is put on a board or set up.
+// by the record: parser 0x37539c, destructor 0x37094c). Where ZZF puts its ID in, it also trades the 5 with a loose
+// file (not the two Chinese ones) for the same files under ZZF's ID (the open hook reads the template's), and
+// quest_text puts ZZF's strings into them as they load. GU's own quest keeps its texts: should the game share one
+// record between the two, its texts go back when GU's quest is put on a board or set up.
 #include "quest.h"
 
 #include "gear_save.h"
