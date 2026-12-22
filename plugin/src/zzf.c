@@ -15,6 +15,7 @@
 #include "title.h"
 #ifdef ZZF_ITEMS
 #include "gear.h"
+#include "notes.h"
 #include "quest.h"
 #include "items.h"
 #endif
@@ -86,6 +87,7 @@ void forge_onInit(void) {
         if (items_save_init(text) != 0U && items != 0U) {
             gear_init(text);
             quest_init(text);
+            notes_init(text);  // its pages open by ZZF's quests
         }
 #endif
     } else if (monsters == NOT_CMP) {

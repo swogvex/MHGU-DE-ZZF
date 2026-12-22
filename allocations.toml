@@ -58,9 +58,10 @@ limit = []
 source = "[DE] allocations.toml pools: GU's micon00/01 end at 195; 196 + cell = DE's atlas"
 
 [spaces.notes_entry]
-status = "research"
-limit = []
-source = "[DE] allocations.toml pools: DE starts at 123 (123..127 have save bits, 128.. none)"
+status = "ready"
+limit = [0, 127]
+source = "[DE] allocations.toml pools: DE starts at 123 (123..127 have save bits, 128.. none); [V disassembly] the NEW bits of 123..127 in GU's 128-bit map are free"
+note = "Past 127 needs the NEW mark's hooks (plugin/src/notes.c); ZZF's names and texts follow GU's lists (268 names, 220 texts), numbered at run time and never saved"
 
 [spaces.monster_name_entry]
 status = "research"
@@ -775,4 +776,11 @@ space = "quest_id"
 name = "ZZF bench test quest, village 1-star board"
 range = [199, 199]
 source = "owner 2026-12-22: bench spike S3.3a on a board open from the start (no 1xx in GU above 107, none in DE)"
+released = false
+
+[[zzf]]
+space = "notes_entry"
+name = "ZZF Hunter's Notes pages"
+range = [123, 127]
+source = "owner S3.4 2026-12-22: the free entries after GU's 123"
 released = false

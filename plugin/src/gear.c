@@ -34,7 +34,7 @@
 void gear_init(uint32_t text) {
     (void)text;
 }
-void gear_text(uint8_t *msg, GearAlloc alloc, uint32_t es) {
+void gear_text(uint8_t *msg, GuiAlloc alloc, uint32_t es) {
     (void)msg;
     (void)alloc;
     (void)es;
@@ -491,58 +491,6 @@ LOADER(load_acreate, T_ACREATE)
 LOADER(load_aprocess, T_APROCESS)
 
 // ---- names: weapon00MsgData_<lang> GMD, 6 strings per weapon ID (an rGUIMessage: items.c's text hook) ----
-#define GUI_COUNT 0x88U
-#define GUI_STRINGS 0x98U
-static const char EMPTY[] = "";
-
-// 1 if the resource's path holds `part`
-static uint32_t path_has(const uint8_t *res, const char *part) {
-    const char *p = (const char *)(res + TBL_PATH);
-    for (uint32_t i = 0U; i < PATH_SCAN && p[i] != '\0'; i++) {
-        uint32_t k = 0U;
-        while (part[k] != '\0' && p[i + k] == part[k]) {
-            k++;
-        }
-        if (part[k] == '\0') {
-            return 1U;
-        }
-    }
-    return 0U;
-}
-
-// GU's name list of a kind grown by ZZF's IDs (per ID `per` strings, each set by put), or left alone.
-typedef void (*PutFn)(const char **arr, uint32_t w, uint32_t es);
-
-static void grow_text(uint8_t *msg, GearAlloc alloc, const char *what, uint32_t gu, uint32_t n, uint32_t per,
-                      PutFn put, uint32_t es) {
-    const uint32_t count = *(uint32_t *)(msg + GUI_COUNT);
-    const char **old = *(const char ***)(msg + GUI_STRINGS);
-    const uint32_t want = per * (gu + n);
-    if (count != per * gu || old == 0) {
-        forge_log(FORGE_LOG_INFO, "zzf: gear: %s names: %u strings, not GU's %u: none added", what, (unsigned)count,
-                  (unsigned)(per * gu));
-        return;
-    }
-    const char **arr = alloc(msg, want * sizeof(char *));
-    if (arr == 0) {
-        forge_log(FORGE_LOG_WARN, "zzf: gear: %s names: no memory: none added", what);
-        return;
-    }
-    for (uint32_t i = 0U; i < count; i++) {
-        arr[i] = old[i];
-    }
-    for (uint32_t i = count; i < want; i++) {
-        arr[i] = EMPTY;
-    }
-    for (uint32_t w = 0U; w < n; w++) {
-        put(arr, w, es);
-    }
-    *(const char ***)(msg + GUI_STRINGS) = arr;  // the old array stays allocated, as items.c and DE do
-    *(uint32_t *)(msg + GUI_COUNT) = want;
-    forge_log(FORGE_LOG_INFO, "zzf: gear: %s names %u -> %u strings (%s)", what, (unsigned)count, (unsigned)want,
-              es != 0U ? "Spanish" : "English");
-}
-
 #if ZZF_WEAPON_N > 0
 // IDs run from GU's count with no gap (make_gear.py): weapon w's strings are inside the grown list.
 static void put_weapon(const char **arr, uint32_t w, uint32_t es) {
@@ -565,15 +513,15 @@ static void put_armor(const char **arr, uint32_t w, uint32_t es) {
 }
 #endif
 
-void gear_text(uint8_t *msg, GearAlloc alloc, uint32_t es) {
+void gear_text(uint8_t *msg, GuiAlloc alloc, uint32_t es) {
 #if ZZF_WEAPON_N > 0
     if (path_has(msg, "weapon00MsgData_") != 0U) {
-        grow_text(msg, alloc, "weapon00", GU_W00, ZZF_WEAPON_N, MSG_STRINGS, put_weapon, es);
+        grow_text(msg, alloc, "gear: weapon00", GU_W00, ZZF_WEAPON_N, MSG_STRINGS, put_weapon, es);
     }
 #endif
 #if ZZF_ARMOR_N > 0
     if (path_has(msg, "armorSeriesData_") != 0U) {
-        grow_text(msg, alloc, "armour", GU_ARMOR, ZZF_ARMOR_N, SERIES_STRINGS, put_armor, es);
+        grow_text(msg, alloc, "gear: armour", GU_ARMOR, ZZF_ARMOR_N, SERIES_STRINGS, put_armor, es);
     }
 #endif
 }

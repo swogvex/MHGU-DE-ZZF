@@ -387,12 +387,24 @@ __attribute__((used)) static void zzf_quest_build(const uint8_t *boards) {
 
 ZZF_MID_STUB(build_stub, "mov r0, r4\n", "zzf_quest_build", "zzf_quest_build_original")
 
+// the character being played (its save slot in memory), or 0
+static const uint8_t *character(void) {
+    const uint8_t *cell = (const uint8_t *)(uintptr_t)rd32((const uint8_t *)main_at(SAVE_CELL));
+    return cell != 0 ? (const uint8_t *)(uintptr_t)rd32(cell) : 0;
+}
+
 // 1 when GU's (or ZZF's) quest is cleared in the character being played (0x523da4; an ID in no list reads the bit of
 // entry 0, a dummy: zzf_quest_group warns about one)
 static uint32_t cleared(uint32_t id) {
-    const uint8_t *cell = (const uint8_t *)(uintptr_t)rd32((const uint8_t *)main_at(SAVE_CELL));
-    const uint8_t *save = cell != 0 ? (const uint8_t *)(uintptr_t)rd32(cell) : 0;
+    const uint8_t *save = character();
     return save != 0 && ((ClearedFn)main_at(CLEARED_FN))(save + CLEARED_MAP, id) != 0U ? 1U : 0U;
+}
+
+uint32_t quest_done(uint32_t id) {
+    const uint32_t k = quest_of(id);
+    const uint8_t *save = character();
+    const uint32_t bit = GU_QUESTS + k;  // its place in the quest list, as 0x523e24 reads it
+    return s_on != 0U && k != NONE && save != 0 ? ((uint32_t)save[CLEARED_MAP + (bit / 8U)] >> (bit % 8U)) & 1U : 0U;
 }
 
 // Called by find_stub with r0..r3, r12, lr of the quest-data lookup: ZZF's loose resource for ZZF's ID.
@@ -514,6 +526,11 @@ void quest_init(uint32_t text) {
 void quest_text(uint8_t *msg, uint32_t es) {
     (void)msg;
     (void)es;
+}
+
+uint32_t quest_done(uint32_t id) {
+    (void)id;
+    return 0U;
 }
 
 #endif

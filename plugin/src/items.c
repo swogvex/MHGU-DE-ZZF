@@ -22,6 +22,7 @@
 #include "gear.h"
 #include "hook_stub.h"
 #include "items_data.h"
+#include "notes.h"
 #include "quest.h"
 
 #define ITEM_LOAD 0x192340U
@@ -236,7 +237,6 @@ static uint64_t item_load(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
 #define PATH_MAX_SCAN 64U
 
 typedef uint32_t (*GuiLoad)(void *self, uint32_t a1, uint32_t a2, uint32_t a3);
-typedef const char **(*GuiAlloc)(void *self, uint32_t size);
 
 static uint32_t s_vt[2U + GUI_SLOTS];  // offset-to-top, RTTI, the slots
 static uint32_t s_text_ok;
@@ -260,6 +260,50 @@ static uint32_t spanish(const char *path) {
         }
     }
     return suffix != 0 && same(suffix, "spa") != 0U ? 1U : 0U;
+}
+
+uint32_t path_has(const uint8_t *res, const char *part) {
+    const char *p = (const char *)(res + GUI_PATH);
+    for (uint32_t i = 0U; i < PATH_MAX_SCAN && p[i] != '\0'; i++) {
+        uint32_t k = 0U;
+        while (part[k] != '\0' && p[i + k] == part[k]) {
+            k++;
+        }
+        if (part[k] == '\0') {
+            return 1U;
+        }
+    }
+    return 0U;
+}
+
+void grow_text(uint8_t *msg, GuiAlloc alloc, const char *what, uint32_t gu, uint32_t n, uint32_t per,
+               PutFn put, uint32_t es) {
+    const uint32_t count = *(uint32_t *)(msg + GUI_COUNT);
+    const char **old = *(const char ***)(msg + GUI_STRINGS);
+    const uint32_t want = per * (gu + n);
+    if (count != per * gu || old == 0) {
+        forge_log(FORGE_LOG_INFO, "zzf: %s names: %u strings, not GU's %u: none added", what, (unsigned)count,
+                  (unsigned)(per * gu));
+        return;
+    }
+    const char **arr = alloc(msg, want * sizeof(char *));
+    if (arr == 0) {
+        forge_log(FORGE_LOG_WARN, "zzf: %s names: no memory: none added", what);
+        return;
+    }
+    for (uint32_t i = 0U; i < count; i++) {
+        arr[i] = old[i];
+    }
+    for (uint32_t i = count; i < want; i++) {
+        arr[i] = EMPTY;
+    }
+    for (uint32_t w = 0U; w < n; w++) {
+        put(arr, w, es);
+    }
+    *(const char ***)(msg + GUI_STRINGS) = arr;  // the old array stays allocated, as DE does (resident tables)
+    *(uint32_t *)(msg + GUI_COUNT) = want;
+    forge_log(FORGE_LOG_INFO, "zzf: %s names %u -> %u strings (%s)", what, (unsigned)count, (unsigned)want,
+              es != 0U ? "Spanish" : "English");
 }
 
 static void item_text(uint8_t *msg) {
@@ -302,9 +346,11 @@ static void item_text(uint8_t *msg) {
 static uint32_t gui_load(void *self, uint32_t a1, uint32_t a2, uint32_t a3) {
     const uint32_t r = ((GuiLoad)(uintptr_t)(s_text + GU_GUI_LOAD))(self, a1, a2, a3);
     item_text((uint8_t *)self);
-    gear_text((uint8_t *)self, (GearAlloc)(uintptr_t)s_vt[2U + GUI_ALLOC_SLOT],
-              spanish((const char *)self + GUI_PATH));
-    quest_text((uint8_t *)self, spanish((const char *)self + GUI_PATH));
+    const GuiAlloc alloc = (GuiAlloc)(uintptr_t)s_vt[2U + GUI_ALLOC_SLOT];
+    const uint32_t es = spanish((const char *)self + GUI_PATH);
+    gear_text((uint8_t *)self, alloc, es);
+    quest_text((uint8_t *)self, es);
+    notes_text((uint8_t *)self, alloc, es);
     return r;
 }
 
