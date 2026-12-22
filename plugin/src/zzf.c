@@ -82,12 +82,11 @@ void forge_onInit(void) {
 #ifdef ZZF_ITEMS
         const uint32_t items = items_init(text);
         // ZZF's gear needs its items (materials), the text hook (names) and the smithy store (marks past GU's arrays)
+        // and its quests their marks out of GU's save and the text hook
         if (items_save_init(text) != 0U && items != 0U) {
             gear_init(text);
+            quest_init(text);
         }
-#endif
-#ifdef ZZF_ITEM_SPIKE
-        quest_init(text);
 #endif
     } else if (monsters == NOT_CMP) {
         forge_log(FORGE_LOG_WARN,

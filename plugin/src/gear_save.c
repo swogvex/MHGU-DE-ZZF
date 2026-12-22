@@ -235,8 +235,7 @@ static uint32_t bit(const uint8_t *slot, uint32_t o, uint32_t b) {
 // ZZF's quest i (list index GU_QUESTS + i), i < ZZF_QUEST_N.
 static uint32_t zzf_quest(uint32_t i) {
 #if ZZF_QUEST_N > 0U
-    static const uint32_t ids[ZZF_QUEST_N] = ZZF_QUEST_IDS;
-    return ids[i];
+    return QUEST_ID[i];
 #else
     (void)i;
     return NONE;

@@ -56,6 +56,8 @@ jobs:
         run: python tools/make_items.py --check
       - name: Weapon header is up to date
         run: python tools/make_gear.py --check
+      - name: Quest header is up to date
+        run: python tools/make_quests.py --check
       - name: Build the plugin (warnings are errors)
         run: python tools/build_plugin.py --llvm-bin /usr/lib/llvm-18/bin
       - name: Build the bench-only spikes (warnings are errors; never released)
