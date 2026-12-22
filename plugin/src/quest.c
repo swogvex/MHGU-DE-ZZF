@@ -1,5 +1,5 @@
 // ZZF's own quests, first bench spike (S3.3a, D84): ZZF's test quest (quest.h, allocations.toml) on the boards as a
-// copy of a GU quest. Bench build only (ZZF_ITEM_SPIKE). Seven hooks:
+// copy of a GU quest. Bench build only (ZZF_ITEM_SPIKE). Eight hooks:
 //   - quest_group's parser at its common exit 0x39bb6c (r4 = the list, every load of it passes there): ZZF's quest is
 //     appended after GU's entries the parser's way, as Definitive Edition's quest_group_append (module/quest.c, GPL:
 //     new[] 0x37a5ec with the cookie {12, n}, entry ctor 0x37a654, dtor 0x37a684, delete[] 0x37a628).
@@ -59,6 +59,9 @@
 #define FIND_HOOK 0x3ba50cU
 #define FIND_W0 0xe92d48f0U  // push {r4-r7, r11, lr}
 #define FIND_W1 0xe1a04001U  // mov r4, r1
+#define MARK_HOOK 0x523f30U  // cleared-bit setter, research only
+#define MARK_W0 0xe92d4bf0U
+#define MARK_W1 0xe24dd008U
 #define RUN_HOOK 0x3adf1cU
 #define RUN_W0 0xe58430e0U  // str r3, [r4, #0xe0]
 #define RUN_W1 0xe5921004U  // ldr r1, [r2, #4]
@@ -88,6 +91,7 @@ uint32_t zzf_quest_build_original;  // NOLINT(misc-use-internal-linkage)
 uint32_t zzf_quest_put_original;    // NOLINT(misc-use-internal-linkage)
 uint32_t zzf_quest_find_original;   // NOLINT(misc-use-internal-linkage)
 uint32_t zzf_quest_run_original;    // NOLINT(misc-use-internal-linkage)
+uint32_t zzf_quest_mark_original;   // NOLINT(misc-use-internal-linkage)
 
 static uint32_t s_text;
 static uint32_t s_logged;
@@ -98,6 +102,8 @@ static uint32_t s_builds;
 static uint32_t s_puts;
 static uint32_t s_finds;
 static uint32_t s_runs;
+static uint32_t s_marks;
+static uint32_t s_ours;  // 1 while ZZF's quest is the one set up (its start and its results)
 
 static uint32_t rd32(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8U) | ((uint32_t)p[2] << 16U) | ((uint32_t)p[3] << 24U);
@@ -321,7 +327,15 @@ ZZF_ANSWER_STUB(find_stub, "zzf_quest_find", "zzf_quest_find_original")
 __attribute__((used)) static void zzf_quest_run(uint32_t *regs) {
     const uint8_t *accept = (const uint8_t *)(uintptr_t)rd32((const uint8_t *)main_at(ACCEPT_CELL));
     const uint32_t id = accept != 0 ? rd32(accept + ACCEPT_ID) : 0U;
-    if (id != ZZF_TEST_QUEST || regs[3] != ZZF_TEST_TEMPLATE) {
+    // The game sets the quest up again for the results, after it has emptied the accepted ID (0x7608): ZZF keeps
+    // what the accepted ID said at the last real start.
+    if (id != 0U) {
+        s_ours = id == ZZF_TEST_QUEST ? 1U : 0U;
+    }
+    if (regs[3] != ZZF_TEST_TEMPLATE) {
+        s_ours = 0U;
+    }
+    if (s_ours == 0U) {
         return;
     }
     regs[3] = ZZF_TEST_QUEST;
@@ -333,6 +347,18 @@ __attribute__((used)) static void zzf_quest_run(uint32_t *regs) {
 }
 
 ZZF_REGS_STUB(run_stub, "zzf_quest_run", "zzf_quest_run_original")
+
+// Research (S3.3b): the cleared-bit setter 0x523f30(map, ID, set) at its entry, logged for ZZF's quest and its
+// template, to see whether and from where a clear of ZZF's quest reaches it.
+__attribute__((used)) static void zzf_quest_mark(const uint32_t *regs) {
+    if ((regs[1] != ZZF_TEST_QUEST && regs[1] != ZZF_TEST_TEMPLATE) || s_marks >= LOG_DIAG) {
+        return;
+    }
+    s_marks++;
+    forge_log(FORGE_LOG_INFO, "zzf: quests: cleared mark %u for quest %u from main+%x (map main-relative %x)",
+              (unsigned)regs[2], (unsigned)regs[1], (unsigned)(regs[5] - s_text), (unsigned)(regs[0] - s_text));
+}
+ZZF_REGS_STUB(mark_stub, "zzf_quest_mark", "zzf_quest_mark_original")
 
 // Called by check_stub with r0..r3, r12, lr of a script check.
 __attribute__((used)) static uint32_t zzf_quest_check(uint32_t *regs) {
@@ -370,6 +396,7 @@ void quest_init(uint32_t text) {
         {PUT_HOOK, PUT_W0, PUT_W1, put_stub, &zzf_quest_put_original},
         {FIND_HOOK, FIND_W0, FIND_W1, find_stub, &zzf_quest_find_original},
         {RUN_HOOK, RUN_W0, RUN_W1, run_stub, &zzf_quest_run_original},
+        {MARK_HOOK, MARK_W0, MARK_W1, mark_stub, &zzf_quest_mark_original},
     };
     const uint32_t n = sizeof sites / sizeof sites[0];
     uint32_t ok = 1U;
