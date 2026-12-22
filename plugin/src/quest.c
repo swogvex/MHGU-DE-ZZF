@@ -79,7 +79,7 @@
 #define ID_DIGITS 7U
 #define NONE 0xffffffffU
 #define REC_TEXTS 0xecU  // a record's text tables: eng, fre, ger, ita, spa, chT, chS
-#define LANGS 7U
+#define LANGS 5U  // the ones with loose text files; a Chinese game keeps the template's texts
 #define RES_MGR 0x1839450U  // [[cell]] = the resource manager; its load (type, path, 1): vtable +0x30 (0x23245c)
 #define MGR_LOAD_SLOT 12U
 #define TYPE_FN 0x7aef68U        // resource type by ID, as the record's parser asks it (0x232448)
@@ -114,8 +114,9 @@ static uint32_t s_lists;
 static uint32_t s_checks;
 static uint32_t s_builds;
 static uint32_t s_texts;
+static uint32_t s_named;
 static uint32_t s_on;  // every hook is in
-static uint32_t s_no_text;  // a load failed: no more tries (the quest keeps its template's texts)
+static uint32_t s_no_text;  // bit per language whose load failed: not tried again (it keeps the template's text)
 static uint32_t s_runs;
 static uint32_t s_run;  // 1 + the ZZF quest set up now (its start and its results), 0: none
 
@@ -288,14 +289,13 @@ ZZF_MID_STUB(group_stub, "mov r0, r4\n", "zzf_quest_group", "zzf_quest_group_ori
 // shortcut: loads all 5 languages, one is shown: with dozens of ZZF quests, trade only the game's language
 static void own_text(uint8_t *rec, uint32_t want) {
     uint32_t traded = 0U;
-    const uint32_t ours = quest_of(want) != NONE ? 1U : 0U;
-    // after a failed load ZZF's texts are not tried again; GU's still go back
-    for (uint32_t i = 0U; i < LANGS && (ours == 0U || s_no_text == 0U); i++) {
+    const uint32_t skip = quest_of(want) != NONE ? s_no_text : 0U;  // GU's own texts always go back
+    for (uint32_t i = 0U; i < LANGS; i++) {
         uint8_t *slot = rec + REC_TEXTS + (4U * i);
         uint8_t *msg = (uint8_t *)(uintptr_t)rd32(slot);
         uint32_t id = 0U;
-        if (msg == 0 || path_id((char *)(msg + RES_PATH), &id) == 0 || id == want) {
-            continue;  // no such file (GU ships no loose Chinese texts), or done
+        if (((skip >> i) & 1U) != 0U || msg == 0 || path_id((char *)(msg + RES_PATH), &id) == 0 || id == want) {
+            continue;  // failed before, none, or done
         }
         char path[PATH_ROOM];
         uint32_t n = 0U;
@@ -312,9 +312,9 @@ static void own_text(uint8_t *rec, uint32_t want) {
         const LoadFn load = (LoadFn)(uintptr_t)rd32((const uint8_t *)(uintptr_t)rd32(mgr) + (4U * MGR_LOAD_SLOT));
         const uint8_t *own = load(mgr, ((TypeFn)main_at(TYPE_FN))(TYPE_TEXT), path, 1U);
         if (own == 0) {
-            s_no_text = 1U;
-            forge_log(FORGE_LOG_WARN, "zzf: quests: %s did not load: quests keep the game's texts", path);
-            return;
+            s_no_text |= 1U << i;
+            forge_log(FORGE_LOG_WARN, "zzf: quests: %s did not load: the game's text stays", path);
+            continue;
         }
         wr32(slot, (uint32_t)(uintptr_t)own);
         ((ReleaseFn)main_at(RES_RELEASE))(msg);
@@ -335,6 +335,11 @@ void quest_text(uint8_t *msg, uint32_t es) {
     }
     for (uint32_t i = 0U; i < OWN_STRINGS; i++) {  // the game frees the table and its own text block, never a string
         wr32(strings + (4U * i), (uint32_t)(uintptr_t)(QUEST_TEXT + QUEST_TEXT_AT[k][(es * OWN_STRINGS) + i]));
+    }
+    if (s_named < LOG_DIAG) {
+        s_named++;
+        forge_log(FORGE_LOG_INFO, "zzf: quests: %s is now \"%s\"", (const char *)(msg + RES_PATH),
+                  QUEST_TEXT + QUEST_TEXT_AT[k][es * OWN_STRINGS]);
     }
 }
 
