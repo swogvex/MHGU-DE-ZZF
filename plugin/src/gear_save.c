@@ -14,10 +14,14 @@
 //   the smithy marks (S3.2c, DE's bit_range): per weapon class and armour part (S3.2f), the listed and NEW bits of
 //     ZZF's forge records, each run of set bits a bits record, the bits cleared. Not the by-ID maps (0x45DF, 0x4D5F): a
 //     save that never ran a mod holds bits there past GU's counts (unknowns U49), so its bits are not known to be ZZF's.
+//   the quests (S3.3b, DE's "quest bits by quest ID" and "the card's quest history"): ZZF's quests' bits in the
+//     cleared, seen and failed maps (bit = quest list index, ZZF's from GU_QUESTS) as one quests record per map, the
+//     bits cleared; a record of the Guild Card's quest history of one of ZZF's quests as a bytes record, zeroed.
 // Records: {u8 kind, u8 0, u16 length, payload}. Gear (2): u16 box index, the 36-byte entry. Bytes (3): u32 offset,
 // u16 n, the n original bytes, the n bytes GU's slot got. Bits (4): u32 offset, u16 first bit, u16 bits. The merge puts
 // gear back first (its own entry when empty, else the first empty one; the worn gear and My Sets follow it), then each
-// byte record whose bytes GU's slot still holds as the split left them, then sets the bits again.
+// byte record whose bytes GU's slot still holds as the split left them, then sets the bits again. Quests (5): u8 map,
+// u8 0, u16 n, n x u32 quest ID; a quest this build does not have goes aside.
 #include "gear_save.h"
 
 #include "gear_data.h"
@@ -70,11 +74,20 @@
 #define ARMOUR_LISTED_SPAN 36U  // ZZF's listed bytes of a part: 30 at most today (count 517), 6 spare
 #define MAP_SPAN 128U           // the widest map's ZZF bytes: armour NEW, bits 1287..2303
 #define ALL_MAPS ((CLASSES + PARTS) * MAPS)
+// quests cleared, seen, failed: 3 x 0x100 B, bit = quest list index (DE; [V] a bench save's seen bit 1509)
+#define QUEST_MAPS 0x2C77U
+#define QUEST_MAP 0x100U
+#define QUEST_MAP_N 3U
+#define HISTORY 0xC7AD5U  // the own Guild Card's quest history: 10 x 160 B, u16 quest ID at +6 (DE)
+#define HISTORY_N 10U
+#define HISTORY_REC 160U
+#define HISTORY_ID 6U
+_Static_assert(GU_QUESTS + ZZF_QUEST_N <= QUEST_MAP * 8U, "ZZF's quests fit GU's quest maps");
 _Static_assert((CLASSES * MAPS * (6U + SMITHY_SPAN)) + (PARTS * ((6U + ARMOUR_LISTED_SPAN) + (6U + MAP_SPAN))) <=
                    GEAR_JOURNAL - GEAR_CAP,
                "journal room for the smithy maps");
 
-enum { K_GEAR = 2, K_BYTES = 3, K_BITS = 4 };
+enum { K_GEAR = 2, K_BYTES = 3, K_BITS = 4, K_QUESTS = 5 };
 
 static uint8_t s_added[EQBOX_N];      // split: entry i holds a ZZF piece
 static uint16_t s_moved[EQBOX_N];     // merge: where record i's piece went (NONE: no record, UNPLACED: aside)
@@ -217,6 +230,41 @@ static uint32_t bit_map(uint32_t k, uint32_t *first, uint32_t *last) {
 
 static uint32_t bit(const uint8_t *slot, uint32_t o, uint32_t b) {
     return ((uint32_t)slot[o + (b >> 3U)] >> (b & 7U)) & 1U;
+}
+
+// ZZF's quest i (list index GU_QUESTS + i), i < ZZF_QUEST_N.
+static uint32_t zzf_quest(uint32_t i) {
+#if ZZF_QUEST_N > 0U
+    static const uint32_t ids[ZZF_QUEST_N] = ZZF_QUEST_IDS;
+    return ids[i];
+#else
+    (void)i;
+    return NONE;
+#endif
+}
+
+static uint32_t s_quests_in;  // gear_quests_in
+
+void gear_quests_in(uint32_t in) {
+    s_quests_in = in;
+}
+
+// A quest's list index when it is one of ZZF's and in the quest list, else NONE.
+static uint32_t quest_index(uint32_t id) {
+    for (uint32_t i = 0U; s_quests_in != 0U && i < ZZF_QUEST_N; i++) {
+        if (zzf_quest(i) == id) {
+            return GU_QUESTS + i;
+        }
+    }
+    return NONE;
+}
+
+// A Guild Card quest history record (the split's only bytes record outside the gear).
+static uint32_t is_history(uint32_t at, uint32_t m) {
+    return m == HISTORY_REC && at >= HISTORY && (at - HISTORY) % HISTORY_REC == 0U &&
+                   (at - HISTORY) / HISTORY_REC < HISTORY_N
+               ? 1U
+               : 0U;
 }
 
 // ---- split ----
@@ -398,6 +446,39 @@ static void split_bits(Out *w) {
     }
 }
 
+static void split_quests(Out *w) {
+    for (uint32_t k = 0U; k < HISTORY_N; k++) {
+        const uint32_t at = HISTORY + (HISTORY_REC * k);
+        uint8_t z[HISTORY_REC];
+        zero(z, HISTORY_REC);
+        if (quest_index(rd16(w->slot + at + HISTORY_ID)) != NONE) {
+            put_bytes(w, at, HISTORY_REC, z);
+        }
+    }
+    for (uint32_t m = 0U; m < QUEST_MAP_N; m++) {
+        const uint32_t o = QUEST_MAPS + (QUEST_MAP * m);
+        uint32_t c = 0U;
+        for (uint32_t i = 0U; s_quests_in != 0U && i < ZZF_QUEST_N; i++) {
+            c += bit(w->slot, o, GU_QUESTS + i);
+        }
+        uint8_t *p = c != 0U ? put(w, K_QUESTS, 4U + (4U * c)) : 0;
+        if (p == 0) {
+            continue;  // none set, or past the budget: they stay in GU's slot
+        }
+        p[0] = (uint8_t)m;
+        p[1] = 0U;
+        wr16(p + 2, c);
+        c = 0U;
+        for (uint32_t i = 0U; i < ZZF_QUEST_N; i++) {
+            const uint32_t b = GU_QUESTS + i;
+            if (bit(w->slot, o, b) != 0U) {
+                wr32(p + 4 + (4U * c++), zzf_quest(i));
+                w->slot[o + (b >> 3U)] &= (uint8_t)~(1U << (b & 7U));
+            }
+        }
+    }
+}
+
 uint32_t gear_split(uint8_t *slot, const uint8_t *aside, uint32_t aside_n, uint8_t *out, uint32_t *left) {
     Out w = {out, 0U, 0U, slot};
     uint32_t held = 0U;
@@ -427,6 +508,7 @@ uint32_t gear_split(uint8_t *slot, const uint8_t *aside, uint32_t aside_n, uint8
     }
     const uint32_t pieces_left = w.left;
     split_bits(&w);  // marks, not pieces (not counted in left): a run past the budget stays in GU's slot, unused by it
+    split_quests(&w);  // marks too: GU reads a quest's bits only while its quest list holds ZZF's quests
     *left = stuck + pieces_left;
     return w.n;
 }
@@ -440,7 +522,7 @@ typedef struct {
 } Merge;
 
 // The slot's bytes at..at+m become `to`, the old ones into the journal (it never overflows: gear and bytes changes are
-// each no larger than their record, plus one change per smithy map: GEAR_JOURNAL).
+// each no larger than their record, plus one change per smithy map and one per quest map: GEAR_JOURNAL).
 static void change(Merge *mg, uint32_t at, const uint8_t *to, uint32_t m) {
     if (mg->n + 6U + m > GEAR_JOURNAL) {
         return;  // not reached (above); a change the journal could not undo is never made
@@ -596,6 +678,51 @@ static void merge_bits(Merge *mg, const uint8_t *in, uint32_t n) {
     }
 }
 
+// Every quests record's bits set again; the quests this build does not have (or not in the list) go aside as one
+// record. One change per map, made first: quests share bytes, and one journal entry keeps gear_restore exact.
+// NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
+static void merge_quests(Merge *mg, const uint8_t *in, uint32_t n, uint8_t *aside, uint32_t *aside_n, GearStats *st) {
+    for (uint32_t m = 0U; m < QUEST_MAP_N; m++) {
+        const uint32_t at = QUEST_MAPS + (QUEST_MAP * m) + (GU_QUESTS >> 3U);
+        change(mg, at, mg->slot + at, QUEST_SPAN);
+    }
+    for (uint32_t r = 0U; r + REC <= n && r + REC + rd16(in + r + 2) <= n; r += REC + rd16(in + r + 2)) {
+        const uint8_t *p = in + r + REC;
+        if (in[r] != K_QUESTS) {
+            continue;
+        }
+        const uint32_t o = QUEST_MAPS + (QUEST_MAP * p[0]);
+        const uint32_t c = rd16(p + 2);
+        uint8_t *a = aside + *aside_n;  // the unknown IDs, written in place: kept only when they fit
+        const uint32_t room = *aside_n + REC + 4U + (4U * c) <= GEAR_CAP ? 1U : 0U;
+        uint32_t u = 0U;
+        for (uint32_t x = 0U; x < c; x++) {
+            const uint32_t id = rd32(p + 4 + (4U * x));
+            const uint32_t b = quest_index(id);
+            if (b == NONE) {
+                if (room != 0U) {
+                    wr32(a + REC + 4 + (4U * u), id);
+                }
+                u++;
+            } else {
+                mg->slot[o + (b >> 3U)] |= (uint8_t)(1U << (b & 7U));
+            }
+        }
+        if (u != 0U) {
+            if (room != 0U) {
+                a[0] = K_QUESTS;
+                a[1] = 0U;
+                wr16(a + 2, 4U + (4U * u));
+                a[REC] = p[0];
+                a[REC + 1] = 0U;
+                wr16(a + REC + 2, u);
+                *aside_n += REC + 4U + (4U * u);
+            }
+            st->aside++;
+        }
+    }
+}
+
 // NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
 uint32_t gear_merge(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *aside, uint32_t *aside_n, uint8_t *journal,
                     GearStats *st) {
@@ -615,11 +742,18 @@ uint32_t gear_merge(uint8_t *slot, const uint8_t *in, uint32_t n, uint8_t *aside
         }
     }
     for (uint32_t o = 0U; o + REC <= n && o + REC + rd16(in + o + 2) <= n; o += REC + rd16(in + o + 2)) {
-        if (in[o] == K_BYTES) {
-            merge_bytes(&mg, in + o + REC, st);
+        if (in[o] != K_BYTES) {
+            continue;
+        }
+        const uint8_t *p = in + o + REC;
+        if (is_history(rd32(p), rd16(p + 4)) != 0U && quest_index(rd16(p + 6 + HISTORY_ID)) == NONE) {
+            put_aside(aside, aside_n, in + o, st);  // in the slot, the next split would leave it in GU's save
+        } else {
+            merge_bytes(&mg, p, st);
         }
     }
     merge_bits(&mg, in, n);  // last: marks, not pieces (not counted in st)
+    merge_quests(&mg, in, n, aside, aside_n, st);
     return mg.n;
 }
 
@@ -628,7 +762,7 @@ static uint32_t bytes_ok(const uint8_t *p) {
     const uint32_t at = rd32(p);
     const uint32_t m = rd16(p + 4);
     const uint32_t refs = (at == WORN && m == WORN_BYTES) || is_set(at, m) != 0U ? 1U : 0U;
-    if (refs == 0U && follows(at, m) == NONE) {
+    if (refs == 0U && follows(at, m) == NONE && is_history(at, m) == 0U) {
         return 0U;
     }
     for (uint32_t x = 0U; refs != 0U && x < WORN_N; x++) {
@@ -706,6 +840,10 @@ uint32_t gear_valid(const uint8_t *in, uint32_t n) {
             }
         } else if (in[o] == K_BITS) {
             if (len != BITS_REC || bits_ok(p) == 0U) {
+                return 0U;
+            }
+        } else if (in[o] == K_QUESTS) {
+            if (len < 4U || p[0] >= QUEST_MAP_N || p[1] != 0U || len != 4U + (4U * rd16(p + 2))) {
                 return 0U;
             }
         } else if (in[o] != K_BYTES || len < 6U || len != 6U + (2U * rd16(p + 4)) || bytes_ok(p) == 0U) {

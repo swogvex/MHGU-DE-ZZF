@@ -6,7 +6,6 @@ import ctypes
 import os
 import subprocess
 import sys
-from collections.abc import Iterator
 from pathlib import Path
 
 import build_plugin
@@ -25,6 +24,7 @@ API = (
     "gear_restore",
     "gear_valid",
     "store_at",
+    "gear_quests_in",
 )
 SLOT = 0x11F8C4
 EQBOX, ENTRY = 0x62EE, 36
@@ -32,27 +32,31 @@ WORN, CLASS_AT = 0x23B39, (0x240, 0x23B47)
 COPIES, CARD, MYSETS = 0x110, 0xC7211, 0x208C8
 NONE = 0xFFFF
 CAP = 16384
-JOURNAL = CAP + 30 * 26 + 5 * 42 + 5 * 134
+JOURNAL = CAP + 30 * 26 + 5 * 42 + 5 * 134 + 3 * 7  # ZZF's quests in one byte of each quest map
 PREVIEW = 7 * 78 + 8
 
 
-@pytest.fixture(scope="module")
-def lib(tmp_path_factory: pytest.TempPathFactory) -> Iterator[ctypes.CDLL]:
+def build(out: Path, *extra: str) -> ctypes.CDLL:
     try:
         llvm = os.environ.get("ZZF_LLVM_BIN")
         clang = build_plugin.find_tool("clang", Path(llvm) if llvm else None)
         build_plugin.find_tool("ld.lld", Path(llvm) if llvm else None)
     except FileNotFoundError:
         pytest.skip("LLVM not found")
-    out = tmp_path_factory.mktemp("gear") / ("gear.dll" if sys.platform == "win32" else "gear.so")
+    out /= "gear.dll" if sys.platform == "win32" else "gear.so"
     flags = ["-shared", "-nostdlib", "-ffreestanding", "-fno-builtin", "-O1", "-fuse-ld=lld"]
-    flags += ["-DZZF_ITEM_SPIKE", f"-I{SRC}", str(SRC / "gear_save.c"), "-o", str(out)]
+    flags += ["-DZZF_ITEM_SPIKE", f"-I{SRC}", *extra, str(SRC / "gear_save.c"), "-o", str(out)]
     if sys.platform == "win32":
         flags += ["-Wl,-noentry"] + [f"-Wl,-export:{f}" for f in API]
     else:
         flags += ["-fPIC"]
     subprocess.run([str(clang), *flags], check=True)
-    yield ctypes.CDLL(str(out))
+    return ctypes.CDLL(str(out))
+
+
+@pytest.fixture(scope="module")
+def lib(tmp_path_factory: pytest.TempPathFactory) -> ctypes.CDLL:
+    return build(tmp_path_factory.mktemp("gear"))
 
 
 def put_entry(slot: bytearray, i: int, kind: int, wid: int, extra: int = 0) -> None:
@@ -490,3 +494,109 @@ def test_unpreview_keeps_what_gu_wrote_since(lib: ctypes.CDLL) -> None:
     assert lib.gear_unpreview(buf, journal, n) == 1  # only the sword's copy is undone
     assert u16(slot, COPIES + 44 + 2) == 5 and u16(slot, COPIES + 2) != 137
     assert original[COPIES + 2 : COPIES + 4] == (137).to_bytes(2, "little")
+
+
+QUESTS = 0x2C77  # the cleared, seen and failed maps, 0x100 B each
+HISTORY = 0xC7AD5  # the card's quest history, 10 x 160 B
+ZZF_INDEX, ZZF_QUEST = 1509, 199  # the bench build's quest: GU's 1509 entries, then ZZF's
+
+
+def quests_rec(m: int, *ids: int) -> bytes:
+    payload = bytes([m, 0]) + len(ids).to_bytes(2, "little")
+    payload += b"".join(i.to_bytes(4, "little") for i in ids)
+    return bytes([5, 0]) + len(payload).to_bytes(2, "little") + payload
+
+
+def test_quest_bits_out_and_back(lib: ctypes.CDLL) -> None:
+    lib.gear_quests_in(1)
+    slot = bytearray(SLOT)
+    for m in (0, 1):  # cleared and seen
+        set_bit(slot, QUESTS + 0x100 * m, ZZF_INDEX)
+        set_bit(slot, QUESTS + 0x100 * m, 1508)  # GU's last quest: never touched
+        set_bit(slot, QUESTS + 0x100 * m, 1510)  # past ZZF's quests: not known to be ZZF's
+    set_u16(slot, HISTORY + 160 * 3 + 6, ZZF_QUEST)
+    slot[HISTORY + 160 * 3 + 20] = 7  # something else in that history record
+    set_u16(slot, HISTORY + 160 * 4 + 6, 106)  # GU's quest: stays
+    before = bytes(slot)
+    rec, left = split(lib, slot)
+    assert left == 0 and lib.gear_valid(rec, len(rec)) == 1
+    assert quests_rec(0, ZZF_QUEST) in rec and quests_rec(1, ZZF_QUEST) in rec
+    vanilla = bytearray(before)
+    for m in (0, 1):
+        vanilla[QUESTS + 0x100 * m + ZZF_INDEX // 8] &= ~(1 << (ZZF_INDEX % 8)) & 0xFF
+    vanilla[HISTORY + 160 * 3 : HISTORY + 160 * 4] = bytes(160)
+    assert bytes(slot) == bytes(vanilla)
+    aside, _ = merge(lib, slot, rec)
+    assert aside == b""
+    assert bytes(slot) == before
+
+
+def test_unknown_quest_goes_aside(lib: ctypes.CDLL) -> None:
+    lib.gear_quests_in(1)
+    slot = bytearray(SLOT)
+    before = bytes(slot)
+    # 11131: a quest this build lacks
+    aside, stats = merge(lib, slot, quests_rec(2, 11131, ZZF_QUEST, ZZF_QUEST))
+    assert aside == quests_rec(2, 11131) and stats[3] == 1
+    after = bytearray(before)
+    set_bit(after, QUESTS + 0x200, ZZF_INDEX)  # failed: set once, the second ID changes nothing
+    assert bytes(slot) == bytes(after)
+    rec, _ = split(lib, slot, aside)  # the aside is written again, first
+    assert rec.startswith(quests_rec(2, 11131)) and quests_rec(2, ZZF_QUEST) in rec
+
+
+def test_items_save_keeps_the_asides_after_a_save() -> None:
+    # a second save with no load between must write them again: nothing in a pack may drop them
+    src = (SRC / "items_save.c").read_text(encoding="utf-8")
+    body = src[src.index("static void split_slot(") :]
+    assert "aside_n = " not in body[: body.index("\n}\n")]
+
+
+def test_quests_sharing_a_byte_restore_exactly(tmp_path: Path) -> None:
+    two = tmp_path / "two.h"  # the bench quest and a second one, bits 1509 and 1510
+    two.write_text(
+        '#include "quest.h"\n#undef ZZF_QUEST_N\n#undef ZZF_QUEST_IDS\n'
+        "#define ZZF_QUEST_N 2U\n#define ZZF_QUEST_IDS {199U, 11131U}\n",
+        encoding="utf-8",
+    )
+    lib2 = build(tmp_path, "-include", str(two))
+    lib2.gear_quests_in(1)
+    slot = bytearray(SLOT)
+    for b in (ZZF_INDEX, ZZF_INDEX + 1):
+        set_bit(slot, QUESTS, b)
+    before = bytes(slot)
+    rec, _ = split(lib2, slot)
+    assert rec == quests_rec(0, ZZF_QUEST, 11131) and not any(slot)
+    merge(lib2, slot, rec)  # checks the journal puts the slot back exactly
+    assert bytes(slot) == before
+
+
+def test_valid_refuses_bad_quest_records(lib: ctypes.CDLL) -> None:
+    assert lib.gear_valid(quests_rec(1, ZZF_QUEST), 12) == 1
+    for bad in (
+        quests_rec(3, ZZF_QUEST),  # no fourth map
+        quests_rec(0, ZZF_QUEST)[:-1],  # the count says more than the record holds
+        bytes([5, 0, 4, 0, 0, 1, 0, 0]),  # the byte after the map is not 0
+    ):
+        assert lib.gear_valid(bad, len(bad)) == 0
+
+
+def test_quests_left_alone_until_zzf_quests_are_in(lib: ctypes.CDLL) -> None:
+    lib.gear_quests_in(0)  # ZZF's quest not at index 1509 (another list, or none loaded yet)
+    try:
+        slot = bytearray(SLOT)
+        set_bit(slot, QUESTS, ZZF_INDEX)  # another mod's quest at that index
+        set_u16(slot, HISTORY + 6, ZZF_QUEST)
+        before = bytes(slot)
+        assert split(lib, slot) == (b"", 0)
+        assert bytes(slot) == before
+        aside, stats = merge(lib, bytearray(SLOT), quests_rec(1, ZZF_QUEST))
+        assert aside == quests_rec(1, ZZF_QUEST) and stats[3] == 1  # kept, not set
+        lib.gear_quests_in(1)
+        rec, _ = split(lib, slot)  # its history record: aside too, never in the slot
+        lib.gear_quests_in(0)
+        target = bytearray(SLOT)
+        aside, stats = merge(lib, target, rec)
+        assert aside == rec and stats[3] == 2 and not any(target)
+    finally:
+        lib.gear_quests_in(1)

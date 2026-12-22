@@ -25,11 +25,12 @@
 // game keeps no value fixed at a character's creation (unknowns U47): a new character of the same name starts at total
 // 0 and takes no file with a total above 0 (a file of total 0, or a version 2 file, still fits it). Another
 // character's files are never applied and never written over.
-// File v6 (27384 B): 64-byte header {"ZFF1", u16 version 6, u8 slot, u8 0, u32 sequence, u32 count, u32 DE link,
+// File v7 (27384 B): 64-byte header {"ZFF1", u16 version 7, u8 slot, u8 0, u32 sequence, u32 count, u32 DE link,
 // u32 slot hash, 32-byte hunter name, u32 weapon-use total, u32 gear bytes}, 1024 records {u16 where, u16 index, u16 ID,
 // u16 count}, GEAR_CAP bytes of gear records (gear_save.c), STORE_BYTES of smithy marks past GU's arrays (gear_save.h
-// store_at), CRC-32 of all before it. Version 5 (24644 B): no store; version 4: also no smithy bits records (S3.2c);
-// version 3 (8260 B: no gear),
+// store_at), CRC-32 of all before it. Version 6: the same, with no quests records (S3.3b); a version 6 ZZF sees a
+// version 7 file as newer and leaves it as it is. Version 5 (24644 B): no store; version 4: also no smithy bits
+// records (S3.2c); version 3 (8260 B: no gear),
 // version 2 (no total either: taken as 0) and version 1 files (the first spike's, box only) are read and replaced.
 // ZZF's gear (S3.2b): at GU's write of the image (0x877c58, before GU writes its file) every slot packed since, or
 // holding a ZZF piece, gets its ZZF gear split out (gear_save.c): GU's file holds vanilla gear only, the image stays
@@ -58,7 +59,7 @@
 #define V3_SIZE (FILE_ITEMS_END + 4U)  // versions 2 and 3: no gear
 #define FILE_GEAR_N 60U                // the gear bytes in the header (version 4 on)
 #define FILE_MAGIC 0x3146465aU  // "ZFF1" (its bytes in the file; the name says ZZF, the magic stays as written)
-#define FILE_VERSION 6U
+#define FILE_VERSION 7U
 #define FILE_TOTAL 56U  // the weapon-use total in the header (version 3)
 #define V1_SIZE 532U  // version 1 (the first spike): 16-byte header, 64 x {box slot, id, count, 0}, CRC
 #define V1_STACKS 64U
@@ -853,7 +854,7 @@ static void split_slot(SlotItems *si, uint32_t k, uint8_t *slot) {
         forge_log(FORGE_LOG_WARN, "zzf: gear: slot %u: %u ZZF piece(s) stay in the game's save (no room in ZZF's file, "
                   "or no other weapon to hold)", k + 1U, (unsigned)left);
     }
-    si->aside_n = 0U;  // written again in s_gear_out (first: never cut)
+    // the asides stay for the next save too: only a load (gear_merge) can place them
     if (n != si->gear_n || same_bytes(s_gear_out, si->gear, n) == 0U) {
         for (uint32_t i = 0U; i < n; i++) {
             si->gear[i] = s_gear_out[i];
@@ -1422,7 +1423,7 @@ uint32_t items_save_init(uint32_t text) {
                         hook(step, (void *)load_step, &s_load_step) != 0U;
     s_ready = ok;
     forge_log(ok != 0U ? FORGE_LOG_INFO : FORGE_LOG_WARN, "zzf: items: own save files %s",
-              ok != 0U ? "ready (v6: box, pouch, loadouts, gear, smithy marks and store)"
+              ok != 0U ? "ready (v7: box, pouch, loadouts, gear, smithy marks, store and quests)"
                        : "NOT ready (ZZF items stay out of the box, no ZZF gear)");
     return ok;
 }

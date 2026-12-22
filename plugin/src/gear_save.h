@@ -4,14 +4,18 @@
 
 #include <stdint.h>
 
+#include "quest.h"
+
 // shortcut: 16 KiB of records per character: about 300 pieces when every My Set uses them (records past it leave the
 // pieces in GU's save, WARN); grow with the file version when real Frontier gear fills it
 #define GEAR_CAP 16384U
 // A merge's journal: its gear and bytes changes (no larger than their records), and one change per smithy map
-// (15 weapon classes x 2 maps, each at most 6 + 20 B; 5 armour parts: listed at most 6 + 36 B, NEW 6 + 128 B).
-#define GEAR_JOURNAL (GEAR_CAP + (30U * 26U) + (5U * 42U) + (5U * 134U))
+// (15 weapon classes x 2 maps, each at most 6 + 20 B; 5 armour parts: listed at most 6 + 36 B, NEW 6 + 128 B), and
+// one change per quest map (3: cleared, seen, failed), the bytes that hold ZZF's quests.
+#define QUEST_SPAN (((GU_QUESTS + ZZF_QUEST_N + 7U) / 8U) - (GU_QUESTS / 8U))
+#define GEAR_JOURNAL (GEAR_CAP + (30U * 26U) + (5U * 42U) + (5U * 134U) + (3U * (6U + QUEST_SPAN)))
 
-typedef struct {  // pieces and byte records only: smithy marks are not counted
+typedef struct {  // pieces and byte records, and quests aside: smithy marks and quest bits are not counted
     uint32_t placed;  // records put back
     uint32_t moved;   // pieces put back in another box entry (theirs was taken)
     uint32_t kept;    // byte records left as GU's slot has them (changed without ZZF)
@@ -23,6 +27,10 @@ typedef struct {  // pieces and byte records only: smithy marks are not counted
 
 // The kinds the game's tables hold this session (gear_ready); a piece of another kind goes aside in gear_merge.
 void gear_kinds(uint32_t kinds);
+
+// 1 once quest.c has put ZZF's quests at list index GU_QUESTS this session: until then (and never in a list that
+// is not GU's) the split and merge leave the quest maps alone and keep the records of ZZF's quests aside.
+void gear_quests_in(uint32_t in);
 
 // 1 when the slot's equipment box holds a ZZF piece.
 uint32_t gear_held(const uint8_t *slot);

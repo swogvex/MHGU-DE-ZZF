@@ -14,6 +14,7 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ### Added
 
+- ZZF's quests' marks never reach the game's own save: when the game writes its save, ZZF takes the cleared, seen and failed marks of its quests and their lines in the Guild Card's quest history out of it and keeps them in its own file (version 7; versions 1-6 are still read, and a version 6 ZZF leaves a version 7 file as it is). When a character is loaded they go back. Based on Definitive Edition's quest bits in its save store. The bench test quest's clear is now recorded on its own ID.
 - Bench only, first step toward ZZF's own quests: a bench build lists a test quest (ID 199, village 1-star board) that reads a game quest's files under its own ID, can be accepted and played, and stays on the board after a clear (`plugin/src/quest.c`). Quest IDs 11131-11199 (hub G1 board) and 199 are ZZF's (`allocations.toml`). The release carries none of it.
 - The slot select now shows a hunter's ZZF weapon and armour, not the game's stand-ins: right after the game reads its save, ZZF puts its pieces back into the slot's look in memory only (when the slot is exactly the one ZZF's file was written with), and takes them out again before the game writes its save or loads the character.
 - The smithy's marks for ZZF's armour recipes (seen in the smithy, and NEW) are kept out of the game's save too, like the weapons' marks: they go into ZZF's file and come back when the character is loaded. The game's own armour marks are never touched.

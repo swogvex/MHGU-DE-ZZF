@@ -25,6 +25,8 @@
 // What the game then makes of it (the quest's ID inside, its text, its clear bit) is what this spike logs.
 #include "quest.h"
 
+#include "gear_save.h"
+
 #include <stdint.h>
 
 #include "forge_api.h"
@@ -98,6 +100,7 @@ static uint32_t s_builds;
 static uint32_t s_puts;
 static uint32_t s_finds;
 static uint32_t s_runs;
+static uint32_t s_ours;  // 1 while ZZF's quest is the one set up (its start and its results)
 
 static uint32_t rd32(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8U) | ((uint32_t)p[2] << 16U) | ((uint32_t)p[3] << 24U);
@@ -162,8 +165,19 @@ ZZF_MID_STUB(open_stub, "add r0, sp, #100\n", "zzf_quest_open", "zzf_quest_open_
 __attribute__((used)) static void zzf_quest_group(uint8_t *grp) {
     const uint32_t n = rd32(grp + QG_COUNT);
     uint8_t *e = (uint8_t *)(uintptr_t)rd32(grp + QG_ENTRIES);
-    if (n == 0U || e == 0 || rd32(e + (QG_ENTRY * (n - 1U)) + 4U) == ZZF_TEST_QUEST) {
-        return;  // nothing loaded, or ZZF's quest already in (a list that was kept)
+    if (n == GU_QUESTS + 1U && e != 0 && rd32(e + (QG_ENTRY * GU_QUESTS) + 4U) == ZZF_TEST_QUEST) {
+        gear_quests_in(1U);
+        return;  // ZZF's quest already in (a list that was kept)
+    }
+    if (n == 0U || e == 0) {
+        return;
+    }
+    if (n != GU_QUESTS) {  // ZZF's quest bits are kept by this index (gear_save.c): never append elsewhere
+        if (s_lists++ < LOG_LISTS) {
+            forge_log(FORGE_LOG_WARN, "zzf: quests: quest list of %u entries, not GU's %u: ZZF's quest not added",
+                      (unsigned)n, (unsigned)GU_QUESTS);
+        }
+        return;
     }
     uint8_t *blk = ((NewFn)main_at(QG_NEW))((QG_ENTRY * (n + 1U)) + 8U, 16U);
     if (blk == 0) {
@@ -196,6 +210,7 @@ __attribute__((used)) static void zzf_quest_group(uint8_t *grp) {
     ((EntryFn)main_at(QG_DELETE))(e - 8);
     wr32(grp + QG_ENTRIES, (uint32_t)(uintptr_t)ne);
     wr32(grp + QG_COUNT, n + 1U);
+    gear_quests_in(1U);  // ZZF's quest bits are its from now on (gear_save.c)
     if (s_lists >= LOG_LISTS) {
         return;
     }
@@ -321,7 +336,15 @@ ZZF_ANSWER_STUB(find_stub, "zzf_quest_find", "zzf_quest_find_original")
 __attribute__((used)) static void zzf_quest_run(uint32_t *regs) {
     const uint8_t *accept = (const uint8_t *)(uintptr_t)rd32((const uint8_t *)main_at(ACCEPT_CELL));
     const uint32_t id = accept != 0 ? rd32(accept + ACCEPT_ID) : 0U;
-    if (id != ZZF_TEST_QUEST || regs[3] != ZZF_TEST_TEMPLATE) {
+    // The game sets the quest up again for the results, after it has emptied the accepted ID (0x7608): ZZF keeps
+    // what the accepted ID said at the last real start.
+    if (id != 0U) {
+        s_ours = id == ZZF_TEST_QUEST ? 1U : 0U;
+    }
+    if (regs[3] != ZZF_TEST_TEMPLATE) {
+        s_ours = 0U;
+    }
+    if (s_ours == 0U) {
         return;
     }
     regs[3] = ZZF_TEST_QUEST;
