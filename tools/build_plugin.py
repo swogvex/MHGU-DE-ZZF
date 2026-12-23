@@ -8,8 +8,9 @@ Usage::
     python tools/build_plugin.py [--llvm-bin DIR] [--out DIR] [--package]
 
 LLVM is looked for on PATH, then in its default Windows folder. ``--package`` also writes the
-release zip, ``MHGU-ZZF-<version>.zip``: the ``MHGU-ZZF`` folder (the plugin, the title picture of
-tools/make_title.py and the tables of ``content/``) and the installer, and prints its SHA-256."""
+release zip, ``MHGU-ZZF-<version>.zip``: the ``MHGU-ZZF`` folder (the plugin, the SDK of
+tools/build_sdk.py, which must be built first, the title picture of tools/make_title.py and the
+tables of ``content/``), the installer and the licences, and prints its SHA-256."""
 
 from __future__ import annotations
 
@@ -22,12 +23,14 @@ import sys
 import zipfile
 from pathlib import Path
 
+import build_sdk
 import elf2nro
 
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
 VERSION_FILE = PLUGIN / "VERSION"
 INSTALLER = ROOT / "installer"
+LICENCES = ("LICENSE", "THIRD_PARTY_NOTICES.md")
 INSTALLER_FILES = ("INSTALL-ZZF.bat", "install-zzf.ps1", "player-files.sha256")
 WINDOWS_LLVM = Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")) / "LLVM" / "bin"
 TARGET = "armv7a-none-eabi"
@@ -57,9 +60,10 @@ ALLOWED_IMPORTS = frozenset({"forge_log", "forge_mem_getMainTextAddr", "forge_ho
 # The release folder and where the plugin sits in it (INSTALL.md, section 4).
 MOD_FOLDER = "MHGU-ZZF"
 PLUGIN_PATH = "romfs/nativeNX/plugins/zzf.nro"
+SDK_PATH = "romfs/nativeNX/plugins/mhgu-sdk.nro"
 # ZZF's title picture (tools/make_title.py), where plugin/src/title.c points the Press A screen.
 TITLE_PATH = "romfs/nativeNX/zzf/title.tex"
-# The tables the MHGU SDK reads (weapons and their texts); in the repository, without game folders.
+# The tables the MHGU SDK reads (weapons, styles, texts); in the repository, without game folders.
 CONTENT = ROOT / "content"
 CONTENT_PATH = "romfs/nativeNX/table"
 # A fixed date makes the zip depend on its files only.
@@ -123,15 +127,20 @@ def build(llvm_bin: Path | None, out: Path) -> Path:
     return nro
 
 
-def package(nro: Path, title: Path, out: Path, ver: str) -> Path:
+def package(nro: Path, sdk: Path, title: Path, out: Path, ver: str) -> Path:
     """Write the release zip: ZZF's own files in ``MHGU-ZZF/``, the installer beside it."""
     archive = out / f"{MOD_FOLDER}-{ver}.zip"
-    files = [(f"{MOD_FOLDER}/{PLUGIN_PATH}", nro), (f"{MOD_FOLDER}/{TITLE_PATH}", title)]
+    files = [
+        (f"{MOD_FOLDER}/{PLUGIN_PATH}", nro),
+        (f"{MOD_FOLDER}/{SDK_PATH}", sdk),
+        (f"{MOD_FOLDER}/{TITLE_PATH}", title),
+    ]
     files += [
         (f"{MOD_FOLDER}/{CONTENT_PATH}/{src.relative_to(CONTENT).as_posix()}", src)
         for src in sorted(CONTENT.rglob("*.json"))
     ]
     files += [(name, INSTALLER / name) for name in INSTALLER_FILES]
+    files += [(name, ROOT / name) for name in LICENCES]
     with zipfile.ZipFile(archive, "w") as z:
         for path, src in files:
             entry = zipfile.ZipInfo(path, date_time=ZIP_DATE)
@@ -149,11 +158,14 @@ def main(argv: list[str]) -> int:
     p.add_argument("--out", type=Path, default=ROOT / "build" / "plugin")
     p.add_argument("--package", action="store_true", help="also write the release zip")
     args = p.parse_args(argv)
+    if args.package and not build_sdk.up_to_date():
+        p.error("run tools/build_sdk.py first: the release zip ships its SDK")
     nro = build(args.llvm_bin, args.out)
     if args.package:
         import make_title  # noqa: PLC0415 - Pillow and numpy, needed only for a release
 
-        package(nro, make_title.build(args.out / "title"), args.out, version())
+        title = make_title.build(args.out / "title")
+        package(nro, build_sdk.NRO, title, args.out, version())
     return 0
 
 

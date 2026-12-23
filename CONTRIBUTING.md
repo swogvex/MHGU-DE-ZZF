@@ -52,14 +52,26 @@ cppcheck --enable=warning,style,performance,portability --std=c11 --platform=uni
 clang-tidy plugin/src/zzf.c plugin/src/title.c -- --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -DZZF_VERSION='"dev"'
 ```
 
+The release zip also ships ZZF's build of the MHGU SDK: mhgu-mods at a fixed commit with `sdk/zzf.patch` on top. It
+needs Rust's nightly toolchain (tested: rustc of 2026-12-22) with `rust-src` and `cargo install cargo-mhgu-forge
+--version 2.0.0`; on Windows with the GNU toolchain, put a copy of LLVM's `llvm-dlltool.exe` named `dlltool.exe` on
+PATH. The first build takes about six minutes. CI does not build it:
+
+```bash
+python tools/build_sdk.py                     # writes build/sdk/mhgu-sdk.nro
+```
+
+To change the SDK, edit the clone in `build/sdk/mhgu-mods` and run `git add -N . && git diff > ../../../sdk/zzf.patch`
+there before building again: the tool resets the clone.
+
 To try it, run `python tools/build_plugin.py --package`, extract the zip, put your own `player-files` folder next to its
 `INSTALL-ZZF.bat` and run it ([INSTALL.md](INSTALL.md)). The bench install must not have Definitive Edition.
 
-A release ships the exact `zzf.nro` and `title.tex` that were tested in game (the picture needs the pinned Pillow and
-numpy of `requirements-dev.txt`). `python tools/build_plugin.py --package` builds both and
-writes `build/plugin/MHGU-ZZF-<version>.zip` (the `MHGU-ZZF` folder of [INSTALL.md](INSTALL.md)), then prints
-its SHA-256 for the release notes. Check that the `zzf.nro` and `title.tex` hashes match the ones on the test bench. CI builds the plugin
-with Ubuntu's LLVM 18 only to check it; that file differs byte for byte and is never released.
+A release ships the exact `zzf.nro`, `mhgu-sdk.nro` and `title.tex` that were tested in game (the picture needs the
+pinned Pillow and numpy of `requirements-dev.txt`). `python tools/build_plugin.py --package` builds both and writes
+`build/plugin/MHGU-ZZF-<version>.zip` (the `MHGU-ZZF` folder of [INSTALL.md](INSTALL.md)), then prints its SHA-256 for
+the release notes. Check that the `zzf.nro`, `mhgu-sdk.nro` and `title.tex` hashes match the ones on the test bench. CI
+builds the plugin with Ubuntu's LLVM 18 only to check it; that file differs byte for byte and is never released.
 
 Before every commit, run the same checks as CI:
 
