@@ -48,6 +48,13 @@ Las armas y los estilos nuevos necesitan archivos hechos a partir de Monster Hun
 
 Ponlos en una carpeta llamada `player-files`, con las rutas que indica `player-files.sha256` en el zip de ZZF (`player-files\romfs\nativeNX\plugins\tonfa.nro`, etc.). Guarda esa carpeta: la necesitas otra vez en cada actualización.
 
+Las seis Tonfas y las cuatro Magnet Spikes con aspecto propio usan los modelos del [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2 de 403JT, que antes necesitan un pequeño arreglo. Extrae su zip en cualquier sitio fuera de `mods\` y, con [Python](https://www.python.org/downloads/) 3.12 o posterior, ejecuta estos dos comandos en la carpeta del zip de ZZF, con tu ruta en lugar de `<Magnet-Spike>`:
+
+```bat
+python fix_weapon_models.py "<Magnet-Spike>\romfs\nativeNX\arc\weapon\tf01" "player-files\romfs\nativeNX\arc\weapon\tf01"
+python fix_weapon_models.py "<Magnet-Spike>\romfs\nativeNX\arc\weapon\w05" "player-files\romfs\nativeNX\arc\weapon\w05"
+```
+
 ## 3. ZZF
 
 Cierra el juego. Extrae el zip de ZZF entero en una carpeta nueva (no dentro de `mods\`), pon tu carpeta `player-files` junto a `INSTALL-ZZF.bat`, haz doble clic en él y, cuando lo pida, pega la carpeta de MHGU Recomp (la que tiene `mhgurecomp.exe`). El instalador:

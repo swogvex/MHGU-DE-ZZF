@@ -33,6 +33,16 @@ def fix_model(data: bytes) -> bytes:
     return bytes(out)
 
 
+def stored(data: bytes) -> bytes:
+    """A zlib stream without compression, so that every Python writes the same bytes."""
+    out = bytearray(b"\x78\x01")
+    for at in range(0, len(data), 0xFFFF):
+        block = data[at : at + 0xFFFF]
+        out += struct.pack("<BHH", at + 0xFFFF >= len(data), len(block), len(block) ^ 0xFFFF)
+        out += block
+    return bytes(out) + struct.pack(">I", zlib.adler32(data))
+
+
 def fix_archive(data: bytes) -> bytes:
     magic, _version, count = struct.unpack_from("<4sHH", data)
     if magic != b"ARC\0":
@@ -47,7 +57,7 @@ def fix_archive(data: bytes) -> bytes:
         if len(blob) != size:
             raise ValueError("archive cut short")
         if kind == MODEL:
-            blob = zlib.compress(fix_model(zlib.decompress(blob)), 9)
+            blob = stored(fix_model(zlib.decompress(blob)))
         struct.pack_into("<I", entry, 68, len(blob))
         struct.pack_into("<I", entry, 76, start + len(body))
         table += entry

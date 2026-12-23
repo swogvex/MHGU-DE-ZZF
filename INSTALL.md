@@ -48,6 +48,13 @@ The new weapons and styles need files made from Monster Hunter Frontier and Mons
 
 Put them in a folder called `player-files`, with the paths that `player-files.sha256` in the ZZF zip lists (`player-files\romfs\nativeNX\plugins\tonfa.nro`, and so on). Keep that folder: you need it again for every update.
 
+The six Tonfas and four Magnet Spikes with looks of their own use the models of 403JT's [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2, which need a small fix first. Extract its zip anywhere outside `mods\`, and with [Python](https://www.python.org/downloads/) 3.12 or later run these two commands in the folder of the ZZF zip, with your own path in place of `<Magnet-Spike>`:
+
+```bat
+python fix_weapon_models.py "<Magnet-Spike>\romfs\nativeNX\arc\weapon\tf01" "player-files\romfs\nativeNX\arc\weapon\tf01"
+python fix_weapon_models.py "<Magnet-Spike>\romfs\nativeNX\arc\weapon\w05" "player-files\romfs\nativeNX\arc\weapon\w05"
+```
+
 ## 3. ZZF
 
 Close the game. Extract the whole ZZF zip into a new folder (not inside `mods\`), put your `player-files` folder next to `INSTALL-ZZF.bat`, double-click it and, when it asks, paste the MHGU Recomp folder (the one with `mhgurecomp.exe`). The installer:

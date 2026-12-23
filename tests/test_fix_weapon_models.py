@@ -4,7 +4,7 @@ import struct
 import zlib
 
 import pytest
-from fix_weapon_models import ENTRY, IDENTITY, JOINT, MODEL, fix_archive, fix_model
+from fix_weapon_models import ENTRY, IDENTITY, JOINT, MODEL, fix_archive, fix_model, stored
 
 TABLE = 0x84
 
@@ -47,6 +47,12 @@ def test_the_other_files_of_the_archive_stay() -> None:
         out.append(zlib.decompress(fixed[offset : offset + size]))
         assert len(out[-1]) == full
     assert out == [b"texture" * 50, fix_model(model()), b"material"]
+
+
+@pytest.mark.parametrize("size", [1, 0xFFFF, 0x10000, 200_000])
+def test_stored_stream_is_valid_zlib(size: int) -> None:
+    data = bytes(i % 251 for i in range(size))
+    assert zlib.decompress(stored(data)) == data
 
 
 @pytest.mark.parametrize("data", [b"", b"MOD\0", b"RIFF" + bytes(200)])

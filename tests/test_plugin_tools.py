@@ -168,6 +168,7 @@ def test_release_zip_holds_the_plugin_and_title_in_the_install_folder(tmp_path: 
             "INSTALL-ZZF.bat",
             "install-zzf.ps1",
             "player-files.sha256",
+            "fix_weapon_models.py",
             "LICENSE",
             "THIRD_PARTY_NOTICES.md",
         ]
