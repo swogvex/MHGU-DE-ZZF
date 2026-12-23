@@ -15,6 +15,7 @@ ZZF añade al juego y nunca sustituye un archivo del juego base. Va por su cuent
 | MHGU | 1.4.0, build `FB08F1D20FD1204FE7070672777F869B` | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | MHGU Recomp | 0.22.4 | ![probado](https://img.shields.io/badge/-test%20bench-f5b93a?style=flat-square) |
 | Archivos del jugador | mhgu-mods, SHA-256 en [`player-files.sha256`](installer/player-files.sha256) | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+| SDK de MHGU | mhgu-mods `bb7437a` con los cambios de ZZF (`sdk/zzf.patch`), en el zip de ZZF | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | Magnet Spike + Tonfa (403JT) | ninguna | ![no compatible](https://img.shields.io/badge/-not%20compatible-555?style=flat-square) |
 | MHGU Definitive Edition | ninguna | ![no compatible](https://img.shields.io/badge/-not%20compatible-555?style=flat-square) |
 
@@ -27,7 +28,7 @@ ZZF se queda en estas versiones a propósito: solo pasa a una nueva después de 
 
 **En línea.** Todos los jugadores de una sala necesitan las mismas versiones de Recomp y ZZF y los mismos archivos del jugador.
 
-**Idioma.** Los nombres y descripciones de las armas de ZZF siguen el idioma del juego, en español o en inglés (sus líneas en `log.txt` siempre salen en inglés). Las listas de controles de las armas y estilos nuevos van dentro de los archivos del jugador, en chino.
+**Idioma.** Los nombres, descripciones y listas de controles de las armas y estilos de ZZF están en español y en inglés. Siguen el idioma que Recomp da al juego (`MHGU_LANG`), mientras que el juego usa el idioma con el que se creó cada partida: pon el mismo en los dos ([INSTALL.es.md](INSTALL.es.md)). Unos pocos avisos en pantalla de la Magnet Spike van dentro de su archivo del jugador y siguen en chino. Las líneas de ZZF en `log.txt` siempre salen en inglés.
 
 ## Qué añade ZZF, y sus números
 

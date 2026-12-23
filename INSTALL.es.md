@@ -39,7 +39,7 @@ En `mhgurecomp.ini`, `Updates = Off` detiene las actualizaciones automáticas. [
 <details>
 <summary><b>Jugar en español</b></summary>
 
-MHGU no tiene opción de idioma dentro del juego: usa el idioma que le da Recomp. Para jugar en español, abre el juego con la variable `MHGU_LANG=es` (por ejemplo, un archivo `.bat` junto a `mhgurecomp.exe` con `set MHGU_LANG=es` y después `mhgurecomp.exe`). Los nombres y descripciones de las armas de ZZF salen entonces en español. Las listas de controles de las armas y estilos nuevos, en las notas del cazador, todavía están en chino.
+MHGU no tiene opción de idioma dentro del juego: una partida nueva toma el idioma que Recomp da al juego, y lo conserva. Para jugar en español, abre el juego con la variable `MHGU_LANG=es` (por ejemplo, un archivo `.bat` junto a `mhgurecomp.exe` con `set MHGU_LANG=es` y después `mhgurecomp.exe`). Los textos de ZZF siguen `MHGU_LANG` cada vez, así que abre siempre el juego de esa forma: una partida en español abierta sin ella muestra los textos de ZZF en inglés.
 </details>
 
 ## 2. Tus archivos del jugador

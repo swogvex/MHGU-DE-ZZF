@@ -1,9 +1,11 @@
 """content/: the tables ZZF ships for the MHGU SDK."""
 
 import json
+import re
 from pathlib import Path
 
 CONTENT = Path(__file__).resolve().parent.parent / "content"
+MAX_ROWS = 9  # rows under a heading on a control page
 MAX_LINE = 38  # the smithy box (CONTRIBUTING.md, "Text and languages")
 
 
@@ -20,3 +22,23 @@ def test_every_weapon_has_its_own_id_and_text_in_english_and_spanish() -> None:
                     assert all(0 < len(x) <= MAX_LINE for x in value.split("\n")), value
     # the SDK's own numbers for these weapons: a save keeps them, so they never move
     assert sorted(ids) == [4097, 4098, 4353, 4354, 4609, 4610, 4611, 4865, 4866, 4867]
+
+
+def test_every_style_has_text_and_controls_in_english_and_spanish() -> None:
+    styles = json.loads((CONTENT / "style" / "text.json").read_text(encoding="utf-8"))["styles"]
+    assert [s["id"] for s in styles] == list(range(10, 19))  # mhgu-mods' style numbers
+    for style in styles:
+        for text in (style["name"], style["details"], style["manual"]):
+            assert set(text) == {"default", "spa"}
+        for value in style["details"].values():
+            assert all(0 < len(x) <= MAX_LINE for x in value.split("\n")), value
+        for lines in style["manual"].values():
+            for page in "\n".join(lines).split("\n\n"):
+                heading, *rows = page.split("\n")
+                assert "\u3010" in heading, heading
+                assert 1 <= len(rows) <= MAX_ROWS, page
+                if "\t" in page:  # a button page: the SDK refuses the whole manual otherwise
+                    assert all(re.fullmatch(r"[^\t]+\t[^\t]+", row) for row in rows), page
+        english, spanish = style["manual"]["default"], style["manual"]["spa"]
+        keys = [[re.findall(r"\{\w+\}", line) for line in m] for m in (english, spanish)]
+        assert keys[0] == keys[1]  # the same buttons in both languages

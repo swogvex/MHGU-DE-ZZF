@@ -8,6 +8,7 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 - ZZF is now built on [mhgu-mods](https://github.com/super-wzk/mhgu-mods) (super-wzk and contributors, MIT). Its SDK does what ZZF's own item, gear, quest, Hunter's Notes, icon and save code did, so that code and its tables are gone; none of it was ever released. ZZF's plugin keeps the title screen only.
 - The installer puts ZZF and the player's own files (`installer/player-files.sha256` lists them) into one mod folder, `MHGU-ZZF`, keeps backups of what it replaces and takes 403JT's Magnet Spike + Tonfa out, since both add the same weapons. It no longer downloads anything.
+- ZZF ships its own build of the MHGU SDK (`sdk/zzf.patch` on mhgu-mods, `tools/build_sdk.py`), so `mhgu-sdk.nro` is no longer a player file. The release zip also carries the licences.
 - The development version is now `0.4.0-dev`, so a build from `main` is never mistaken for 0.1.0. The install guides say `MHGU-ZZF` must be the last line of `load_order.txt`.
 - The project is now called **MHGU ZZF** (repository `swogvex/MHGU-ZZF`, release folder `MHGU-ZZF`). Old links to `MHGU-DE-ZZF` redirect.
 - New direction: ZZF becomes stand-alone. From the next release it no longer needs Definitive Edition and is not compatible with Definitive Edition. The roadmap and README diagrams show the new plan (`tools/readme_svgs.py` writes them, in English and Spanish).
@@ -15,6 +16,8 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ### Added
 
+- Names, descriptions and control lists of the new weapons and Extreme styles in English and Spanish (`content/style/text.json`), and a colour of its own for each new weapon in the Guild Card's weapon usage chart.
+- The smithy shows the description page of the new weapons, as it does for the game's own.
 - The Accel Axe, and the Extreme styles of Great Sword, Dual Blades, Long Sword, Switch Axe, Sword & Shield and Gunlance, with the Magnet Spike and Tonfa of mhgu-mods. Weapon names and descriptions in English and Spanish (`content/`).
 - ZZF's own title screen: the Press A screen shows ZZF's logo over its own background, in place of the game's picture, in every language (`tools/make_title.py`, in the release zip as `romfs/nativeNX/zzf/title.tex`; `plugin/src/title.c`, ported from Definitive Edition's title swap).
 - ZZF's ID registry, `allocations.toml`, and `tools/check_allocations.py`, which CI runs: no ZZF ID may touch the game's, and a released ID never moves.
