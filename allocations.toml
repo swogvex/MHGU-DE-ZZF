@@ -2,6 +2,9 @@
 # Checked by `python tools/check_allocations.py` (CI). ZZF stands alone from 0.4.0 (D74): DE is not held any more;
 # `--de` still reads DE's allocations.toml for bench work beside DE.
 #
+# ZZF is built on mhgu-mods now, whose SDK gives weapons, styles, monsters and quests numbers of their own
+# (COMPATIBILITY.md). The [[zzf]] entries below were for ZZF's own tables, none released: nothing uses them today.
+#
 # Rules (CONTRIBUTING.md, "IDs"):
 #   - A number is written here only with its source. Nothing is guessed: a space whose limit or game range is not
 #     known yet has status "research", and ZZF takes nothing in it until it becomes "ready".

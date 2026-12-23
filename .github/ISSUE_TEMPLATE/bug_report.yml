@@ -17,8 +17,8 @@ body:
   - type: input
     id: versions
     attributes:
-      label: Recomp and Magnet Spike versions (and Definitive Edition's, for ZZF 0.1.0)
-      placeholder: "Recomp 0.22.4, Magnet Spike v0.5.2"
+      label: Recomp version (and Magnet Spike's and Definitive Edition's, for ZZF 0.1.0)
+      placeholder: "Recomp 0.22.4"
     validations:
       required: true
   - type: dropdown

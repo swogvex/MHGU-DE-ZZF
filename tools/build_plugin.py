@@ -8,8 +8,8 @@ Usage::
     python tools/build_plugin.py [--llvm-bin DIR] [--out DIR] [--package]
 
 LLVM is looked for on PATH, then in its default Windows folder. ``--package`` also writes the
-release zip, ``MHGU-ZZF-<version>.zip``, with the folder INSTALL.md tells players to extract
-into ``mods`` (the plugin and the title picture of tools/make_title.py), and prints its SHA-256."""
+release zip, ``MHGU-ZZF-<version>.zip``: the ``MHGU-ZZF`` folder (the plugin, the title picture of
+tools/make_title.py and the tables of ``content/``) and the installer, and prints its SHA-256."""
 
 from __future__ import annotations
 
@@ -23,16 +23,12 @@ import zipfile
 from pathlib import Path
 
 import elf2nro
-import make_gear
-import make_items
-import make_notes
-import make_quests
 
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
 VERSION_FILE = PLUGIN / "VERSION"
 INSTALLER = ROOT / "installer"
-INSTALLER_FILES = ("INSTALL-ZZF.bat", "install-zzf.ps1")
+INSTALLER_FILES = ("INSTALL-ZZF.bat", "install-zzf.ps1", "player-files.sha256")
 WINDOWS_LLVM = Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")) / "LLVM" / "bin"
 TARGET = "armv7a-none-eabi"
 CFLAGS = [
@@ -58,13 +54,14 @@ CFLAGS = [
 # memcpy the compiler adds or a misspelt name, would only fail when the game loads the plugin: the
 # build refuses it instead.
 ALLOWED_IMPORTS = frozenset({"forge_log", "forge_mem_getMainTextAddr", "forge_hook_create"})
-# The bench build (--item-spike) also reads the keyboard and the controller for its test key.
-SPIKE_IMPORTS = frozenset({"forge_input_isKeyDown", "forge_input_isDown"})
 # The release folder and where the plugin sits in it (INSTALL.md, section 4).
 MOD_FOLDER = "MHGU-ZZF"
 PLUGIN_PATH = "romfs/nativeNX/plugins/zzf.nro"
 # ZZF's title picture (tools/make_title.py), where plugin/src/title.c points the Press A screen.
 TITLE_PATH = "romfs/nativeNX/zzf/title.tex"
+# The tables the MHGU SDK reads (weapons and their texts); in the repository, without game folders.
+CONTENT = ROOT / "content"
+CONTENT_PATH = "romfs/nativeNX/table"
 # A fixed date makes the zip depend on its files only.
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 LDFLAGS = ["-shared", "--hash-style=sysv", "-z", "max-page-size=0x1000", "--no-undefined-version"]
@@ -86,53 +83,17 @@ def version() -> str:
     return text
 
 
-def has_release_items() -> bool:
-    """ZZF's item, gear and quest code goes in a release once one of its lists has one."""
-    items = make_items.load(make_items.TABLE, *make_items.block())
-    if make_items.HEADER.read_text(encoding="utf-8") != make_items.header(items):
-        raise ValueError(f"{make_items.HEADER} is out of date: run python tools/make_items.py")
-    weapons, armors = make_gear.load_all()
-    if make_gear.HEADER.read_text(encoding="utf-8") != make_gear.header(weapons, armors):
-        raise ValueError(f"{make_gear.HEADER} is out of date: run python tools/make_gear.py")
-    gear = any(not w.bench for w in weapons) or any(not a.bench for a in armors)
-    quests = make_quests.load(make_quests.TABLE, make_quests.blocks())
-    if make_quests.HEADER.read_text(encoding="utf-8") != make_quests.header(quests):
-        raise ValueError(f"{make_quests.HEADER} is out of date: run python tools/make_quests.py")
-    notes = make_notes.load_all()
-    if make_notes.HEADER.read_text(encoding="utf-8") != make_notes.header(notes):
-        raise ValueError(f"{make_notes.HEADER} is out of date: run python tools/make_notes.py")
-    # a release page needs a release quest, so the quests' count covers the pages
-    return make_items.release_count(items) + make_quests.release_count(quests) > 0 or gear
-
-
 def run(cmd: list[str]) -> None:
     print(" ".join(cmd))
     subprocess.run(cmd, check=True)
 
 
-def build(
-    llvm_bin: Path | None, out: Path, item_spike: bool = False, monster_spike: bool = False
-) -> Path:
+def build(llvm_bin: Path | None, out: Path) -> Path:
     clang = str(find_tool("clang", llvm_bin))
     lld = str(find_tool("ld.lld", llvm_bin))
     out.mkdir(parents=True, exist_ok=True)
     defines = [f'-DZZF_VERSION="{version()}"']
-    sources = [
-        PLUGIN / "src" / "start.S",
-        PLUGIN / "src" / "zzf.c",
-        PLUGIN / "src" / "ms_text.c",
-        PLUGIN / "src" / "title.c",
-        PLUGIN / "src" / "registry.c",
-    ]
-    if item_spike or has_release_items():
-        defines.append("-DZZF_ITEMS")
-        names = ["items", "items_save", "gear", "gear_save", "quest", "notes", "icons"]
-        sources += [PLUGIN / "src" / f"{name}.c" for name in names]
-    if item_spike:  # bench only (D59): the bench's items and test key, never in a release
-        defines.append("-DZZF_ITEM_SPIKE")
-    if monster_spike:  # bench only: never in a release
-        defines.append("-DZZF_MONSTER_SPIKE")
-        sources += [PLUGIN / "src" / "monster_spike.c", PLUGIN / "src" / "files.c"]
+    sources = [PLUGIN / "src" / name for name in ("start.S", "zzf.c", "title.c")]
     objects = []
     for src in sources:
         obj = out / (src.stem + ".o")
@@ -153,8 +114,7 @@ def build(
         ]
     )
     linked = elf.read_bytes()
-    allowed = ALLOWED_IMPORTS | (SPIKE_IMPORTS if item_spike else frozenset())
-    unknown = sorted(set(elf2nro.imports(linked)) - allowed)
+    unknown = sorted(set(elf2nro.imports(linked)) - ALLOWED_IMPORTS)
     if unknown:
         raise ValueError(f"the plugin imports functions Forge does not give: {', '.join(unknown)}")
     nro = out / "zzf.nro"
@@ -164,9 +124,13 @@ def build(
 
 
 def package(nro: Path, title: Path, out: Path, ver: str) -> Path:
-    """Write the release zip: plugin and title picture in ``MHGU-ZZF/``, the installer beside it."""
+    """Write the release zip: ZZF's own files in ``MHGU-ZZF/``, the installer beside it."""
     archive = out / f"{MOD_FOLDER}-{ver}.zip"
     files = [(f"{MOD_FOLDER}/{PLUGIN_PATH}", nro), (f"{MOD_FOLDER}/{TITLE_PATH}", title)]
+    files += [
+        (f"{MOD_FOLDER}/{CONTENT_PATH}/{src.relative_to(CONTENT).as_posix()}", src)
+        for src in sorted(CONTENT.rglob("*.json"))
+    ]
     files += [(name, INSTALLER / name) for name in INSTALLER_FILES]
     with zipfile.ZipFile(archive, "w") as z:
         for path, src in files:
@@ -184,20 +148,8 @@ def main(argv: list[str]) -> int:
     p.add_argument("--llvm-bin", type=Path, help="the folder holding clang and ld.lld")
     p.add_argument("--out", type=Path, default=ROOT / "build" / "plugin")
     p.add_argument("--package", action="store_true", help="also write the release zip")
-    p.add_argument(
-        "--item-spike",
-        action="store_true",
-        help="bench only: ZZF's items with the bench's test items and test key",
-    )
-    p.add_argument(
-        "--monster-spike",
-        action="store_true",
-        help="bench only: a test monster in the Bulldrome's place, melee damage x10",
-    )
     args = p.parse_args(argv)
-    if (args.item_spike or args.monster_spike) and args.package:
-        p.error("spike builds are for the bench only and are never packaged")
-    nro = build(args.llvm_bin, args.out, args.item_spike, args.monster_spike)
+    nro = build(args.llvm_bin, args.out)
     if args.package:
         import make_title  # noqa: PLC0415 - Pillow and numpy, needed only for a release
 

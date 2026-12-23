@@ -155,8 +155,12 @@ def test_release_zip_holds_the_plugin_and_title_in_the_install_folder(tmp_path: 
         assert z.namelist() == [
             "MHGU-ZZF/romfs/nativeNX/plugins/zzf.nro",
             "MHGU-ZZF/romfs/nativeNX/zzf/title.tex",
+            "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w16/magnet_spike.json",
+            "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w17/tonfa.json",
+            "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w18/accel_axe.json",
             "INSTALL-ZZF.bat",
             "install-zzf.ps1",
+            "player-files.sha256",
         ]
         assert z.read(z.namelist()[0]) == nro.read_bytes()
         assert z.read(z.namelist()[1]) == title.read_bytes()

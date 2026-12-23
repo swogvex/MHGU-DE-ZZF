@@ -50,49 +50,18 @@ jobs:
           python-version: "3.12"
       - name: Install LLVM 18 (Ubuntu's packages)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang-18 lld-18 clang-tidy-18 cppcheck
-      - name: Spanish text header is up to date
-        run: python tools/make_lang.py --check
-      - name: Item header is up to date
-        run: python tools/make_items.py --check
-      - name: Weapon header is up to date
-        run: python tools/make_gear.py --check
-      - name: Quest header is up to date
-        run: python tools/make_quests.py --check
-      - name: Hunter's Notes header is up to date
-        run: python tools/make_notes.py --check
       - name: Build the plugin (warnings are errors)
         run: python tools/build_plugin.py --llvm-bin /usr/lib/llvm-18/bin
-      - name: Build the bench-only spikes (warnings are errors; never released)
-        run: python tools/build_plugin.py --llvm-bin /usr/lib/llvm-18/bin --out build/spike --item-spike --monster-spike
-      - name: Gear save split and merge, run on the PC
-        run: python -m pip install -r requirements-dev.txt && pytest -q tests/test_gear_save.py
-        env:
-          ZZF_LLVM_BIN: /usr/lib/llvm-18/bin
-      - name: clang-tidy (bench-only monster spike)
-        run: >
-          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/registry.c plugin/src/monster_spike.c plugin/src/files.c --
-          --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -nostdlib
-          -DZZF_VERSION='"ci"' -DZZF_MONSTER_SPIKE
-      - name: clang-tidy (ZZF's items, bench build)
-        run: >
-          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c plugin/src/gear_save.c plugin/src/quest.c plugin/src/notes.c plugin/src/icons.c --
-          --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -nostdlib
-          -DZZF_VERSION='"ci"' -DZZF_ITEMS -DZZF_ITEM_SPIKE
       - name: clang-tidy
         run: >
-          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/ms_text.c plugin/src/title.c plugin/src/registry.c --
+          /usr/lib/llvm-18/bin/clang-tidy plugin/src/zzf.c plugin/src/title.c --
           --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -nostdlib
           -DZZF_VERSION='"ci"'
       - name: cppcheck
         run: >
           cppcheck --enable=warning,style,performance,portability --std=c11 --platform=unix32
           --inline-suppr --error-exitcode=1 --suppress=missingIncludeSystem --quiet
-          -DZZF_VERSION='"ci"' -I plugin/src plugin/src/zzf.c plugin/src/ms_text.c plugin/src/title.c plugin/src/registry.c
-      - name: cppcheck (ZZF's items, bench build)
-        run: >
-          cppcheck --enable=warning,style,performance,portability --std=c11 --platform=unix32
-          --inline-suppr --error-exitcode=1 --suppress=missingIncludeSystem --quiet
-          -DZZF_VERSION='"ci"' -DZZF_ITEMS -DZZF_ITEM_SPIKE -I plugin/src plugin/src/items.c plugin/src/items_save.c plugin/src/gear.c plugin/src/gear_save.c plugin/src/quest.c plugin/src/notes.c plugin/src/icons.c
+          -DZZF_VERSION='"ci"' -I plugin/src plugin/src/zzf.c plugin/src/title.c
 
   secrets:
     runs-on: ubuntu-latest

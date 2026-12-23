@@ -1,0 +1,198 @@
+{
+  "weapon": 17,
+  "archive": "arc\\frontier\\tonfa",
+  "effect_presets": {
+    "frontier_tf:trial_sound": {
+      "template": "frontier_tf:sound_bank",
+      "params": {
+        "slot": 2,
+        "srqr": "sound\\se\\pl\\frontier_tf\\trial"
+      }
+    }
+  },
+  "equipments": [
+    {
+      "id": 4353,
+      "rarity": 1,
+      "name": {
+        "default": "Prototype Tonfa",
+        "spa": "Tonfa prototipo"
+      },
+      "details": {
+        "default": "The first Tonfa ever made, from\nspecial steel. Still hard to\nproduce in numbers.",
+        "spa": "La primera Tonfa, de un acero\nespecial. Aún es difícil\nfabricarla en cantidad."
+      },
+      "model": "weapon\\frontier\\tonfa\\wi010",
+      "offhand_model": "weapon\\frontier\\tonfa\\wi010_off",
+      "price": 100,
+      "shop": true,
+      "forge_recipe": {
+        "materials": [
+          [9, 1]
+        ]
+      },
+      "effects": [
+        "frontier_tf:trial_sound"
+      ],
+      "levels": [
+        {
+          "attack": 100,
+          "sharpness_type": 12,
+          "sharpness_level": 0,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 110,
+          "sharpness_type": 17,
+          "sharpness_level": 5,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 140,
+          "sharpness_type": 13,
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 170,
+          "sharpness_type": 16,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 210,
+          "sharpness_type": 18,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 245,
+          "sharpness_type": 68,
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 280,
+          "sharpness_type": 14,
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "sharpness_type": 129,
+          "sharpness_level": 10,
+          "slots": 3
+        }
+      ]
+    },
+    {
+      "id": 4354,
+      "rarity": 10,
+      "name": {
+        "default": "Death Omen Gari",
+        "spa": "Presagio Gari"
+      },
+      "details": {
+        "default": "Sturdy Tonfa made from Tigrex wing\nmembrane. They rage in search\nof prey.",
+        "spa": "Tonfa robusta de membrana de ala\nde Tigrex. Se enfurece buscando\nuna presa."
+      },
+      "model": "weapon\\frontier\\tonfa\\wk007",
+      "offhand_model": "weapon\\frontier\\tonfa\\wk007_off",
+      "price": 500000,
+      "forge_recipe": {
+        "materials": [
+          [1380, 3],
+          [1385, 2],
+          [1377, 4]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 280,
+          "affinity": -15,
+          "sharpness_type": 131,
+          "sharpness_level": 10,
+          "slots": 3,
+          "upgrade_recipe": {
+            "materials": [
+              [1385, 3],
+              [1388, 2],
+              [1377, 4]
+            ]
+          }
+        },
+        {
+          "attack": 300,
+          "affinity": -15,
+          "sharpness_type": 131,
+          "sharpness_level": 10,
+          "slots": 3,
+          "upgrade_recipe": {
+            "materials": [
+              [1388, 4],
+              [1380, 4],
+              [1390, 1]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "affinity": -15,
+          "sharpness_type": 131,
+          "sharpness_level": 10,
+          "slots": 3,
+          "upgrade_recipe": {
+            "materials": [
+              [1391, 1],
+              [1385, 5],
+              [1388, 3],
+              [1390, 2]
+            ]
+          }
+        },
+        {
+          "attack": 340,
+          "affinity": -15,
+          "sharpness_type": 131,
+          "sharpness_level": 12,
+          "slots": 3
+        }
+      ]
+    }
+  ]
+}

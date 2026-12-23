@@ -1,28 +1,19 @@
-# ZZF installer: puts ZZF and the Magnet Spike + Tonfa version ZZF is tested with into MHGU Recomp's mods folder.
-# Magnet Spike + Tonfa is downloaded from its own GitHub release and checked by SHA-256 before anything is changed;
-# ZZF never ships its files (they come from Monster Hunter Frontier). Runs on Windows PowerShell 5.1 and PowerShell 7.
-# Every folder or file it replaces is renamed to *.backup-<time> first, so the install can be undone by hand.
+# ZZF installer: puts ZZF and the player's own files (player-files.sha256 lists them) into MHGU Recomp's mods folder as
+# one mod, MHGU-ZZF. ZZF never ships those files: they are made from Monster Hunter games (INSTALL.md, section 2).
+# Runs on Windows PowerShell 5.1 and PowerShell 7. What it replaces is moved to zzf-backups\<time> next to
+# mhgurecomp.exe first (never inside mods, where Recomp could load it), so the install can be undone by hand.
 param(
     [string]$RecompDir = '',   # the folder with mhgurecomp.exe; default: this script's folder, else asked
-    [string]$MsZip = '',       # a Magnet-Spike-Tonfa zip already on disk, in place of the download
-    [string]$MsSha256 = ''     # tests only, with -MsZip: the SHA-256 that zip must have
+    [string]$PlayerFiles = '', # the player's own files; default: the player-files folder next to this script
+    [switch]$Yes               # do not ask before taking 403JT's Magnet-Spike out
 )
 $ErrorActionPreference = 'Stop'
 
-# The pinned Magnet Spike + Tonfa release (D75): change only together with a tested update.
-$MS_URL = 'https://github.com/403JT/MHGURecomp-Magnet-Spike/releases/download/v0.5.2-beta/Magnet-Spike-Tonfa-v0.5.2.zip'
-$MS_SHA = 'db02b8f4469a3bb84ca52667a185d4c9be9856afeeeb32f35529d8b32d3e6c49'
-$MS_NRO_SHA = 'a4763d31ce4753784b50e99faea528795a65c70fa011a2df412a99652662c780'
-$MS_FOLDER = 'Magnet-Spike'
+$MS_FOLDER = 'Magnet-Spike'  # 403JT's mod: the same weapons, so the two never run together
 $ZZF_FOLDER = 'MHGU-ZZF'
-$NRO = 'romfs/nativeNX/plugins/magnet_spike.nro'  # forward slashes: PowerShell takes them everywhere
-if ($MsSha256 -ne '' -and $MsZip -ne '') { $MS_SHA = $MsSha256.ToLowerInvariant() }  # never for the download
 
 function Say([string]$en, [string]$es) { Write-Host "$en`n  $es" }
-$script:work = ''
-function Remove-Work { if ($script:work -ne '' -and (Test-Path -LiteralPath $script:work)) { Remove-Item -LiteralPath $script:work -Recurse -Force } }
 function Stop-Install([string]$en, [string]$es) {
-    Remove-Work
     Write-Host ''
     Say "STOPPED: $en" "PARADO: $es"
     Write-Host 'Nothing was changed. / No se ha cambiado nada.'
@@ -46,8 +37,9 @@ if ($RecompDir -eq '') {
 if ($RecompDir -eq '' -or -not (Test-Path -LiteralPath (Join-Path $RecompDir 'mhgurecomp.exe'))) {
     Stop-Install "no mhgurecomp.exe in '$RecompDir'." "no hay mhgurecomp.exe en '$RecompDir'."
 }
+$RecompDir = (Resolve-Path -LiteralPath $RecompDir).ProviderPath
 $mods = Join-Path $RecompDir 'mods'
-if ((Get-Full $here).StartsWith((Get-Full $mods), [StringComparison]::OrdinalIgnoreCase)) {
+if (((Get-Full $here) + '/').Replace('\', '/').StartsWith(((Get-Full $mods) + '/').Replace('\', '/'), [StringComparison]::OrdinalIgnoreCase)) {
     Stop-Install 'the ZZF zip was extracted inside mods: extract it into a new empty folder instead.' `
         'el zip de ZZF se extrajo dentro de mods: extraelo en una carpeta nueva y vacia.'
 }
@@ -58,82 +50,87 @@ if (Test-Path -LiteralPath (Join-Path $mods 'MHGU Definitive Edition')) {
 if ($null -ne (Get-Process -Name 'mhgurecomp' -ErrorAction SilentlyContinue)) {
     Stop-Install 'the game is running: close it first.' 'el juego esta abierto: cierralo primero.'
 }
-$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$script:work = Join-Path ([IO.Path]::GetTempPath()) "zzf-install-$stamp"
-
-# 1. Magnet Spike + Tonfa: skipped when the tested version is already there
-$msDest = Join-Path $mods $MS_FOLDER
-$msNow = Join-Path $msDest $NRO
-if ($MsZip -eq '' -and (Test-Path -LiteralPath $msNow) -and (Get-Sha $msNow) -eq $MS_NRO_SHA) {
-    Say 'Magnet Spike + Tonfa v0.5.2 is already installed.' 'Magnet Spike + Tonfa v0.5.2 ya esta instalado.'
-    $msNew = $null
-} else {
-    New-Item -ItemType Directory -Path $script:work | Out-Null
-    $zip = Join-Path $script:work 'Magnet-Spike-Tonfa.zip'
-    if ($MsZip -ne '') {
-        Copy-Item -LiteralPath $MsZip -Destination $zip  # also gives Expand-Archive the .zip name it insists on
-    } else {
-        Say 'Downloading Magnet Spike + Tonfa v0.5.2 from its GitHub release (30 MB)...' `
-            'Descargando Magnet Spike + Tonfa v0.5.2 de su pagina de GitHub (30 MB)...'
-        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-        $ProgressPreference = 'SilentlyContinue'  # the progress bar makes Windows PowerShell 5.1 downloads very slow
-        try { Invoke-WebRequest -Uri $MS_URL -OutFile $zip -UseBasicParsing }
-        catch { Stop-Install "the download failed: $($_.Exception.Message)" "la descarga ha fallado: $($_.Exception.Message)" }
-    }
-    if ((Get-Sha $zip) -ne $MS_SHA) {
-        Stop-Install 'the Magnet Spike + Tonfa zip is not the tested v0.5.2 (SHA-256 differs).' `
-            'el zip de Magnet Spike + Tonfa no es la v0.5.2 probada (la huella SHA-256 no coincide).'
-    }
-    Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $script:work 'ms')
-    $msNew = Join-Path (Join-Path $script:work 'ms') $MS_FOLDER
-    if (-not (Test-Path -LiteralPath (Join-Path $msNew $NRO))) {
-        Stop-Install "the zip has no $MS_FOLDER/$NRO." "el zip no tiene $MS_FOLDER/$NRO."
-    }
+if ($PlayerFiles -eq '') { $PlayerFiles = Join-Path $here 'player-files' }
+$list = @([IO.File]::ReadAllLines((Join-Path $here 'player-files.sha256')) | Where-Object { $_ -ne '' } |
+    ForEach-Object { , @($_.Substring(0, 64), $_.Substring(66)) })  # "<sha-256>  <path>", as sha256sum writes it
+$missing = @($list | Where-Object { -not (Test-Path -LiteralPath (Join-Path $PlayerFiles $_[1]) -PathType Leaf) })
+if ($missing.Count -gt 0) {
+    $missing | ForEach-Object { Write-Host "  - $($_[1])" }
+    Stop-Install "$($missing.Count) of the $($list.Count) player files listed above are missing in '$PlayerFiles' (INSTALL.md, section 2)." `
+        "faltan $($missing.Count) de los $($list.Count) archivos del jugador, los de la lista de arriba, en '$PlayerFiles' (INSTALL.es.md, apartado 2)."
 }
+$other = @($list | Where-Object { (Get-Sha (Join-Path $PlayerFiles $_[1])) -ne $_[0] })
+if ($other.Count -gt 0) {
+    $other | ForEach-Object { Write-Host "  - $($_[1])" }
+    Say 'NOTE: the files above are not the ones ZZF was tested with. They are installed anyway.' `
+        'AVISO: los archivos de arriba no son los que se probaron con ZZF. Se instalan igualmente.'
+}
+if (-not $Yes -and (Test-Path -LiteralPath (Join-Path $mods $MS_FOLDER))) {
+    Say "403JT's Magnet-Spike is installed and will be taken out. First, with it still installed: equip a base-game weapon, clear the equipment sets that use its weapons, sell those weapons, save and back up your save." `
+        'El Magnet-Spike de 403JT esta instalado y se va a retirar. Antes, con el todavia puesto: equipate un arma del juego base, borra los sets con sus armas, vende esas armas, guarda y copia tu partida.'
+    $answer = ''
+    try { $answer = [string](Read-Host 'Done? Y = continue / Hecho? S = seguir') } catch { Write-Verbose 'no console: same as no' }
+    if (-not ($answer -match '^\s*[ysYS]')) { Stop-Install 'you did not confirm.' 'no lo has confirmado.' }
+}
+$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+$backups = Join-Path (Join-Path $RecompDir 'zzf-backups') $stamp
 
-# 2. Everything checked: now change the mods folder; on any error, put back what was there
+# Everything checked: now change the mods folder; on any error, put back what was there
 $order = Join-Path $mods 'load_order.txt'
-$moved = @()  # folders replaced so far: @(new, backup)
+$dest = Join-Path $mods $ZZF_FOLDER
+$moved = @()  # folders renamed so far: @(path, backup)
+$copying = $false
 $orderSaved = $false
 try {
     if (-not (Test-Path -LiteralPath $mods)) { New-Item -ItemType Directory -Path $mods | Out-Null }
-    $installs = @()
-    if ($null -ne $msNew) { $installs += , @($msNew, $msDest) }
-    $installs += , @($source, (Join-Path $mods $ZZF_FOLDER))
-    foreach ($pair in $installs) {
-        $dest = $pair[1]
-        $backup = ''
-        if (Test-Path -LiteralPath $dest) {
-            $backup = "$dest.backup-$stamp"
-            Rename-Item -LiteralPath $dest -NewName (Split-Path $backup -Leaf)
-        }
-        $moved += , @($dest, $backup)
-        Copy-Item -LiteralPath $pair[0] -Destination $dest -Recurse  # copy: the temp folder may be on another drive
-        Say "Installed $(Split-Path $dest -Leaf)." "Instalado $(Split-Path $dest -Leaf)."
-        if ($backup -ne '') { Say "Kept the old one as $(Split-Path $backup -Leaf)" "Guardado el anterior como $(Split-Path $backup -Leaf)" }
-    }
-    # 3. load_order.txt: the other mods keep their order; Magnet Spike, then ZZF last
-    $lines = @()
-    if (Test-Path -LiteralPath $order) {
-        Copy-Item -LiteralPath $order -Destination "$order.backup-$stamp"
+    New-Item -ItemType Directory -Path $backups | Out-Null
+    $hadOrder = Test-Path -LiteralPath $order
+    # with no load_order.txt Recomp loads every folder: list them, so the new file turns none off
+    $lines = @(Get-ChildItem -LiteralPath $mods -Directory | Sort-Object Name | ForEach-Object { $_.Name })
+    if ($hadOrder) {
+        Copy-Item -LiteralPath $order -Destination $backups
         $orderSaved = $true
-        $lines = @([IO.File]::ReadAllLines($order) | Where-Object { $_.Trim() -ne '' -and $_.Trim() -ne $MS_FOLDER -and $_.Trim() -ne $ZZF_FOLDER })
+        $lines = @([IO.File]::ReadAllLines($order))
     }
-    $lines += $MS_FOLDER, $ZZF_FOLDER
+    foreach ($old in $dest, (Join-Path $mods $MS_FOLDER)) {
+        if (-not (Test-Path -LiteralPath $old)) { continue }
+        $backup = Join-Path $backups (Split-Path $old -Leaf)
+        Move-Item -LiteralPath $old -Destination $backup
+        $moved += , @($old, $backup)
+        Say "Kept the old $(Split-Path $old -Leaf) in $backup" "Guardado el $(Split-Path $old -Leaf) anterior en $backup"
+    }
+    $copying = $true
+    Copy-Item -LiteralPath $source -Destination $dest -Recurse
+    foreach ($file in $list) {
+        $to = Join-Path $dest $file[1]
+        New-Item -ItemType Directory -Path (Split-Path $to) -Force | Out-Null
+        Copy-Item -LiteralPath (Join-Path $PlayerFiles $file[1]) -Destination $to
+    }
+    Say "Installed $ZZF_FOLDER with $($list.Count) player files." "Instalado $ZZF_FOLDER con $($list.Count) archivos del jugador."
+    # load_order.txt: the other mods keep their order, ZZF goes last; Recomp marks a mod turned off as "# off: <name>"
+    $ours = "^\s*(#\s*off:\s*)?($MS_FOLDER|$ZZF_FOLDER)\s*$"
+    $lines = @($lines | Where-Object { $_.Trim() -ne '' -and $_ -notmatch $ours })
+    $lines += $ZZF_FOLDER
     [IO.File]::WriteAllText($order, (($lines -join "`n") + "`n"))  # UTF-8 without BOM, as Recomp writes it
     Say "load_order.txt: $($lines -join ', ')" "load_order.txt: $($lines -join ', ')"
 } catch {
     $why = $_.Exception.Message
-    [array]::Reverse($moved)
-    foreach ($pair in $moved) {
-        if (Test-Path -LiteralPath $pair[0]) { Remove-Item -LiteralPath $pair[0] -Recurse -Force }
-        if ($pair[1] -ne '') { Rename-Item -LiteralPath $pair[1] -NewName (Split-Path $pair[0] -Leaf) }
+    $left = @()  # each step on its own: one that fails must not stop the others
+    try { if ($copying -and (Test-Path -LiteralPath $dest)) { Remove-Item -LiteralPath $dest -Recurse -Force } } catch { $left += $dest }
+    foreach ($pair in $moved) { try { Move-Item -LiteralPath $pair[1] -Destination $pair[0] } catch { $left += $pair[0] } }
+    try {
+        if ($orderSaved) { Copy-Item -LiteralPath (Join-Path $backups 'load_order.txt') -Destination $order -Force }
+        elseif (-not $hadOrder -and (Test-Path -LiteralPath $order)) { Remove-Item -LiteralPath $order }
+    } catch { $left += $order }
+    if ($left.Count -gt 0) {
+        Say "FAILED: $why. NOT put back: $($left -join ', '). Your files are in $backups" `
+            "ERROR: $why. SIN devolver a su sitio: $($left -join ', '). Tus archivos estan en $backups"
+        exit 1
     }
-    if ($orderSaved) { Move-Item -LiteralPath "$order.backup-$stamp" -Destination $order -Force }
+    if (Test-Path -LiteralPath $backups) { Remove-Item -LiteralPath $backups -Recurse -Force }  # only copies are left in it
     Stop-Install "$why (what was there before is back in place)" "$why (lo que habia antes vuelve a estar en su sitio)"
 }
 
-Remove-Work
 Write-Host ''
-Say 'Done. Start the game; log.txt should say "zzf: ... on, stand-alone". This extracted folder can be deleted now.' `
-    'Listo. Abre el juego; log.txt debe decir "zzf: ... on, stand-alone". Ya puedes borrar esta carpeta extraida.'
+Say 'Done. Start the game; log.txt should say "zzf: ... on". Keep your player-files folder for the next update.' `
+    'Listo. Abre el juego; log.txt debe decir "zzf: ... on". Guarda tu carpeta player-files para la proxima version.'

@@ -16,6 +16,9 @@ system
 system_backup
 mhgu_de_*.bin
 zzf_*.bin
+mhgu-sdk-*.json
+mhgu-sdk-*.bak
+mhgu-sdk-*.tmp
 
 # Build outputs
 build/
