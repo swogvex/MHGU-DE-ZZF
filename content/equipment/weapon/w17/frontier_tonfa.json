@@ -1,0 +1,429 @@
+{
+  "weapon": 17,
+  "equipments": [
+    {
+      "id": 50109,
+      "rarity": 1,
+      "name": {
+        "default": "Steel Ende",
+        "fre": "Ende d'acier",
+        "spa": "Ende de acero",
+        "ger": "Stahl-Ende",
+        "ita": "Ende d'acciaio",
+        "chT": "鋼鐵穿龍棍",
+        "chS": "钢铁穿龙棍"
+      },
+      "details": {
+        "default": "Plain steel from a village forge.\nIts drive never misses a beat.",
+        "fre": "Du simple acier de forge de village.\nSon mécanisme ne faiblit jamais.",
+        "spa": "Acero sencillo de una forja de aldea.\nSu mecanismo no falla nunca.",
+        "ger": "Schlichter Stahl aus der Dorfschmiede.\nIhr Antrieb setzt nie aus.",
+        "ita": "Semplice acciaio di un villaggio.\nIl suo motore non perde un colpo.",
+        "chT": "用普通鋼鐵打造的穿龍棍。\n結實可靠，不易損壞。",
+        "chS": "用普通钢铁打造的穿龙棍。\n结实可靠，不易损坏。"
+      },
+      "price": 1200,
+      "archive": "arc\\weapon\\tf01\\109",
+      "model": "weapon\\tf01\\tf109\\tf_r109",
+      "offhand_model": "weapon\\tf01\\tf109\\tf_l109",
+      "forge_recipe": {
+        "materials": [
+          [318, 5],
+          [319, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 110,
+          "sharpness": [40, 80, 150, 450, 450, 450, 450],
+          "sharpness_level": 0,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [318, 8],
+              [320, 2]
+            ]
+          }
+        },
+        {
+          "attack": 130,
+          "sharpness": [40, 80, 150, 450, 450, 450, 450],
+          "sharpness_level": 1,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [320, 4],
+              [321, 3]
+            ]
+          }
+        },
+        {
+          "attack": 150,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 1
+        }
+      ]
+    },
+    {
+      "id": 50126,
+      "rarity": 3,
+      "name": {
+        "default": "Kut-Ku Jember",
+        "fre": "Jember Kut-Ku",
+        "spa": "Jember Kut-Ku",
+        "ger": "Kut-Ku-Jember",
+        "ita": "Jember Kut-Ku",
+        "chT": "怪鳥穿龍棍",
+        "chS": "怪鸟穿龙棍"
+      },
+      "details": {
+        "default": "Made from Yian Kut-Ku shells. Each\nthrust spits a small, angry flame.",
+        "fre": "Faite d'écailles de Yian Kut-Ku.\nChaque coup crache une flamme.",
+        "spa": "Hecha con piezas de Yian Kut-Ku.\nCada golpe escupe una llama.",
+        "ger": "Aus Yian-Kut-Ku-Teilen gebaut.\nJeder Stoß speit eine kleine Flamme.",
+        "ita": "Fatta con parti di Yian Kut-Ku.\nOgni colpo sputa una fiammella.",
+        "chT": "用怪鳥的素材製成的穿龍棍。\n每次攻擊都會噴出火焰。",
+        "chS": "用怪鸟的素材制成的穿龙棍。\n每次攻击都会喷出火焰。"
+      },
+      "price": 3000,
+      "element": 1,
+      "archive": "arc\\weapon\\tf01\\126",
+      "model": "weapon\\tf01\\tf126\\tf_r126",
+      "offhand_model": "weapon\\tf01\\tf126\\tf_l126",
+      "forge_recipe": {
+        "materials": [
+          [682, 4],
+          [685, 3],
+          [688, 1]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 130,
+          "element_value": 10,
+          "sharpness": [40, 80, 150, 450, 450, 450, 450],
+          "sharpness_level": 1,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [685, 4],
+              [693, 2],
+              [320, 3]
+            ]
+          }
+        },
+        {
+          "attack": 150,
+          "element_value": 12,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [683, 4],
+              [686, 3],
+              [689, 1]
+            ]
+          }
+        },
+        {
+          "attack": 180,
+          "element_value": 15,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 4,
+          "slots": 1
+        }
+      ]
+    },
+    {
+      "id": 50108,
+      "rarity": 4,
+      "name": {
+        "default": "Excited Melynx",
+        "fre": "Melynx excité",
+        "spa": "Melynx alborotado",
+        "ger": "Aufgedrehter Melynx",
+        "ita": "Melynx eccitato",
+        "chT": "梅拉路穿龍棍",
+        "chS": "梅拉露穿龙棍"
+      },
+      "details": {
+        "default": "Two Melynx heads that love trouble.\nLight, quick and full of affinity.",
+        "fre": "Deux têtes de Melynx farceur.\nLégère, vive et pleine de malice.",
+        "spa": "Dos cabezas de Melynx con ganas\nde lío. Ligera y muy certera.",
+        "ger": "Zwei Melynx-Köpfe voller Unfug.\nLeicht, flink und treffsicher.",
+        "ita": "Due teste di Melynx dispettoso.\nLeggera, rapida e molto precisa.",
+        "chT": "模仿梅拉路製成的穿龍棍。\n輕巧靈活，會心率高。",
+        "chS": "模仿梅拉露制成的穿龙棍。\n轻巧灵活，会心率高。"
+      },
+      "price": 5000,
+      "archive": "arc\\weapon\\tf01\\108",
+      "model": "weapon\\tf01\\tf108\\tf_r108",
+      "offhand_model": "weapon\\tf01\\tf108\\tf_l108",
+      "forge_recipe": {
+        "materials": [
+          [527, 4],
+          [312, 3],
+          [320, 3]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 130,
+          "affinity": 20,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [528, 4],
+              [312, 5],
+              [325, 3]
+            ]
+          }
+        },
+        {
+          "attack": 160,
+          "affinity": 25,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 3,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [528, 6],
+              [518, 1],
+              [325, 5]
+            ]
+          }
+        },
+        {
+          "attack": 190,
+          "affinity": 30,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 5,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50118,
+      "rarity": 5,
+      "name": {
+        "default": "Flaming Rathalos Tonfa",
+        "fre": "Tonfa Rathalos ardente",
+        "spa": "Tonfa Rathalos llameante",
+        "ger": "Flammende Rathalos-Tonfa",
+        "ita": "Tonfa Rathalos ardente",
+        "chT": "火龍穿龍棍",
+        "chS": "火龙穿龙棍"
+      },
+      "details": {
+        "default": "The king of the skies, held by the\ngrips. Its fire answers every blow.",
+        "fre": "Le roi des cieux tenu par la\npoignée. Son feu suit chaque coup.",
+        "spa": "El rey de los cielos, por el mango.\nSu fuego responde a cada golpe.",
+        "ger": "Der König der Lüfte am Griff.\nSein Feuer folgt jedem Schlag.",
+        "ita": "Il re dei cieli, stretto in pugno.\nIl suo fuoco segue ogni colpo.",
+        "chT": "用火龍的素材製成的穿龍棍。\n蘊含天空王者的火焰。",
+        "chS": "用火龙的素材制成的穿龙棍。\n蕴含天空王者的火焰。"
+      },
+      "price": 12000,
+      "element": 1,
+      "archive": "arc\\weapon\\tf01\\118",
+      "model": "weapon\\tf01\\tf118\\tf_r118",
+      "offhand_model": "weapon\\tf01\\tf118\\tf_l118",
+      "forge_recipe": {
+        "materials": [
+          [1203, 4],
+          [1206, 3],
+          [1209, 2],
+          [325, 5]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 190,
+          "element_value": 22,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 5,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1206, 4],
+              [1211, 1],
+              [1214, 1]
+            ]
+          }
+        },
+        {
+          "attack": 220,
+          "element_value": 26,
+          "sharpness": [40, 90, 150, 240, 350, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1204, 3],
+              [1207, 3],
+              [1210, 2],
+              [330, 4]
+            ]
+          }
+        },
+        {
+          "attack": 260,
+          "element_value": 30,
+          "sharpness": [40, 90, 150, 240, 350, 450, 450],
+          "sharpness_level": 8,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50069,
+      "rarity": 6,
+      "name": {
+        "default": "Brachy Feeling",
+        "fre": "Brachy Feeling",
+        "spa": "Brachy Feeling",
+        "ger": "Brachy Feeling",
+        "ita": "Brachy Feeling",
+        "chT": "碎龍穿龍棍",
+        "chS": "碎龙穿龙棍"
+      },
+      "details": {
+        "default": "Fed with living Brachydios slime.\nWhat it strikes soon blows up.",
+        "fre": "Nourrie de mucus de Brachydios.\nCe que touche ce fer finit par sauter.",
+        "spa": "Se nutre de moco de Brachydios.\nLo que golpea acaba explotando.",
+        "ger": "Genährt mit Brachydios-Schleim.\nWas sie trifft, fliegt in die Luft.",
+        "ita": "Nutrita dal muco di Brachydios.\nCiò che colpisce poi esplode.",
+        "chT": "用碎龍的素材製成的穿龍棍。\n黏液會引發猛烈的爆炸。",
+        "chS": "用碎龙的素材制成的穿龙棍。\n黏液会引发猛烈的爆炸。"
+      },
+      "price": 18000,
+      "element": 9,
+      "archive": "arc\\weapon\\tf01\\069",
+      "model": "weapon\\tf01\\tf069\\tf_r069",
+      "offhand_model": "weapon\\tf01\\tf069\\tf_l069",
+      "forge_recipe": {
+        "materials": [
+          [1071, 4],
+          [1077, 2],
+          [1084, 2],
+          [1081, 3]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 210,
+          "element_value": 16,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1071, 6],
+              [1074, 3],
+              [1082, 1]
+            ]
+          }
+        },
+        {
+          "attack": 240,
+          "element_value": 19,
+          "sharpness": [40, 90, 150, 240, 350, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1072, 3],
+              [1075, 3],
+              [1085, 2],
+              [1082, 2]
+            ]
+          }
+        },
+        {
+          "attack": 270,
+          "element_value": 22,
+          "sharpness": [40, 90, 150, 240, 350, 450, 450],
+          "sharpness_level": 9,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50144,
+      "rarity": 10,
+      "name": {
+        "default": "Fatalis Tonfa",
+        "fre": "Tonfa Fatalis",
+        "spa": "Tonfa Fatalis",
+        "ger": "Fatalis-Tonfa",
+        "ita": "Tonfa Fatalis",
+        "chT": "黑龍穿龍棍",
+        "chS": "黑龙穿龙棍"
+      },
+      "details": {
+        "default": "Black scales older than any tale.\nThose who carry it sleep badly.",
+        "fre": "Des écailles plus vieilles que les\ncontes. Qui la porte dort mal.",
+        "spa": "Escamas más viejas que las leyendas.\nQuien la lleva duerme mal.",
+        "ger": "Schwarze Schuppen, älter als Sagen.\nWer sie trägt, schläft schlecht.",
+        "ita": "Scaglie più antiche delle leggende.\nChi la porta dorme male.",
+        "chT": "用黑龍的素材製成的穿龍棍。\n蘊含傳說中的黑暗力量。",
+        "chS": "用黑龙的素材制成的穿龙棍。\n蕴含传说中的黑暗力量。"
+      },
+      "price": 200000,
+      "element": 4,
+      "archive": "arc\\weapon\\tf01\\144",
+      "model": "weapon\\tf01\\tf144\\tf_r144",
+      "offhand_model": "weapon\\tf01\\tf144\\tf_l144",
+      "forge_recipe": {
+        "materials": [
+          [1653, 4],
+          [1654, 3],
+          [1655, 2],
+          [336, 5]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 300,
+          "element_value": 35,
+          "sharpness": [40, 90, 150, 240, 350, 450, 450],
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1654, 4],
+              [1657, 2],
+              [337, 3]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "element_value": 38,
+          "sharpness": [30, 70, 120, 200, 300, 390, 450],
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1653, 6],
+              [1655, 3],
+              [1656, 1],
+              [338, 2]
+            ]
+          }
+        },
+        {
+          "attack": 335,
+          "element_value": 42,
+          "sharpness": [30, 70, 120, 200, 300, 390, 450],
+          "sharpness_level": 10,
+          "slots": 3
+        }
+      ]
+    }
+  ]
+}

@@ -24,7 +24,11 @@ def test_every_weapon_has_its_own_id_and_text_in_every_language() -> None:
                 for value in text.values():
                     assert all(0 < len(x) <= MAX_LINE for x in value.split("\n")), value
     # the SDK's own numbers for these weapons: a save keeps them, so they never move
-    assert sorted(ids) == [4097, 4098, 4353, 4354, 4609, 4610, 4611, 4865, 4866, 4867]
+    prototypes = [4097, 4098, 4353, 4354, 4609, 4610, 4611, 4865, 4866, 4867]
+    # mhgu-mods gives out 10000-49999 (its tools/weapon_ids.py), so ZZF starts at 50000
+    tonfas = [50000 + model for model in (69, 108, 109, 118, 126, 144)]
+    magnet_spikes = [50300 + model for model in (3, 5, 8, 26)]
+    assert sorted(ids) == prototypes + tonfas + magnet_spikes
 
 
 def test_every_style_has_text_and_controls_in_every_language() -> None:
