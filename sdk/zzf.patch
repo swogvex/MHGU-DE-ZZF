@@ -827,19 +827,33 @@ index a100247..5cb2cea 100644
  }
  
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs
-index ba1b3ad..fa0409c 100644
+index ba1b3ad..6b15d2b 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs
-@@ -256,6 +256,12 @@ unsafe fn details(catalogue: &Catalogue, original: impl FnOnce() -> u32) -> u32
+@@ -256,7 +256,26 @@ unsafe fn details(catalogue: &Catalogue, original: impl FnOnce() -> u32) -> u32
          if catalogue.weapon < 16 && panel != 0 {
              return with_preview_pose(catalogue, original);
          }
 +        if panel != 0 {
-+            // The page arrows and text colours GU sets here (6F9B18, 6EC2CC), skipped above.
-+            put(panel + 84, 9u32);
-+            put(panel + 176, global(0x191ea90));
-+            put(panel + 180, global(0x191ea94));
++            // Panel layout (with the page arrows) and offsets, as GU sets them here: 6EC9A4 and 6F9B18.
++            let (layout, offsets) = match catalogue.place {
++                Place::Shop => (12u32, 0x18a4000),
++                Place::Smith if read::<u8>(catalogue.owner + 57) != 0 => (11, 0x191ea90),
++                Place::Smith => (9, 0x191ea90),
++            };
++            put(panel + 84, layout);
++            put(panel + 176, global(offsets));
++            put(panel + 180, global(offsets + 4));
 +        }
          menu::details(panel, inventory::definition(offer.equipment), 1, [0; 3]);
++        // The shop also shows the equipped weapon, in panel 6 (6ECC84).
++        let current = gu!(0x65cb3c, catalogue.owner, 6);
++        if catalogue.place == Place::Shop
++            && current != 0
++            && let Some(equipment) = inventory::hunter_equipment()
++        {
++            gu!(0x57f468, current, equipment + 24, 0, equipment, 0, 0x8048, 0, 0);
++        }
      }
      0
+ }
