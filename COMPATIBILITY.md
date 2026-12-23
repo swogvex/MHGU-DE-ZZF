@@ -39,7 +39,7 @@ ZZF stays on these versions on purpose: it moves to a newer one only after testi
 | Accel Axe | weapon type 18, weapons 4609 to 4611 and 4865 to 4867 |
 | Extreme styles | styles 10 to 15: Great Sword, Dual Blades, Long Sword, Switch Axe, Sword & Shield, Gunlance |
 
-These are mhgu-mods' own numbers, so its saves and ZZF's agree. They are kept in the save folder in `mhgu-sdk-<slot>.json`, beside the game's save.
+Except for ZZF's own weapons, these are mhgu-mods' numbers, so its saves and ZZF's agree on them. mhgu-mods alone does not know ZZF's own weapons: do not play a save that has them without ZZF. All are kept in the save folder in `mhgu-sdk-<slot>.json`, beside the game's save.
 
 ## Not tested
 

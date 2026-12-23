@@ -39,7 +39,7 @@ ZZF se queda en estas versiones a propósito: solo pasa a una nueva después de 
 | Accel Axe | tipo de arma 18, armas 4609 a 4611 y 4865 a 4867 |
 | Estilos Extreme | estilos 10 a 15: gran espada, espadas dobles, espada larga, hacha espada, espada y escudo, lanza pistola |
 
-Son los números del propio mhgu-mods, así que sus partidas y las de ZZF coinciden. Se guardan en la carpeta de partidas en `mhgu-sdk-<hueco>.json`, junto a la partida del juego.
+Salvo las armas propias de ZZF, son los números de mhgu-mods, así que en ellos sus partidas y las de ZZF coinciden. mhgu-mods solo no conoce las armas propias de ZZF: no juegues sin ZZF una partida que las tenga. Todos se guardan en la carpeta de partidas en `mhgu-sdk-<hueco>.json`, junto a la partida del juego.
 
 ## Sin probar
 

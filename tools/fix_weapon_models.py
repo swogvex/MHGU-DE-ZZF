@@ -1,6 +1,6 @@
 """Make 403JT's Magnet Spike (arc/weapon/w05) and Tonfa (tf01) models stow as the new base expects.
 
-usage: python tools/fix_weapon_models.py <model folder> <output folder>
+usage: python fix_weapon_models.py <model folder> <output folder>
 
 Their second joint rests turned 90 degrees and moved aside, which only the old mod undid.
 The models are the player's own files: neither folder belongs in this repository.
