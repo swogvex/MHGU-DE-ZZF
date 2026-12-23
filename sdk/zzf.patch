@@ -1,3 +1,15 @@
+diff --git a/plugins/mhgu-sdk-runtime/src/equipment/grid.rs b/plugins/mhgu-sdk-runtime/src/equipment/grid.rs
+index 12db928..4c30a87 100644
+--- a/plugins/mhgu-sdk-runtime/src/equipment/grid.rs
++++ b/plugins/mhgu-sdk-runtime/src/equipment/grid.rs
+@@ -1017,6 +1017,7 @@ unsafe fn details(owner: u32, kind: u32, phase: u32) -> u32 {
+                     u32::from(item.upgrade) + 1,
+                     crate::weapon::decorations::installed(item.id),
+                     inventory::local_equipment(),
++                    0,
+                 );
+             } else {
+                 let equipment = inventory::local_equipment();
 diff --git a/plugins/mhgu-sdk-runtime/src/equipment/manifest.rs b/plugins/mhgu-sdk-runtime/src/equipment/manifest.rs
 index 00ee26f..ed2ab88 100644
 --- a/plugins/mhgu-sdk-runtime/src/equipment/manifest.rs
@@ -508,10 +520,10 @@ index ebc8004..0f5b033 100644
              0
          }
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/menu.rs b/plugins/mhgu-sdk-runtime/src/weapon/menu.rs
-index af664dc..8f5aafb 100644
+index af664dc..ace4392 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/menu.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/menu.rs
-@@ -4,8 +4,8 @@ use super::{gu, icon, inventory, profile, read, set};
+@@ -4,15 +4,15 @@ use super::{gu, icon, inventory, profile, read, set};
  use crate::equipment::sets;
  use mhgu_sdk::sync::Shared;
  
@@ -522,7 +534,19 @@ index af664dc..8f5aafb 100644
  pub(crate) unsafe fn details(
      panel: u32,
      entry: Option<inventory::RegisteredEquipment>,
-@@ -24,7 +24,7 @@ pub(crate) unsafe fn details_for_equipment(
+     level: u32,
+     jewels: crate::weapon::decorations::Jewels,
+ ) {
+-    unsafe { details_for_equipment(panel, entry, level, jewels, 0) }
++    unsafe { details_for_equipment(panel, entry, level, jewels, 0, 0) }
+ }
+ 
+ pub(crate) unsafe fn details_for_equipment(
+@@ -21,10 +21,11 @@ pub(crate) unsafe fn details_for_equipment(
+     level: u32,
+     jewels: crate::weapon::decorations::Jewels,
+     equipment: u32,
++    compared: u32,
  ) {
      if panel != 0 {
          unsafe {
@@ -531,6 +555,16 @@ index af664dc..8f5aafb 100644
                  && let Some(rank) = level.checked_sub(1).filter(|&r| (r as usize) < definition.levels.len())
              {
                  let shown = records::DisplayEquipment {
+@@ -41,7 +42,8 @@ pub(crate) unsafe fn details_for_equipment(
+                     let flags = if equipment == 0 { 0x10048 } else { 0x18048 };
+                     let cursor = read::<u32>(panel, 76);
+                     if cursor != 0 {
+-                        gu!(0x552988, ptr, 0, cursor, flags, read::<u32>(cursor, 24), 0);
++                        // GU offers the pages of the longer of both weapons (57EB74).
++                        gu!(0x552988, ptr, compared, cursor, flags, read::<u32>(cursor, 24), 0);
+                     }
+                     gu!(0x57f468, panel, ptr, 0, equipment, 0, flags, 0, 0);
+                 });
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/style/manual.rs b/plugins/mhgu-sdk-runtime/src/weapon/style/manual.rs
 index 3ad6cbf..d0ecede 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/style/manual.rs
@@ -827,33 +861,55 @@ index a100247..5cb2cea 100644
  }
  
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs
-index ba1b3ad..6b15d2b 100644
+index ba1b3ad..89b9020 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs
-@@ -256,7 +256,26 @@ unsafe fn details(catalogue: &Catalogue, original: impl FnOnce() -> u32) -> u32
-         if catalogue.weapon < 16 && panel != 0 {
+@@ -252,11 +252,45 @@ unsafe fn details(catalogue: &Catalogue, original: impl FnOnce() -> u32) -> u32
+         return original();
+     };
+     unsafe {
+-        let panel = gu!(0x65cb3c, catalogue.owner, 5);
+-        if catalogue.weapon < 16 && panel != 0 {
++        let main = gu!(0x65cb3c, catalogue.owner, 5);
++        if catalogue.weapon < 16 && main != 0 {
              return with_preview_pose(catalogue, original);
          }
-+        if panel != 0 {
-+            // Panel layout (with the page arrows) and offsets, as GU sets them here: 6EC9A4 and 6F9B18.
-+            let (layout, offsets) = match catalogue.place {
-+                Place::Shop => (12u32, 0x18a4000),
-+                Place::Smith if read::<u8>(catalogue.owner + 57) != 0 => (11, 0x191ea90),
-+                Place::Smith => (9, 0x191ea90),
-+            };
-+            put(panel + 84, layout);
-+            put(panel + 176, global(offsets));
-+            put(panel + 180, global(offsets + 4));
+-        menu::details(panel, inventory::definition(offer.equipment), 1, [0; 3]);
++        let second = gu!(0x65cb3c, catalogue.owner, 6);
++        let confirming = catalogue.place == Place::Smith && read::<u8>(catalogue.owner + 57) != 0;
++        // The shop shows the offer in the main panel and the equipped weapon in the second one.
++        // The smithy shows both only to confirm, the other way round (6EC9A4 and 6F9B18).
++        let (offered, equipped, layout, offsets) = match catalogue.place {
++            Place::Shop => (main, second, 12u32, 0x18a4000),
++            Place::Smith if confirming => (second, main, 11, 0x18a4180),
++            Place::Smith => (main, 0, 9, 0x191ea90),
++        };
++        if main != 0 {
++            put(main + 84, layout);
 +        }
-         menu::details(panel, inventory::definition(offer.equipment), 1, [0; 3]);
-+        // The shop also shows the equipped weapon, in panel 6 (6ECC84).
-+        let current = gu!(0x65cb3c, catalogue.owner, 6);
-+        if catalogue.place == Place::Shop
-+            && current != 0
++        if offered != 0 {
++            put(offered + 176, global(offsets));
++            put(offered + 180, global(offsets + 4));
++        }
++        if confirming && main != 0 {
++            put(main + 176, global(0x191ea90));
++            put(main + 180, global(0x191ea94));
++        }
++        let mut compared = 0;
++        if equipped != 0
 +            && let Some(equipment) = inventory::hunter_equipment()
 +        {
-+            gu!(0x57f468, current, equipment + 24, 0, equipment, 0, 0x8048, 0, 0);
++            compared = equipment + 24;
++            gu!(0x57f468, equipped, compared, 0, equipment, 0, 0x8048, 0, 0);
 +        }
++        menu::details_for_equipment(
++            offered,
++            inventory::definition(offer.equipment),
++            1,
++            [0; 3],
++            0,
++            compared,
++        );
      }
      0
  }
