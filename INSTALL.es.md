@@ -11,7 +11,7 @@
 
 ```mermaid
 flowchart LR
-  A["Tu MHGU 1.4.0"] --> B["1 · MHGU Recomp"] --> C["2 · Magnet Spike + Tonfa"] --> D["3 · ZZF"]
+  A["Tu MHGU 1.4.0"] --> B["1 · MHGU Recomp"] --> C["2 · Tus archivos"] --> D["3 · ZZF"]
   classDef next fill:#2a1238,stroke:#c13cff,color:#fff
   class D next
 ```
@@ -21,7 +21,7 @@ flowchart LR
 - [ ] Windows 10 u 11 de 64 bits, con una tarjeta gráfica compatible con Vulkan 1.2.
 - [ ] Tu **propia** copia de Monster Hunter Generations Ultimate con la actualización **1.4.0**. Nunca descargues archivos del juego.
 - [ ] Una copia de seguridad de tu partida, fuera de las carpetas del juego.
-- [ ] **Sin Definitive Edition.** Desde la 0.4.0 nunca funcionan juntos: si Definitive Edition está en `mods\`, ZZF se queda apagado. Usa uno u otro.
+- [ ] **Sin Definitive Edition.** Desde la 0.4.0 nunca funcionan juntos: usa uno u otro.
 
 ## 1. MHGU Recomp
 
@@ -39,34 +39,32 @@ En `mhgurecomp.ini`, `Updates = Off` detiene las actualizaciones automáticas. [
 <details>
 <summary><b>Jugar en español</b></summary>
 
-MHGU no tiene opción de idioma dentro del juego: usa el idioma que le da Recomp. Para jugar en español, abre el juego con la variable `MHGU_LANG=es` (por ejemplo, un archivo `.bat` junto a `mhgurecomp.exe` con `set MHGU_LANG=es` y después `mhgurecomp.exe`). Con Magnet Spike + Tonfa v0.5.2, los textos de Magnet Spike en la tienda salen en español, y ZZF pone también en español los nombres y descripciones de las Tonfa, y una descripción propia para cada arma de Magnet Spike.
+MHGU no tiene opción de idioma dentro del juego: usa el idioma que le da Recomp. Para jugar en español, abre el juego con la variable `MHGU_LANG=es` (por ejemplo, un archivo `.bat` junto a `mhgurecomp.exe` con `set MHGU_LANG=es` y después `mhgurecomp.exe`). Los nombres y descripciones de las armas de ZZF salen entonces en español. Las listas de controles de las armas y estilos nuevos, en las notas del cazador, todavía están en chino.
 </details>
 
-## 2. ZZF y Magnet Spike + Tonfa
+## 2. Tus archivos del jugador
 
-Cierra el juego. Extrae el zip de ZZF entero en una carpeta nueva y vacía (no dentro de `mods\`), haz doble clic en `INSTALL-ZZF.bat` y, cuando lo pida, pega la carpeta de MHGU Recomp (la que tiene `mhgurecomp.exe`). Cuando diga que ha terminado, ya puedes borrar esa carpeta extraída. El instalador:
+Las armas y los estilos nuevos necesitan archivos hechos a partir de Monster Hunter Frontier y Monster Hunter Explore (el Accel Axe). Son de Capcom, así que **ZZF no los reparte ni los enlaza**: los haces tú en tu PC con tus propias copias y las herramientas de [mhgu-mods](https://github.com/super-wzk/mhgu-mods) (las tablas de armas de ZZF siguen su commit `bb7437a`; lo explica su `docs/build.md`, en chino).
 
-- descarga Magnet Spike + Tonfa, en la versión que indica [COMPATIBILITY.es.md](COMPATIBILITY.es.md), desde [la página de versiones de 403JT](https://github.com/403JT/MHGURecomp-Magnet-Spike/releases) y comprueba su huella SHA-256 antes de cambiar nada (se lo salta si esa versión ya está instalada);
-- pone `Magnet-Spike` y `MHGU-ZZF` en `mods\` y las deja como las dos últimas líneas de `mods\load_order.txt`, con los demás mods en su orden;
-- guarda lo que sustituye como `<nombre>.backup-<fecha-hora>` en `mods\` (las carpetas antiguas y una copia de `load_order.txt`); puedes borrarlas cuando el juego funcione;
-- se para sin cambiar nada si el juego está abierto, si Definitive Edition está instalado o si la descarga no es la versión probada, y lo deja todo como estaba si un paso falla a medias.
+Ponlos en una carpeta llamada `player-files`, con las rutas que indica `player-files.sha256` en el zip de ZZF (`player-files\romfs\nativeNX\plugins\tonfa.nro`, etc.). Guarda esa carpeta: la necesitas otra vez en cada actualización.
 
-Para hacerlo a mano: instala Magnet Spike + Tonfa con el [INSTALL.md de 403JT](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md) en `mods\Magnet-Spike`, extrae la carpeta `MHGU-ZZF` del zip dentro de `mods\` y comprueba que `mods\load_order.txt` tiene, en este orden:
+## 3. ZZF
 
-```text
-Magnet-Spike
-MHGU-ZZF
-```
+Cierra el juego. Extrae el zip de ZZF entero en una carpeta nueva (no dentro de `mods\`), pon tu carpeta `player-files` junto a `INSTALL-ZZF.bat`, haz doble clic en él y, cuando lo pida, pega la carpeta de MHGU Recomp (la que tiene `mhgurecomp.exe`). El instalador:
 
-`MHGU-ZZF` tiene que ser la **última** línea: un mod cargado después de ZZF que enganche el mismo código del juego podría cerrar el juego; si va antes, ZZF lo ve y no toca ese código.
+- comprueba que no falta ningún archivo del jugador, y nombra los que no son de la versión probada con ZZF;
+- pone ZZF y tus archivos en `mods\MHGU-ZZF`, una sola carpeta, y la deja como última línea de `mods\load_order.txt`, con los demás mods en su orden;
+- retira el mod `Magnet-Spike` de 403JT, preguntando antes: añade las mismas armas de otra manera, así que no pueden funcionar juntos. **Antes de decir que sí**, con ese mod todavía puesto, equípate un arma del juego base, borra los sets que usen sus armas, vende esas armas, guarda y copia tu partida;
+- guarda lo que sustituye en `zzf-backups\<fecha-hora>`, junto a `mhgurecomp.exe`; puedes borrarlo cuando el juego funcione;
+- se para sin cambiar nada si el juego está abierto, si Definitive Edition está instalado o si falta un archivo del jugador, y lo deja todo como estaba si un paso falla a medias.
 
 Abre el juego una vez, ciérralo y abre `log.txt`. Busca esta línea:
 
 ```text
-[forge] [INFO] zzf: <versión> on, stand-alone (no Definitive Edition)
+[forge] [INFO] zzf: <versión> on
 ```
 
-Si pone `off`, mira [COMPATIBILITY.es.md](COMPATIBILITY.es.md): ZZF encontró Definitive Edition u otro mod que sube el número de monstruos del juego, y no cambia nada. Si no hay ninguna línea `zzf:`, ZZF no se cargó: revisa el nombre de la carpeta y su línea en `load_order.txt`.
+Si no hay ninguna línea `zzf:`, ZZF no se cargó: revisa el nombre de la carpeta y su línea en `load_order.txt`.
 
 ## Si vienes de Definitive Edition
 
@@ -78,8 +76,8 @@ Si pone `off`, mira [COMPATIBILITY.es.md](COMPATIBILITY.es.md): ZZF encontró De
 ## Actualizar
 
 1. Haz una copia de seguridad de tu partida.
-2. Lee las notas de la versión: dicen qué versiones de Recomp y de Magnet Spike + Tonfa necesita la actualización.
-3. Extrae el zip nuevo en una carpeta nueva y vacía y abre su `INSTALL-ZZF.bat`: guarda la carpeta `MHGU-ZZF` antigua como copia y pone la nueva en su lugar. A mano: borra la carpeta `MHGU-ZZF` antigua y después extrae la nueva. Nunca copies una versión nueva encima de una antigua.
+2. Lee las notas de la versión: dicen qué versión de Recomp y qué archivos del jugador necesita la actualización.
+3. Extrae el zip nuevo en una carpeta nueva y vacía y abre su `INSTALL-ZZF.bat` con tu carpeta `player-files` al lado: guarda la carpeta `MHGU-ZZF` antigua como copia y pone la nueva en su lugar. Nunca copies una versión nueva encima de una antigua.
 
 ## ¿Algo ha ido mal?
 

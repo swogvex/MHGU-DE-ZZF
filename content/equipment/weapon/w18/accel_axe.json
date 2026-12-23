@@ -1,0 +1,340 @@
+{
+  "weapon": 18,
+  "archive": "arc\\xr\\accel_axe",
+  "equipments": [
+    {
+      "id": 4609,
+      "rarity": 1,
+      "name": {
+        "default": "Prototype Accel Axe",
+        "spa": "Accel Axe prototipo"
+      },
+      "details": {
+        "default": "A new heavy axe with a jet drive.\nThe smithy asks for one Potion.",
+        "spa": "Un hacha pesada con propulsor.\nLa herrería solo pide una poción."
+      },
+      "model": "weapon\\xr\\accel_axe\\acaxe001",
+      "price": 100,
+      "shop": true,
+      "forge_recipe": {
+        "materials": [
+          [9, 1]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 110,
+          "sharpness_type": 12,
+          "sharpness_level": 0,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 140,
+          "sharpness_type": 17,
+          "sharpness_level": 5,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 180,
+          "sharpness_type": 13,
+          "sharpness_level": 7,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 220,
+          "sharpness_type": 16,
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 260,
+          "sharpness_type": 18,
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 300,
+          "sharpness_type": 14,
+          "sharpness_level": 10,
+          "slots": 3,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 330,
+          "sharpness_type": 129,
+          "sharpness_level": 10,
+          "slots": 3
+        }
+      ]
+    },
+    {
+      "id": 4610,
+      "rarity": 4,
+      "element": 1,
+      "name": {
+        "default": "Blazing Accel Axe",
+        "spa": "Accel Axe ígnea"
+      },
+      "details": {
+        "default": "A fire axe with a hotter chamber.\nEach burst throws a scorching wave.",
+        "spa": "Hacha de fuego de cámara reforzada.\nCada impulso alza una ola ardiente."
+      },
+      "model": "weapon\\xr\\accel_axe\\acaxe002",
+      "price": 100,
+      "shop": true,
+      "forge_recipe": {
+        "materials": [
+          [9, 1]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 170,
+          "element_value": 24,
+          "sharpness_type": 13,
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 230,
+          "element_value": 32,
+          "sharpness_type": 18,
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 310,
+          "element_value": 42,
+          "sharpness_type": 129,
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 4611,
+      "rarity": 6,
+      "element": 3,
+      "name": {
+        "default": "Lightning Accel Axe",
+        "spa": "Accel Axe del rayo"
+      },
+      "details": {
+        "default": "Its drive runs on lightning.\nIt cuts down prey with swift charges.",
+        "spa": "Su propulsor usa la fuerza del rayo.\nAbate presas con embestidas veloces."
+      },
+      "model": "weapon\\xr\\accel_axe\\acaxe003",
+      "price": 100,
+      "shop": true,
+      "forge_recipe": {
+        "materials": [
+          [9, 1]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 200,
+          "affinity": 10,
+          "element_value": 28,
+          "sharpness_type": 16,
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 270,
+          "affinity": 15,
+          "element_value": 36,
+          "sharpness_type": 14,
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "affinity": 15,
+          "element_value": 45,
+          "sharpness_type": 129,
+          "sharpness_level": 10,
+          "slots": 3
+        }
+      ]
+    },
+    {
+      "id": 4865,
+      "rarity": 7,
+      "element": 5,
+      "name": {
+        "default": "Supreme Icefang Accel Axe",
+        "spa": "Accel Axe Colmillo gélido"
+      },
+      "details": {
+        "default": "A supreme axe with freezing jets.\nThe smithy asks for one Potion.",
+        "spa": "Hacha suprema de toberas heladas.\nLa herrería solo pide una poción."
+      },
+      "model": "weapon\\xr\\accel_axe\\acaxe007",
+      "price": 100,
+      "shop": true,
+      "forge_recipe": {
+        "materials": [
+          [9, 1]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 220,
+          "affinity": 20,
+          "element_value": 30,
+          "sharpness_type": 18,
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 310,
+          "affinity": 25,
+          "element_value": 42,
+          "sharpness_type": 131,
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 4866,
+      "rarity": 10,
+      "element": 1,
+      "name": {
+        "default": "Supreme Inferno Accel Axe",
+        "spa": "Accel Axe Infierno"
+      },
+      "details": {
+        "default": "The final fire axe, core unleashed.\nBlasts and fast spins burn any foe.",
+        "spa": "El hacha de fuego final, sin límites.\nSus giros y explosiones todo queman."
+      },
+      "model": "weapon\\xr\\accel_axe\\acaxe006",
+      "price": 100,
+      "shop": true,
+      "forge_recipe": {
+        "materials": [
+          [9, 1]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 300,
+          "affinity": 10,
+          "element_value": 40,
+          "sharpness_type": 131,
+          "sharpness_level": 10,
+          "slots": 3,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 340,
+          "affinity": 15,
+          "element_value": 48,
+          "sharpness_type": 131,
+          "sharpness_level": 12,
+          "slots": 3
+        }
+      ]
+    },
+    {
+      "id": 4867,
+      "rarity": 10,
+      "name": {
+        "default": "Supreme Skysoar Accel Axe",
+        "spa": "Accel Axe Vuelo celeste"
+      },
+      "details": {
+        "default": "A supreme axe made light above all.\nNothing stops its flights and dives.",
+        "spa": "Hacha suprema, ligera ante todo.\nNada frena sus vuelos y picados."
+      },
+      "model": "weapon\\xr\\accel_axe\\acaxe005",
+      "price": 100,
+      "shop": true,
+      "forge_recipe": {
+        "materials": [
+          [9, 1]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 320,
+          "affinity": 20,
+          "sharpness_type": 131,
+          "sharpness_level": 10,
+          "slots": 3,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 350,
+          "affinity": 25,
+          "sharpness_type": 131,
+          "sharpness_level": 12,
+          "slots": 3
+        }
+      ]
+    }
+  ]
+}

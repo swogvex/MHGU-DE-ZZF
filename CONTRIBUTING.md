@@ -22,7 +22,7 @@
 > **No game data, ever.** No dumps, models, textures, sounds, text tables, saves, keys, executables or decompiled code from any Capcom game, Frontier included. The repository ships code, our own data tables and converters that run on each player's own files. CI refuses anything that looks like game data.
 
 1. **Add, don't replace.** Never overwrite base-game content when adding is possible.
-2. **Every ID is reserved first** in [`allocations.toml`](allocations.toml), with its source, clear of the game and Magnet Spike. `python tools/check_allocations.py` checks it (CI does too). A space still marked `research` takes no ZZF ID, and a released ID never moves.
+2. **Every ID of ZZF's own is reserved first** in [`allocations.toml`](allocations.toml), with its source, clear of the game. Weapons, styles, monsters and quests use mhgu-mods' numbers ([COMPATIBILITY.md](COMPATIBILITY.md)). `python tools/check_allocations.py` checks it (CI does too). A space still marked `research` takes no ZZF ID, and a released ID never moves.
 3. **Saves are sacred.** Anything that changes the save format comes with a migration and a test.
 4. **30 and 60 FPS.** Timers, combo windows and effects are time-based, never "N frames at 30".
 5. **Respect licences.** Keep the notices of reused GPL code; code without a licence is reference only.
@@ -30,9 +30,8 @@
 ## Text and languages
 
 - **Player documents** come in English and Spanish (`README.md` and `README.es.md`, and so on). A change to one changes the other in the same pull request.
-- **In-game text** never sits in code. It goes in one table per language, `lang/<code>.toml`, keyed by stable IDs, with each translation marked by a short hash of the English it translates, so a changed English string shows which translations are stale. English and Spanish are complete for every version; other languages are welcome. The game picks the language: ZZF shows the text of the language the game loaded, and English when it has none.
+- **In-game text** never sits in code. It sits in the tables of `content/`, next to what it names, as `{"default": English, "spa": Spanish}`: English and Spanish are complete for every version, and other languages are welcome. The game picks the language, and shows English when a table has none for it. Description lines stay at 38 characters or fewer (the smithy box); `tests/test_content.py` checks it.
 - Tables hold only ZZF's own text, never text copied from a Capcom game.
-- Translations of another mod's text (today: Magnet Spike + Tonfa's Tonfa names and descriptions, and its generic weapon description) take their English from that mod's source, checked with `python tools/make_lang.py --english PATH`; a name with no entry keeps the original. ZZF's own English lives in `lang/en.toml`; its Spanish in `lang/es.toml` carries the hash of that English, and CI fails when one changes without the other. Description lines stay at 38 characters or fewer (the smithy box).
 
 ## Set up
 
@@ -49,13 +48,12 @@ To build the Forge plugin you also need [LLVM](https://llvm.org/) (Clang and LLD
 
 ```bash
 python tools/build_plugin.py                  # writes build/plugin/zzf.nro
-cppcheck --enable=warning,style,performance,portability --std=c11 --platform=unix32 --inline-suppr --error-exitcode=1 --suppress=missingIncludeSystem -DZZF_VERSION='"dev"' -I plugin/src plugin/src/zzf.c
-clang-tidy plugin/src/zzf.c -- --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -DZZF_VERSION='"dev"'
+cppcheck --enable=warning,style,performance,portability --std=c11 --platform=unix32 --inline-suppr --error-exitcode=1 --suppress=missingIncludeSystem -DZZF_VERSION='"dev"' -I plugin/src plugin/src/zzf.c plugin/src/title.c
+clang-tidy plugin/src/zzf.c plugin/src/title.c -- --target=armv7a-none-eabi -marm -mfloat-abi=softfp -std=c17 -ffreestanding -DZZF_VERSION='"dev"'
 ```
 
-Copy `zzf.nro` to `mods/MHGU-ZZF/romfs/nativeNX/plugins/` and the title picture of `python tools/make_title.py`,
-`build/title/title.tex`, to `mods/MHGU-ZZF/romfs/nativeNX/zzf/`, and add `MHGU-ZZF` as the last line of
-`mods/load_order.txt`. The bench install must not have Definitive Edition: ZZF turns itself off beside it.
+To try it, run `python tools/build_plugin.py --package`, extract the zip, put your own `player-files` folder next to its
+`INSTALL-ZZF.bat` and run it ([INSTALL.md](INSTALL.md)). The bench install must not have Definitive Edition.
 
 A release ships the exact `zzf.nro` and `title.tex` that were tested in game (the picture needs the pinned Pillow and
 numpy of `requirements-dev.txt`). `python tools/build_plugin.py --package` builds both and

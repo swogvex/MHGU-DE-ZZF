@@ -14,29 +14,31 @@ ZZF adds to the game and never replaces a base-game file. It stands alone (from 
 |---|---|:-:|
 | MHGU | 1.4.0, build `FB08F1D20FD1204FE7070672777F869B` | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | MHGU Recomp | 0.22.4 | ![tested](https://img.shields.io/badge/-test%20bench-f5b93a?style=flat-square) |
-| Magnet Spike + Tonfa (403JT) | v0.5.2 | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+| Player files | mhgu-mods, SHA-256 in [`player-files.sha256`](installer/player-files.sha256) | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+| Magnet Spike + Tonfa (403JT) | any | ![not compatible](https://img.shields.io/badge/-not%20compatible-555?style=flat-square) |
 | MHGU Definitive Edition | any | ![not compatible](https://img.shields.io/badge/-not%20compatible-555?style=flat-square) |
 
-ZZF stays on these versions on purpose: it does not have to follow each Recomp or Magnet Spike + Tonfa release, and moves to a newer one only after testing it. In `log.txt`, look for:
+ZZF stays on these versions on purpose: it moves to a newer one only after testing it. In `log.txt`, look for:
 
-- `zzf: <version> on, stand-alone (no Definitive Edition)`: ZZF is running.
-- `zzf: <version> off: Definitive Edition or another monster mod is installed`: ZZF found Definitive Edition (5.0.0 or later) or another mod that raises the game's monster count (it checks that count when the game starts; a mod that only replaces monsters is not noticed). Both would take the same new monster slots, so ZZF changes nothing. Remove Definitive Edition ([INSTALL.md](INSTALL.md), *Coming from Definitive Edition*).
+- `zzf: <version> on`: ZZF is running.
 - `zzf: title: ZZF's picture ready`: the Press A screen will show ZZF's title. If a `zzf: title:` line says the game's own title shows, another mod (or a Recomp change) got in the way: ZZF still runs, with the game's title. Report it with your `log.txt`.
-- `zzf: <version> off: the game's monster lookup ... is not what ZZF expects`: another mod changed the code ZZF checks. Try without other mods and report it.
 
-**Online.** Everyone in a lobby needs the same Recomp, Magnet Spike + Tonfa and ZZF versions, and nobody may run Definitive Edition.
+**Never beside ZZF:** Definitive Edition, 403JT's Magnet Spike + Tonfa, or another copy of mhgu-mods' plugins. They change the same game code. The installer refuses the first and takes the second out.
 
-**Language.** ZZF's in-game text follows the game's language (its `log.txt` lines are always English). With Magnet Spike + Tonfa v0.5.2 and the game in Spanish, Magnet Spike's shop text shows in Spanish, and ZZF shows the Tonfa names and descriptions in Spanish (some Frontier names stay as they are). ZZF also gives each Magnet Spike weapon a description of its own, in English or Spanish. ZZF recognises v0.5.2 word by word: with any other version of Magnet Spike + Tonfa it leaves that mod's text alone, in English, until a ZZF update is tested with it.
+**Online.** Everyone in a lobby needs the same Recomp and ZZF versions and the same player files.
 
-## Spots ZZF stays clear of
+**Language.** ZZF's weapon names and descriptions follow the game's language, in Spanish or English (its `log.txt` lines are always English). The control lists of the new weapons and styles are inside the player files, in Chinese.
 
-| What | Taken by | ZZF |
-|---|---|---|
-| File IDs `0x1f000`–`0x1f7ff` | Magnet Spike + Tonfa | Not used |
-| Equipment types 12 and 25 | Magnet Spike and Tonfa | Not used |
-| Item Box menu rows | Other mods | Checked before adding any row |
+## What ZZF adds, and its numbers
 
-ZZF's exact ID ranges are published here with the first version that takes them, and never move afterwards. Every ID ZZF takes is first written in [`allocations.toml`](allocations.toml), which CI checks against the game and Magnet Spike.
+| What | Numbers |
+|---|---|
+| Magnet Spike | weapon type 16, weapons 4097 and 4098 |
+| Tonfa | weapon type 17, weapons 4353 and 4354 |
+| Accel Axe | weapon type 18, weapons 4609 to 4611 and 4865 to 4867 |
+| Extreme styles | styles 10 to 15: Great Sword, Dual Blades, Long Sword, Switch Axe, Sword & Shield, Gunlance |
+
+These are mhgu-mods' own numbers, so its saves and ZZF's agree. They are kept in the save folder in `mhgu-sdk-<slot>.json`, beside the game's save.
 
 ## Not tested
 

@@ -15,6 +15,7 @@ from check_no_game_data import MAX_BYTES, check_file, main, scan
         ("keys/prod.keys", b"", "executable, key or save"),
         ("saves/system", b"", "executable, key or save"),
         ("saves/mhgu_de_0.bin", b"", "mod save"),
+        ("saves/mhgu-sdk-0.json", b"", "mod save"),
         ("out/em089.arc", b"", ".arc"),
         ("frontier/em100.fmod", b"", ".fmod"),
         ("blob.dat", b"ARC\x00\x11\x00", "MT Framework archive"),

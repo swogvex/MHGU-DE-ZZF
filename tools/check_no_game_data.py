@@ -73,7 +73,9 @@ def _reasons(rel: PurePosixPath, head: bytes, size: int) -> Iterator[str]:
     name = rel.name.lower()
     if name in BLOCKED_NAMES:
         yield "game executable, key or save file name"
-    if name.startswith(("mhgu_de_", "zzf_")) and name.endswith(".bin"):
+    if (name.startswith(("mhgu_de_", "zzf_")) and name.endswith(".bin")) or (
+        name.startswith("mhgu-sdk-") and name.endswith((".json", ".bak", ".tmp"))
+    ):
         yield "mod save file"
     if rel.suffix.lower() in BLOCKED_EXTENSIONS:
         yield f"game data extension {rel.suffix.lower()}"

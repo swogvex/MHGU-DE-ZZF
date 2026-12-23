@@ -1,0 +1,178 @@
+{
+  "weapon": 16,
+  "archive": "arc\\frontier\\magnet_spike",
+  "effect_presets": {
+    "frontier_ms:trial_sound": {
+      "template": "frontier_ms:sound_bank",
+      "params": {
+        "slot": 2,
+        "srqr": "sound\\se\\pl\\frontier_ms\\trial"
+      }
+    }
+  },
+  "equipments": [
+    {
+      "id": 4097,
+      "rarity": 1,
+      "name": {
+        "default": "Prototype Magnet Spike",
+        "spa": "Magnet Spike prototipo"
+      },
+      "details": {
+        "default": "The first Magnet Spike, built with\nskills from the West. It commands\nthe new power of magnetism.",
+        "spa": "La primera Magnet Spike, hecha con\ntécnicas de occidente. Domina la\nnueva fuerza del magnetismo."
+      },
+      "model": "weapon\\frontier\\magnet_spike\\wk400",
+      "price": 100,
+      "shop": true,
+      "forge_recipe": {
+        "materials": [
+          [9, 1]
+        ]
+      },
+      "effects": [
+        "frontier_ms:trial_sound"
+      ],
+      "levels": [
+        {
+          "attack": 100,
+          "sharpness_type": 12,
+          "sharpness_level": 0,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 110,
+          "sharpness_type": 17,
+          "sharpness_level": 5,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 140,
+          "sharpness_type": 13,
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 170,
+          "sharpness_type": 16,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 210,
+          "sharpness_type": 18,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 245,
+          "sharpness_type": 68,
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 280,
+          "sharpness_type": 14,
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [9, 1]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "sharpness_type": 129,
+          "sharpness_level": 10,
+          "slots": 3
+        }
+      ]
+    },
+    {
+      "id": 4098,
+      "rarity": 9,
+      "name": {
+        "default": "Phantom Kamui",
+        "spa": "Kamui Fantasma"
+      },
+      "details": {
+        "default": "Made with unknown technology found\nin the Sky Corridor.\nFull of room to grow.",
+        "spa": "Hecha con una técnica desconocida\ndel Corredor Celeste.\nTiene mucho margen de mejora."
+      },
+      "model": "weapon\\frontier\\magnet_spike\\wk451",
+      "price": 20000,
+      "forge_recipe": {
+        "materials": [
+          [331, 5],
+          [333, 1],
+          [428, 1]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 300,
+          "sharpness_type": 68,
+          "sharpness_level": 9,
+          "slots": 3,
+          "upgrade_recipe": {
+            "materials": [
+              [331, 8],
+              [333, 2],
+              [428, 2]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "sharpness_type": 68,
+          "sharpness_level": 10,
+          "slots": 3,
+          "upgrade_recipe": {
+            "materials": [
+              [331, 10],
+              [333, 3],
+              [428, 3]
+            ]
+          }
+        },
+        {
+          "attack": 335,
+          "sharpness_type": 68,
+          "sharpness_level": 10,
+          "slots": 3
+        }
+      ]
+    }
+  ]
+}

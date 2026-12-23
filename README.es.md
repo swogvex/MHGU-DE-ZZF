@@ -7,7 +7,7 @@
 MHGU ZZF (Zenith Zone Frontier) es una expansión no oficial y gratuita para Monster Hunter Generations Ultimate en [MHGU Recomp](https://github.com/morerokk/MHGURecomp) que añade el contenido de Monster Hunter Frontier: sus tipos de arma (Magnet Spike y Tonfa incluidas), sus monstruos (completos, con sus movimientos, efectos, música, misiones, equipo y notas de cazador), sus mapas y Mezeporta. Añade, nunca sustituye: el juego base queda intacto.
 
 > [!NOTE]
-> **ZZF está cambiando su forma de construirse.** La 0.1.0 publicada no añade contenido y todavía funciona junto a [Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition). El plan para la próxima versión: ZZF va por su cuenta, ya no necesita Definitive Edition, lleva dentro Magnet Spike y Tonfa, y **no es compatible con Definitive Edition** (usa uno u otro). Está previsto que salga con el primer monstruo de Frontier.
+> **ZZF está cambiando su forma de construirse.** La 0.1.0 publicada no añade contenido y todavía funciona junto a [Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition). El plan para la próxima versión: ZZF va por su cuenta, ya no necesita Definitive Edition, se construye sobre [mhgu-mods](https://github.com/super-wzk/mhgu-mods) con Magnet Spike, Tonfa, Accel Axe y seis estilos Extreme, y **no es compatible con Definitive Edition** (usa uno u otro). Está previsto que salga con el primer monstruo de Frontier.
 
 > [!IMPORTANT]
 > ZZF lo hace una sola persona. Informa de los problemas de ZZF aquí, nunca a Definitive Edition, MHGU Recomp ni 403JT.
@@ -27,7 +27,7 @@ Desde la 0.4.0 (la base propia):
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/how-it-works-dark.es.svg">
-  <img src="assets/readme/how-it-works-light.es.svg" width="100%" alt="Tu MHGU 1.4.0 funciona en MHGU Recomp con ZZF, que lleva Magnet Spike y Tonfa; sus archivos vienen de la versión de 403JT mediante el instalador de ZZF; los archivos de Frontier de tu copia se convierten en tu PC; ZZF guarda su propio archivo de partida">
+  <img src="assets/readme/how-it-works-light.es.svg" width="100%" alt="Tu MHGU 1.4.0 funciona en MHGU Recomp con mhgu-mods y ZZF; los archivos de Frontier de tu copia se convierten en tu PC; lo que añade ZZF se guarda en su propio archivo">
 </picture>
 
 Frontier va como un segundo camino junto al juego base: se abre tras las misiones de aldea de 2★ y crece a medida que subes, hasta Supremacía y Zenith después de G★4.
@@ -58,7 +58,7 @@ Para la 0.1.0 publicada:
 2. Instala **[Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition#install)** y después **[Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md)** de 403JT.
 3. Instala **ZZF** después de ellos.
 
-Todos los pasos en [la guía de la 0.1.0](https://github.com/swogvex/MHGU-ZZF/blob/v0.1.0/INSTALL.md) (en inglés). Desde la próxima versión: solo MHGU Recomp y ZZF, sin Definitive Edition ([INSTALL.es.md](INSTALL.es.md)); el instalador de ZZF consigue él mismo los archivos de Magnet Spike y Tonfa.
+Todos los pasos en [la guía de la 0.1.0](https://github.com/swogvex/MHGU-ZZF/blob/v0.1.0/INSTALL.md) (en inglés). Desde la próxima versión: solo MHGU Recomp y ZZF, sin Definitive Edition ([INSTALL.es.md](INSTALL.es.md)); el instalador de ZZF lo junta con los archivos que haces tú a partir de tus propias copias de los juegos.
 
 > [!WARNING]
 > - **Haz primero una copia de seguridad de tu partida.** Quita ZZF solo con [UNINSTALL.es.md](UNINSTALL.es.md): borrar la carpeta mientras llevas, guardas o tienes equipo de ZZF en un set de equipo hace que el juego se cierre o que el cazador no cargue.
@@ -72,7 +72,7 @@ Todos los pasos en [la guía de la 0.1.0](https://github.com/swogvex/MHGU-ZZF/bl
 
 ## Créditos
 
-ZZF se apoya en [MHGU Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition) (Scrimas; la base propia de ZZF parte de su código GPL), [MHGU Recomp](https://github.com/morerokk/MHGURecomp) (morerokk), [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) (403JT), [Forge](https://github.com/Fexty12573/forge) (Fexty), [ReFrontier](https://github.com/Houmgaor/ReFrontier) (Houmgaor, mhvuze), el [MHFrontier Blender Add-on](https://github.com/Houmgaor/MHFrontier-Blender-Addon) (Houmgaor) y la comunidad de la [wiki MHGU Modding](https://github.com/RTHKKona/MHGU-Modding/wiki). Detalles en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+ZZF se apoya en [MHGU Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition) (Scrimas; la pantalla de título de ZZF viene de su código GPL), [MHGU Recomp](https://github.com/morerokk/MHGURecomp) (morerokk), [mhgu-mods](https://github.com/super-wzk/mhgu-mods) (super-wzk y colaboradores: la base sobre la que se construye ZZF), [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) (403JT), [Forge](https://github.com/Fexty12573/forge) (Fexty), [ReFrontier](https://github.com/Houmgaor/ReFrontier) (Houmgaor, mhvuze), el [MHFrontier Blender Add-on](https://github.com/Houmgaor/MHFrontier-Blender-Addon) (Houmgaor) y la comunidad de la [wiki MHGU Modding](https://github.com/RTHKKona/MHGU-Modding/wiki). Detalles en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Licencia
 

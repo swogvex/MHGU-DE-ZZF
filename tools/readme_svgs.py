@@ -61,27 +61,26 @@ TEXT: dict[str, dict[str, Any]] = {
         "first monster and map, 0.6.0 Accel Axe, 0.7.0 Mezeporta, 0.8.0 and later monster packs, "
         "1.0.0 full loop",
         "legend": ("Done", "In progress", "Planned"),
-        "how_alt": "How ZZF fits from 0.4.0: your MHGU 1.4.0 runs on MHGU Recomp with ZZF, which "
-        "carries Magnet Spike and Tonfa; their files come from 403JT's release through ZZF's "
-        "installer; Frontier files from your own copy are converted on your PC; ZZF keeps its own "
-        "save file",
+        "how_alt": "How ZZF fits from 0.4.0: your MHGU 1.4.0 runs on MHGU Recomp with mhgu-mods "
+        "and ZZF; Frontier files from your own copy are converted on your PC; what ZZF adds is "
+        "saved in a file of its own",
         "lane1": "WHAT YOU RUN",
         "lane2": "BUILT ON YOUR PC, NEVER SHIPPED",
         "top": [
             ("MHGU 1.4.0", "your own dump", "dat"),
             ("MHGU Recomp", "PC port by morerokk", "card"),
-            ("Magnet Spike + Tonfa", "403JT's files, fetched", "card"),
-            ("ZZF", "Forge plugin", "acc"),
+            ("mhgu-mods", "weapons and styles", "card"),
+            ("ZZF", "content and installer", "acc"),
         ],
         "bottom": [
             ("Your Frontier files", "on your PC", "dat"),
             ("ReFrontier", "unpacks the files", "card"),
             ("Blender add-on", "models and motions", "card"),
-            ("ZZF converters", "write local data", "acc"),
+            ("mhgu-mods tools", "write local data", "acc"),
         ],
         "local": "local data",
-        "foot1": 'Saves: <tspan class="mono">system</tspan> stays vanilla · ZZF keeps its own save '
-        "file. ZZF replaces Definitive Edition: use one or the other.",
+        "foot1": 'Saves: <tspan class="mono">system</tspan> stays vanilla · what ZZF adds has '
+        "its own file. ZZF replaces Definitive Edition: use one or the other.",
         "foot2": "This repository holds code only: no game files, keys or saves.",
         "tracks_alt": "Two tracks: the base game goes Low, High and G Rank; Frontier Low opens "
         "after village 2-star, Frontier High with High Rank, Frontier G with G Rank 1-star, then "
@@ -98,27 +97,26 @@ TEXT: dict[str, dict[str, Any]] = {
         "0.5.0 primer monstruo y mapa, 0.6.0 Accel Axe, 0.7.0 Mezeporta, 0.8.0 y siguientes "
         "paquetes de monstruos, 1.0.0 recorrido completo",
         "legend": ("Hecho", "En curso", "Previsto"),
-        "how_alt": "Cómo encaja ZZF desde la 0.4.0: tu MHGU 1.4.0 funciona en MHGU Recomp con ZZF, "
-        "que lleva Magnet Spike y Tonfa; sus archivos vienen de la versión de 403JT mediante el "
-        "instalador de ZZF; los archivos de Frontier de tu copia se convierten en tu PC; ZZF "
-        "guarda su propio archivo de partida",
+        "how_alt": "Cómo encaja ZZF desde la 0.4.0: tu MHGU 1.4.0 funciona en MHGU Recomp con "
+        "mhgu-mods y ZZF; los archivos de Frontier de tu copia se convierten en tu PC; lo que "
+        "añade ZZF se guarda en su propio archivo",
         "lane1": "LO QUE EJECUTAS",
         "lane2": "SE CREA EN TU PC, NUNCA SE REPARTE",
         "top": [
             ("MHGU 1.4.0", "tu propio volcado", "dat"),
             ("MHGU Recomp", "port de PC de morerokk", "card"),
-            ("Magnet Spike + Tonfa", "archivos de 403JT", "card"),
-            ("ZZF", "plugin de Forge", "acc"),
+            ("mhgu-mods", "armas y estilos", "card"),
+            ("ZZF", "contenido e instalador", "acc"),
         ],
         "bottom": [
             ("Archivos de Frontier", "en tu PC", "dat"),
             ("ReFrontier", "abre los archivos", "card"),
             ("Add-on de Blender", "modelos y movimientos", "card"),
-            ("Conversores de ZZF", "crean datos locales", "acc"),
+            ("Herramientas mhgu-mods", "crean datos locales", "acc"),
         ],
         "local": "datos locales",
-        "foot1": 'Partidas: <tspan class="mono">system</tspan> queda intacto · ZZF guarda su '
-        "propio archivo. ZZF sustituye a Definitive Edition: usa uno u otro.",
+        "foot1": 'Partidas: <tspan class="mono">system</tspan> queda intacto · lo que añade ZZF va '
+        "en su propio archivo. ZZF sustituye a Definitive Edition: usa uno u otro.",
         "foot2": "Este repositorio solo tiene código: ni archivos del juego, ni claves, ni "
         "partidas.",
         "tracks_alt": "Dos recorridos: el juego base va por Rango Bajo, Alto y G; Frontier Bajo se "
