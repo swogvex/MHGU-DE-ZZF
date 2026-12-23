@@ -39,7 +39,7 @@ In `mhgurecomp.ini`, `Updates = Off` stops automatic updates. ZZF says in [COMPA
 <details>
 <summary><b>Play in Spanish</b></summary>
 
-MHGU has no in-game language option: a new save takes the language Recomp gives the game, and keeps it. To play in Spanish, start the game with `MHGU_LANG=es` (for example a `.bat` file next to `mhgurecomp.exe` with `set MHGU_LANG=es`, then `mhgurecomp.exe`). ZZF's texts follow `MHGU_LANG` every time, so keep starting the game that way: a Spanish save started without it shows ZZF's texts in English.
+MHGU has no in-game language option: a new save takes the language Recomp gives the game, and keeps it. To play in Spanish, start the game with `MHGU_LANG=es` (for example a `.bat` file next to `mhgurecomp.exe` with `set MHGU_LANG=es`, then `mhgurecomp.exe`). ZZF's texts always follow the language of the save, in every language MHGU has (English, French, Spanish, German, Italian, Traditional and Simplified Chinese). MHGU has no Japanese or Korean and shows English for them, and so does ZZF.
 </details>
 
 ## 2. Your player files

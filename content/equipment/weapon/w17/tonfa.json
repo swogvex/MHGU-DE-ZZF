@@ -16,11 +16,21 @@
       "rarity": 1,
       "name": {
         "default": "Prototype Tonfa",
-        "spa": "Tonfa prototipo"
+        "fre": "Tonfa prototype",
+        "spa": "Tonfa prototipo",
+        "ger": "Tonfa-Prototyp",
+        "ita": "Tonfa prototipo",
+        "chT": "試作型穿龍棍",
+        "chS": "试作型穿龙棍"
       },
       "details": {
         "default": "The first Tonfa ever made, from\nspecial steel. Still hard to\nproduce in numbers.",
-        "spa": "La primera Tonfa, de un acero\nespecial. Aún es difícil\nfabricarla en cantidad."
+        "fre": "La première Tonfa, en acier spécial.\nEncore difficile à produire en\nnombre.",
+        "spa": "La primera Tonfa, de un acero\nespecial. Aún es difícil\nfabricarla en cantidad.",
+        "ger": "Die erste Tonfa, aus Spezialstahl.\nNoch schwer in Mengen herzustellen.",
+        "ita": "La prima Tonfa, in acciaio speciale.\nAncora difficile da produrre in\nquantità.",
+        "chT": "採用特殊鋼材首次製成的穿龍棍。\n量產仍有許多難題。",
+        "chS": "采用特殊钢材首次制成的穿龙棍。\n量产仍有许多难题。"
       },
       "model": "weapon\\frontier\\tonfa\\wi010",
       "offhand_model": "weapon\\frontier\\tonfa\\wi010_off",
@@ -125,11 +135,21 @@
       "rarity": 10,
       "name": {
         "default": "Death Omen Gari",
-        "spa": "Presagio Gari"
+        "fre": "Gari funeste",
+        "spa": "Presagio Gari",
+        "ger": "Todesomen-Gari",
+        "ita": "Gari funesto",
+        "chT": "死兆･加利",
+        "chS": "死兆･加利"
       },
       "details": {
         "default": "Sturdy Tonfa made from Tigrex wing\nmembrane. They rage in search\nof prey.",
-        "spa": "Tonfa robusta de membrana de ala\nde Tigrex. Se enfurece buscando\nuna presa."
+        "fre": "Tonfa solide en membrane d'aile de\nTigrex. Elle rage en quête d'une\nproie.",
+        "spa": "Tonfa robusta de membrana de ala\nde Tigrex. Se enfurece buscando\nuna presa.",
+        "ger": "Robuste Tonfa aus Tigrex-Flughaut.\nSie tobt auf der Suche nach Beute.",
+        "ita": "Tonfa robusta in membrana d'ala di\nTigrex. Infuria in cerca di prede.",
+        "chT": "用轟龍的翼膜製成的堅固穿龍棍。\n為了尋找獵物而狂暴肆虐。",
+        "chS": "用轰龙的翼膜制成的坚固穿龙棍。\n为了寻找猎物而狂暴肆虐。"
       },
       "model": "weapon\\frontier\\tonfa\\wk007",
       "offhand_model": "weapon\\frontier\\tonfa\\wk007_off",

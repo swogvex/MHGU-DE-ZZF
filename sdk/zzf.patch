@@ -25,13 +25,27 @@ index 8460396..fa20175 100644
  #[cfg_attr(not(target_arch = "arm"), allow(dead_code))]
  #[cfg(any(test, all(target_arch = "arm", target_endian = "little")))]
 diff --git a/plugins/mhgu-sdk-runtime/src/equipment/scanner.rs b/plugins/mhgu-sdk-runtime/src/equipment/scanner.rs
-index cc68de7..c6dd39b 100644
+index cc68de7..b44cf59 100644
 --- a/plugins/mhgu-sdk-runtime/src/equipment/scanner.rs
 +++ b/plugins/mhgu-sdk-runtime/src/equipment/scanner.rs
-@@ -32,13 +32,7 @@ static PENDING_EXTENDED_DERIVATIONS: Shared<BTreeMap<u16, Vec<ParsedExtendedDeri
+@@ -1,10 +1,9 @@
+ //! Multi-manifest convention-directory equipment scanner (`app:/nativeNX/table/equipment`).
+ 
+ use super::manifest::{
+-    LocalizedText, ParsedExtendedDerivation, ParsedExtendedWeapon, infer_dir_hint,
+-    parse_manifest_bytes,
++    ParsedExtendedDerivation, ParsedExtendedWeapon, infer_dir_hint, parse_manifest_bytes,
+ };
+-use crate::save::fs;
++use crate::{localization::Text, save::fs};
+ use alloc::{
+     boxed::Box,
+     collections::{BTreeMap, BTreeSet},
+@@ -31,17 +30,6 @@ static PENDING_EXTENDED: Shared<BTreeMap<u16, Vec<ParsedExtendedWeapon>>> =
+ static PENDING_EXTENDED_DERIVATIONS: Shared<BTreeMap<u16, Vec<ParsedExtendedDerivation>>> =
      Shared::new(BTreeMap::new());
  
- pub(super) fn pick_active_cstr(text: &LocalizedText) -> Option<&'static CStr> {
+-pub(super) fn pick_active_cstr(text: &LocalizedText) -> Option<&'static CStr> {
 -    let sys = unsafe { *((forge::mem::text_addr() + 0x188CA48) as *const u32) };
 -    let lang = if sys == 0 {
 -        8
@@ -39,10 +53,82 @@ index cc68de7..c6dd39b 100644
 -        unsafe { *((sys + 165) as *const u8) as usize }
 -    };
 -    let s = text.pick(lang)?;
-+    let s = text.pick(crate::localization::language())?;
-     Some(Box::leak(s.clone().into_boxed_c_str()))
+-    Some(Box::leak(s.clone().into_boxed_c_str()))
+-}
+-
+ fn leak_cstr(c: CString) -> &'static CStr {
+     Box::leak(c.into_boxed_c_str())
  }
- 
+@@ -57,11 +45,11 @@ fn commit_extended_weapon(item: ParsedExtendedWeapon) {
+         );
+         return;
+     }
+-    let Some(name) = pick_active_cstr(&item.name) else {
++    let Some(name) = Text::new(item.name) else {
+         forge::log::prelude::warn!("Skipping extended equipment {} with empty name", equip_id.get());
+         return;
+     };
+-    let Some(details) = pick_active_cstr(&item.details) else {
++    let Some(details) = Text::new(item.details) else {
+         forge::log::prelude::warn!("Skipping extended equipment {} with empty details", equip_id.get());
+         return;
+     };
+diff --git a/plugins/mhgu-sdk-runtime/src/equipment/wide.rs b/plugins/mhgu-sdk-runtime/src/equipment/wide.rs
+index e5af14f..190d484 100644
+--- a/plugins/mhgu-sdk-runtime/src/equipment/wide.rs
++++ b/plugins/mhgu-sdk-runtime/src/equipment/wide.rs
+@@ -3,11 +3,11 @@
+ pub(crate) mod view;
+ use super::{
+     manifest::{self, ParsedNativeWeapon},
+-    scanner::pick_active_cstr,
+     tables,
+ };
+ use crate::{
+     gu::{gu, read, set},
++    localization::Text,
+     weapon::{
+         inventory::{self, Presentation, RegisteredEquipment},
+         records, trade,
+@@ -35,8 +35,8 @@ pub(crate) struct Native {
+     pub sort_id: u16,
+     pub offhand: Option<&'static CStr>,
+     model_id: Option<u16>,
+-    pub final_text: [Option<&'static CStr>; 2],
+-    pub limit_text: [Option<&'static CStr>; 2],
++    pub final_text: [Option<Text>; 2],
++    pub limit_text: [Option<Text>; 2],
+     pub pwl: Option<NativePlayerWeaponListEntry>,
+     pub signature: u32,
+     pub trait_count: usize,
+@@ -151,8 +151,8 @@ pub(super) fn register(w: ParsedNativeWeapon) -> Result<u16, i32> {
+         return Err(2);
+     }
+     let kind = b.kind.gu_id();
+-    let name = pick_active_cstr(&w.base_name).ok_or(2)?;
+-    let details = pick_active_cstr(&w.base_desc).ok_or(2)?;
++    let name = Text::new(w.base_name).ok_or(2)?;
++    let details = Text::new(w.base_desc).ok_or(2)?;
+     let model = match (w.archive, w.primary_model) {
+         (Some(a), Some(m)) => Some(EquipmentModel {
+             archive: keep(a),
+@@ -249,14 +249,8 @@ pub(super) fn register(w: ParsedNativeWeapon) -> Result<u16, i32> {
+         levels: rows,
+         stride: stride as u32,
+         model_id: (!w.auto_model_id).then_some(b.model_id),
+-        final_text: [
+-            pick_active_cstr(&w.final_name),
+-            pick_active_cstr(&w.final_desc),
+-        ],
+-        limit_text: [
+-            pick_active_cstr(&w.limit_name),
+-            pick_active_cstr(&w.limit_desc),
+-        ],
++        final_text: [w.final_name, w.final_desc].map(Text::new),
++        limit_text: [w.limit_name, w.limit_desc].map(Text::new),
+         trait_count: w.traits.len(),
+         offhand: w.secondary_model.map(keep),
+         pwl: w.pwl,
 diff --git a/plugins/mhgu-sdk-runtime/src/lib.rs b/plugins/mhgu-sdk-runtime/src/lib.rs
 index 0b8f9f0..fcbe7e7 100644
 --- a/plugins/mhgu-sdk-runtime/src/lib.rs
@@ -58,64 +144,67 @@ index 0b8f9f0..fcbe7e7 100644
  mod monster_ailments;
 diff --git a/plugins/mhgu-sdk-runtime/src/localization.rs b/plugins/mhgu-sdk-runtime/src/localization.rs
 new file mode 100644
-index 0000000..bbe0f04
+index 0000000..41b1242
 --- /dev/null
 +++ b/plugins/mhgu-sdk-runtime/src/localization.rs
-@@ -0,0 +1,144 @@
+@@ -0,0 +1,163 @@
 +//! Language of the game and optional texts for registered weapons and styles
 +//! (`app:/nativeNX/table/style/text.json`).
 +use crate::{
 +    equipment::{JsonText, LocalizedText},
 +    save::fs,
 +};
-+use alloc::{collections::BTreeMap, ffi::CString, format, string::String, vec::Vec};
++use alloc::{boxed::Box, collections::BTreeMap, ffi::CString, format, string::String, vec::Vec};
++use core::{ffi::CStr, ops::Deref};
 +use mhgu_sdk::sync::Shared;
 +use serde::Deserialize;
 +
 +const CODES: [&str; 9] = ["jpn", "eng", "fre", "spa", "ger", "ita", "kor", "chT", "chS"];
 +const MAX_BYTES: usize = 1024 * 1024;
 +
-+// nn::settings::LanguageCode, returned through r0 for its size.
-+#[repr(C)]
-+struct LanguageCode([u8; 8]);
-+
-+unsafe extern "C" {
-+    #[link_name = "_ZN2nn2oe18GetDesiredLanguageEv"]
-+    fn desired_language() -> LanguageCode;
-+}
-+
-+static LANGUAGE: Shared<Option<usize>> = Shared::new(None);
-+
-+/// GU's language index (`0..=8`), from the system: what GU starts a new save with.
-+/// Its own copy in `sScene` is not set yet while plugins load.
++/// GU's language index (`0..=8`) now. GU sets it from the system for a new save and from the save
++/// after that; it has no Japanese or Korean, and shows English for them.
 +pub(crate) fn language() -> usize {
-+    LANGUAGE.with(|known| *known.get_or_insert_with(system_language))
-+}
-+
-+fn system_language() -> usize {
-+    let code = unsafe { desired_language() }.0;
-+    let index = match &code[..2] {
-+        b"ja" => 0,
-+        b"fr" => 2,
-+        b"es" => 3,
-+        b"de" => 4,
-+        b"it" => 5,
-+        b"ko" => 6,
-+        b"zh" if matches!(&code[3..7], b"TW\0\0" | b"Hant") => 7,
-+        b"zh" => 8,
-+        _ => 1,
-+    };
-+    forge::log::prelude::info!("Text language: {}", CODES[index]);
-+    index
-+}
-+
-+/// The SDK's own short labels.
-+pub(crate) fn label(chinese: &'static str, english: &'static str, spanish: &'static str) -> &'static str {
-+    match language() {
-+        3 => spanish,
-+        7 | 8 => chinese,
-+        _ => english,
++    let scene = unsafe { *((forge::mem::text_addr() + 0x188ca48) as *const u32) };
++    if scene == 0 {
++        return 1;
 +    }
++    usize::from(unsafe { *((scene + 165) as *const u8) }).min(CODES.len() - 1)
++}
++
++/// A registered text in every language. It reads as the one GU shows now.
++#[derive(Clone, Copy)]
++pub(crate) struct Text(&'static LocalizedText);
++
++impl Text {
++    /// None when it has no text in any language.
++    pub fn new(text: LocalizedText) -> Option<Self> {
++        text.pick(1)?;
++        Some(Self(Box::leak(Box::new(text))))
++    }
++
++    pub fn plain(text: &CStr) -> Self {
++        Self(Box::leak(Box::new(LocalizedText {
++            default: Some(text.into()),
++            ..LocalizedText::default()
++        })))
++    }
++}
++
++impl Deref for Text {
++    type Target = CStr;
++    fn deref(&self) -> &CStr {
++        self.0.pick(language()).map_or(c"", |text| text)
++    }
++}
++
++/// The SDK's own short labels: eng, fre, spa, ger, ita, chT, chS.
++pub(crate) fn label<T: Copy>(texts: [T; 7]) -> T {
++    texts[match language() {
++        n @ 2..=5 => n - 1,
++        n @ 7..=8 => n - 2,
++        _ => 0,
++    }]
 +}
 +
 +#[derive(Deserialize)]
@@ -136,78 +225,94 @@ index 0000000..bbe0f04
 +#[serde(deny_unknown_fields)]
 +struct FileJson {
 +    styles: Vec<StyleJson>,
++    /// Weapon prompts during a hunt, by the text in the weapon's plugin.
++    #[serde(default)]
++    prompts: BTreeMap<String, JsonText>,
 +}
 +
 +#[derive(Default)]
 +pub(crate) struct StyleText {
-+    pub weapon: Option<CString>,
-+    pub name: Option<CString>,
-+    pub details: Option<CString>,
-+    pub manual: Option<CString>,
++    pub weapon: Option<Text>,
++    pub name: Option<Text>,
++    pub details: Option<Text>,
++    /// By language, `default` for the rest.
++    pub manual: BTreeMap<String, String>,
 +    pub color: Option<u32>,
 +}
 +
-+static STYLES: Shared<Option<BTreeMap<u32, StyleText>>> = Shared::new(None);
-+
-+fn parse(bytes: &[u8]) -> Result<BTreeMap<u32, StyleText>, String> {
-+    let file: FileJson = serde_json::from_slice(bytes).map_err(|e| format!("{e}"))?;
-+    let lang = language();
-+    let text = |t: Option<JsonText>| -> Result<Option<CString>, String> {
-+        let Some(t) = t else { return Ok(None) };
-+        let t: LocalizedText = t.compile()?;
-+        Ok(t.pick(lang).cloned())
-+    };
-+    file.styles
-+        .into_iter()
-+        .map(|s| {
-+            let color = s
-+                .color
-+                .map(|c| u32::from_str_radix(&c, 16).map_err(|_| format!("bad color {c:?}")))
-+                .transpose()?;
-+            Ok((
-+                s.id,
-+                StyleText {
-+                    weapon: text(s.weapon)?,
-+                    name: text(s.name)?,
-+                    details: text(s.details)?,
-+                    manual: s
-+                        .manual
-+                        .get(CODES.get(lang).copied().unwrap_or("default"))
-+                        .or_else(|| s.manual.get("default"))
-+                        .map(|lines| CString::new(lines.join("\n")))
-+                        .transpose()
-+                        .map_err(|_| String::from("NUL byte in a manual"))?,
-+                    color,
-+                },
-+            ))
-+        })
-+        .collect()
++#[derive(Default)]
++struct Texts {
++    styles: BTreeMap<u32, StyleText>,
++    prompts: BTreeMap<CString, Text>,
 +}
 +
-+fn load() -> BTreeMap<u32, StyleText> {
++static TEXTS: Shared<Option<Texts>> = Shared::new(None);
++
++fn parse(bytes: &[u8]) -> Result<Texts, String> {
++    let file: FileJson = serde_json::from_slice(bytes).map_err(|e| format!("{e}"))?;
++    let text = |t: Option<JsonText>| -> Result<Option<Text>, String> {
++        Ok(t.map(|t| t.compile()).transpose()?.and_then(Text::new))
++    };
++    let mut texts = Texts::default();
++    for s in file.styles {
++        let color = s
++            .color
++            .map(|c| u32::from_str_radix(&c, 16).map_err(|_| format!("bad color {c:?}")))
++            .transpose()?;
++        texts.styles.insert(
++            s.id,
++            StyleText {
++                weapon: text(s.weapon)?,
++                name: text(s.name)?,
++                details: text(s.details)?,
++                manual: s.manual.into_iter().map(|(lang, lines)| (lang, lines.join("\n"))).collect(),
++                color,
++            },
++        );
++    }
++    for (source, t) in file.prompts {
++        let source = CString::new(source).map_err(|_| String::from("NUL byte in a prompt"))?;
++        if let Some(t) = text(Some(t))? {
++            texts.prompts.insert(source, t);
++        }
++    }
++    Ok(texts)
++}
++
++fn load() -> Texts {
 +    let path = format!("{}:/nativeNX/table/style/text.json", fs::romfs_mount());
 +    let Ok(file) = CString::new(path.as_str()) else {
-+        return BTreeMap::new();
++        return Texts::default();
 +    };
 +    match fs::read(&file, MAX_BYTES) {
 +        Ok(Some(bytes)) => parse(&bytes).unwrap_or_else(|e| {
 +            forge::log::prelude::warn!("Rejected {path}: {e}");
-+            BTreeMap::new()
++            Texts::default()
 +        }),
-+        Ok(None) => BTreeMap::new(),
++        Ok(None) => Texts::default(),
 +        Err(e) => {
 +            forge::log::prelude::warn!("Failed reading {path}: {e}");
-+            BTreeMap::new()
++            Texts::default()
 +        }
 +    }
 +}
 +
 +/// Texts for a style, or none when the file does not name it.
 +pub(crate) fn style<R>(id: u32, take: impl FnOnce(&StyleText) -> Option<R>) -> Option<R> {
-+    STYLES.with(|styles| styles.get_or_insert_with(load).get(&id).and_then(take))
++    TEXTS.with(|texts| texts.get_or_insert_with(load).styles.get(&id).and_then(take))
++}
++
++/// The file's text for a weapon prompt, if it has one.
++pub(crate) fn prompt(source: &CStr) -> Option<Text> {
++    TEXTS.with(|texts| texts.get_or_insert_with(load).prompts.get(source).copied())
++}
++
++/// GU's code for its language, as in the file.
++pub(crate) fn code() -> &'static str {
++    CODES[language()]
 +}
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/guild.rs b/plugins/mhgu-sdk-runtime/src/weapon/guild.rs
-index 97546c9..f9c9ed8 100644
+index 97546c9..515a73b 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/guild.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/guild.rs
 @@ -1,5 +1,6 @@
@@ -217,17 +322,25 @@ index 97546c9..f9c9ed8 100644
  use crate::save::{self, CHARACTER, CardWeapon, DiaryWeapon, OwnedWeapon};
  use alloc::{ffi::CString, format, vec::Vec};
  use core::ffi::CStr;
-@@ -353,7 +354,8 @@ unsafe fn draw_diary(view: u32) -> u32 {
+@@ -353,7 +354,16 @@ unsafe fn draw_diary(view: u32) -> u32 {
                  let text = if saved.milestone == 0 {
                      format!("{title}  {name}")
                  } else {
 -                    format!("{title}  {name}累计{}次", saved.milestone)
-+                    let times = label("累计{}次", ": {} hunts", ": {} misiones");
++                    let times = label([
++                        ": {} hunts",
++                        " : {} quêtes",
++                        ": {} misiones",
++                        ": {} Quests",
++                        ": {} missioni",
++                        "累計{}次",
++                        "累计{}次",
++                    ]);
 +                    format!("{title}  {name}{}", times.replace("{}", &format!("{}", saved.milestone)))
                  };
                  if let Ok(text) = CString::new(text) {
                      let part = read(forge::mem::text_addr(), 0x163116c + row * 4);
-@@ -544,7 +546,7 @@ unsafe fn change_card_page(view: u32) -> u32 {
+@@ -544,7 +554,7 @@ unsafe fn change_card_page(view: u32) -> u32 {
      original!(view)
  }
  
@@ -236,7 +349,7 @@ index 97546c9..f9c9ed8 100644
      let first = chart.stock[0].center;
      let last = chart.stock[COLUMNS - 1].center;
      let stock_step = (last - first) / (COLUMNS - 1) as f32;
-@@ -562,11 +564,12 @@ unsafe fn draw_columns(chart: &Chart, extras: &[(u32, u32)]) {
+@@ -562,11 +572,12 @@ unsafe fn draw_columns(chart: &Chart, extras: &[(u32, u32)]) {
              };
              place_column(layout, column, x, scale);
          }
@@ -251,7 +364,7 @@ index 97546c9..f9c9ed8 100644
              gu!(0x54533c, layout, group, 1);
              place_column(layout, column, center(COLUMNS + i), scale);
          }
-@@ -586,12 +589,17 @@ unsafe fn draw_usage(view: u32) -> u32 {
+@@ -586,12 +597,17 @@ unsafe fn draw_usage(view: u32) -> u32 {
          }
          let mut kinds: Vec<_> = if own(card) {
              style::registered_entries()
@@ -271,7 +384,7 @@ index 97546c9..f9c9ed8 100644
          let Some(chart) = chart_for(view, layout, kinds.len()) else {
              return original!(view);
          };
-@@ -605,18 +613,18 @@ unsafe fn draw_usage(view: u32) -> u32 {
+@@ -605,18 +621,18 @@ unsafe fn draw_usage(view: u32) -> u32 {
              kinds
                  .iter()
                  .take(chart.extra.len())
@@ -293,6 +406,107 @@ index 97546c9..f9c9ed8 100644
          let stock_max = (0..COLUMNS).map(stock_count).max().unwrap_or(0);
          let out = if max_extra > stock_max && tab <= 3 {
              // Allow the native legend and zoom logic to see the largest value
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/hud.rs b/plugins/mhgu-sdk-runtime/src/weapon/hud.rs
+index 8e09e91..7e801b7 100644
+--- a/plugins/mhgu-sdk-runtime/src/weapon/hud.rs
++++ b/plugins/mhgu-sdk-runtime/src/weapon/hud.rs
+@@ -210,7 +210,8 @@ impl PanelLayout {
+                         let corner = [0f32; 2];
+                         gu!(0x545d60, layout, caption.index, 1, corner.as_ptr() as u32);
+                         caption.position(layout, [PANEL_CENTER, PANEL_LABEL_Y]);
+-                        let text = label.text();
++                        let own = crate::localization::prompt(label.text());
++                        let text = own.as_deref().unwrap_or(label.text());
+                         gu!(
+                             0xa537d0,
+                             message,
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/inventory.rs b/plugins/mhgu-sdk-runtime/src/weapon/inventory.rs
+index ebc8004..0f5b033 100644
+--- a/plugins/mhgu-sdk-runtime/src/weapon/inventory.rs
++++ b/plugins/mhgu-sdk-runtime/src/weapon/inventory.rs
+@@ -3,6 +3,7 @@ use super::{
+     gu, local_hunter, profile,
+     style::{Entry, register_entry, registered_entries},
+ };
++use crate::localization::Text;
+ use crate::save::{CHARACTER, OwnedWeapon};
+ use crate::equipment::{fallback, grid, inventory::{Instance, Inventory, StoredWeapon}};
+ use alloc::collections::BTreeMap;
+@@ -74,8 +75,8 @@ pub(crate) struct RegisteredEquipment {
+     pub kind: Presentation,
+     pub levels: &'static [EquipmentLevel],
+     pub sharpness: &'static [Option<[u16; 7]>],
+-    pub name: &'static CStr,
+-    pub details: &'static CStr,
++    pub name: Text,
++    pub details: Text,
+     pub model: Option<mhgu_sdk::weapon::EquipmentModel>,
+     pub offhand: Option<&'static mhgu_sdk::weapon::style::part_motion::Offhand>,
+ }
+@@ -88,8 +89,8 @@ static OFFHAND_MODELS: Shared<BTreeMap<u16, (u16, &'static CStr)>> = Shared::new
+ pub(crate) fn register_equipment_parsed(
+     equipment: &'static WeaponEquipment,
+     levels: &'static [EquipmentLevel],
+-    name: &'static CStr,
+-    details: &'static CStr,
++    name: Text,
++    details: Text,
+     model: Option<EquipmentModel>,
+     sharpness: &'static [Option<[u16; 7]>],
+ ) -> u32 {
+@@ -100,8 +101,7 @@ pub(crate) fn register_equipment_parsed(
+             equipment,
+             levels.as_ptr(),
+             levels.len() as u32,
+-            name.as_ptr(),
+-            details.as_ptr(),
++            Some([name, details]),
+             archive,
+             mesh,
+             sharpness,
+@@ -118,15 +118,16 @@ unsafe extern "C" fn register_equipment(
+     archive: *const c_char,
+     mesh: *const c_char,
+ ) -> u32 {
+-    unsafe { register_with_curves(raw, levels, count, name, details, archive, mesh, &[]) }
++    let text = (!name.is_null() && !details.is_null())
++        .then(|| [name, details].map(|p| Text::plain(unsafe { CStr::from_ptr(p) })));
++    unsafe { register_with_curves(raw, levels, count, text, archive, mesh, &[]) }
+ }
+ 
+ unsafe fn register_with_curves(
+     raw: *const WeaponEquipment,
+     levels: *const EquipmentLevel,
+     count: u32,
+-    name: *const c_char,
+-    details: *const c_char,
++    text: Option<[Text; 2]>,
+     archive: *const c_char,
+     mesh: *const c_char,
+     sharpness: &'static [Option<[u16; 7]>],
+@@ -140,9 +141,9 @@ unsafe fn register_with_curves(
+     let Some((entry, kind)) = weapon_type(equipment.weapon.get()) else {
+         return 1;
+     };
+-    if !EquipmentId::is_custom(equipment.id.get()) || name.is_null() || details.is_null() {
++    let Some([name, details]) = text.filter(|_| EquipmentId::is_custom(equipment.id.get())) else {
+         return 1;
+-    }
++    };
+     if !(1..=255).contains(&count)
+         || levels.is_null()
+         || !(1..=11).contains(&equipment.rarity)
+@@ -209,8 +210,8 @@ unsafe fn register_with_curves(
+                 sharpness,
+                 model,
+                 offhand: None,
+-                name: unsafe { CStr::from_ptr(name) },
+-                details: unsafe { CStr::from_ptr(details) },
++                name,
++                details,
+             });
+             0
+         }
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/menu.rs b/plugins/mhgu-sdk-runtime/src/weapon/menu.rs
 index af664dc..8f5aafb 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/menu.rs
@@ -318,29 +532,37 @@ index af664dc..8f5aafb 100644
              {
                  let shown = records::DisplayEquipment {
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/style/manual.rs b/plugins/mhgu-sdk-runtime/src/weapon/style/manual.rs
-index 3ad6cbf..758db50 100644
+index 3ad6cbf..d0ecede 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/style/manual.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/style/manual.rs
-@@ -1,5 +1,6 @@
+@@ -1,7 +1,8 @@
  //! GU 1.4 Hunter's Notes style rows and pause manual reader.
  use super::{Entry, entries, registered_entries, registered_entry};
 +use crate::localization::label;
  use crate::weapon::{Information, NATIVE_MENU_ORDER};
- use alloc::{boxed::Box, ffi::CString, vec::Vec};
+-use alloc::{boxed::Box, ffi::CString, vec::Vec};
++use alloc::{boxed::Box, collections::BTreeMap, ffi::CString, string::String, vec::Vec};
  use core::{
-@@ -60,6 +61,11 @@ impl Page {
+     ffi::CStr,
+     sync::atomic::{AtomicBool, AtomicU32, Ordering::Relaxed},
+@@ -60,6 +61,16 @@ impl Page {
      }
  }
  
 +fn parse(text: &str) -> Option<Vec<Page>> {
 +    let text = text.replace("\r\n", "\n");
-+    text.trim().split("\n\n").map(Page::parse).collect()
++    let pages: Vec<_> = text.trim().split("\n\n").map(Page::parse).collect::<Option<_>>()?;
++    (pages.len() <= 255).then_some(pages)
 +}
++
++/// Pages by language: GU's codes, and `default` for the rest.
++pub(super) type Books = BTreeMap<String, Vec<Page>>;
++const DEFAULT: &str = "default";
 +
  unsafe extern "C" fn bind(id: u32, data: *const u8, len: usize) -> bool {
      let Some(entry) = registered_entry(id) else {
          return false;
-@@ -70,13 +76,15 @@ unsafe extern "C" fn bind(id: u32, data: *const u8, len: usize) -> bool {
+@@ -70,30 +81,38 @@ unsafe extern "C" fn bind(id: u32, data: *const u8, len: usize) -> bool {
      let Ok(text) = core::str::from_utf8(unsafe { core::slice::from_raw_parts(data, len) }) else {
          return false;
      };
@@ -351,19 +573,70 @@ index 3ad6cbf..758db50 100644
 -        .map(Page::parse)
 -        .collect::<Option<Vec<_>>>()
 -    else {
+-        return false;
+-    };
+-    if pages.len() > 255 {
+-        return false;
 +    // A bad text in the file must not cost the weapon its own manual.
-+    let own = crate::localization::style(id, |t| t.manual.clone()).and_then(|t| {
-+        let pages = t.to_str().ok().and_then(parse);
-+        if pages.is_none() {
-+            forge::log::prelude::warn!("Style {id}: bad manual in the text file");
-+        }
-+        pages
-+    });
-+    let Some(pages) = own.or_else(|| parse(text)) else {
-         return false;
-     };
-     if pages.len() > 255 {
-@@ -296,7 +304,6 @@ unsafe fn notes_draw(panel: u32) -> u32 {
++    let mut books: Books = crate::localization::style(id, |t| Some(t.manual.clone()))
++        .unwrap_or_default()
++        .into_iter()
++        .filter_map(|(lang, text)| {
++            let pages = parse(&text);
++            if pages.is_none() {
++                forge::log::prelude::warn!("Style {id}: bad {lang} manual in the text file");
++            }
++            Some((lang, pages?))
++        })
++        .collect();
++    if !books.contains_key(DEFAULT) {
++        let Some(pages) = parse(text) else { return false };
++        books.insert(DEFAULT.into(), pages);
+     }
+     entry.manual.with(|slot| {
+         if slot.is_some() {
+             return false;
+         }
+-        *slot = Some(Box::leak(pages.into_boxed_slice()));
++        *slot = Some(Box::leak(Box::new(books)));
+         true
+     })
+ }
+ 
+ type Book = (&'static Entry, &'static [Page]);
+ fn book(e: &'static Entry) -> Option<Book> {
+-    e.manual.with(|pages| pages.map(|p| (e, p)))
++    let books = e.manual.with(|books| *books)?;
++    let pages = books
++        .get(crate::localization::code())
++        .or_else(|| books.get(DEFAULT))?;
++    Some((e, pages))
+ }
+ 
+ const ROWS: [u32; 8] = [9, 10, 11, 12, 13, 16, 15, 14];
+@@ -207,10 +226,10 @@ unsafe fn notes_list(panel: u32) -> u32 {
+                     0,
+                     u32::from(entry.kind.unwrap().icon)
+                 );
+-                entry.weapon_name.unwrap()
++                entry.weapon_name.as_deref().unwrap()
+             } else {
+                 gu!(0x56e538, panel, *row, 1_000_051);
+-                entry.name.as_c_str()
++                &*entry.name
+             };
+             gu!(0x56e808, panel, *row, 1, label.as_ptr() as u32);
+         }
+@@ -271,7 +290,7 @@ unsafe fn notes_draw(panel: u32) -> u32 {
+         gu!(0x56e6a8, panel, 0x27, 3, 0, icon);
+         let page = &pages[page];
+         let table = !page.rows.is_empty();
+-        let title = if table { &page.heading } else { &entry.name };
++        let title = if table { page.heading.as_c_str() } else { &*entry.name };
+         gu!(0x56e808, panel, 3, 2, title.as_ptr() as u32);
+         gu!(0x54533c, layout, 0, u32::from(table));
+         gu!(0x54533c, layout, 0x10, u32::from(!table));
+@@ -296,7 +315,6 @@ unsafe fn notes_draw(panel: u32) -> u32 {
  // Offer the same books in GU's resident information dialog from that screen.
  static READER: AtomicU32 = AtomicU32::new(0);
  static HINT: AtomicBool = AtomicBool::new(false);
@@ -371,41 +644,49 @@ index 3ad6cbf..758db50 100644
  fn all_pages() -> impl Iterator<Item = (&'static Entry, usize, &'static CStr)> {
      NATIVE_MENU_ORDER
          .into_iter()
-@@ -366,7 +373,13 @@ unsafe fn pause_input(panel: u32) -> u32 {
+@@ -366,7 +384,17 @@ unsafe fn pause_input(panel: u32) -> u32 {
                      core::mem::transmute(get::<u32>(vt, 100));
                  gu!(0x642c44, hint);
                  select(hint, 4, 0);
 -                label(hint, HINT_TEXT.as_ptr() as u32, 0);
 +                // The widget keeps the pointer: use static text.
-+                let text = match crate::localization::language() {
-+                    3 => c"<ICON PAD_A> Guía de armas",
-+                    7 | 8 => c"<ICON PAD_A> 武器操作指南",
-+                    _ => c"<ICON PAD_A> Weapon controls",
-+                };
++                let text = crate::localization::label([
++                    c"<ICON PAD_A> Weapon controls",
++                    c"<ICON PAD_A> Commandes de l'arme",
++                    c"<ICON PAD_A> Guía de armas",
++                    c"<ICON PAD_A> Waffensteuerung",
++                    c"<ICON PAD_A> Comandi arma",
++                    c"<ICON PAD_A> 武器操作指南",
++                    c"<ICON PAD_A> 武器操作指南",
++                ]);
 +                label(hint, text.as_ptr() as u32, 0);
                  HINT.store(true, Relaxed);
              }
          }
-@@ -416,9 +429,16 @@ unsafe fn pause_input(panel: u32) -> u32 {
+@@ -416,9 +444,20 @@ unsafe fn pause_input(panel: u32) -> u32 {
          };
          if let Some((entry, page, body)) = all_pages().nth(next as usize) {
              let text = CString::new(alloc::format!(
 -                "{}　{}　左右翻页　上下换武器\r\n{}",
 -                entry.name.to_string_lossy(),
 +                "{}　{}　{}\r\n{}",
-+                crate::localization::style(entry.style.id, |t| t.weapon.clone())
-+                    .unwrap_or_else(|| entry.name.clone())
++                crate::localization::style(entry.style.id, |t| t.weapon)
++                    .unwrap_or(entry.name)
 +                    .to_string_lossy(),
                  page + 1,
-+                label(
-+                    "左右翻页　上下换武器",
++                label([
 +                    "Left/Right: page  Up/Down: weapon",
-+                    "Izq./Der.: página  Arr./Ab.: arma"
-+                ),
++                    "Gauche/Droite : page  Haut/Bas : arme",
++                    "Izq./Der.: página  Arr./Ab.: arma",
++                    "Links/Rechts: Seite  Hoch/Runter: Waffe",
++                    "Sin./Des.: pagina  Su/Giù: arma",
++                    "左右翻頁　上下換武器",
++                    "左右翻页　上下换武器",
++                ]),
                  body.to_string_lossy()
              ))
              .unwrap();
-@@ -462,10 +482,11 @@ pub(super) fn style_guide(
+@@ -462,10 +501,19 @@ pub(super) fn style_guide(
          return false;
      };
      let text = CString::new(alloc::format!(
@@ -414,12 +695,20 @@ index 3ad6cbf..758db50 100644
          entry.name.to_string_lossy(),
          page + 1,
          pages.len(),
-+        label("左右翻页　B 返回", "Left/Right: page  B: back", "Izq./Der.: página  B: volver"),
++        label([
++            "Left/Right: page  B: back",
++            "Gauche/Droite : page  B : retour",
++            "Izq./Der.: página  B: volver",
++            "Links/Rechts: Seite  B: zurück",
++            "Sin./Des.: pagina  B: indietro",
++            "左右翻頁　B 返回",
++            "左右翻页　B 返回",
++        ]),
          pages[page].body.to_string_lossy()
      ))
      .unwrap();
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/style/menu.rs b/plugins/mhgu-sdk-runtime/src/weapon/style/menu.rs
-index b7a6b10..1f989d2 100644
+index b7a6b10..9936bdc 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/style/menu.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/style/menu.rs
 @@ -1,6 +1,7 @@
@@ -430,55 +719,110 @@ index b7a6b10..1f989d2 100644
  use crate::weapon::{gu, inventory, local_hunter, read, set};
  use core::ffi::CStr;
  
-@@ -116,7 +117,8 @@ impl BoxMenu {
+@@ -116,7 +117,16 @@ impl BoxMenu {
          }
          if crate::weapon::style::manual::has_book(entry) {
              let details = alloc::ffi::CString::new(alloc::format!(
 -                "<ICON PAD_X> 操作指南\r\n{}",
 +                "<ICON PAD_X> {}\r\n{}",
-+                label("操作指南", "Controls", "Controles"),
++                label([
++                    "Controls",
++                    "Commandes",
++                    "Controles",
++                    "Steuerung",
++                    "Comandi",
++                    "操作指南",
++                    "操作指南",
++                ]),
                  entry.details.to_string_lossy()
              ))
              .unwrap();
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/style/mod.rs b/plugins/mhgu-sdk-runtime/src/weapon/style/mod.rs
-index 14c8ccc..4f0ba41 100644
+index 14c8ccc..a435384 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/style/mod.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/style/mod.rs
 @@ -1,5 +1,6 @@
  //! Registered hunting styles and their shared GU action hooks.
  use super::{inventory, local_hunter, party, profile};
-+use crate::localization::{self, StyleText};
++use crate::localization::{self, StyleText, Text};
  use crate::save::CHARACTER;
  use alloc::{boxed::Box, ffi::CString, format};
  use core::{
-@@ -125,12 +126,17 @@ pub(super) unsafe fn register_entry(
+@@ -40,12 +41,12 @@ pub(crate) use world_contact::expand as expand_world_contact;
+ 
+ pub(crate) struct Entry {
+     pub(super) multi_actor: AtomicBool,
+-    manual: mhgu_sdk::sync::Shared<Option<&'static [manual::Page]>>,
++    manual: mhgu_sdk::sync::Shared<Option<&'static manual::Books>>,
+     pub(crate) style: &'static Style,
+     pub(crate) kind: Option<mhgu_sdk::weapon::Weapon>,
+-    pub(super) weapon_name: Option<&'static CStr>,
+-    pub(super) name: CString,
+-    pub(super) details: CString,
++    pub(super) weapon_name: Option<Text>,
++    pub(super) name: Text,
++    pub(super) details: Text,
+     next: Option<&'static Entry>,
+     multiplayer: multiplayer::Bindings,
+     native_command_filter: AtomicPtr<()>,
+@@ -125,22 +126,28 @@ pub(super) unsafe fn register_entry(
              }
              registered = true;
          }
 -        let name = if name.is_null() {
-+        let text = |take: fn(&StyleText) -> Option<CString>| localization::style(style.id, take);
-+        let name = if let Some(name) = text(|t| t.name.clone()) {
+-            CString::new(format!("Style {}", style.id)).unwrap()
++        let text = |take: fn(&StyleText) -> Option<Text>| localization::style(style.id, take);
++        let name = if let Some(name) = text(|t| t.name) {
 +            name
 +        } else if name.is_null() {
-             CString::new(format!("Style {}", style.id)).unwrap()
++            Text::plain(&CString::new(format!("Style {}", style.id)).unwrap())
          } else {
-             unsafe { CStr::from_ptr(name) }.into()
+-            unsafe { CStr::from_ptr(name) }.into()
++            Text::plain(unsafe { CStr::from_ptr(name) })
          };
 -        let details = if details.is_null() {
-+        let details = if let Some(details) = text(|t| t.details.clone()) {
+-            CString::default()
++        let details = if let Some(details) = text(|t| t.details) {
 +            details
 +        } else if details.is_null() {
-             CString::default()
++            Text::plain(c"")
          } else {
-             unsafe { CStr::from_ptr(details) }.into()
-@@ -140,7 +146,9 @@ pub(super) unsafe fn register_entry(
+-            unsafe { CStr::from_ptr(details) }.into()
++            Text::plain(unsafe { CStr::from_ptr(details) })
+         };
+         let node = Box::into_raw(Box::new(Entry {
+             multi_actor: AtomicBool::new(false),
              manual: mhgu_sdk::sync::Shared::new(None),
              style,
              kind,
 -            weapon_name: weapon.map(|(_, name)| name),
-+            weapon_name: weapon.map(|(_, name)| {
-+                text(|t| t.weapon.clone()).map_or(name, |name| &*Box::leak(name.into_boxed_c_str()))
-+            }),
++            weapon_name: weapon
++                .map(|(_, name)| text(|t| t.weapon).unwrap_or_else(|| Text::plain(name))),
              name,
              details,
              next: unsafe { head.as_ref() },
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu.rs b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu.rs
+index a100247..5cb2cea 100644
+--- a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu.rs
++++ b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu.rs
+@@ -1,9 +1,10 @@
+ //! Shared weapon catalogues in the native Buy Weapon and Forge Weapon selectors.
+ //! Panel 2 consumes GU's 8-row catalogue, and smithy panel 10 its recipe.
+ use super::{Offer, global, has_offers, inventory, offers, read};
++use crate::localization::Text;
+ use alloc::vec::Vec;
+ use core::sync::atomic::{AtomicU32, Ordering};
+-use core::{cell::Cell, ffi::CStr};
++use core::cell::Cell;
+ use forge::log::prelude::info;
+ use mhgu_sdk::sync::Shared;
+ 
+@@ -86,7 +87,7 @@ fn active_category(owner: u32, place: Place) -> Option<(u16, bool)> {
+ #[derive(Clone, Copy)]
+ struct WeaponCategory {
+     id: u16,
+-    name: &'static CStr,
++    name: Text,
+     icon: u8,
+ }
+ 

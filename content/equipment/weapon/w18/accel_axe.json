@@ -7,11 +7,21 @@
       "rarity": 1,
       "name": {
         "default": "Prototype Accel Axe",
-        "spa": "Accel Axe prototipo"
+        "fre": "Accel Axe prototype",
+        "spa": "Accel Axe prototipo",
+        "ger": "Accel-Axe-Prototyp",
+        "ita": "Accel Axe prototipo",
+        "chT": "試作型爆速斧",
+        "chS": "试作型爆速斧"
       },
       "details": {
-        "default": "A new heavy axe with a jet drive.\nThe smithy asks for one Potion.",
-        "spa": "Un hacha pesada con propulsor.\nLa herrería solo pide una poción."
+        "default": "A new heavy axe with a jet drive.\nIt turns its weight into speed.",
+        "fre": "Une hache lourde à propulsion.\nElle change son poids en vitesse.",
+        "spa": "Un hacha pesada con propulsor.\nConvierte su peso en velocidad.",
+        "ger": "Eine schwere Axt mit Düsenantrieb.\nSie macht aus Gewicht Tempo.",
+        "ita": "Un'ascia pesante a reazione.\nTrasforma il peso in velocità.",
+        "chT": "搭載噴射推進機構的新型重斧。\n將自身重量化為速度。",
+        "chS": "搭载喷射推进机构的新型重斧。\n将自身重量化为速度。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe001",
       "price": 100,
@@ -102,11 +112,21 @@
       "element": 1,
       "name": {
         "default": "Blazing Accel Axe",
-        "spa": "Accel Axe ígnea"
+        "fre": "Accel Axe ardente",
+        "spa": "Accel Axe ígnea",
+        "ger": "Lodernde Accel Axe",
+        "ita": "Accel Axe ardente",
+        "chT": "豪火爆速斧",
+        "chS": "豪火爆速斧"
       },
       "details": {
         "default": "A fire axe with a hotter chamber.\nEach burst throws a scorching wave.",
-        "spa": "Hacha de fuego de cámara reforzada.\nCada impulso alza una ola ardiente."
+        "fre": "Hache de feu à chambre renforcée.\nChaque jet lève une vague brûlante.",
+        "spa": "Hacha de fuego de cámara reforzada.\nCada impulso alza una ola ardiente.",
+        "ger": "Feueraxt mit heißerer Brennkammer.\nJeder Schub wirft eine Glutwelle.",
+        "ita": "Ascia di fuoco dalla camera più calda.\nOgni getto alza un'onda rovente.",
+        "chT": "強化了高溫燃燒室的火屬性爆速斧。\n每次噴射都會卷起灼熱氣浪。",
+        "chS": "强化了高温燃烧室的火属性爆速斧。\n每次喷射都会卷起灼热气浪。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe002",
       "price": 100,
@@ -156,11 +176,21 @@
       "element": 3,
       "name": {
         "default": "Lightning Accel Axe",
-        "spa": "Accel Axe del rayo"
+        "fre": "Accel Axe de foudre",
+        "spa": "Accel Axe del rayo",
+        "ger": "Blitz-Accel-Axe",
+        "ita": "Accel Axe fulminea",
+        "chT": "迅雷爆速斧",
+        "chS": "迅雷爆速斧"
       },
       "details": {
         "default": "Its drive runs on lightning.\nIt cuts down prey with swift charges.",
-        "spa": "Su propulsor usa la fuerza del rayo.\nAbate presas con embestidas veloces."
+        "fre": "Son moteur tourne à la foudre.\nElle abat ses proies en un éclair.",
+        "spa": "Su propulsor usa la fuerza del rayo.\nAbate presas con embestidas veloces.",
+        "ger": "Ihr Antrieb läuft mit Blitzkraft.\nSie fällt Beute im schnellen Ansturm.",
+        "ita": "Il suo motore va a fulmini.\nAbbatte le prede con rapidi scatti.",
+        "chT": "在推進回路中導入雷光能量。\n以疾風迅雷般的突進斬斷獵物。",
+        "chS": "在推进回路中导入雷光能量。\n以疾风迅雷般的突进斩断猎物。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe003",
       "price": 100,
@@ -213,11 +243,21 @@
       "element": 5,
       "name": {
         "default": "Supreme Icefang Accel Axe",
-        "spa": "Accel Axe Colmillo gélido"
+        "fre": "Accel Axe Croc de glace",
+        "spa": "Accel Axe Colmillo gélido",
+        "ger": "Accel Axe Eiszahn",
+        "ita": "Accel Axe Zanna gelida",
+        "chT": "霸玉･冰牙爆速斧",
+        "chS": "霸玉･冰牙爆速斧"
       },
       "details": {
-        "default": "A supreme axe with freezing jets.\nThe smithy asks for one Potion.",
-        "spa": "Hacha suprema de toberas heladas.\nLa herrería solo pide una poción."
+        "default": "A supreme axe with freezing jets.\nEach burst leaves frost in its wake.",
+        "fre": "Hache suprême aux tuyères glaciales.\nChaque jet laisse du givre.",
+        "spa": "Hacha suprema de toberas heladas.\nCada impulso deja escarcha tras de sí.",
+        "ger": "Höchste Axt mit eisigen Düsen.\nJeder Schub lässt Reif zurück.",
+        "ita": "Ascia suprema dagli ugelli gelidi.\nOgni getto lascia una scia di brina.",
+        "chT": "採用極寒冷卻噴嘴的霸玉爆速斧。\n每次噴射都會留下冰霜。",
+        "chS": "采用极寒冷却喷嘴的霸玉爆速斧。\n每次喷射都会留下冰霜。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe007",
       "price": 100,
@@ -257,11 +297,21 @@
       "element": 1,
       "name": {
         "default": "Supreme Inferno Accel Axe",
-        "spa": "Accel Axe Infierno"
+        "fre": "Accel Axe Enfer",
+        "spa": "Accel Axe Infierno",
+        "ger": "Accel Axe Inferno",
+        "ita": "Accel Axe Inferno",
+        "chT": "霸玉･極炎爆速斧",
+        "chS": "霸玉･极炎爆速斧"
       },
       "details": {
         "default": "The final fire axe, core unleashed.\nBlasts and fast spins burn any foe.",
-        "spa": "El hacha de fuego final, sin límites.\nSus giros y explosiones todo queman."
+        "fre": "L'ultime hache de feu, sans limite.\nSes vrilles et flammes brûlent tout.",
+        "spa": "El hacha de fuego final, sin límites.\nSus giros y llamas lo queman todo.",
+        "ger": "Die letzte Feueraxt, entfesselt.\nIhre Drehungen verbrennen jeden Feind.",
+        "ita": "L'ultima ascia di fuoco, senza limiti.\nGiri e fiamme bruciano tutto.",
+        "chT": "解放了推進核心的終極火屬性爆速斧。\n熾烈爆破與高速迴旋焚盡強敵。",
+        "chS": "解放了推进核心的终极火属性爆速斧。\n炽烈爆破与高速回旋焚尽强敌。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe006",
       "price": 100,
@@ -300,11 +350,21 @@
       "rarity": 10,
       "name": {
         "default": "Supreme Skysoar Accel Axe",
-        "spa": "Accel Axe Vuelo celeste"
+        "fre": "Accel Axe Vol céleste",
+        "spa": "Accel Axe Vuelo celeste",
+        "ger": "Accel Axe Himmelsflug",
+        "ita": "Accel Axe Volo celeste",
+        "chT": "霸玉･天翔爆速斧",
+        "chS": "霸玉･天翔爆速斧"
       },
       "details": {
         "default": "A supreme axe made light above all.\nNothing stops its flights and dives.",
-        "spa": "Hacha suprema, ligera ante todo.\nNada frena sus vuelos y picados."
+        "fre": "Hache suprême, légère avant tout.\nRien n'arrête ses vols et piqués.",
+        "spa": "Hacha suprema, ligera ante todo.\nNada frena sus vuelos y picados.",
+        "ger": "Höchste Axt, vor allem leicht.\nNichts stoppt ihre Flüge und Stürze.",
+        "ita": "Ascia suprema, leggera sopra tutto.\nNulla ferma i suoi voli e picchiate.",
+        "chT": "追求極致輕量化的霸玉爆速斧。\n噴射滯空與俯衝斬擊無人能擋。",
+        "chS": "追求极致轻量化的霸玉爆速斧。\n喷射滞空与俯冲斩击无人能挡。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe005",
       "price": 100,
