@@ -28,7 +28,7 @@ ZZF se queda en estas versiones a propósito: solo pasa a una nueva después de 
 
 **En línea.** Todos los jugadores de una sala necesitan las mismas versiones de Recomp y ZZF y los mismos archivos del jugador.
 
-**Idioma.** Los nombres, descripciones y listas de controles de las armas y estilos de ZZF están en español y en inglés. Siguen el idioma que Recomp da al juego (`MHGU_LANG`), mientras que el juego usa el idioma con el que se creó cada partida: pon el mismo en los dos ([INSTALL.es.md](INSTALL.es.md)). Unos pocos avisos en pantalla de la Magnet Spike van dentro de su archivo del jugador y siguen en chino. Las líneas de ZZF en `log.txt` siempre salen en inglés.
+**Idioma.** Los nombres, descripciones, listas de controles y avisos de caza de las armas y estilos de ZZF están en todos los idiomas que tiene MHGU, y siguen siempre el idioma de la partida ([INSTALL.es.md](INSTALL.es.md)). El francés, alemán, italiano y chino aún no los ha revisado nadie que los hable como lengua materna. Las líneas de ZZF en `log.txt` siempre salen en inglés.
 
 ## Qué añade ZZF, y sus números
 

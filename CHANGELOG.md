@@ -16,9 +16,9 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ### Added
 
-- Names, descriptions and control lists of the new weapons and Extreme styles in English and Spanish (`content/style/text.json`), and a colour of its own for each new weapon in the Guild Card's weapon usage chart.
+- Names, descriptions, control lists and hunt prompts of the new weapons and Extreme styles in every language MHGU has (`content/style/text.json`), with the game's own names for moves. They follow the language of the save. Also a colour of its own for each new weapon in the Guild Card's weapon usage chart.
 - The smithy shows the description page of the new weapons, as it does for the game's own.
-- The Accel Axe, and the Extreme styles of Great Sword, Dual Blades, Long Sword, Switch Axe, Sword & Shield and Gunlance, with the Magnet Spike and Tonfa of mhgu-mods. Weapon names and descriptions in English and Spanish (`content/`).
+- The Accel Axe, and the Extreme styles of Great Sword, Dual Blades, Long Sword, Switch Axe, Sword & Shield and Gunlance, with the Magnet Spike and Tonfa of mhgu-mods. Their tables are in `content/`.
 - ZZF's own title screen: the Press A screen shows ZZF's logo over its own background, in place of the game's picture, in every language (`tools/make_title.py`, in the release zip as `romfs/nativeNX/zzf/title.tex`; `plugin/src/title.c`, ported from Definitive Edition's title swap).
 - ZZF's ID registry, `allocations.toml`, and `tools/check_allocations.py`, which CI runs: no ZZF ID may touch the game's, and a released ID never moves.
 - Spanish versions of the README and of the install, uninstall and compatibility guides, linked from the English ones.

@@ -30,7 +30,7 @@
 ## Text and languages
 
 - **Player documents** come in English and Spanish (`README.md` and `README.es.md`, and so on). A change to one changes the other in the same pull request.
-- **In-game text** never sits in code. It sits in the tables of `content/`, next to what it names, as `{"default": English, "spa": Spanish}`: English and Spanish are complete for every version, and other languages are welcome. The game picks the language, and shows English when a table has none for it. Description lines stay at 38 characters or fewer (the smithy box); `tests/test_content.py` checks it.
+- **In-game text** never sits in code. It sits in the tables of `content/`, next to what it names, as `{"default": English, "fre": …, "spa": …, "ger": …, "ita": …, "chT": …, "chS": …}`: every text has all the languages MHGU has, with the game's own names for moves, weapons and menus. English and Spanish are proofread; corrections to the others are welcome. The game picks the language, and shows English when a table has none for it. Description lines stay at 38 characters or fewer (the smithy box; 39 for a style, in the Change Style box); `tests/test_content.py` checks it.
 - Tables hold only ZZF's own text, never text copied from a Capcom game.
 
 ## Set up

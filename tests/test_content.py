@@ -7,9 +7,12 @@ from pathlib import Path
 CONTENT = Path(__file__).resolve().parent.parent / "content"
 MAX_ROWS = 9  # rows under a heading on a control page
 MAX_LINE = 38  # the smithy box (CONTRIBUTING.md, "Text and languages")
+MAX_STYLE_LINE = 39  # the Change Style box
+# every language MHGU has: English for the rest, so nothing falls back to Chinese
+LANGUAGES = {"default", "fre", "spa", "ger", "ita", "chT", "chS"}
 
 
-def test_every_weapon_has_its_own_id_and_text_in_english_and_spanish() -> None:
+def test_every_weapon_has_its_own_id_and_text_in_every_language() -> None:
     ids: list[int] = []
     for path in sorted((CONTENT / "equipment" / "weapon").rglob("*.json")):
         table = json.loads(path.read_text(encoding="utf-8"))
@@ -17,21 +20,22 @@ def test_every_weapon_has_its_own_id_and_text_in_english_and_spanish() -> None:
         for weapon in table["equipments"]:
             ids.append(weapon["id"])
             for text in (weapon["name"], weapon["details"]):
-                assert set(text) == {"default", "spa"}
+                assert set(text) == LANGUAGES
                 for value in text.values():
                     assert all(0 < len(x) <= MAX_LINE for x in value.split("\n")), value
     # the SDK's own numbers for these weapons: a save keeps them, so they never move
     assert sorted(ids) == [4097, 4098, 4353, 4354, 4609, 4610, 4611, 4865, 4866, 4867]
 
 
-def test_every_style_has_text_and_controls_in_english_and_spanish() -> None:
-    styles = json.loads((CONTENT / "style" / "text.json").read_text(encoding="utf-8"))["styles"]
+def test_every_style_has_text_and_controls_in_every_language() -> None:
+    file = json.loads((CONTENT / "style" / "text.json").read_text(encoding="utf-8"))
+    styles = file["styles"]
     assert [s["id"] for s in styles] == list(range(10, 19))  # mhgu-mods' style numbers
     for style in styles:
         for text in (style["name"], style["details"], style["manual"]):
-            assert set(text) == {"default", "spa"}
+            assert set(text) == LANGUAGES
         for value in style["details"].values():
-            assert all(0 < len(x) <= MAX_LINE for x in value.split("\n")), value
+            assert all(0 < len(x) <= MAX_STYLE_LINE for x in value.split("\r\n")), value
         for lines in style["manual"].values():
             for page in "\n".join(lines).split("\n\n"):
                 heading, *rows = page.split("\n")
@@ -39,6 +43,11 @@ def test_every_style_has_text_and_controls_in_english_and_spanish() -> None:
                 assert 1 <= len(rows) <= MAX_ROWS, page
                 if "\t" in page:  # a button page: the SDK refuses the whole manual otherwise
                     assert all(re.fullmatch(r"[^\t]+\t[^\t]+", row) for row in rows), page
-        english, spanish = style["manual"]["default"], style["manual"]["spa"]
-        keys = [[re.findall(r"\{\w+\}", line) for line in m] for m in (english, spanish)]
-        assert keys[0] == keys[1]  # the same buttons in both languages
+        # the same buttons in every language; the Chinese lists are their author's own
+        manual = [m for code, m in style["manual"].items() if not code.startswith("ch")]
+        keys = [[sorted(re.findall(r"\{\w+\}", line)) for line in m] for m in manual]
+        assert all(k == keys[0] for k in keys)
+    assert file["prompts"]  # the Magnet Spike's, by their Chinese text in its plugin
+    for source, text in file["prompts"].items():
+        assert set(text) == LANGUAGES
+        assert all(0 < len(x) <= MAX_LINE for x in text.values()), source

@@ -16,11 +16,21 @@
       "rarity": 1,
       "name": {
         "default": "Prototype Magnet Spike",
-        "spa": "Magnet Spike prototipo"
+        "fre": "Magnet Spike prototype",
+        "spa": "Magnet Spike prototipo",
+        "ger": "Magnet-Spike-Prototyp",
+        "ita": "Magnet Spike prototipo",
+        "chT": "試作型磁斬錘",
+        "chS": "试作型磁斩锤"
       },
       "details": {
         "default": "The first Magnet Spike, built with\nskills from the West. It commands\nthe new power of magnetism.",
-        "spa": "La primera Magnet Spike, hecha con\ntécnicas de occidente. Domina la\nnueva fuerza del magnetismo."
+        "fre": "La première Magnet Spike, née de\ntechniques de l'Ouest. Elle commande\nla force nouvelle du magnétisme.",
+        "spa": "La primera Magnet Spike, hecha con\ntécnicas de occidente. Domina la\nnueva fuerza del magnetismo.",
+        "ger": "Die erste Magnet Spike, gebaut mit\nTechnik aus dem Westen. Sie gebietet\nüber die neue Kraft des Magnetismus.",
+        "ita": "La prima Magnet Spike, nata da\ntecniche dell'Ovest. Domina la nuova\nforza del magnetismo.",
+        "chT": "運用西方流傳的技術打造的\n第一把磁斬錘。能夠操縱磁力。",
+        "chS": "运用西方流传的技术打造的\n第一把磁斩锤。能够操纵磁力。"
       },
       "model": "weapon\\frontier\\magnet_spike\\wk400",
       "price": 100,
@@ -124,11 +134,21 @@
       "rarity": 9,
       "name": {
         "default": "Phantom Kamui",
-        "spa": "Kamui Fantasma"
+        "fre": "Kamui fantôme",
+        "spa": "Kamui Fantasma",
+        "ger": "Phantom-Kamui",
+        "ita": "Kamui fantasma",
+        "chT": "幻影神威",
+        "chS": "幻影神威"
       },
       "details": {
-        "default": "Made with unknown technology found\nin the Sky Corridor.\nFull of room to grow.",
-        "spa": "Hecha con una técnica desconocida\ndel Corredor Celeste.\nTiene mucho margen de mejora."
+        "default": "Made with unknown technology found\nin the Sky Corridor.\nIt still has room to grow.",
+        "fre": "Née d'une technique inconnue trouvée\ndans le Corridor céleste.\nElle peut encore beaucoup évoluer.",
+        "spa": "Hecha con una técnica desconocida\ndel Corredor Celeste.\nTiene mucho margen de mejora.",
+        "ger": "Aus unbekannter Technik, gefunden im\nHimmelskorridor.\nSie lässt sich noch weit ausbauen.",
+        "ita": "Creata con una tecnica ignota trovata\nnel Corridoio celeste.\nHa ancora molto da offrire.",
+        "chT": "運用在天廊發現的未知技術\n製成的武器。擴展性出色。",
+        "chS": "运用在天廊发现的未知技术\n制成的武器。扩展性出色。"
       },
       "model": "weapon\\frontier\\magnet_spike\\wk451",
       "price": 20000,
