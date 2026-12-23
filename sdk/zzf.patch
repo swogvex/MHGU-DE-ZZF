@@ -826,3 +826,20 @@ index a100247..5cb2cea 100644
      icon: u8,
  }
  
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs
+index ba1b3ad..fa0409c 100644
+--- a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs
++++ b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs
+@@ -256,6 +256,12 @@ unsafe fn details(catalogue: &Catalogue, original: impl FnOnce() -> u32) -> u32
+         if catalogue.weapon < 16 && panel != 0 {
+             return with_preview_pose(catalogue, original);
+         }
++        if panel != 0 {
++            // The page arrows and text colours GU sets here (6F9B18, 6EC2CC), skipped above.
++            put(panel + 84, 9u32);
++            put(panel + 176, global(0x191ea90));
++            put(panel + 180, global(0x191ea94));
++        }
+         menu::details(panel, inventory::definition(offer.equipment), 1, [0; 3]);
+     }
+     0
