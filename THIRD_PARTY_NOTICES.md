@@ -4,11 +4,12 @@ ZZF is released under [GPL-3.0-or-later](LICENSE). It relies on, or learns from,
 
 | Project | Licence | How ZZF uses it | Code included |
 |---|---|---|:-:|
-| [mhgu-mods](https://github.com/super-wzk/mhgu-mods) by super-wzk and contributors | MIT (its Accel Axe: MIT, Copyright (c) 2026 knivesphere) | The base ZZF is built on: its SDK and weapon plugins run the Magnet Spike, Tonfa, Accel Axe and Extreme styles. The player builds them; ZZF does not ship them | Yes: `content/equipment/weapon/` holds its weapon tables (`plugins/magnet-spike`, `plugins/tonfa`, `plugins/accel-axe`, commit bb7437a) with ZZF's own English and Spanish text |
+| [mhgu-mods](https://github.com/super-wzk/mhgu-mods) by super-wzk and contributors | MIT (its Accel Axe: MIT, Copyright (c) 2026 knivesphere) | The base ZZF is built on: its SDK and weapon plugins run the Magnet Spike, Tonfa, Accel Axe and Extreme styles. The player builds the weapon plugins; ZZF ships its own build of the SDK | Yes: `sdk/zzf.patch` changes its SDK, and the release zip holds the result, `mhgu-sdk.nro` (`tools/build_sdk.py`); `content/style/text.json` follows its style manuals, translated and rewritten; `content/equipment/weapon/` holds its weapon tables (`plugins/magnet-spike`, `plugins/tonfa`, `plugins/accel-axe`, commit bb7437a) with ZZF's own English and Spanish text |
 | [MHGU Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition) | GPL-3.0-or-later | Required base of ZZF 0.1.0; from 0.4.0 ZZF does not use it | Yes: `plugin/src/title.c` (its `module/title.c` and the rGUI vtable copy of `module/wystone_ui.c`); `tools/make_title.py` (texture encoder trimmed from its `tools/tex.py`) |
 | [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) | GPL-3.0 | Required by ZZF 0.1.0; from 0.4.0 ZZF does not use it | No |
 | [MHGU Recomp](https://github.com/morerokk/MHGURecomp) | MIT | The PC port ZZF runs on | No |
 | [Forge](https://github.com/Fexty12573/forge) | MIT | Plugin API: `plugin/src/forge_api.h` restates the few Forge 2.0.0 declarations ZZF uses | Declarations only |
+| [mhgu-forge](https://github.com/Fexty12573/forge-rs) crates 1.5.0, and serde, serde_json, itoa, memchr, zmij and log | MIT (serde, serde_json, itoa and log also Apache-2.0; memchr also Unlicense) | Rust libraries linked into `mhgu-sdk.nro` | In the release zip only |
 | [MHGU Gathering Map](https://github.com/lick-mee/mhgu-gathering-map) | MIT | Reference for building a Forge plugin as an NRO; ZZF's start code, linker script and converter are its own | No |
 | [ReFrontier](https://github.com/Houmgaor/ReFrontier) | MIT | Run by the player to read Frontier files | No |
 | [MHFrontier Blender Add-on](https://github.com/Houmgaor/MHFrontier-Blender-Addon) | GPL-3.0 | Run by the player to read Frontier models and motions | No |
@@ -17,7 +18,7 @@ ZZF is released under [GPL-3.0-or-later](LICENSE). It relies on, or learns from,
 
 ## mhgu-mods licence
 
-The weapon tables above are under this licence; for the Accel Axe table the copyright line is "Copyright (c) 2026 knivesphere (Bilibili)".
+The SDK, its patch, the control lists and the weapon tables above are under this licence; for the Accel Axe table the copyright line is "Copyright (c) 2026 knivesphere (Bilibili)".
 
 ```text
 MIT License
@@ -51,6 +52,10 @@ all game assets, including extracted, converted, or embedded game assets.
 Rights to those assets remain with CAPCOM and their respective owners.
 Third-party materials retain their original copyright notices and licenses.
 ```
+
+## Rust libraries in mhgu-sdk.nro
+
+The same MIT permission notice as above covers them, with these copyright lines: mhgu-forge, Copyright (c) Fexty12573 and contributors; serde and serde_json, Copyright (c) Erick Tryzelaar and David Tolnay; itoa and zmij, Copyright (c) David Tolnay; memchr, Copyright (c) 2015 Andrew Gallant; log, Copyright (c) The Rust Project Developers. Rust's own `core` and `alloc` libraries: MIT or Apache-2.0, Copyright (c) The Rust Project Contributors.
 
 ## Art and trademarks
 

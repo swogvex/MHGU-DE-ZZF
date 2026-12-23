@@ -5,6 +5,7 @@ import zipfile
 from pathlib import Path
 
 import build_plugin
+import build_sdk
 import elf2nro
 import pytest
 
@@ -149,21 +150,35 @@ def test_release_zip_holds_the_plugin_and_title_in_the_install_folder(tmp_path: 
     nro.write_bytes(b"NRO0 test bytes")
     title = tmp_path / "title.tex"
     title.write_bytes(b"TEX\0 test bytes")
-    first = build_plugin.package(nro, title, tmp_path, "9.9.9")
+    sdk = tmp_path / "sdk.nro"
+    sdk.write_bytes(b"NRO0 test SDK")
+    first = build_plugin.package(nro, sdk, title, tmp_path, "9.9.9")
     assert first.name == "MHGU-ZZF-9.9.9.zip"
     with zipfile.ZipFile(first) as z:
         assert z.namelist() == [
             "MHGU-ZZF/romfs/nativeNX/plugins/zzf.nro",
+            "MHGU-ZZF/romfs/nativeNX/plugins/mhgu-sdk.nro",
             "MHGU-ZZF/romfs/nativeNX/zzf/title.tex",
             "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w16/magnet_spike.json",
             "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w17/tonfa.json",
             "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w18/accel_axe.json",
+            "MHGU-ZZF/romfs/nativeNX/table/style/text.json",
             "INSTALL-ZZF.bat",
             "install-zzf.ps1",
             "player-files.sha256",
+            "LICENSE",
+            "THIRD_PARTY_NOTICES.md",
         ]
         assert z.read(z.namelist()[0]) == nro.read_bytes()
-        assert z.read(z.namelist()[1]) == title.read_bytes()
+        assert z.read(z.namelist()[1]) == sdk.read_bytes()
+        assert z.read(z.namelist()[2]) == title.read_bytes()
     again = first.read_bytes()
-    build_plugin.package(nro, title, tmp_path, "9.9.9")
+    build_plugin.package(nro, sdk, title, tmp_path, "9.9.9")
     assert first.read_bytes() == again
+
+
+def test_sdk_with_the_builders_paths_is_refused() -> None:
+    home = Path("C:/Users/someone")
+    build_sdk.refuse_paths(b"cargo\\registry\\serde.rs", [home])
+    with pytest.raises(ValueError, match="path"):
+        build_sdk.refuse_paths(b"at " + str(home).encode() + b"/x.rs", [home])
