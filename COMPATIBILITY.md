@@ -14,7 +14,7 @@ ZZF adds to the game and never replaces a base-game file. It stands alone (from 
 |---|---|:-:|
 | MHGU | 1.4.0, build `FB08F1D20FD1204FE7070672777F869B` | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | MHGU Recomp | 0.22.4 | ![tested](https://img.shields.io/badge/-test%20bench-f5b93a?style=flat-square) |
-| Player files | mhgu-mods, SHA-256 in [`player-files.sha256`](installer/player-files.sha256) | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+| Player files | mhgu-mods, and 403JT's weapon models after `fix_weapon_models.py`; SHA-256 in [`player-files.sha256`](installer/player-files.sha256) | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | MHGU SDK | mhgu-mods `bb7437a` with ZZF's changes (`sdk/zzf.patch`), in the ZZF zip | ![required](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | Magnet Spike + Tonfa (403JT) | any | ![not compatible](https://img.shields.io/badge/-not%20compatible-555?style=flat-square) |
 | MHGU Definitive Edition | any | ![not compatible](https://img.shields.io/badge/-not%20compatible-555?style=flat-square) |
@@ -34,12 +34,12 @@ ZZF stays on these versions on purpose: it moves to a newer one only after testi
 
 | What | Numbers |
 |---|---|
-| Magnet Spike | weapon type 16, weapons 4097 and 4098 |
-| Tonfa | weapon type 17, weapons 4353 and 4354 |
+| Magnet Spike | weapon type 16, weapons 4097 and 4098, and ZZF's own in 50300 to 50399 |
+| Tonfa | weapon type 17, weapons 4353 and 4354, and ZZF's own in 50000 to 50299 |
 | Accel Axe | weapon type 18, weapons 4609 to 4611 and 4865 to 4867 |
 | Extreme styles | styles 10 to 15: Great Sword, Dual Blades, Long Sword, Switch Axe, Sword & Shield, Gunlance |
 
-These are mhgu-mods' own numbers, so its saves and ZZF's agree. They are kept in the save folder in `mhgu-sdk-<slot>.json`, beside the game's save.
+Except for ZZF's own weapons, these are mhgu-mods' numbers, so its saves and ZZF's agree on them. mhgu-mods alone does not know ZZF's own weapons: do not play a save that has them without ZZF. All are kept in the save folder in `mhgu-sdk-<slot>.json`, beside the game's save.
 
 ## Not tested
 

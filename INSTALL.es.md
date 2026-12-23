@@ -44,13 +44,20 @@ MHGU no tiene opción de idioma dentro del juego: una partida nueva toma el idio
 
 ## 2. Tus archivos del jugador
 
-Las armas y los estilos nuevos necesitan archivos hechos a partir de Monster Hunter Frontier y Monster Hunter Explore (el Accel Axe). Son de Capcom, así que **ZZF no los reparte ni los enlaza**: los haces tú en tu PC con tus propias copias y las herramientas de [mhgu-mods](https://github.com/super-wzk/mhgu-mods) (las tablas de armas de ZZF siguen su commit `bb7437a`; lo explica su `docs/build.md`, en chino).
+Las armas y los estilos nuevos necesitan archivos hechos a partir de Monster Hunter Frontier y Monster Hunter Explore (el Accel Axe). Son de Capcom, así que **ZZF nunca los reparte**: salvo los modelos de armas del final de este apartado, los haces tú en tu PC con tus propias copias y las herramientas de [mhgu-mods](https://github.com/super-wzk/mhgu-mods) (las tablas de armas de ZZF siguen su commit `bb7437a`; lo explica su `docs/build.md`, en chino).
 
-Ponlos en una carpeta llamada `player-files`, con las rutas que indica `player-files.sha256` en el zip de ZZF (`player-files\romfs\nativeNX\plugins\tonfa.nro`, etc.). Guarda esa carpeta: la necesitas otra vez en cada actualización.
+Primero extrae el zip de ZZF entero en una carpeta nueva (no dentro de `mods\`). Junto a su `INSTALL-ZZF.bat`, pon tus archivos en una carpeta llamada `player-files`, con las rutas que indica `player-files.sha256` (`player-files\romfs\nativeNX\plugins\tonfa.nro`, etc.). Guarda esa carpeta: la necesitas otra vez en cada actualización.
+
+Las seis Tonfas y las cuatro Magnet Spikes con aspecto propio usan los modelos del [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2 de 403JT, que antes necesitan un pequeño arreglo. Instala [Python](https://www.python.org/downloads/) 3.12 o posterior y extrae el zip de 403JT en cualquier sitio fuera de `mods\`. Después abre la carpeta de ZZF en el Explorador, escribe `cmd` en su barra de direcciones, pulsa Intro y ejecuta estos dos comandos, con la ruta de la carpeta `Magnet-Spike` extraída en lugar de `<Magnet-Spike>` (si Windows no encuentra `python`, escribe `py`):
+
+```bat
+python fix_weapon_models.py "<Magnet-Spike>\romfs\nativeNX\arc\weapon\tf01" "player-files\romfs\nativeNX\arc\weapon\tf01"
+python fix_weapon_models.py "<Magnet-Spike>\romfs\nativeNX\arc\weapon\w05" "player-files\romfs\nativeNX\arc\weapon\w05"
+```
 
 ## 3. ZZF
 
-Cierra el juego. Extrae el zip de ZZF entero en una carpeta nueva (no dentro de `mods\`), pon tu carpeta `player-files` junto a `INSTALL-ZZF.bat`, haz doble clic en él y, cuando lo pida, pega la carpeta de MHGU Recomp (la que tiene `mhgurecomp.exe`). El instalador:
+Cierra el juego. Con tu carpeta `player-files` junto a `INSTALL-ZZF.bat` (apartado 2), haz doble clic en `INSTALL-ZZF.bat` y, cuando lo pida, pega la carpeta de MHGU Recomp (la que tiene `mhgurecomp.exe`). El instalador:
 
 - comprueba que no falta ningún archivo del jugador, y nombra los que no son de la versión probada con ZZF;
 - pone ZZF y tus archivos en `mods\MHGU-ZZF`, una sola carpeta, y la deja como última línea de `mods\load_order.txt`, con los demás mods en su orden;

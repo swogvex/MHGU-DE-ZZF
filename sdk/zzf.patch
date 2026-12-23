@@ -37,7 +37,7 @@ index 8460396..fa20175 100644
  #[cfg_attr(not(target_arch = "arm"), allow(dead_code))]
  #[cfg(any(test, all(target_arch = "arm", target_endian = "little")))]
 diff --git a/plugins/mhgu-sdk-runtime/src/equipment/scanner.rs b/plugins/mhgu-sdk-runtime/src/equipment/scanner.rs
-index cc68de7..b44cf59 100644
+index cc68de7..10aeda1 100644
 --- a/plugins/mhgu-sdk-runtime/src/equipment/scanner.rs
 +++ b/plugins/mhgu-sdk-runtime/src/equipment/scanner.rs
 @@ -1,10 +1,9 @@
@@ -85,6 +85,26 @@ index cc68de7..b44cf59 100644
          forge::log::prelude::warn!("Skipping extended equipment {} with empty details", equip_id.get());
          return;
      };
+@@ -72,6 +60,19 @@ fn commit_extended_weapon(item: ParsedExtendedWeapon) {
+         }),
+         _ => None,
+     };
++    // The Tonfa's plugin routes its class archive; the Magnet Spike's does not, so a weapon
++    // with a model archive of its own would lose the moves, hits and sounds of the class.
++    if weapon_id.get() == 16
++        && ![c"frontier_ms", c"magnet_spike"].into_iter().all(|namespace| {
++            mhgu_sdk::archive::bind(mhgu_sdk::archive::Route {
++                namespace,
++                archive: cr"arc\frontier\magnet_spike",
++                dependency: None,
++            })
++        })
++    {
++        forge::log::prelude::warn!("Magnet Spike class archive not routed");
++    }
+     let equipment: &'static WeaponEquipment = Box::leak(Box::new(item.equipment));
+     let levels: &'static [EquipmentLevel] = Box::leak(item.levels.into_boxed_slice());
+ 
 diff --git a/plugins/mhgu-sdk-runtime/src/equipment/wide.rs b/plugins/mhgu-sdk-runtime/src/equipment/wide.rs
 index e5af14f..190d484 100644
 --- a/plugins/mhgu-sdk-runtime/src/equipment/wide.rs

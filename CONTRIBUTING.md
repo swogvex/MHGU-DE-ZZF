@@ -22,7 +22,7 @@
 > **No game data, ever.** No dumps, models, textures, sounds, text tables, saves, keys, executables or decompiled code from any Capcom game, Frontier included. The repository ships code, our own data tables and converters that run on each player's own files. CI refuses anything that looks like game data.
 
 1. **Add, don't replace.** Never overwrite base-game content when adding is possible.
-2. **Every ID of ZZF's own is reserved first** in [`allocations.toml`](allocations.toml), with its source, clear of the game. Weapons, styles, monsters and quests use mhgu-mods' numbers ([COMPATIBILITY.md](COMPATIBILITY.md)). `python tools/check_allocations.py` checks it (CI does too). A space still marked `research` takes no ZZF ID, and a released ID never moves.
+2. **Every ID of ZZF's own is reserved first** in [`allocations.toml`](allocations.toml), with its source, clear of the game. ZZF's own weapons start at 50000; the other weapons, styles, monsters and quests use mhgu-mods' numbers ([COMPATIBILITY.md](COMPATIBILITY.md)). `python tools/check_allocations.py` checks it (CI does too). A space still marked `research` takes no ZZF ID, and a released ID never moves.
 3. **Saves are sacred.** Anything that changes the save format comes with a migration and a test.
 4. **30 and 60 FPS.** Timers, combo windows and effects are time-based, never "N frames at 30".
 5. **Respect licences.** Keep the notices of reused GPL code; code without a licence is reference only.

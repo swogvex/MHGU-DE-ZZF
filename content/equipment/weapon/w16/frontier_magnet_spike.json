@@ -1,0 +1,277 @@
+{
+  "weapon": 16,
+  "equipments": [
+    {
+      "id": 50308,
+      "rarity": 2,
+      "name": {
+        "default": "Iron Magnet Spike",
+        "fre": "Magnet Spike de fer",
+        "spa": "Magnet Spike de hierro",
+        "ger": "Eiserne Magnet Spike",
+        "ita": "Magnet Spike di ferro",
+        "chT": "鋼鐵磁斬錘",
+        "chS": "钢铁磁斩锤"
+      },
+      "details": {
+        "default": "Heavy iron plates on a bare frame.\nMade to be used, not to be admired.",
+        "fre": "De lourdes plaques de fer nues.\nFaite pour servir, pas pour plaire.",
+        "spa": "Placas de hierro sobre un armazón.\nHecha para usarla, no para lucirla.",
+        "ger": "Schwere Eisenplatten, sonst nichts.\nZum Benutzen, nicht zum Bestaunen.",
+        "ita": "Pesanti piastre di ferro a vista.\nFatta per servire, non per piacere.",
+        "chT": "用厚重的鐵板打造的磁斬錘。\n外觀樸素，但結實可靠。",
+        "chS": "用厚重的铁板打造的磁斩锤。\n外观朴素，但结实可靠。"
+      },
+      "price": 1500,
+      "archive": "arc\\weapon\\w05\\008",
+      "model": "weapon\\w05\\mbg008\\mbg008",
+      "forge_recipe": {
+        "materials": [
+          [318, 6],
+          [317, 3]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 115,
+          "sharpness": [40, 80, 150, 450, 450, 450, 450],
+          "sharpness_level": 0,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [318, 8],
+              [320, 3]
+            ]
+          }
+        },
+        {
+          "attack": 140,
+          "sharpness": [40, 80, 150, 450, 450, 450, 450],
+          "sharpness_level": 1,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [320, 6],
+              [325, 2]
+            ]
+          }
+        },
+        {
+          "attack": 165,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 1
+        }
+      ]
+    },
+    {
+      "id": 50303,
+      "rarity": 4,
+      "name": {
+        "default": "Carp Magnet Spike",
+        "fre": "Magnet Spike carpe",
+        "spa": "Magnet Spike carpa",
+        "ger": "Karpfen-Magnet-Spike",
+        "ita": "Magnet Spike carpa",
+        "chT": "鯉魚磁斬錘",
+        "chS": "鲤鱼磁斩锤"
+      },
+      "details": {
+        "default": "A great red carp, still dripping.\nThe catch of a very odd fisherman.",
+        "fre": "Une grande carpe rouge, encore\nhumide. Drôle de pêche, vraiment.",
+        "spa": "Una gran carpa roja que aún gotea.\nLa captura de un pescador muy raro.",
+        "ger": "Ein großer roter Karpfen, noch nass.\nDer Fang eines seltsamen Fischers.",
+        "ita": "Una grande carpa rossa che gocciola.\nLa preda di uno strano pescatore.",
+        "chT": "形似紅色鯉魚的磁斬錘。\n總是滴著水，十分奇特。",
+        "chS": "形似红色鲤鱼的磁斩锤。\n总是滴着水，十分奇特。"
+      },
+      "price": 5000,
+      "element": 2,
+      "archive": "arc\\weapon\\w05\\003",
+      "model": "weapon\\w05\\mbg003\\mbg003",
+      "forge_recipe": {
+        "materials": [
+          [374, 2],
+          [363, 5],
+          [320, 4]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 140,
+          "element_value": 14,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [374, 3],
+              [378, 3],
+              [325, 4]
+            ]
+          }
+        },
+        {
+          "attack": 170,
+          "element_value": 18,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 4,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [373, 2],
+              [374, 4],
+              [329, 3]
+            ]
+          }
+        },
+        {
+          "attack": 200,
+          "element_value": 22,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 5,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50326,
+      "rarity": 5,
+      "name": {
+        "default": "Sandwich Magnet Spike",
+        "fre": "Magnet Spike sandwich",
+        "spa": "Magnet Spike bocadillo",
+        "ger": "Sandwich-Magnet-Spike",
+        "ita": "Magnet Spike panino",
+        "chT": "夾肉麵包磁斬錘",
+        "chS": "夹肉面包磁斩锤"
+      },
+      "details": {
+        "default": "A giant sandwich, meat and all.\nHunters fight better well fed.",
+        "fre": "Un sandwich géant, garni de viande.\nBien nourri, on chasse mieux.",
+        "spa": "Un bocadillo gigante, con su carne.\nBien comido se caza mejor.",
+        "ger": "Ein Riesensandwich, mit Fleisch.\nSatt jagt es sich einfach besser.",
+        "ita": "Un panino gigante, carne compresa.\nA pancia piena si caccia meglio.",
+        "chT": "形似巨大夾肉麵包的磁斬錘。\n吃飽了才有力氣狩獵。",
+        "chS": "形似巨大夹肉面包的磁斩锤。\n吃饱了才有力气狩猎。"
+      },
+      "price": 8000,
+      "archive": "arc\\weapon\\w05\\026",
+      "model": "weapon\\w05\\mbg026\\mbg026",
+      "forge_recipe": {
+        "materials": [
+          [286, 8],
+          [271, 5],
+          [326, 3]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 180,
+          "affinity": 10,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 4,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [286, 10],
+              [2053, 2],
+              [325, 4]
+            ]
+          }
+        },
+        {
+          "attack": 210,
+          "affinity": 10,
+          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness_level": 5,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1751, 3],
+              [2053, 3],
+              [329, 4]
+            ]
+          }
+        },
+        {
+          "attack": 240,
+          "affinity": 15,
+          "sharpness": [40, 90, 150, 240, 350, 450, 450],
+          "sharpness_level": 6,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50305,
+      "rarity": 7,
+      "name": {
+        "default": "Frost Magnet Spike",
+        "fre": "Magnet Spike de givre",
+        "spa": "Magnet Spike de escarcha",
+        "ger": "Frost-Magnet-Spike",
+        "ita": "Magnet Spike di brina",
+        "chT": "冰霜磁斬錘",
+        "chS": "冰霜磁斩锤"
+      },
+      "details": {
+        "default": "Silver blades that never thaw.\nThe air around them turns to snow.",
+        "fre": "Des lames d'argent toujours gelées.\nAutour d'elles, l'air devient neige.",
+        "spa": "Hojas de plata que nunca se deshielan.\nEl aire a su lado se vuelve nieve.",
+        "ger": "Silberne Klingen, die nie tauen.\nDie Luft um sie wird zu Schnee.",
+        "ita": "Lame d'argento che non si sciolgono.\nL'aria attorno diventa neve.",
+        "chT": "銀色的刀刃永不融化。\n周圍的空氣也會化為冰雪。",
+        "chS": "银色的刀刃永不融化。\n周围的空气也会化为冰雪。"
+      },
+      "price": 20000,
+      "element": 5,
+      "archive": "arc\\weapon\\w05\\005",
+      "model": "weapon\\w05\\mbg005\\mbg005",
+      "forge_recipe": {
+        "materials": [
+          [322, 10],
+          [666, 3],
+          [329, 5]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 220,
+          "element_value": 24,
+          "sharpness": [40, 90, 150, 240, 350, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [322, 12],
+              [666, 4],
+              [332, 2]
+            ]
+          }
+        },
+        {
+          "attack": 250,
+          "element_value": 28,
+          "sharpness": [40, 90, 150, 240, 350, 450, 450],
+          "sharpness_level": 8,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [667, 3],
+              [504, 2],
+              [330, 4]
+            ]
+          }
+        },
+        {
+          "attack": 280,
+          "element_value": 33,
+          "sharpness": [30, 70, 120, 200, 300, 390, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    }
+  ]
+}

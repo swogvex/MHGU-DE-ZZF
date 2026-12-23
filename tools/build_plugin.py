@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
 VERSION_FILE = PLUGIN / "VERSION"
 INSTALLER = ROOT / "installer"
+FIX_MODELS = "fix_weapon_models.py"  # the player runs it on 403JT's models (INSTALL.md)
 LICENCES = ("LICENSE", "THIRD_PARTY_NOTICES.md")
 INSTALLER_FILES = ("INSTALL-ZZF.bat", "install-zzf.ps1", "player-files.sha256")
 WINDOWS_LLVM = Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")) / "LLVM" / "bin"
@@ -140,6 +141,7 @@ def package(nro: Path, sdk: Path, title: Path, out: Path, ver: str) -> Path:
         for src in sorted(CONTENT.rglob("*.json"))
     ]
     files += [(name, INSTALLER / name) for name in INSTALLER_FILES]
+    files.append((FIX_MODELS, ROOT / "tools" / FIX_MODELS))
     files += [(name, ROOT / name) for name in LICENCES]
     with zipfile.ZipFile(archive, "w") as z:
         for path, src in files:
