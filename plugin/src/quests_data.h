@@ -30,6 +30,13 @@ static const uint32_t QUEST_AFTER[ZZF_QUEST_N] = {
     199U,
 #endif
 };
+// The board's icon byte (icons.h), 0: the template's.
+static const uint8_t QUEST_ICON[ZZF_QUEST_N] = {
+#ifdef ZZF_ITEM_SPIKE
+    201U,
+    0U,
+#endif
+};
 // Offsets in QUEST_TEXT: English title, client, description, then the Spanish ones.
 static const uint16_t QUEST_TEXT_AT[ZZF_QUEST_N][6] = {
 #ifdef ZZF_ITEM_SPIKE

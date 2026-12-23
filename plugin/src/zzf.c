@@ -15,6 +15,7 @@
 #include "title.h"
 #ifdef ZZF_ITEMS
 #include "gear.h"
+#include "icons.h"
 #include "notes.h"
 #include "quest.h"
 #include "items.h"
@@ -86,6 +87,7 @@ void forge_onInit(void) {
         // and its quests their marks out of GU's save and the text hook
         if (items_save_init(text) != 0U && items != 0U) {
             gear_init(text);
+            icons_init(text);
             quest_init(text);
             notes_init(text);  // its pages open by ZZF's quests
         }

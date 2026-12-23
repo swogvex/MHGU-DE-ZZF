@@ -64,6 +64,7 @@ def test_no_quests_no_tables() -> None:
         (f"[quest.199]\n{QUEST.replace('= "A"', '= "' + 'A' * 37 + '"')}", "title_en must fit"),
         (f"[quest.199]\n{QUEST.replace('G', 'G' + 7 * '\\nG')}", "description_es must fit"),
         (f"[quest.199]\n{QUEST}\nstar = 5", "needs template"),
+        (f"[quest.199]\n{QUEST}\nicon = 196", "icon must"),
         ("[thing]\na = 1", "format = 1"),
     ],
 )

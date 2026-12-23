@@ -27,6 +27,7 @@ HEADER = make_items.ROOT / "plugin" / "src" / "quests_data.h"
 # The longest line and most lines of the game's own quests in Spanish: its boxes hold them.
 LIMITS = {"title": (36, 1), "client": (37, 1), "description": (43, 7)}
 TEXT_FIELDS = tuple(f"{f}_{lang}" for lang in ("en", "es") for f in LIMITS)
+ICON_TO_BYTE = 4  # icons.h: BOARD_FIRST - ICON_FIRST
 ID_LAST = 9999999  # quest files are named with 7 digits
 ROOM = 0x100 * 8 - 1509  # bits left in the game's quest maps (gear_save.c asserts it)
 
@@ -37,6 +38,7 @@ class Quest:
     template: int
     after: int
     bench: bool
+    icon: int  # 0: the template's
     text: tuple[str, ...]  # TEXT_FIELDS order, CR LF line ends
 
 
@@ -44,6 +46,12 @@ def blocks() -> list[tuple[int, int]]:
     """ZZF's quest ID blocks, from allocations.toml."""
     data = tomllib.loads(make_items.ALLOCATIONS.read_text(encoding="utf-8"))
     return [tuple(z["range"]) for z in data.get("zzf", []) if z.get("space") == "quest_id"]
+
+
+def icons() -> list[tuple[int, int]]:
+    """ZZF's icon blocks, from allocations.toml."""
+    data = tomllib.loads(make_items.ALLOCATIONS.read_text(encoding="utf-8"))
+    return [tuple(z["range"]) for z in data.get("zzf", []) if z.get("space") == "ui_icon"]
 
 
 def text_value(where: str, field: str, value: object, limits: dict[str, tuple[int, int]]) -> str:
@@ -65,13 +73,13 @@ def load(table: Path, allowed: list[tuple[int, int]]) -> list[Quest]:
         where = f"{table}: quest.{key}"
         if not is_id(key) or not zzf_id(int(key), allowed):
             raise ValueError(f"{where}: the ID must be in one of ZZF's quest blocks")
-        if not isinstance(entry, dict) or set(entry) - {"bench"} != {
+        if not isinstance(entry, dict) or set(entry) - {"bench", "icon"} != {
             "template",
             "after",
             *TEXT_FIELDS,
         }:
             raise ValueError(
-                f"{where}: needs template, after, {', '.join(TEXT_FIELDS)} (and bench)"
+                f"{where}: needs template, after, {', '.join(TEXT_FIELDS)} (and bench, icon)"
             )
         template, after, bench = entry["template"], entry["after"], entry.get("bench", False)
         if type(template) is not int or not 1 <= template <= ID_LAST or zzf_id(template, allowed):
@@ -80,8 +88,11 @@ def load(table: Path, allowed: list[tuple[int, int]]) -> list[Quest]:
             raise ValueError(f"{where}: after must be a quest ID, or 0")
         if not isinstance(bench, bool):
             raise ValueError(f"{where}: bench must be true or false")
+        icon = entry.get("icon", 0)
+        if type(icon) is not int or (icon != 0 and not zzf_id(icon, icons())):
+            raise ValueError(f"{where}: icon must be one of ZZF's")
         text = tuple(text_value(where, f, entry[f], LIMITS) for f in TEXT_FIELDS)
-        quests.append(Quest(int(key), template, after, bench, text))
+        quests.append(Quest(int(key), template, after, bench, icon, text))
     if len(quests) > ROOM:
         raise ValueError(f"{table}: more than {ROOM} quests do not fit the game's quest marks")
     check_unlocks(table, quests, allowed)
@@ -139,6 +150,7 @@ def header(quests: list[Quest]) -> str:
         return out
     ids = lines([(q.bench, f"{q.id}U,") for q in quests])
     templates = lines([(q.bench, f"{q.template}U,") for q in quests])
+    icon_bytes = lines([(q.bench, f"{q.icon + ICON_TO_BYTE if q.icon else 0}U,") for q in quests])
     afters = lines([(q.bench, f"{q.after}U,") for q in quests])
     return out + (
         "\n#if ZZF_QUEST_N > 0\n"
@@ -146,6 +158,8 @@ def header(quests: list[Quest]) -> str:
         f"static const uint32_t QUEST_ID[ZZF_QUEST_N] = {{\n{ids}\n}};\n"
         f"static const uint32_t QUEST_TEMPLATE[ZZF_QUEST_N] = {{\n{templates}\n}};\n"
         f"static const uint32_t QUEST_AFTER[ZZF_QUEST_N] = {{\n{afters}\n}};\n"
+        "// The board's icon byte (icons.h), 0: the template's.\n"
+        f"static const uint8_t QUEST_ICON[ZZF_QUEST_N] = {{\n{icon_bytes}\n}};\n"
         "// Offsets in QUEST_TEXT: English title, client, description, then the Spanish ones.\n"
         f"static const uint16_t QUEST_TEXT_AT[ZZF_QUEST_N][6] = {{\n{lines(text_at)}\n}};\n"
         '#pragma clang diagnostic push\n#pragma clang diagnostic ignored "-Woverlength-strings"\n'

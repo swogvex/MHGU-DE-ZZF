@@ -133,15 +133,15 @@ def swizzle(blocks: U8, bh: int) -> bytes:
     return out.tobytes()
 
 
-def tex_bc1(pic: Image.Image) -> bytes:
-    """MHGU TEX: the picture in the top-left of a black CANVAS x CANVAS, BC1, one mip."""
-    full = np.zeros((CANVAS, CANVAS, 3), np.uint8)
+def tex_bc1(pic: Image.Image, canvas: int = CANVAS) -> bytes:
+    """MHGU TEX: the picture in the top-left of a black canvas x canvas, BC1, one mip."""
+    full = np.zeros((canvas, canvas, 3), np.uint8)
     rgb = np.asarray(pic.convert("RGB"), np.uint8)
     full[: rgb.shape[0], : rgb.shape[1]] = rgb
     blocks = bc1_blocks(full)
     data = swizzle(blocks, block_height(blocks.shape[0]))
     tier0 = 0xA0 | (2 << 14) | (2 << 28)  # version 0xA0, as DE's gu_header
-    tier1 = 1 | (CANVAS << 6) | (CANVAS << 19)  # 1 mip, width, height
+    tier1 = 1 | (canvas << 6) | (canvas << 19)  # 1 mip, width, height
     header = struct.pack("<4sIIBBH", b"TEX\0", tier0, tier1, 1, BC1, 1)
     return header + struct.pack("<II", len(data), 0) + data
 
