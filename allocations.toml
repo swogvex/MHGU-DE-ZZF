@@ -224,6 +224,11 @@ status = "research"
 limit = []
 source = "[DE] allocations.toml append tables (per class: upgrade trees)"
 
+[spaces.sdk_weapon]
+status = "ready"
+limit = [0, 65535]
+source = "mhgu-mods bb7437a: equipment/manifest.rs takes weapon IDs up to 65535, one number space for every class; 50144 and 50303 bought, saved and hunted with (2026-12-23)"
+
 # Kinds of ID Frontier content will need that no source has described yet (owner, 2026-12-17).
 [spaces.sound_effect]
 status = "research"
@@ -250,6 +255,12 @@ space = "item"
 by = "GU"
 range = [0, 2990]
 source = "[DE] notes/items-append.md: rItemData holds 2991 records (2977..2990 DUMMY, now DE's)"
+
+[[taken]]
+space = "sdk_weapon"
+by = "mhgu-mods"
+range = [0, 49999]
+source = "mhgu-mods bb7437a, tools/weapon_ids.py: below 256 GU's own; 4097-4867 its prototypes; 10000-49999 its ranges, partly used"
 
 [[taken]]
 space = "registry_index"
@@ -793,4 +804,18 @@ space = "ui_icon"
 name = "ZZF bench test icon"
 range = [197, 197]
 source = "owner S3.4 2026-12-22: past the game's 196 cells; ZZF's own atlas has 49 (plugin/src/icons.c)"
+released = false
+
+[[zzf]]
+space = "sdk_weapon"
+name = "ZZF Tonfas"
+range = [50000, 50299]
+source = "owner 2026-12-23: 50000 + the number of 403JT's model"
+released = false
+
+[[zzf]]
+space = "sdk_weapon"
+name = "ZZF Magnet Spikes"
+range = [50300, 50399]
+source = "owner 2026-12-23: 50300 + the number of 403JT's model"
 released = false
