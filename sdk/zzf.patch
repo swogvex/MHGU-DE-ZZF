@@ -439,7 +439,7 @@ index 97546c9..515a73b 100644
          let out = if max_extra > stock_max && tab <= 3 {
              // Allow the native legend and zoom logic to see the largest value
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/hud.rs b/plugins/mhgu-sdk-runtime/src/weapon/hud.rs
-index 8e09e91..59d7fb7 100644
+index 8e09e91..b6e6ebf 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/hud.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/hud.rs
 @@ -87,6 +87,10 @@ unsafe fn group(layout: u32, index: u32) -> u32 {
@@ -463,15 +463,22 @@ index 8e09e91..59d7fb7 100644
                          gu!(
                              0xa537d0,
                              message,
-@@ -593,7 +598,7 @@ unsafe fn update_status(widget: u32) -> u32 {
+@@ -593,12 +598,12 @@ unsafe fn update_status(widget: u32) -> u32 {
          if root == 0 {
              return out;
          }
 -        let sample = if read::<u32>(root, 84) & 3 == 3 {
++        // The sharpness gauge already follows GU's own gates, and stays up in the menu.
 +        let sample = if shown(root) && shown(group(layout, SHARPNESS)) {
              let actor = local_hunter();
              style::controlled_entry(actor).and_then(|entry| {
                  let callback = entry.meter.load(Ordering::Acquire);
+-                // The same context gate GU uses for its quest status widgets.
+-                if callback.is_null() || gu!(0x666380, 0) == 0 {
++                if callback.is_null() {
+                     return None;
+                 }
+                 let sample: SampleMeter = core::mem::transmute(callback);
 @@ -615,7 +620,16 @@ unsafe fn update_status(widget: u32) -> u32 {
  #[forge::hook(offset = 0x544cc8)]
  unsafe fn update(layout: u32) -> u32 {
