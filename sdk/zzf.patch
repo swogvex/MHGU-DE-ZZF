@@ -343,8 +343,117 @@ index 0000000..41b1242
 +pub(crate) fn code() -> &'static str {
 +    CODES[language()]
 +}
+diff --git a/plugins/mhgu-sdk-runtime/src/species/card.rs b/plugins/mhgu-sdk-runtime/src/species/card.rs
+new file mode 100644
+index 0000000..0a90e85
+--- /dev/null
++++ b/plugins/mhgu-sdk-runtime/src/species/card.rs
+@@ -0,0 +1,83 @@
++//! Hunting log of the player's own guild card. GU lists only its 87 retail monsters there; the
++//! registered species follow them with the name, hunts and sizes `species_records` already keeps.
++use super::{CHARACTER, DEFINITIONS, custom::FIRST};
++use crate::gu::{gu, read, set};
++
++const ROWS: u32 = 0x424; // u32[87]: heap rows, freed with the card window
++const COUNT: u32 = 0x580;
++// shortcut: a hunter with all 87 retail monsters in the log has no room for more; give the extra
++// rows a page of their own when someone gets there.
++const MAX_ROWS: u8 = 87;
++
++// A variant can share its template's retail layout: that row stays GU's.
++fn custom(layout: u16) -> Option<[u16; 4]> {
++    if usize::from(layout) < FIRST {
++        return None;
++    }
++    DEFINITIONS.with(|defs| {
++        let kind = defs.iter().find(|(_, d)| d.layout == u32::from(layout))?.0;
++        CHARACTER.with(|save| save.species_records.get(&kind.get()).copied())
++    })
++}
++
++#[forge::hook(offset = 0x5a3e30)]
++unsafe fn build_log(window: u32) -> u32 {
++    let result = original!(window);
++    if !unsafe { crate::weapon::guild::own(read(window, 80)) } {
++        return result;
++    }
++    DEFINITIONS.with(|defs| {
++        CHARACTER.with(|save| {
++            for (kind, d) in defs.iter() {
++                let Some(&[_, _, slain, captured]) = save.species_records.get(&kind.get()) else {
++                    continue;
++                };
++                unsafe {
++                    let count: u8 = read(window, COUNT);
++                    if slain + captured == 0 || count >= MAX_ROWS || (d.layout as usize) < FIRST {
++                        continue;
++                    }
++                    let row = gu!(0x7af37c, 20);
++                    if row == 0 {
++                        return;
++                    }
++                    set(row, 0, [0u32; 5]);
++                    set(row, 0, d.layout as u16);
++                    set(row, 2, (slain + captured).min(9999));
++                    set(row, 4, captured);
++                    set(window, ROWS + 4 * u32::from(count), row);
++                    set(window, COUNT, count + 1);
++                }
++            }
++        });
++    });
++    result
++}
++
++// GU has no size table for these species: like Hunter's Notes, show the size as a
++// percentage of the usual one, and no crown.
++#[forge::hook(offset = 0x5a9938)]
++unsafe fn draw_row(window: u32, part: u32, row: u32) -> u32 {
++    let result = original!(window, part, row);
++    unsafe {
++        let layout: u16 = read(row, 0);
++        let Some([largest, smallest, ..]) = custom(layout) else {
++            return result;
++        };
++        let messages: u32 = read(forge::mem::text_addr(), 0x1899220);
++        let name = gu!(0x55bc4c, messages, 3, u32::from(layout));
++        gu!(0x56e808, window, part, 5, name);
++        for (cell, size) in [(6, smallest), (8, largest)] {
++            if size != 0 {
++                let format = c"%u%%".as_ptr() as u32;
++                gu!(0x56e7b8, window, part, cell, format, u32::from(size));
++            }
++        }
++    }
++    result
++}
++
++pub(super) fn install(base: u32) {
++    forge::install_hook!(base, build_log);
++    forge::install_hook!(base, draw_row);
++}
+diff --git a/plugins/mhgu-sdk-runtime/src/species/mod.rs b/plugins/mhgu-sdk-runtime/src/species/mod.rs
+index 8c9aadc..1b0e7a6 100644
+--- a/plugins/mhgu-sdk-runtime/src/species/mod.rs
++++ b/plugins/mhgu-sdk-runtime/src/species/mod.rs
+@@ -14,6 +14,7 @@ use mhgu_sdk::{
+     },
+     sync::Shared,
+ };
++mod card;
+ mod custom;
+ mod hunt;
+ pub(crate) mod icon;
+@@ -298,6 +299,7 @@ unsafe extern "C" fn register_species(raw: *const SpeciesRegistration) -> i32 {
+         let base = forge::mem::text_addr();
+         forge::install_hook!(base, index);
+         hunt::install(base);
++        card::install(base);
+     }
+     if result == 0 {
+         crate::monster_rewards::try_activate_pending();
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/guild.rs b/plugins/mhgu-sdk-runtime/src/weapon/guild.rs
-index 97546c9..515a73b 100644
+index 97546c9..00cae0b 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/guild.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/guild.rs
 @@ -1,5 +1,6 @@
@@ -354,6 +463,15 @@ index 97546c9..515a73b 100644
  use crate::save::{self, CHARACTER, CardWeapon, DiaryWeapon, OwnedWeapon};
  use alloc::{ffi::CString, format, vec::Vec};
  use core::ffi::CStr;
+@@ -24,7 +25,7 @@ fn manager() -> u32 {
+     unsafe { read(forge::mem::text_addr(), GUILD) }
+ }
+ 
+-unsafe fn own(card: u32) -> bool {
++pub(crate) unsafe fn own(card: u32) -> bool {
+     let guild = manager();
+     guild != 0 && card != 0 && unsafe { gu!(0x166a30, guild, card, guild + 32) == 1 }
+ }
 @@ -353,7 +354,16 @@ unsafe fn draw_diary(view: u32) -> u32 {
                  let text = if saved.milestone == 0 {
                      format!("{title}  {name}")
@@ -658,9 +776,17 @@ index af664dc..b6a328b 100644
      forge::install_hook!(base, equipment_name);
      forge::install_hook!(base, equipment_overview);
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/mod.rs b/plugins/mhgu-sdk-runtime/src/weapon/mod.rs
-index 55e3154..517e3b8 100644
+index 55e3154..40f559a 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/mod.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/mod.rs
+@@ -1,6 +1,6 @@
+ //! Independent weapons, hunter styles and combat integration.
+ pub(crate) mod decorations;
+-mod guild;
++pub(crate) mod guild;
+ mod hud;
+ pub(crate) mod icon;
+ pub(crate) mod inventory;
 @@ -11,6 +11,7 @@ pub(crate) mod profile;
  mod quest_equipment;
  pub(crate) mod records;
