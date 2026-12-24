@@ -34,11 +34,12 @@
       },
       "model": "weapon\\frontier\\tonfa\\wi010",
       "offhand_model": "weapon\\frontier\\tonfa\\wi010_off",
-      "price": 100,
+      "price": 600,
       "shop": true,
       "forge_recipe": {
         "materials": [
-          [9, 1]
+          [318, 4],
+          [319, 1]
         ]
       },
       "effects": [
@@ -52,7 +53,8 @@
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [318, 6],
+              [319, 3]
             ]
           }
         },
@@ -63,7 +65,8 @@
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [320, 5],
+              [321, 3]
             ]
           }
         },
@@ -74,7 +77,8 @@
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [325, 4],
+              [329, 3]
             ]
           }
         },
@@ -85,7 +89,9 @@
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [329, 5],
+              [334, 2],
+              [332, 2]
             ]
           }
         },
@@ -96,7 +102,8 @@
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [330, 3],
+              [331, 3]
             ]
           }
         },
@@ -107,7 +114,8 @@
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [330, 5],
+              [333, 2]
             ]
           }
         },
@@ -118,7 +126,9 @@
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [331, 5],
+              [333, 3],
+              [337, 2]
             ]
           }
         },
