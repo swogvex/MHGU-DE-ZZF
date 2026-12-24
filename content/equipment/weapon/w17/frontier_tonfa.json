@@ -1965,6 +1965,110 @@
           "slots": 2
         }
       ]
+    },
+    {
+      "id": 50088,
+      "rarity": 7,
+      "name": {
+        "default": "Volja Carmeli",
+        "fre": "Volja Carmeli",
+        "spa": "Volja Carmeli",
+        "ger": "Volja Carmeli",
+        "ita": "Volja Carmeli",
+        "chT": "紅蓮獅子穿龍棍",
+        "chS": "红莲狮子穿龙棍"
+      },
+      "details": {
+        "default": "Voljang horn around a burning core.\nIt never cools, not even in water.",
+        "fre": "De la corne de Voljang autour d'un\ncœur ardent. L'eau ne l'éteint pas.",
+        "spa": "Cuerno de Voljang y un núcleo en\nllamas. No se enfría ni en el agua.",
+        "ger": "Voljang-Horn um einen glühenden Kern.\nNicht einmal Wasser kühlt sie ab.",
+        "ita": "Corno di Voljang e un nucleo ardente.\nNon si raffredda neanche in acqua.",
+        "chT": "以紅蓮獅子的角包覆火核製成。\n就算沉入水中也不會冷卻。",
+        "chS": "以红莲狮子的角包覆火核制成。\n就算沉入水中也不会冷却。"
+      },
+      "price": 20000,
+      "element": 1,
+      "archive": "arc\\weapon\\tf01\\088",
+      "model": "weapon\\tf01\\tf088\\tf_r088",
+      "offhand_model": "weapon\\tf01\\tf088\\tf_l088",
+      "forge_recipe": {
+        "materials": [
+          [33346, 4],
+          [33347, 3],
+          [33348, 2],
+          [461, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 195,
+          "element_value": 24,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [33346, 5],
+              [33350, 2],
+              [33351, 3],
+              [334, 3]
+            ]
+          }
+        },
+        {
+          "attack": 210,
+          "element_value": 26,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33353, 3],
+              [33354, 2],
+              [462, 2],
+              [330, 4]
+            ]
+          }
+        },
+        {
+          "attack": 260,
+          "element_value": 29,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33353, 5],
+              [33355, 2],
+              [33358, 2],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 295,
+          "element_value": 32,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33357, 3],
+              [33359, 2],
+              [33356, 1],
+              [31714, 1]
+            ]
+          }
+        },
+        {
+          "attack": 325,
+          "element_value": 35,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
     }
   ]
 }
