@@ -540,7 +540,7 @@ index ebc8004..0f5b033 100644
              0
          }
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/menu.rs b/plugins/mhgu-sdk-runtime/src/weapon/menu.rs
-index af664dc..ace4392 100644
+index af664dc..b6a328b 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/menu.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/menu.rs
 @@ -4,15 +4,15 @@ use super::{gu, icon, inventory, profile, read, set};
@@ -585,6 +585,53 @@ index af664dc..ace4392 100644
                      }
                      gu!(0x57f468, panel, ptr, 0, equipment, 0, flags, 0, 0);
                  });
+@@ -409,6 +411,18 @@ unsafe fn status_weapon(ui: u32) -> u32 {
+     out
+ }
+ 
++// The heading of the skill points page draws the class of the native record.
++#[forge::hook(offset = 0x631830)]
++unsafe fn skill_points_page(ui: u32, first: u32, details: u32, equipment: u32, compared: u32) -> u32 {
++    let out = original!(ui, first, details, equipment, compared);
++    unsafe {
++        if let Some(weapon) = records::display(equipment) {
++            gu!(0x56e6a8, ui, 55, 1, 0, u32::from(weapon.definition.kind.icon));
++        }
++    }
++    out
++}
++
+ // cUIOStatusEquipWindow is also used for the equipment rows in My Set.
+ #[forge::hook(offset = 0x630268)]
+ unsafe fn equipment_overview(ui: u32) -> u32 {
+@@ -575,6 +589,7 @@ pub(super) fn install(base: u32) {
+     forge::install_hook!(base, status_style);
+     forge::install_hook!(base, status_style_small);
+     forge::install_hook!(base, status_weapon);
++    forge::install_hook!(base, skill_points_page);
+     forge::install_hook!(base, sharpness_detail);
+     forge::install_hook!(base, equipment_name);
+     forge::install_hook!(base, equipment_overview);
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/mod.rs b/plugins/mhgu-sdk-runtime/src/weapon/mod.rs
+index 55e3154..517e3b8 100644
+--- a/plugins/mhgu-sdk-runtime/src/weapon/mod.rs
++++ b/plugins/mhgu-sdk-runtime/src/weapon/mod.rs
+@@ -11,6 +11,7 @@ pub(crate) mod profile;
+ mod quest_equipment;
+ pub(crate) mod records;
+ pub(crate) mod resource;
++mod skills;
+ mod stats;
+ pub(super) mod style;
+ pub(crate) mod trade;
+@@ -87,6 +88,7 @@ pub(super) fn install(base: u32) -> bool {
+     menu::install(base);
+     model::install(base);
+     stats::install(base);
++    skills::install(base);
+     records::install(base);
+     party::install();
+     quest_equipment::install(base);
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/model/part_motion.rs b/plugins/mhgu-sdk-runtime/src/weapon/model/part_motion.rs
 index fd446bc..6936ac6 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/model/part_motion.rs
@@ -598,6 +645,114 @@ index fd446bc..6936ac6 100644
              return None;
          }
          let motion = gu!(0x53a058, actor);
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/skills.rs b/plugins/mhgu-sdk-runtime/src/weapon/skills.rs
+new file mode 100644
+index 0000000..c46c185
+--- /dev/null
++++ b/plugins/mhgu-sdk-runtime/src/weapon/skills.rs
+@@ -0,0 +1,78 @@
++//! GU picks some skill values by weapon class. A weapon of a new class is a
++//! Great Sword to GU in a quest, and the hidden native weapon in town, so each
++//! new class borrows the class it plays like.
++use super::{inventory, read, records};
++
++const GREAT_SWORD: u8 = 0;
++const SWORD_SHIELD: u8 = 1;
++const HAMMER: u8 = 2;
++const SWITCH_AXE: u8 = 8;
++const DUAL_BLADES: u8 = 11;
++const CHARGE_BLADE: u8 = 14;
++
++unsafe fn borrowed(equipment: u32) -> Option<u8> {
++    match unsafe { records::display(equipment) }?.definition.equipment.weapon.get() {
++        16 => Some(CHARGE_BLADE), // Magnet Spike
++        17 => Some(DUAL_BLADES),  // Tonfa
++        18 => Some(SWITCH_AXE),   // Accel Axe
++        _ => None,
++    }
++}
++
++/// The class whose mark the status screen shows for one skill (GU skillData).
++pub(super) unsafe fn listed(equipment: u32, skill: u32) -> Option<u8> {
++    let kind = unsafe { borrowed(equipment) }?;
++    Some(match (kind, skill) {
++        (DUAL_BLADES, 168..=171) => SWORD_SHIELD, // the Tonfa guards
++        (CHARGE_BLADE, 137) => GREAT_SWORD,       // no phials
++        (SWITCH_AXE, 172 | 173 | 306) => HAMMER,  // its blasts stun
++        _ => kind,
++    })
++}
++
++/// GU 2AD1CC, the multiplier of Critical Element, with the borrowed class.
++extern "C" fn critical_element(actor: u32, hit: u32) -> u32 {
++    unsafe {
++        if read::<u16>(hit, 72) & 752 == 0 {
++            return 1f32.to_bits();
++        }
++        let equipment = inventory::actor_equipment(actor);
++        let kind = borrowed(equipment).unwrap_or_else(|| read(equipment, 1236));
++        read(forge::mem::text_addr() + 0x16287ac, 4 * u32::from(kind))
++    }
++}
++
++// GU returns this float in s0. Rust's soft-float ABI uses r0.
++#[unsafe(naked)]
++unsafe extern "C" fn critical_element_rate() {
++    core::arch::naked_asm!(
++        "push {{r4,lr}}",
++        "bl {rate}",
++        "vmov s0,r0",
++        "pop {{r4,pc}}",
++        rate = sym critical_element,
++    );
++}
++
++// The sharpness Offensive Guard gives back is a table by class.
++#[forge::hook(offset = 0x2ac990)]
++unsafe fn offensive_guard(actor: u32) -> u32 {
++    unsafe {
++        let equipment = inventory::actor_equipment(actor);
++        match borrowed(equipment) {
++            Some(kind) => inventory::with_weapon_kind(equipment, kind, || original!(actor)),
++            None => original!(actor),
++        }
++    }
++}
++
++pub(super) fn install(base: u32) {
++    unsafe {
++        forge::sys::hook::forge_hook_create(
++            (base + 0x2ad1cc) as _,
++            critical_element_rate as _,
++            core::ptr::null_mut(),
++        );
++    }
++    forge::install_hook!(base, offensive_guard);
++}
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/stats.rs b/plugins/mhgu-sdk-runtime/src/weapon/stats.rs
+index 86c0431..ef28d19 100644
+--- a/plugins/mhgu-sdk-runtime/src/weapon/stats.rs
++++ b/plugins/mhgu-sdk-runtime/src/weapon/stats.rs
+@@ -1,6 +1,6 @@
+ //! GU 1.4 weapon stat readers used by equipment details and DEE34's
+ //! transient hunter stat calculation. Never edit the 44-byte save record.
+-use super::{gu, inventory, profile};
++use super::{gu, inventory, profile, skills};
+ use crate::weapon::records;
+ 
+ // DDD48 writes the points through record+40. It skips jewels on an empty
+@@ -150,8 +150,9 @@ unsafe fn skill_applicable(manager: u32, member: u32, equipment: u32, skill: u32
+     }
+     if let Some(weapon) = weapon {
+         let stored = unsafe { *((equipment + 1236) as *const u8) };
+-        let kind = weapon.definition.native.map_or(if weapon.definition.kind.ranged { 10 } else { 0 }, |n| n.kind);
+-        if stored != kind && (weapon.definition.native.is_some() || ranged_kind(u32::from(stored)) != weapon.definition.kind.ranged) {
++        let listed = unsafe { skills::listed(equipment, skill) };
++        let kind = listed.unwrap_or_else(|| weapon.definition.native.map_or(if weapon.definition.kind.ranged { 10 } else { 0 }, |n| n.kind));
++        if stored != kind && (listed.is_some() || weapon.definition.native.is_some() || ranged_kind(u32::from(stored)) != weapon.definition.kind.ranged) {
+             let mut view = unsafe { (equipment as *const [u32; 344]).read_unaligned() };
+             let copy = view.as_mut_ptr() as u32;
+             unsafe { ((copy + 1236) as *mut u8).write(kind) };
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/style/manual.rs b/plugins/mhgu-sdk-runtime/src/weapon/style/manual.rs
 index 3ad6cbf..d0ecede 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/style/manual.rs
