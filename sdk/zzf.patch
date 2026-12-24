@@ -105,6 +105,28 @@ index cc68de7..10aeda1 100644
      let equipment: &'static WeaponEquipment = Box::leak(Box::new(item.equipment));
      let levels: &'static [EquipmentLevel] = Box::leak(item.levels.into_boxed_slice());
  
+diff --git a/plugins/mhgu-sdk-runtime/src/equipment/tables.rs b/plugins/mhgu-sdk-runtime/src/equipment/tables.rs
+index ef9c292..120dd10 100644
+--- a/plugins/mhgu-sdk-runtime/src/equipment/tables.rs
++++ b/plugins/mhgu-sdk-runtime/src/equipment/tables.rs
+@@ -413,7 +413,7 @@ pub(super) unsafe fn write_weapon_base(
+         write_at::<u8>(row_ptr, 12, entry.snd_material);
+         write_at::<u8>(row_ptr, 13, entry.max_lv_for_limit); // overwritten in sub_13DDB0
+         write_at::<u8>(row_ptr, 14, entry.max_lv_for_limit);
+-        write_at::<u8>(row_ptr, 15, entry.rarity);
++        write_at::<u8>(row_ptr, 15, entry.rarity - 1); // GU counts from 0
+         write_at::<u32>(row_ptr, 16, entry.price);
+         write_at::<u8>(row_ptr, 20, entry.price_change_lv);
+         write_at::<u16>(row_ptr, variant.sort_offset(), entry.sort_id);
+@@ -612,7 +612,7 @@ pub(super) unsafe fn write_armor_series(
+         write_at::<u8>(row_ptr, 28, entry.unique_resist);
+         write_at::<u8>(row_ptr, 29, entry.unique_resist_id);
+         write_at::<[i8; 5]>(row_ptr, 30, entry.resist);
+-        write_at::<u8>(row_ptr, 115, entry.rarity);
++        write_at::<u8>(row_ptr, 115, entry.rarity - 1); // GU counts from 0
+         write_at::<u8>(row_ptr, 116, entry.max_lv);
+         write_at::<u8>(row_ptr, 117, entry.max_lv_for_limit);
+         write_at::<u8>(row_ptr, 118, entry.defense);
 diff --git a/plugins/mhgu-sdk-runtime/src/equipment/wide.rs b/plugins/mhgu-sdk-runtime/src/equipment/wide.rs
 index e5af14f..190d484 100644
 --- a/plugins/mhgu-sdk-runtime/src/equipment/wide.rs
