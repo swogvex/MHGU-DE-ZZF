@@ -272,6 +272,660 @@
           "slots": 2
         }
       ]
+    },
+    {
+      "id": 50319,
+      "rarity": 2,
+      "name": {
+        "default": "Wish Master",
+        "fre": "Maître des vœux",
+        "spa": "Maestro del Deseo",
+        "ger": "Herr der Wünsche",
+        "ita": "Signore dei desideri",
+        "chT": "願望磁斬錘",
+        "chS": "愿望磁斩锤"
+      },
+      "details": {
+        "default": "They say it grants one wish: that\nyour next blow lands true.",
+        "fre": "On dit qu'elle exauce un vœu : que\nle prochain coup touche juste.",
+        "spa": "Dicen que concede un deseo: que tu\npróximo golpe sea certero.",
+        "ger": "Sie soll einen Wunsch erfüllen: dass\nder nächste Hieb richtig sitzt.",
+        "ita": "Si dice che esaudisca un desiderio:\nche il prossimo colpo vada a segno.",
+        "chT": "傳說能實現持有者的一個願望：\n讓下一擊正中要害。",
+        "chS": "传说能实现持有者的一个愿望：\n让下一击正中要害。"
+      },
+      "price": 1600,
+      "price_change_level": 4,
+      "archive": "arc\\weapon\\w05\\019",
+      "model": "weapon\\w05\\mbg019\\mbg019",
+      "forge_recipe": {
+        "materials": [
+          [320, 3],
+          [408, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 100,
+          "affinity": 10,
+          "sharpness_type": 12,
+          "sharpness_level": 0,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [320, 4],
+              [319, 4]
+            ]
+          }
+        },
+        {
+          "attack": 120,
+          "affinity": 10,
+          "sharpness_type": 17,
+          "sharpness_level": 5,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [325, 3],
+              [409, 3]
+            ]
+          }
+        },
+        {
+          "attack": 145,
+          "affinity": 15,
+          "sharpness_type": 13,
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [329, 4],
+              [414, 2]
+            ]
+          }
+        },
+        {
+          "attack": 175,
+          "affinity": 15,
+          "sharpness_type": 16,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [334, 3],
+              [332, 2],
+              [415, 3]
+            ]
+          }
+        },
+        {
+          "attack": 205,
+          "affinity": 20,
+          "sharpness_type": 18,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [330, 4],
+              [416, 2]
+            ]
+          }
+        },
+        {
+          "attack": 250,
+          "affinity": 20,
+          "sharpness_type": 68,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [331, 4],
+              [333, 2],
+              [417, 2]
+            ]
+          }
+        },
+        {
+          "attack": 275,
+          "affinity": 25,
+          "sharpness_type": 14,
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [333, 3],
+              [338, 1],
+              [428, 2]
+            ]
+          }
+        },
+        {
+          "attack": 305,
+          "affinity": 25,
+          "sharpness_type": 129,
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50302,
+      "rarity": 3,
+      "name": {
+        "default": "Demon Flamespike",
+        "fre": "Démon de feu",
+        "spa": "Demonio de Fuego",
+        "ger": "Flammendämon",
+        "ita": "Demone di fuoco",
+        "chT": "炎魔磁斬錘",
+        "chS": "炎魔磁斩锤"
+      },
+      "details": {
+        "default": "Red veins run through black steel.\nUragaan heat feeds the demon inside.",
+        "fre": "Des veines rouges dans l'acier noir.\nLa chaleur d'Uragaan la nourrit.",
+        "spa": "Venas rojas en acero negro. El calor\nde Uragaan alimenta a su demonio.",
+        "ger": "Rote Adern in schwarzem Stahl.\nUragaans Hitze nährt den Dämon.",
+        "ita": "Vene rosse nell'acciaio nero. Il\ncalore di Uragaan nutre il demone.",
+        "chT": "黑鋼上布滿紅色紋路。\n爆錘龍的高熱餵養著炎魔。",
+        "chS": "黑钢上布满红色纹路。\n爆锤龙的高热喂养着炎魔。"
+      },
+      "price": 3000,
+      "price_change_level": 3,
+      "element": 1,
+      "archive": "arc\\weapon\\w05\\002",
+      "model": "weapon\\w05\\mbg002\\mbg002",
+      "forge_recipe": {
+        "materials": [
+          [1047, 3],
+          [1050, 2],
+          [460, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 125,
+          "element_value": 14,
+          "sharpness_type": 17,
+          "sharpness_level": 5,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [1053, 1],
+              [1055, 2],
+              [460, 3]
+            ]
+          }
+        },
+        {
+          "attack": 145,
+          "element_value": 17,
+          "sharpness_type": 13,
+          "sharpness_level": 7,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [1048, 3],
+              [461, 2],
+              [329, 3]
+            ]
+          }
+        },
+        {
+          "attack": 175,
+          "element_value": 20,
+          "sharpness_type": 16,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1051, 4],
+              [461, 4],
+              [334, 3]
+            ]
+          }
+        },
+        {
+          "attack": 205,
+          "element_value": 22,
+          "sharpness_type": 18,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1049, 3],
+              [462, 2],
+              [330, 3]
+            ]
+          }
+        },
+        {
+          "attack": 260,
+          "element_value": 27,
+          "sharpness_type": 68,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1052, 4],
+              [1054, 1],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 290,
+          "element_value": 31,
+          "sharpness_type": 14,
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1056, 3],
+              [1059, 1],
+              [462, 5],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 315,
+          "element_value": 34,
+          "sharpness_type": 129,
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50337,
+      "rarity": 3,
+      "name": {
+        "default": "Demon Aquaspike",
+        "fre": "Démon d'eau",
+        "spa": "Demonio de Agua",
+        "ger": "Wasserdämon",
+        "ita": "Demone d'acqua",
+        "chT": "水魔磁斬錘",
+        "chS": "水魔磁斩锤"
+      },
+      "details": {
+        "default": "Blue veins run through black steel.\nThe demon inside smells of the sea.",
+        "fre": "Des veines bleues dans l'acier noir.\nSon démon a l'odeur de la mer.",
+        "spa": "Venas azules en acero negro.\nSu demonio huele a mar.",
+        "ger": "Blaue Adern in schwarzem Stahl.\nDer Dämon darin riecht nach Meer.",
+        "ita": "Vene azzurre nell'acciaio nero.\nIl suo demone sa di mare.",
+        "chT": "黑鋼上布滿藍色紋路。\n沉睡其中的水魔帶著海的氣息。",
+        "chS": "黑钢上布满蓝色纹路。\n沉睡其中的水魔带着海的气息。"
+      },
+      "price": 3000,
+      "price_change_level": 3,
+      "element": 2,
+      "archive": "arc\\weapon\\w05\\037",
+      "model": "weapon\\w05\\mbg037\\mbg037",
+      "forge_recipe": {
+        "materials": [
+          [842, 3],
+          [845, 2],
+          [468, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 120,
+          "element_value": 15,
+          "sharpness_type": 17,
+          "sharpness_level": 5,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [848, 1],
+              [851, 1],
+              [468, 3]
+            ]
+          }
+        },
+        {
+          "attack": 140,
+          "element_value": 18,
+          "sharpness_type": 13,
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [843, 3],
+              [469, 2],
+              [329, 3]
+            ]
+          }
+        },
+        {
+          "attack": 170,
+          "element_value": 21,
+          "sharpness_type": 16,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [846, 3],
+              [849, 1],
+              [469, 4]
+            ]
+          }
+        },
+        {
+          "attack": 200,
+          "element_value": 23,
+          "sharpness_type": 18,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [844, 3],
+              [470, 2],
+              [330, 3]
+            ]
+          }
+        },
+        {
+          "attack": 255,
+          "element_value": 28,
+          "sharpness_type": 68,
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [847, 3],
+              [852, 1],
+              [470, 3]
+            ]
+          }
+        },
+        {
+          "attack": 285,
+          "element_value": 32,
+          "sharpness_type": 14,
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [850, 1],
+              [854, 3],
+              [470, 5],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 310,
+          "element_value": 35,
+          "sharpness_type": 129,
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50338,
+      "rarity": 3,
+      "name": {
+        "default": "Demon Stormspike",
+        "fre": "Démon de foudre",
+        "spa": "Demonio de Trueno",
+        "ger": "Donnerdämon",
+        "ita": "Demone di tuono",
+        "chT": "雷魔磁斬錘",
+        "chS": "雷魔磁斩锤"
+      },
+      "details": {
+        "default": "Yellow veins run through black steel.\nIts demon strikes before you think.",
+        "fre": "Des veines jaunes dans l'acier noir.\nSon démon frappe avant vous.",
+        "spa": "Venas amarillas en acero negro.\nSu demonio golpea antes que tú.",
+        "ger": "Gelbe Adern in schwarzem Stahl.\nDer Dämon darin ist schneller als du.",
+        "ita": "Vene gialle nell'acciaio nero.\nIl suo demone colpisce per primo.",
+        "chT": "黑鋼上布滿黃色紋路。\n雷魔出手比思緒更快。",
+        "chS": "黑钢上布满黄色纹路。\n雷魔出手比思绪更快。"
+      },
+      "price": 3000,
+      "price_change_level": 3,
+      "element": 3,
+      "archive": "arc\\weapon\\w05\\038",
+      "model": "weapon\\w05\\mbg038\\mbg038",
+      "forge_recipe": {
+        "materials": [
+          [874, 3],
+          [877, 2],
+          [463, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 115,
+          "affinity": 10,
+          "element_value": 14,
+          "sharpness_type": 17,
+          "sharpness_level": 5,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [880, 1],
+              [885, 2],
+              [463, 3]
+            ]
+          }
+        },
+        {
+          "attack": 135,
+          "affinity": 10,
+          "element_value": 17,
+          "sharpness_type": 13,
+          "sharpness_level": 7,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [875, 3],
+              [464, 2],
+              [329, 3]
+            ]
+          }
+        },
+        {
+          "attack": 165,
+          "affinity": 10,
+          "element_value": 19,
+          "sharpness_type": 16,
+          "sharpness_level": 9,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [881, 1],
+              [878, 3],
+              [464, 4]
+            ]
+          }
+        },
+        {
+          "attack": 195,
+          "affinity": 10,
+          "element_value": 21,
+          "sharpness_type": 18,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [876, 3],
+              [465, 2],
+              [330, 3]
+            ]
+          }
+        },
+        {
+          "attack": 245,
+          "affinity": 10,
+          "element_value": 26,
+          "sharpness_type": 68,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [879, 3],
+              [884, 1],
+              [465, 3]
+            ]
+          }
+        },
+        {
+          "attack": 270,
+          "affinity": 10,
+          "element_value": 30,
+          "sharpness_type": 14,
+          "sharpness_level": 10,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [882, 1],
+              [890, 1],
+              [465, 5],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 300,
+          "affinity": 10,
+          "element_value": 33,
+          "sharpness_type": 129,
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50339,
+      "rarity": 3,
+      "name": {
+        "default": "Demon Frostspike",
+        "fre": "Démon de glace",
+        "spa": "Demonio de Hielo",
+        "ger": "Eisdämon",
+        "ita": "Demone di ghiaccio",
+        "chT": "冰魔磁斬錘",
+        "chS": "冰魔磁斩锤"
+      },
+      "details": {
+        "default": "White veins run through black steel.\nIts demon is as heavy as Gammoth.",
+        "fre": "Des veines blanches dans l'acier noir.\nSon démon pèse autant que Gammoth.",
+        "spa": "Venas blancas en acero negro.\nSu demonio pesa como un Gammoth.",
+        "ger": "Weiße Adern in schwarzem Stahl.\nDer Dämon wiegt so viel wie Gammoth.",
+        "ita": "Vene bianche nell'acciaio nero.\nIl suo demone pesa quanto Gammoth.",
+        "chT": "黑鋼上布滿白色紋路。\n冰魔如巨獸般沉重。",
+        "chS": "黑钢上布满白色纹路。\n冰魔如巨兽般沉重。"
+      },
+      "price": 3000,
+      "price_change_level": 3,
+      "element": 5,
+      "archive": "arc\\weapon\\w05\\039",
+      "model": "weapon\\w05\\mbg039\\mbg039",
+      "forge_recipe": {
+        "materials": [
+          [1297, 3],
+          [1300, 2],
+          [1309, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 130,
+          "element_value": 13,
+          "sharpness_type": 17,
+          "sharpness_level": 5,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [1303, 2],
+              [1306, 1],
+              [1309, 3]
+            ]
+          }
+        },
+        {
+          "attack": 150,
+          "element_value": 16,
+          "sharpness_type": 13,
+          "sharpness_level": 7,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [1298, 3],
+              [466, 2],
+              [329, 3]
+            ]
+          }
+        },
+        {
+          "attack": 180,
+          "element_value": 19,
+          "sharpness_type": 16,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1301, 4],
+              [1304, 2],
+              [1310, 3]
+            ]
+          }
+        },
+        {
+          "attack": 210,
+          "element_value": 21,
+          "sharpness_type": 18,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1299, 3],
+              [467, 2],
+              [330, 3]
+            ]
+          }
+        },
+        {
+          "attack": 265,
+          "element_value": 25,
+          "sharpness_type": 68,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1302, 3],
+              [1307, 1],
+              [1311, 3]
+            ]
+          }
+        },
+        {
+          "attack": 295,
+          "element_value": 28,
+          "sharpness_type": 14,
+          "sharpness_level": 10,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1305, 3],
+              [1314, 1],
+              [467, 5],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "element_value": 31,
+          "sharpness_type": 129,
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
     }
   ]
 }

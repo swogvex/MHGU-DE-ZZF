@@ -17,6 +17,7 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ### Added
 
+- Ten more Tonfas (Caravan Strike, Neko Punch, Venham Seeker, Red Neko Knuckle, Black Neko Fluffy, Rubino Ende, Justice Croix, Stormgear, Vrage Nightshade, Excited Felyne) and five more Magnet Spikes (Wish Master, Demon Flamespike, Aquaspike, Stormspike and Frostspike), rarity 1 to 3. All start in Low Rank and reach G Rank in seven or eight levels, on GU's own scale. Players need 15 more weapon models (INSTALL, section 2).
 - Six Tonfas (Steel Ende, Kut-Ku Jember, Excited Melynx, Flaming Rathalos Tonfa, Brachy Feeling, Fatalis Tonfa) and four Magnet Spikes (Iron, Carp, Sandwich, Frost), from rarity 1 to 10, forged and upgraded with the game's own materials. Their looks are 403JT's models, which the player prepares with `fix_weapon_models.py` (INSTALL, section 2).
 - Names, descriptions, control lists and hunt prompts of the new weapons and Extreme styles in every language MHGU has (`content/style/text.json`), with the game's own names for moves. They follow the language of the save. Also a colour of its own for each new weapon in the Guild Card's weapon usage chart.
 - The shop and smithy pictures of the Magnet Spikes and Accel Axes are centred, whatever weapon the hunter carries.

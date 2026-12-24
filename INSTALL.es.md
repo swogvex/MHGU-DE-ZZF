@@ -48,7 +48,7 @@ Las armas y los estilos nuevos necesitan archivos hechos a partir de Monster Hun
 
 Primero extrae el zip de ZZF entero en una carpeta nueva (no dentro de `mods\`). Junto a su `INSTALL-ZZF.bat`, pon tus archivos en una carpeta llamada `player-files`, con las rutas que indica `player-files.sha256` (`player-files\romfs\nativeNX\plugins\tonfa.nro`, etc.). Guarda esa carpeta: la necesitas otra vez en cada actualización.
 
-Las seis Tonfas y las cuatro Magnet Spikes con aspecto propio usan los modelos del [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2 de 403JT, que antes necesitan un pequeño arreglo. Instala [Python](https://www.python.org/downloads/) 3.12 o posterior y extrae el zip de 403JT en cualquier sitio fuera de `mods\`. Después abre la carpeta de ZZF en el Explorador, escribe `cmd` en su barra de direcciones, pulsa Intro y ejecuta estos dos comandos, con la ruta de la carpeta `Magnet-Spike` extraída en lugar de `<Magnet-Spike>` (si Windows no encuentra `python`, escribe `py`):
+Las 16 Tonfas y las nueve Magnet Spikes con aspecto propio usan los modelos del [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2 de 403JT, que antes necesitan un pequeño arreglo. Instala [Python](https://www.python.org/downloads/) 3.12 o posterior y extrae el zip de 403JT en cualquier sitio fuera de `mods\`. Después abre la carpeta de ZZF en el Explorador, escribe `cmd` en su barra de direcciones, pulsa Intro y ejecuta estos dos comandos, con la ruta de la carpeta `Magnet-Spike` extraída en lugar de `<Magnet-Spike>` (si Windows no encuentra `python`, escribe `py`):
 
 ```bat
 python fix_weapon_models.py "<Magnet-Spike>\romfs\nativeNX\arc\weapon\tf01" "player-files\romfs\nativeNX\arc\weapon\tf01"
