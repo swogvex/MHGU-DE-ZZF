@@ -37,9 +37,10 @@ ZZF stays on these versions on purpose: it moves to a newer one only after testi
 | Magnet Spike | weapon type 16, weapons 4097 and 4098, and ZZF's own in 50300 to 50399 |
 | Tonfa | weapon type 17, weapons 4353 and 4354, and ZZF's own in 50000 to 50299 |
 | Accel Axe | weapon type 18, weapons 4609 to 4611 and 4865 to 4867 |
+| Voljang's gear | weapons 13530, 24735, 24741, 24750 and 24756, armour sets 11877 and 11878 |
 | Extreme styles | styles 10 to 15: Great Sword, Dual Blades, Long Sword, Switch Axe, Sword & Shield, Gunlance |
 
-Except for ZZF's own weapons, these are mhgu-mods' numbers, so its saves and ZZF's agree on them. mhgu-mods alone does not know ZZF's own weapons: do not play a save that has them without ZZF. All are kept in the save folder in `mhgu-sdk-<slot>.json`, beside the game's save.
+Except for ZZF's own weapons and Voljang's gear, these are mhgu-mods' numbers, so its saves and ZZF's agree on them. mhgu-mods alone does not know ZZF's own gear: do not play a save that has it without ZZF. All are kept in the save folder in `mhgu-sdk-<slot>.json`, beside the game's save.
 
 ## Not tested
 

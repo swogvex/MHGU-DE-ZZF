@@ -1,0 +1,116 @@
+{
+  "weapon": 7,
+  "archive": "arc\\frontier\\volja_ignik",
+  "equipments": [
+    {
+      "id": 24741,
+      "rarity": 7,
+      "name": {
+        "default": "Volja Ignik",
+        "fre": "Volja Ignik",
+        "spa": "Volja Ignik",
+        "ger": "Volja Ignik",
+        "ita": "Volja Ignik",
+        "chT": "紅蓮獅子太刀",
+        "chS": "红莲狮子太刀"
+      },
+      "details": {
+        "default": "Lava still runs along this blade.\nIts scabbard smokes when it is drawn.",
+        "fre": "La lave court encore sur cette lame.\nSon fourreau fume dès qu'on la tire.",
+        "spa": "La lava aún corre por esta hoja.\nSu vaina humea al desenvainarla.",
+        "ger": "Lava fließt noch über diese Klinge.\nBeim Ziehen raucht die Scheide.",
+        "ita": "La lava scorre ancora su questa lama.\nIl fodero fuma quando la si estrae.",
+        "chT": "刀身上仍有熔岩流淌。\n出鞘之時，鞘口生煙。",
+        "chS": "刀身上仍有熔岩流淌。\n出鞘之时，鞘口生烟。"
+      },
+      "price": 20000,
+      "element": 1,
+      "sound_request": 164,
+      "sound_material": 1,
+      "model": "weapon\\volja\\ignik",
+      "offhand_model": "weapon\\volja\\ignik_off",
+      "forge_recipe": {
+        "materials": [
+          [33350, 2],
+          [33347, 3],
+          [33346, 3],
+          [461, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 180,
+          "affinity": 10,
+          "element_value": 28,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [33350, 3],
+              [33351, 3],
+              [33352, 1],
+              [334, 3]
+            ]
+          }
+        },
+        {
+          "attack": 195,
+          "affinity": 10,
+          "element_value": 30,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33353, 3],
+              [33354, 2],
+              [462, 2],
+              [330, 4]
+            ]
+          }
+        },
+        {
+          "attack": 250,
+          "affinity": 10,
+          "element_value": 32,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33357, 2],
+              [33354, 3],
+              [33358, 2],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 285,
+          "affinity": 10,
+          "element_value": 34,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33357, 3],
+              [33359, 2],
+              [33356, 1],
+              [31714, 1]
+            ]
+          }
+        },
+        {
+          "attack": 315,
+          "affinity": 10,
+          "element_value": 36,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,675 @@
+{
+  "archive": {
+    "male": "arc\\frontier\\volja_11878_m",
+    "female": "arc\\frontier\\volja_11878_f"
+  },
+  "equipments": [
+    {
+      "id": 11878,
+      "part": 0,
+      "sort_id": 11878,
+      "symbol_color": 1,
+      "rarity": 7,
+      "price": 11000,
+      "name": {
+        "default": "Voljang Cap",
+        "fre": "Calot Voljang",
+        "spa": "Gorro de Voljang",
+        "ger": "Voljang-Kappe",
+        "ita": "Cappello Voljang",
+        "chT": "紅蓮獅子帽",
+        "chS": "红莲狮子帽"
+      },
+      "details": {
+        "default": "Lined with Voljang mane. It keeps the\nmind cold while all else burns.",
+        "fre": "Doublé de crinière de Voljang.\nLa tête reste froide quand tout brûle.",
+        "spa": "Forrado con melena de Voljang.\nMente fría cuando todo arde.",
+        "ger": "Mit Voljang-Mähne gefüttert. Hält den\nKopf kühl, wenn alles andere brennt.",
+        "ita": "Foderato di criniera di Voljang. Tiene\nla mente fredda quando tutto brucia.",
+        "chT": "內襯獅鬃。\n縱使四周烈焰，頭腦依然冷靜。",
+        "chS": "内衬狮鬃。\n纵使四周烈焰，头脑依然冷静。"
+      },
+      "male_wearable": true,
+      "female_wearable": true,
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "resistances": [5, -1, -3, -5, 4],
+      "slots": 1,
+      "skills": [
+        [18, 3],
+        [70, 2],
+        [98, 1]
+      ],
+      "model": {
+        "male": "armor\\head\\m_11878",
+        "female": "armor\\head\\f_11878"
+      },
+      "forge_recipe": {
+        "materials": [
+          [33350, 2],
+          [33347, 2],
+          [33346, 2],
+          [461, 2]
+        ]
+      },
+      "levels": [
+        {
+          "defense": 35,
+          "upgrade_recipe": {
+            "materials": [
+              [348, 1]
+            ]
+          }
+        },
+        {
+          "defense": 39,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 43,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 47,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1],
+              [33351, 1]
+            ]
+          }
+        },
+        {
+          "defense": 52,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 55,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1],
+              [33350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 58,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33353, 1]
+            ]
+          }
+        },
+        {
+          "defense": 63,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33358, 1]
+            ]
+          }
+        },
+        {
+          "defense": 67,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33357, 1]
+            ]
+          }
+        },
+        {
+          "defense": 73,
+          "limit": true
+        }
+      ]
+    },
+    {
+      "id": 11878,
+      "part": 1,
+      "sort_id": 11878,
+      "symbol_color": 1,
+      "rarity": 7,
+      "price": 11000,
+      "name": {
+        "default": "Voljang Vest",
+        "fre": "Tunique Voljang",
+        "spa": "Chaleco de Voljang",
+        "ger": "Voljang-Weste",
+        "ita": "Pettorina Voljang",
+        "chT": "紅蓮獅子輕甲",
+        "chS": "红莲狮子轻甲"
+      },
+      "details": {
+        "default": "Light enough to aim in, tough enough\nto stand beside an erupting volcano.",
+        "fre": "Assez légère pour viser, assez solide\npour braver un volcan en éruption.",
+        "spa": "Ligero para apuntar y resistente como\npara aguantar un volcán en erupción.",
+        "ger": "Leicht genug zum Zielen, zäh genug,\num neben einem Vulkan zu bestehen.",
+        "ita": "Leggera per mirare, robusta abbastanza\nda resistere accanto a un vulcano.",
+        "chT": "輕便得足以瞄準，\n堅韌得足以立於噴發的火山旁。",
+        "chS": "轻便得足以瞄准，\n坚韧得足以立于喷发的火山旁。"
+      },
+      "male_wearable": true,
+      "female_wearable": true,
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "resistances": [5, -1, -3, -5, 4],
+      "slots": 1,
+      "skills": [
+        [18, 1],
+        [70, 2],
+        [98, 3]
+      ],
+      "model": {
+        "male": "armor\\body\\m_11878",
+        "female": "armor\\body\\f_11878"
+      },
+      "forge_recipe": {
+        "materials": [
+          [33346, 4],
+          [33348, 3],
+          [33351, 2],
+          [461, 2]
+        ]
+      },
+      "levels": [
+        {
+          "defense": 35,
+          "upgrade_recipe": {
+            "materials": [
+              [348, 1]
+            ]
+          }
+        },
+        {
+          "defense": 39,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 43,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 47,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1],
+              [33351, 1]
+            ]
+          }
+        },
+        {
+          "defense": 52,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 55,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1],
+              [33350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 58,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33353, 1]
+            ]
+          }
+        },
+        {
+          "defense": 63,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33358, 1]
+            ]
+          }
+        },
+        {
+          "defense": 67,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33357, 1]
+            ]
+          }
+        },
+        {
+          "defense": 73,
+          "limit": true
+        }
+      ]
+    },
+    {
+      "id": 11878,
+      "part": 2,
+      "sort_id": 11878,
+      "symbol_color": 1,
+      "rarity": 7,
+      "price": 11000,
+      "name": {
+        "default": "Voljang Guard",
+        "fre": "Gardes Voljang",
+        "spa": "Guardabr. Voljang",
+        "ger": "Voljang-Armschutz",
+        "ita": "Protezioni Voljang",
+        "chT": "紅蓮獅子手甲",
+        "chS": "红莲狮子手甲"
+      },
+      "details": {
+        "default": "Steady hands, warm fingers. Powder\nmust be kept well away from them.",
+        "fre": "Mains sûres et doigts au chaud. Tenez\nla poudre loin de ces gardes.",
+        "spa": "Pulso firme y dedos calientes. Mejor\nmantener la pólvora lejos de ellos.",
+        "ger": "Ruhige Hände, warme Finger. Schwarz-\npulver hält man besser fern davon.",
+        "ita": "Mano ferma e dita al caldo. La polvere\nda sparo va tenuta ben lontana.",
+        "chT": "手穩指暖。\n火藥務必離遠一點。",
+        "chS": "手稳指暖。\n火药务必离远一点。"
+      },
+      "male_wearable": true,
+      "female_wearable": true,
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "resistances": [5, -1, -3, -5, 4],
+      "slots": 0,
+      "skills": [
+        [18, 2],
+        [70, 3],
+        [98, 1]
+      ],
+      "model": {
+        "male": "armor\\arm\\m_11878",
+        "female": "armor\\arm\\f_11878"
+      },
+      "forge_recipe": {
+        "materials": [
+          [33347, 3],
+          [33346, 2],
+          [33348, 2]
+        ]
+      },
+      "levels": [
+        {
+          "defense": 35,
+          "upgrade_recipe": {
+            "materials": [
+              [348, 1]
+            ]
+          }
+        },
+        {
+          "defense": 39,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 43,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 47,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1],
+              [33351, 1]
+            ]
+          }
+        },
+        {
+          "defense": 52,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 55,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1],
+              [33350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 58,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33353, 1]
+            ]
+          }
+        },
+        {
+          "defense": 63,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33358, 1]
+            ]
+          }
+        },
+        {
+          "defense": 67,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33357, 1]
+            ]
+          }
+        },
+        {
+          "defense": 73,
+          "limit": true
+        }
+      ]
+    },
+    {
+      "id": 11878,
+      "part": 3,
+      "sort_id": 11878,
+      "symbol_color": 1,
+      "rarity": 7,
+      "price": 11000,
+      "name": {
+        "default": "Voljang Coat",
+        "fre": "Taille Voljang",
+        "spa": "Cota de Voljang",
+        "ger": "Voljang-Waffenrock",
+        "ita": "Fiancale Voljang",
+        "chT": "紅蓮獅子護腰",
+        "chS": "红莲狮子护腰"
+      },
+      "details": {
+        "default": "Its pockets keep shots dry and hot.\nIt smells faintly of ash.",
+        "fre": "Ses poches gardent les tirs au sec et\nau chaud. Il sent un peu la cendre.",
+        "spa": "Sus bolsillos guardan las balas secas\ny calientes. Huele un poco a ceniza.",
+        "ger": "Die Taschen halten Munition trocken\nund warm. Er riecht leicht nach Asche.",
+        "ita": "Le tasche tengono i colpi asciutti e\ncaldi. Odora appena di cenere.",
+        "chT": "口袋能讓彈藥保持乾燥溫熱。\n微微帶著灰燼的氣味。",
+        "chS": "口袋能让弹药保持干燥温热。\n微微带着灰烬的气味。"
+      },
+      "male_wearable": true,
+      "female_wearable": true,
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "resistances": [5, -1, -3, -5, 4],
+      "slots": 1,
+      "skills": [
+        [18, 2],
+        [70, 1],
+        [98, 3]
+      ],
+      "model": {
+        "male": "armor\\wst\\m_11878",
+        "female": "armor\\wst\\f_11878"
+      },
+      "forge_recipe": {
+        "materials": [
+          [33348, 3],
+          [33352, 1],
+          [33351, 1]
+        ]
+      },
+      "levels": [
+        {
+          "defense": 35,
+          "upgrade_recipe": {
+            "materials": [
+              [348, 1]
+            ]
+          }
+        },
+        {
+          "defense": 39,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 43,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 47,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1],
+              [33351, 1]
+            ]
+          }
+        },
+        {
+          "defense": 52,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 55,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1],
+              [33350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 58,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33353, 1]
+            ]
+          }
+        },
+        {
+          "defense": 63,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33358, 1]
+            ]
+          }
+        },
+        {
+          "defense": 67,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33357, 1]
+            ]
+          }
+        },
+        {
+          "defense": 73,
+          "limit": true
+        }
+      ]
+    },
+    {
+      "id": 11878,
+      "part": 4,
+      "sort_id": 11878,
+      "symbol_color": 1,
+      "rarity": 7,
+      "price": 11000,
+      "name": {
+        "default": "Voljang Leggings",
+        "fre": "Cuissard Voljang",
+        "spa": "Calzas de Voljang",
+        "ger": "Voljang-Gamaschen",
+        "ita": "Gambali Voljang",
+        "chT": "紅蓮獅子脛甲",
+        "chS": "红莲狮子胫甲"
+      },
+      "details": {
+        "default": "Soft Voljang hide. They leave no\nprints, only a trail of warm ash.",
+        "fre": "Cuir souple de Voljang. Pas de traces,\nrien qu'une traînée de cendre chaude.",
+        "spa": "Piel suave de Voljang. Sin huellas,\nsolo un rastro de ceniza caliente.",
+        "ger": "Weiche Voljang-Haut. Keine Spuren, nur\neine Fährte aus warmer Asche.",
+        "ita": "Morbida pelle di Voljang. Niente orme,\nsolo una scia di cenere calda.",
+        "chT": "以柔軟獅皮製成。不留足跡，\n只留一道溫熱的灰。",
+        "chS": "以柔软狮皮制成。不留足迹，\n只留一道温热的灰。"
+      },
+      "male_wearable": true,
+      "female_wearable": true,
+      "blade_wearable": false,
+      "gunner_wearable": true,
+      "resistances": [5, -1, -3, -5, 4],
+      "slots": 1,
+      "skills": [
+        [18, 2],
+        [70, 2],
+        [98, 2]
+      ],
+      "model": {
+        "male": "armor\\leg\\m_11878",
+        "female": "armor\\leg\\f_11878"
+      },
+      "forge_recipe": {
+        "materials": [
+          [33346, 3],
+          [33348, 2],
+          [33349, 1]
+        ]
+      },
+      "levels": [
+        {
+          "defense": 35,
+          "upgrade_recipe": {
+            "materials": [
+              [348, 1]
+            ]
+          }
+        },
+        {
+          "defense": 39,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 43,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 47,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1],
+              [33351, 1]
+            ]
+          }
+        },
+        {
+          "defense": 52,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 55,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1],
+              [33350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 58,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33353, 1]
+            ]
+          }
+        },
+        {
+          "defense": 63,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33358, 1]
+            ]
+          }
+        },
+        {
+          "defense": 67,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33357, 1]
+            ]
+          }
+        },
+        {
+          "defense": 73,
+          "limit": true
+        }
+      ]
+    }
+  ]
+}

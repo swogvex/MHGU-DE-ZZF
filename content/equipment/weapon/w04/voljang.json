@@ -1,0 +1,139 @@
+{
+  "weapon": 4,
+  "archive": "arc\\frontier\\volja_charla",
+  "equipments": [
+    {
+      "id": 13530,
+      "rarity": 7,
+      "name": {
+        "default": "Volja Charla",
+        "fre": "Volja Charla",
+        "spa": "Volja Charla",
+        "ger": "Volja Charla",
+        "ita": "Volja Charla",
+        "chT": "紅蓮獅子重弩槍",
+        "chS": "红莲狮子重弩炮"
+      },
+      "details": {
+        "default": "Its barrel is a sleeping crater.\nFlaming shots leave it white-hot.",
+        "fre": "Son canon est un cratère endormi.\nSes tirs de feu en sortent brûlants.",
+        "spa": "Su cañón es un cráter dormido.\nSus balas ígneas salen al rojo vivo.",
+        "ger": "Der Lauf ist ein schlafender Krater.\nFeuerschüsse werden darin weißglühend.",
+        "ita": "La canna è un cratere dormiente.\nI colpi di fuoco escono roventi.",
+        "chT": "砲管宛如沉睡的火山口。\n火焰彈射出時已燒得熾白。",
+        "chS": "炮管宛如沉睡的火山口。\n火焰弹射出时已烧得炽白。"
+      },
+      "price": 20000,
+      "sound_request": 4,
+      "sound_material": 1,
+      "model": "weapon\\volja\\charla",
+      "forge_recipe": {
+        "materials": [
+          [33346, 5],
+          [33348, 3],
+          [33351, 2],
+          [461, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 210,
+          "slots": 0,
+          "deviation": 0,
+          "reload_speed": 4,
+          "recoil": 7,
+          "special_shots": [16, 5, 0, 0, 0],
+          "unique_shell": [43, 74, 74, 74, 74],
+          "unique_have_shell_count": [30, 0, 0, 0, 0],
+          "unique_shell_count": [5, 0, 0, 0, 0],
+          "load_shell_count": [6, 7, 7, 4, 4, 3, 5, 3, 3, 2, 2, 1, 2, 1, 1, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 2, 0, 2, 2, 3],
+          "load_enable_shell": [1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1],
+          "upgrade_recipe": {
+            "materials": [
+              [33346, 5],
+              [33350, 2],
+              [33349, 1],
+              [334, 3]
+            ]
+          }
+        },
+        {
+          "attack": 220,
+          "slots": 1,
+          "deviation": 0,
+          "reload_speed": 4,
+          "recoil": 7,
+          "special_shots": [16, 5, 0, 0, 0],
+          "unique_shell": [43, 48, 74, 74, 74],
+          "unique_have_shell_count": [30, 50, 0, 0, 0],
+          "unique_shell_count": [5, 5, 0, 0, 0],
+          "load_shell_count": [7, 7, 7, 4, 5, 4, 5, 3, 3, 2, 2, 1, 2, 1, 1, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 2, 0, 2, 2, 3],
+          "load_enable_shell": [1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1],
+          "upgrade_recipe": {
+            "materials": [
+              [33353, 4],
+              [33355, 2],
+              [462, 2],
+              [330, 4]
+            ]
+          }
+        },
+        {
+          "attack": 280,
+          "slots": 1,
+          "deviation": 0,
+          "reload_speed": 4,
+          "recoil": 7,
+          "special_shots": [16, 5, 0, 0, 0],
+          "unique_shell": [43, 48, 74, 74, 74],
+          "unique_have_shell_count": [30, 50, 0, 0, 0],
+          "unique_shell_count": [5, 5, 0, 0, 0],
+          "load_shell_count": [7, 8, 8, 5, 5, 4, 5, 3, 3, 2, 2, 1, 2, 1, 1, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 2, 0, 2, 2, 3],
+          "load_enable_shell": [1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1],
+          "upgrade_recipe": {
+            "materials": [
+              [33353, 5],
+              [33358, 3],
+              [33354, 2],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "slots": 1,
+          "deviation": 0,
+          "reload_speed": 4,
+          "recoil": 7,
+          "special_shots": [16, 5, 0, 0, 0],
+          "unique_shell": [43, 48, 74, 74, 74],
+          "unique_have_shell_count": [30, 50, 0, 0, 0],
+          "unique_shell_count": [5, 5, 0, 0, 0],
+          "load_shell_count": [8, 8, 9, 6, 6, 5, 5, 3, 3, 2, 2, 1, 2, 1, 1, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 2, 0, 2, 2, 3],
+          "load_enable_shell": [1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1],
+          "upgrade_recipe": {
+            "materials": [
+              [33357, 2],
+              [33359, 2],
+              [33356, 1],
+              [31714, 1]
+            ]
+          }
+        },
+        {
+          "attack": 345,
+          "slots": 2,
+          "deviation": 0,
+          "reload_speed": 4,
+          "recoil": 7,
+          "special_shots": [16, 5, 0, 0, 0],
+          "unique_shell": [43, 48, 74, 74, 74],
+          "unique_have_shell_count": [30, 50, 0, 0, 0],
+          "unique_shell_count": [5, 5, 0, 0, 0],
+          "load_shell_count": [8, 9, 9, 6, 6, 6, 5, 3, 3, 2, 2, 1, 2, 1, 1, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 2, 0, 2, 2, 3],
+          "load_enable_shell": [1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1]
+        }
+      ]
+    }
+  ]
+}

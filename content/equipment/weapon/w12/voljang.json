@@ -1,0 +1,120 @@
+{
+  "weapon": 12,
+  "archive": "arc\\frontier\\volja_punikes",
+  "equipments": [
+    {
+      "id": 24750,
+      "rarity": 7,
+      "name": {
+        "default": "Volja Punikes",
+        "fre": "Volja Punikes",
+        "spa": "Volja Punikes",
+        "ger": "Volja Punikes",
+        "ita": "Volja Punikes",
+        "chT": "紅蓮獅子狩獵笛",
+        "chS": "红莲狮子狩猎笛"
+      },
+      "details": {
+        "default": "It holds the roar of a Voljang.\nIts notes warm hunters to the bone.",
+        "fre": "Il renferme le cri d'un Voljang.\nSes notes réchauffent jusqu'aux os.",
+        "spa": "Guarda el rugido de un Voljang.\nSus notas calientan hasta los huesos.",
+        "ger": "Es birgt das Gebrüll eines Voljang.\nSeine Töne wärmen bis auf die Knochen.",
+        "ita": "Custodisce il ruggito di un Voljang.\nLe sue note scaldano fino alle ossa.",
+        "chT": "封存著紅蓮獅子的咆哮。\n笛聲能溫暖獵人的筋骨。",
+        "chS": "封存着红莲狮子的咆哮。\n笛声能温暖猎人的筋骨。"
+      },
+      "price": 20000,
+      "element": 1,
+      "sound_request": 138,
+      "sound_material": 0,
+      "model": "weapon\\volja\\punikes",
+      "forge_recipe": {
+        "materials": [
+          [33348, 4],
+          [33346, 3],
+          [33351, 1],
+          [461, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 170,
+          "affinity": 10,
+          "element_value": 34,
+          "music_type": 39,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [33348, 4],
+              [33350, 2],
+              [33352, 1],
+              [334, 3]
+            ]
+          }
+        },
+        {
+          "attack": 185,
+          "affinity": 10,
+          "element_value": 36,
+          "music_type": 39,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33355, 3],
+              [33353, 2],
+              [462, 2],
+              [330, 4]
+            ]
+          }
+        },
+        {
+          "attack": 240,
+          "affinity": 10,
+          "element_value": 39,
+          "music_type": 39,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33355, 4],
+              [33358, 2],
+              [33354, 2],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 275,
+          "affinity": 10,
+          "element_value": 42,
+          "music_type": 39,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33357, 2],
+              [33359, 2],
+              [33356, 1],
+              [31714, 1]
+            ]
+          }
+        },
+        {
+          "attack": 305,
+          "affinity": 10,
+          "element_value": 45,
+          "music_type": 39,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    }
+  ]
+}

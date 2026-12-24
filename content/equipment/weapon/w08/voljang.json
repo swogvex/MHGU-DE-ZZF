@@ -1,0 +1,116 @@
+{
+  "weapon": 8,
+  "archive": "arc\\frontier\\volja_tenak",
+  "equipments": [
+    {
+      "id": 24756,
+      "rarity": 7,
+      "name": {
+        "default": "Volja Tenak",
+        "fre": "Volja Tenak",
+        "spa": "Volja Tenak",
+        "ger": "Volja Tenak",
+        "ita": "Volja Tenak",
+        "chT": "紅蓮獅子斬擊斧",
+        "chS": "红莲狮子斩击斧"
+      },
+      "details": {
+        "default": "An axe with a volcano for a heart.\nAs a sword, it sets the phial ablaze.",
+        "fre": "Une hache au cœur de volcan.\nEn épée, elle embrase la fiole.",
+        "spa": "Un hacha con corazón de volcán.\nComo espada, enciende el frasco.",
+        "ger": "Eine Axt mit dem Herz eines Vulkans.\nAls Schwert entflammt sie die Phiole.",
+        "ita": "Un'ascia dal cuore di vulcano.\nCome spada, incendia la fiala.",
+        "chT": "以火山為心的巨斧。\n化為劍時，瓶中烈焰沸騰。",
+        "chS": "以火山为心的巨斧。\n化为剑时，瓶中烈焰沸腾。"
+      },
+      "price": 20000,
+      "element": 1,
+      "bin_type": 1,
+      "sound_request": 22,
+      "sound_material": 1,
+      "model": "weapon\\volja\\tenak",
+      "forge_recipe": {
+        "materials": [
+          [33346, 4],
+          [33350, 2],
+          [33351, 2],
+          [461, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 185,
+          "affinity": 10,
+          "element_value": 30,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [33346, 5],
+              [33352, 1],
+              [33349, 1],
+              [334, 3]
+            ]
+          }
+        },
+        {
+          "attack": 200,
+          "affinity": 10,
+          "element_value": 32,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33353, 4],
+              [33354, 2],
+              [462, 2],
+              [330, 4]
+            ]
+          }
+        },
+        {
+          "attack": 255,
+          "affinity": 10,
+          "element_value": 35,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33353, 5],
+              [33358, 3],
+              [33355, 2],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 290,
+          "affinity": 10,
+          "element_value": 38,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33357, 3],
+              [33359, 2],
+              [33356, 1],
+              [31714, 1]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "affinity": 10,
+          "element_value": 40,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    }
+  ]
+}
