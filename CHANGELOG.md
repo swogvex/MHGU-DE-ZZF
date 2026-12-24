@@ -18,7 +18,9 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 
 ### Added
 
-- Six Tonfas (Steel Ende, Kut-Ku Jember, Excited Melynx, Flaming Rathalos Tonfa, Brachy Feeling, Fatalis Tonfa) and four Magnet Spikes (Iron, Carp, Sandwich, Frost), from rarity 1 to 10, forged and upgraded with the game's own materials. Their looks are 403JT's models, which the player prepares with `fix_weapon_models.py` (INSTALL, section 2).
+- Ten more Tonfas (Caravan Strike, Neko Punch, Venham Seeker, Red Neko Knuckle, Black Neko Fluffy, Rubino Ende, Justice Croix, Stormgear, Vrage Nightshade, Excited Felyne) and five more Magnet Spikes (Wish Master, Demon Flamespike, Aquaspike, Stormspike and Frostspike), rarity 1 to 3. All start in Low Rank and reach G Rank in seven or eight levels, on GU's own scale. Players need 15 more weapon models (INSTALL, section 2).
+- Attack, sharpness and affinity of every Tonfa, Magnet Spike and Accel Axe follow GU's own scale, with one or two slots on most finished weapons. Every upgrade gives a better sharpness: mostly green in Low Rank, blue in High Rank, white by the end of G Rank and purple only on a few. A weapon made with an earlier development build can be weaker, less sharp or lose a slot until it is upgraded.
+- Six Tonfas (Steel Ende, Kut-Ku Jember, Excited Melynx, Flaming Rathalos Tonfa, Brachy Feeling, Fatalis Tonfa) and four Magnet Spikes (Iron, Carp, Sandwich, Frost), from rarity 1 to 10, forged and upgraded with the game's own materials up to the end of G Rank. Their looks are 403JT's models, which the player prepares with `fix_weapon_models.py` (INSTALL, section 2).
 - Names, descriptions, control lists and hunt prompts of the new weapons and Extreme styles in every language MHGU has (`content/style/text.json`), with the game's own names for moves. They follow the language of the save. Also a colour of its own for each new weapon in the Guild Card's weapon usage chart.
 - The shop and smithy pictures of the Magnet Spikes and Accel Axes are centred, whatever weapon the hunter carries.
 - The smithy shows the description page of the new weapons, as it does for the game's own.

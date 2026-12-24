@@ -23,6 +23,7 @@
         "chS": "用普通钢铁打造的穿龙棍。\n结实可靠，不易损坏。"
       },
       "price": 1200,
+      "price_change_level": 4,
       "archive": "arc\\weapon\\tf01\\109",
       "model": "weapon\\tf01\\tf109\\tf_r109",
       "offhand_model": "weapon\\tf01\\tf109\\tf_l109",
@@ -35,8 +36,8 @@
       "levels": [
         {
           "attack": 110,
-          "sharpness": [40, 80, 150, 450, 450, 450, 450],
-          "sharpness_level": 0,
+          "sharpness": [50, 105, 190, 450, 450, 450, 450],
+          "sharpness_level": 1,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -47,7 +48,7 @@
         },
         {
           "attack": 130,
-          "sharpness": [40, 80, 150, 450, 450, 450, 450],
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
           "sharpness_level": 1,
           "slots": 0,
           "upgrade_recipe": {
@@ -59,9 +60,71 @@
         },
         {
           "attack": 150,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
           "sharpness_level": 2,
-          "slots": 1
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [329, 4],
+              [332, 1]
+            ]
+          }
+        },
+        {
+          "attack": 180,
+          "sharpness": [50, 90, 155, 265, 450, 450, 450],
+          "sharpness_level": 4,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [334, 3],
+              [332, 2]
+            ]
+          }
+        },
+        {
+          "attack": 210,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [330, 4],
+              [333, 1]
+            ]
+          }
+        },
+        {
+          "attack": 260,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [331, 3],
+              [330, 4],
+              [333, 1]
+            ]
+          }
+        },
+        {
+          "attack": 295,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [331, 5],
+              [333, 3],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 330,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 2
         }
       ]
     },
@@ -103,8 +166,8 @@
         {
           "attack": 130,
           "element_value": 10,
-          "sharpness": [40, 80, 150, 450, 450, 450, 450],
-          "sharpness_level": 1,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -117,8 +180,8 @@
         {
           "attack": 150,
           "element_value": 12,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 2,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -131,9 +194,66 @@
         {
           "attack": 180,
           "element_value": 15,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 4,
-          "slots": 1
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [686, 4],
+              [692, 1],
+              [461, 2]
+            ]
+          }
+        },
+        {
+          "attack": 205,
+          "element_value": 17,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [684, 3],
+              [687, 2],
+              [462, 2]
+            ]
+          }
+        },
+        {
+          "attack": 255,
+          "element_value": 20,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [687, 4],
+              [694, 2],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 285,
+          "element_value": 23,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [696, 3],
+              [690, 2],
+              [462, 4],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 315,
+          "element_value": 26,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
         }
       ]
     },
@@ -173,8 +293,8 @@
         {
           "attack": 130,
           "affinity": 20,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 2,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -187,8 +307,8 @@
         {
           "attack": 160,
           "affinity": 25,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 3,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -201,8 +321,50 @@
         {
           "attack": 190,
           "affinity": 30,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 5,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [529, 3],
+              [312, 8],
+              [330, 3]
+            ]
+          }
+        },
+        {
+          "attack": 240,
+          "affinity": 30,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [529, 4],
+              [422, 2],
+              [331, 3]
+            ]
+          }
+        },
+        {
+          "attack": 270,
+          "affinity": 30,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [529, 6],
+              [518, 2],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 295,
+          "affinity": 30,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
           "slots": 2
         }
       ]
@@ -245,8 +407,8 @@
         {
           "attack": 190,
           "element_value": 22,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 5,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -259,8 +421,8 @@
         {
           "attack": 220,
           "element_value": 26,
-          "sharpness": [40, 90, 150, 240, 350, 450, 450],
-          "sharpness_level": 6,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -274,8 +436,37 @@
         {
           "attack": 260,
           "element_value": 30,
-          "sharpness": [40, 90, 150, 240, 350, 450, 450],
-          "sharpness_level": 8,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1207, 4],
+              [1212, 1],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 290,
+          "element_value": 33,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1204, 5],
+              [1210, 3],
+              [1215, 1],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 315,
+          "element_value": 35,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
           "slots": 2
         }
       ]
@@ -318,8 +509,8 @@
         {
           "attack": 210,
           "element_value": 16,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 6,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -332,8 +523,8 @@
         {
           "attack": 240,
           "element_value": 19,
-          "sharpness": [40, 90, 150, 240, 350, 450, 450],
-          "sharpness_level": 7,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -347,8 +538,37 @@
         {
           "attack": 270,
           "element_value": 22,
-          "sharpness": [40, 90, 150, 240, 350, 450, 450],
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
           "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1072, 4],
+              [1078, 2],
+              [1082, 3]
+            ]
+          }
+        },
+        {
+          "attack": 290,
+          "element_value": 25,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1075, 4],
+              [1085, 3],
+              [1082, 4],
+              [1091, 1]
+            ]
+          }
+        },
+        {
+          "attack": 310,
+          "element_value": 27,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
           "slots": 2
         }
       ]
@@ -391,7 +611,7 @@
         {
           "attack": 300,
           "element_value": 35,
-          "sharpness": [40, 90, 150, 240, 350, 450, 450],
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
           "sharpness_level": 9,
           "slots": 1,
           "upgrade_recipe": {
@@ -405,7 +625,7 @@
         {
           "attack": 320,
           "element_value": 38,
-          "sharpness": [30, 70, 120, 200, 300, 390, 450],
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
           "sharpness_level": 10,
           "slots": 2,
           "upgrade_recipe": {
@@ -420,9 +640,1329 @@
         {
           "attack": 335,
           "element_value": 42,
-          "sharpness": [30, 70, 120, 200, 300, 390, 450],
+          "sharpness": [45, 85, 150, 235, 320, 390, 450],
           "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50105,
+      "rarity": 1,
+      "name": {
+        "default": "Caravan Strike",
+        "fre": "Frappe de caravane",
+        "spa": "Golpe de Caravana",
+        "ger": "Karawanenschlag",
+        "ita": "Colpo della carovana",
+        "chT": "商隊穿龍棍",
+        "chS": "商队穿龙棍"
+      },
+      "details": {
+        "default": "Boards, spikes and spare parts from\na caravan. Rough, but it hits hard.",
+        "fre": "Des planches, des pointes et des\npièces de caravane. Brute et solide.",
+        "spa": "Tablas, pinchos y repuestos de una\ncaravana. Tosca, pero pega fuerte.",
+        "ger": "Bretter, Dornen und Ersatzteile einer\nKarawane. Grob, aber schlagkräftig.",
+        "ita": "Assi, spuntoni e pezzi di carovana.\nRozza, ma colpisce forte.",
+        "chT": "用商隊的木板和備件製成的穿龍棍。\n外觀粗獷，但威力十足。",
+        "chS": "用商队的木板和备件制成的穿龙棍。\n外观粗犷，但威力十足。"
+      },
+      "price": 800,
+      "price_change_level": 4,
+      "archive": "arc\\weapon\\tf01\\105",
+      "model": "weapon\\tf01\\tf105\\tf_r105",
+      "offhand_model": "weapon\\tf01\\tf105\\tf_l105",
+      "forge_recipe": {
+        "materials": [
+          [318, 3],
+          [407, 3]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 100,
+          "sharpness": [50, 105, 190, 450, 450, 450, 450],
+          "sharpness_level": 1,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [407, 5],
+              [320, 2]
+            ]
+          }
+        },
+        {
+          "attack": 120,
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
+          "sharpness_level": 1,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [409, 3],
+              [320, 4]
+            ]
+          }
+        },
+        {
+          "attack": 145,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [414, 3],
+              [329, 3]
+            ]
+          }
+        },
+        {
+          "attack": 180,
+          "sharpness": [50, 90, 155, 265, 450, 450, 450],
+          "sharpness_level": 4,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [415, 3],
+              [334, 3],
+              [329, 4]
+            ]
+          }
+        },
+        {
+          "attack": 215,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [416, 3],
+              [330, 3]
+            ]
+          }
+        },
+        {
+          "attack": 265,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [417, 3],
+              [331, 3],
+              [333, 2]
+            ]
+          }
+        },
+        {
+          "attack": 295,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [426, 4],
+              [331, 5],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 325,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
           "slots": 3
+        }
+      ]
+    },
+    {
+      "id": 50024,
+      "rarity": 1,
+      "name": {
+        "default": "Neko Punch",
+        "fre": "Coup de patte",
+        "spa": "Puño Neko",
+        "ger": "Neko-Hieb",
+        "ita": "Zampata Neko",
+        "chT": "貓拳穿龍棍",
+        "chS": "猫拳穿龙棍"
+      },
+      "details": {
+        "default": "A soft paw that hides its claws.\nIt always finds the sore spot.",
+        "fre": "Une patte douce qui cache ses\ngriffes. Elle trouve le point faible.",
+        "spa": "Una zarpa blanda que esconde uñas.\nSiempre da donde más duele.",
+        "ger": "Eine weiche Pfote mit Krallen.\nSie trifft stets den wunden Punkt.",
+        "ita": "Una zampa morbida che cela artigli.\nTrova sempre il punto debole.",
+        "chT": "柔軟的貓掌裡藏著利爪。\n總能擊中敵人的弱點。",
+        "chS": "柔软的猫掌里藏着利爪。\n总能击中敌人的弱点。"
+      },
+      "price": 750,
+      "price_change_level": 4,
+      "archive": "arc\\weapon\\tf01\\024",
+      "model": "weapon\\tf01\\tf024\\tf_r024",
+      "offhand_model": "weapon\\tf01\\tf024\\tf_l024",
+      "forge_recipe": {
+        "materials": [
+          [527, 2],
+          [312, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 90,
+          "affinity": 10,
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
+          "sharpness_level": 1,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [527, 3],
+              [407, 4]
+            ]
+          }
+        },
+        {
+          "attack": 110,
+          "affinity": 10,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [527, 4],
+              [409, 2],
+              [312, 4]
+            ]
+          }
+        },
+        {
+          "attack": 130,
+          "affinity": 15,
+          "sharpness": [50, 90, 155, 265, 450, 450, 450],
+          "sharpness_level": 4,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [528, 3],
+              [414, 2]
+            ]
+          }
+        },
+        {
+          "attack": 160,
+          "affinity": 15,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [528, 5],
+              [518, 1],
+              [415, 2]
+            ]
+          }
+        },
+        {
+          "attack": 190,
+          "affinity": 20,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [529, 2],
+              [416, 2]
+            ]
+          }
+        },
+        {
+          "attack": 245,
+          "affinity": 20,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [529, 3],
+              [417, 3]
+            ]
+          }
+        },
+        {
+          "attack": 270,
+          "affinity": 25,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [529, 5],
+              [422, 3],
+              [428, 2]
+            ]
+          }
+        },
+        {
+          "attack": 295,
+          "affinity": 25,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
+          "slots": 1
+        }
+      ]
+    },
+    {
+      "id": 50028,
+      "rarity": 2,
+      "name": {
+        "default": "Venham Seeker",
+        "fre": "Traqueur Venham",
+        "spa": "Buscador Venham",
+        "ger": "Venham-Sucher",
+        "ita": "Cercatore Venham",
+        "chT": "毒追穿龍棍",
+        "chS": "毒追穿龙棍"
+      },
+      "details": {
+        "default": "Dark leather soaked in Gypceros\npoison. Keep your gloves on.",
+        "fre": "Du cuir sombre imbibé du poison d'un\nGypceros. Gardez vos gants.",
+        "spa": "Cuero oscuro empapado en veneno de\nGypceros. No te quites los guantes.",
+        "ger": "Dunkles Leder, getränkt in Gypceros-\nGift. Behalte die Handschuhe an.",
+        "ita": "Cuoio scuro intriso del veneno di un\nGypceros. Non toglierti i guanti.",
+        "chT": "浸透毒怪鳥毒液的黑皮穿龍棍。\n使用時請務必戴上手套。",
+        "chS": "浸透毒怪鸟毒液的黑皮穿龙棍。\n使用时请务必戴上手套。"
+      },
+      "price": 1700,
+      "price_change_level": 4,
+      "element": 6,
+      "archive": "arc\\weapon\\tf01\\028",
+      "model": "weapon\\tf01\\tf028\\tf_r028",
+      "offhand_model": "weapon\\tf01\\tf028\\tf_l028",
+      "forge_recipe": {
+        "materials": [
+          [697, 3],
+          [451, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 90,
+          "element_value": 12,
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
+          "sharpness_level": 1,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [700, 2],
+              [697, 4],
+              [320, 3]
+            ]
+          }
+        },
+        {
+          "attack": 110,
+          "element_value": 13,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [703, 1],
+              [700, 3],
+              [451, 4]
+            ]
+          }
+        },
+        {
+          "attack": 130,
+          "element_value": 14,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [698, 3],
+              [452, 2]
+            ]
+          }
+        },
+        {
+          "attack": 160,
+          "element_value": 15,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [702, 2],
+              [698, 4],
+              [452, 3]
+            ]
+          }
+        },
+        {
+          "attack": 190,
+          "element_value": 17,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [699, 3],
+              [453, 2]
+            ]
+          }
+        },
+        {
+          "attack": 240,
+          "element_value": 20,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [701, 3],
+              [704, 1],
+              [453, 3]
+            ]
+          }
+        },
+        {
+          "attack": 265,
+          "element_value": 23,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [704, 2],
+              [706, 3],
+              [453, 4],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 295,
+          "element_value": 26,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50049,
+      "rarity": 2,
+      "name": {
+        "default": "Red Neko Knuckle",
+        "fre": "Poing Neko rouge",
+        "spa": "Nudillo Neko Rojo",
+        "ger": "Roter Neko-Knöchel",
+        "ita": "Pugno Neko rosso",
+        "chT": "紅貓拳穿龍棍",
+        "chS": "红猫拳穿龙棍"
+      },
+      "details": {
+        "default": "A red paw warmed by Kut-Ku fire.\nIts slaps leave a burn.",
+        "fre": "Une patte rouge chauffée au feu de\nKut-Ku. Ses gifles brûlent.",
+        "spa": "Una zarpa roja con fuego de Kut-Ku.\nSus bofetadas queman.",
+        "ger": "Eine rote Pfote voll Kut-Ku-Feuer.\nIhre Ohrfeigen brennen.",
+        "ita": "Una zampa rossa col fuoco di Kut-Ku.\nI suoi schiaffi scottano.",
+        "chT": "注入怪鳥火焰的紅色貓掌。\n每一掌都會留下灼傷。",
+        "chS": "注入怪鸟火焰的红色猫掌。\n每一掌都会留下灼伤。"
+      },
+      "price": 1700,
+      "price_change_level": 4,
+      "element": 1,
+      "archive": "arc\\weapon\\tf01\\049",
+      "model": "weapon\\tf01\\tf049\\tf_r049",
+      "offhand_model": "weapon\\tf01\\tf049\\tf_l049",
+      "forge_recipe": {
+        "materials": [
+          [527, 2],
+          [682, 2],
+          [460, 1]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 90,
+          "element_value": 8,
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
+          "sharpness_level": 1,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [682, 4],
+              [691, 1],
+              [460, 2]
+            ]
+          }
+        },
+        {
+          "attack": 110,
+          "element_value": 10,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [688, 1],
+              [693, 3],
+              [460, 3]
+            ]
+          }
+        },
+        {
+          "attack": 130,
+          "element_value": 12,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [683, 3],
+              [461, 2]
+            ]
+          }
+        },
+        {
+          "attack": 160,
+          "element_value": 15,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [686, 3],
+              [692, 1],
+              [461, 3]
+            ]
+          }
+        },
+        {
+          "attack": 190,
+          "element_value": 17,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [684, 3],
+              [462, 2]
+            ]
+          }
+        },
+        {
+          "attack": 245,
+          "element_value": 20,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [687, 3],
+              [694, 2],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 270,
+          "element_value": 23,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [690, 2],
+              [696, 3],
+              [462, 4]
+            ]
+          }
+        },
+        {
+          "attack": 295,
+          "element_value": 25,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50040,
+      "rarity": 2,
+      "name": {
+        "default": "Black Neko Fluffy",
+        "fre": "Neko noir duveteux",
+        "spa": "Neko Negro",
+        "ger": "Flauschiger schwarzer Neko",
+        "ita": "Neko nero vaporoso",
+        "chT": "黑貓拳穿龍棍",
+        "chS": "黑猫拳穿龙棍"
+      },
+      "details": {
+        "default": "A fluffy black paw. One pat too many\nand your legs stop listening.",
+        "fre": "Une patte noire toute douce. Une\ncaresse de trop, et on se fige.",
+        "spa": "Una zarpa negra muy suave. Una\ncaricia de más y no te mueves.",
+        "ger": "Eine flauschige schwarze Pfote. Ein\nKlaps zu viel, und nichts geht mehr.",
+        "ita": "Una soffice zampa nera. Una carezza\ndi troppo e non ti muovi più.",
+        "chT": "毛茸茸的黑色貓掌。\n多挨幾下就會全身麻痺。",
+        "chS": "毛茸茸的黑色猫掌。\n多挨几下就会全身麻痹。"
+      },
+      "price": 1600,
+      "price_change_level": 4,
+      "element": 7,
+      "archive": "arc\\weapon\\tf01\\040",
+      "model": "weapon\\tf01\\tf040\\tf_r040",
+      "offhand_model": "weapon\\tf01\\tf040\\tf_l040",
+      "forge_recipe": {
+        "materials": [
+          [527, 2],
+          [454, 1],
+          [294, 3]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 80,
+          "element_value": 10,
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
+          "sharpness_level": 1,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [609, 3],
+              [612, 2],
+              [454, 2]
+            ]
+          }
+        },
+        {
+          "attack": 100,
+          "element_value": 11,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [615, 1],
+              [612, 3],
+              [454, 3]
+            ]
+          }
+        },
+        {
+          "attack": 120,
+          "element_value": 13,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [528, 3],
+              [455, 2]
+            ]
+          }
+        },
+        {
+          "attack": 150,
+          "element_value": 14,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [610, 3],
+              [613, 3],
+              [455, 3]
+            ]
+          }
+        },
+        {
+          "attack": 180,
+          "element_value": 16,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [529, 2],
+              [456, 2]
+            ]
+          }
+        },
+        {
+          "attack": 230,
+          "element_value": 18,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [611, 3],
+              [614, 2],
+              [456, 3]
+            ]
+          }
+        },
+        {
+          "attack": 250,
+          "element_value": 20,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [529, 4],
+              [614, 3],
+              [456, 4]
+            ]
+          }
+        },
+        {
+          "attack": 275,
+          "element_value": 22,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50042,
+      "rarity": 3,
+      "name": {
+        "default": "Rubino Ende",
+        "fre": "Ende rubis",
+        "spa": "Ende Rubí",
+        "ger": "Rubin-Ende",
+        "ita": "Ende di rubino",
+        "chT": "紅玉穿龍棍",
+        "chS": "红玉穿龙棍"
+      },
+      "details": {
+        "default": "Volvidon shell polished like a ruby.\nEvery turn of its drive throws sparks.",
+        "fre": "Une carapace de Volvidon polie comme\nun rubis. Elle crache des étincelles.",
+        "spa": "Caparazón de Volvidon pulido como un\nrubí. Su mecanismo echa chispas.",
+        "ger": "Volvidon-Panzer, poliert wie Rubin.\nIhr Antrieb sprüht Funken.",
+        "ita": "Corazza di Volvidon lucida come un\nrubino. Il suo motore fa scintille.",
+        "chT": "赤甲獸的甲殼打磨得有如紅玉。\n機關轉動時會迸出火花。",
+        "chS": "赤甲兽的甲壳打磨得有如红玉。\n机关转动时会迸出火花。"
+      },
+      "price": 3000,
+      "price_change_level": 3,
+      "element": 1,
+      "archive": "arc\\weapon\\tf01\\042",
+      "model": "weapon\\tf01\\tf042\\tf_r042",
+      "offhand_model": "weapon\\tf01\\tf042\\tf_l042",
+      "forge_recipe": {
+        "materials": [
+          [674, 3],
+          [677, 2],
+          [460, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 120,
+          "element_value": 11,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [674, 5],
+              [680, 1],
+              [460, 3]
+            ]
+          }
+        },
+        {
+          "attack": 140,
+          "element_value": 13,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [675, 3],
+              [678, 2],
+              [461, 2]
+            ]
+          }
+        },
+        {
+          "attack": 170,
+          "element_value": 15,
+          "sharpness": [50, 95, 160, 290, 450, 450, 450],
+          "sharpness_level": 5,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [675, 5],
+              [461, 4],
+              [334, 3]
+            ]
+          }
+        },
+        {
+          "attack": 200,
+          "element_value": 18,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [676, 3],
+              [462, 2],
+              [330, 3]
+            ]
+          }
+        },
+        {
+          "attack": 255,
+          "element_value": 21,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [679, 3],
+              [676, 4],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 285,
+          "element_value": 24,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [681, 1],
+              [679, 4],
+              [462, 5],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 310,
+          "element_value": 27,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50020,
+      "rarity": 3,
+      "name": {
+        "default": "Justice Croix",
+        "fre": "Croix de justice",
+        "spa": "Cruz de Justicia",
+        "ger": "Kreuz der Gerechtigkeit",
+        "ita": "Croce di giustizia",
+        "chT": "正義十字穿龍棍",
+        "chS": "正义十字穿龙棍"
+      },
+      "details": {
+        "default": "A cross of silver and blue plates.\nIt washes the wicked away.",
+        "fre": "Une croix de plaques bleu et argent.\nElle emporte les méchants.",
+        "spa": "Una cruz de placas azules y plata.\nSe lleva a los malvados por delante.",
+        "ger": "Ein Kreuz in Silber und Blau.\nEs spült alles Böse fort.",
+        "ita": "Una croce di placche blu e argento.\nLava via i malvagi.",
+        "chT": "以銀與藍板拼成的十字穿龍棍。\n能以水流洗淨一切邪惡。",
+        "chS": "以银与蓝板拼成的十字穿龙棍。\n能以水流洗净一切邪恶。"
+      },
+      "price": 3000,
+      "price_change_level": 3,
+      "element": 2,
+      "archive": "arc\\weapon\\tf01\\020",
+      "model": "weapon\\tf01\\tf020\\tf_r020",
+      "offhand_model": "weapon\\tf01\\tf020\\tf_l020",
+      "forge_recipe": {
+        "materials": [
+          [320, 5],
+          [319, 3],
+          [468, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 110,
+          "element_value": 12,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [325, 3],
+              [321, 3],
+              [468, 4]
+            ]
+          }
+        },
+        {
+          "attack": 130,
+          "element_value": 14,
+          "sharpness": [50, 95, 160, 290, 450, 450, 450],
+          "sharpness_level": 5,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [329, 4],
+              [469, 2]
+            ]
+          }
+        },
+        {
+          "attack": 165,
+          "element_value": 17,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [334, 4],
+              [332, 2],
+              [469, 4]
+            ]
+          }
+        },
+        {
+          "attack": 195,
+          "element_value": 19,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [330, 4],
+              [470, 2]
+            ]
+          }
+        },
+        {
+          "attack": 250,
+          "element_value": 23,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [331, 4],
+              [333, 2],
+              [470, 3]
+            ]
+          }
+        },
+        {
+          "attack": 275,
+          "element_value": 26,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [333, 3],
+              [338, 1],
+              [470, 5]
+            ]
+          }
+        },
+        {
+          "attack": 300,
+          "element_value": 28,
+          "sharpness": [45, 85, 150, 235, 320, 390, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50064,
+      "rarity": 3,
+      "name": {
+        "default": "Stormgear",
+        "fre": "Rouage-tempête",
+        "spa": "Engranaje Tormenta",
+        "ger": "Sturmgetriebe",
+        "ita": "Ingranaggio tempesta",
+        "chT": "雷機穿龍棍",
+        "chS": "雷机穿龙棍"
+      },
+      "details": {
+        "default": "Pale metal under Khezu hide.\nIt hums before the lightning comes.",
+        "fre": "Du métal pâle sous la peau d'un\nKhezu. Elle bourdonne, puis foudroie.",
+        "spa": "Metal pálido bajo piel de Khezu.\nZumba justo antes del rayo.",
+        "ger": "Bleiches Metall unter Khezu-Haut.\nSie summt, bevor der Blitz kommt.",
+        "ita": "Metallo pallido sotto pelle di Khezu.\nRonza prima che arrivi il fulmine.",
+        "chT": "包覆白電外皮的蒼白穿龍棍。\n放電之前會發出低鳴。",
+        "chS": "包覆白电外皮的苍白穿龙棍。\n放电之前会发出低鸣。"
+      },
+      "price": 3000,
+      "price_change_level": 3,
+      "element": 3,
+      "archive": "arc\\weapon\\tf01\\064",
+      "model": "weapon\\tf01\\tf064\\tf_r064",
+      "offhand_model": "weapon\\tf01\\tf064\\tf_l064",
+      "forge_recipe": {
+        "materials": [
+          [1109, 3],
+          [323, 3],
+          [463, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 115,
+          "element_value": 12,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [1112, 2],
+              [1109, 4],
+              [463, 3]
+            ]
+          }
+        },
+        {
+          "attack": 135,
+          "element_value": 14,
+          "sharpness": [50, 90, 155, 265, 450, 450, 450],
+          "sharpness_level": 4,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [1110, 3],
+              [464, 2]
+            ]
+          }
+        },
+        {
+          "attack": 170,
+          "element_value": 16,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1110, 5],
+              [464, 4],
+              [334, 3]
+            ]
+          }
+        },
+        {
+          "attack": 200,
+          "element_value": 18,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1111, 3],
+              [465, 2]
+            ]
+          }
+        },
+        {
+          "attack": 255,
+          "element_value": 22,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1111, 4],
+              [1116, 2],
+              [465, 3]
+            ]
+          }
+        },
+        {
+          "attack": 285,
+          "element_value": 25,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1114, 1],
+              [1116, 4],
+              [465, 5],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 315,
+          "element_value": 27,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "id": 50073,
+      "rarity": 3,
+      "name": {
+        "default": "Vrage Nightshade",
+        "fre": "Vrage nocturne",
+        "spa": "Vrage Nocturna",
+        "ger": "Nachtschatten-Vrage",
+        "ita": "Vrage notturna",
+        "chT": "夜影穿龍棍",
+        "chS": "夜影穿龙棍"
+      },
+      "details": {
+        "default": "Blangonga fur under night-black\nplates. It bites like a winter gale.",
+        "fre": "Du pelage de Blangonga sous un métal\nnoir. Elle mord comme l'hiver.",
+        "spa": "Pelo de Blangonga y placas negras\ncomo la noche. Muerde como el frío.",
+        "ger": "Blangonga-Fell unter schwarzen\nPlatten. Beißt wie ein Wintersturm.",
+        "ita": "Pelo di Blangonga e placche nere\ncome la notte. Morde come il gelo.",
+        "chT": "雪獅子王的毛皮配上漆黑甲板。\n如寒冬暴風般刺骨。",
+        "chS": "雪狮子王的毛皮配上漆黑甲板。\n如寒冬暴风般刺骨。"
+      },
+      "price": 3000,
+      "price_change_level": 3,
+      "element": 5,
+      "archive": "arc\\weapon\\tf01\\073",
+      "model": "weapon\\tf01\\tf073\\tf_r073",
+      "offhand_model": "weapon\\tf01\\tf073\\tf_l073",
+      "forge_recipe": {
+        "materials": [
+          [777, 3],
+          [780, 2],
+          [322, 3]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 120,
+          "element_value": 10,
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
+          "sharpness_level": 1,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [785, 1],
+              [783, 2],
+              [322, 5]
+            ]
+          }
+        },
+        {
+          "attack": 140,
+          "element_value": 12,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [778, 3],
+              [466, 2]
+            ]
+          }
+        },
+        {
+          "attack": 175,
+          "element_value": 14,
+          "sharpness": [50, 90, 155, 265, 450, 450, 450],
+          "sharpness_level": 4,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [781, 3],
+              [778, 4],
+              [466, 4]
+            ]
+          }
+        },
+        {
+          "attack": 205,
+          "element_value": 16,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [779, 3],
+              [467, 2]
+            ]
+          }
+        },
+        {
+          "attack": 260,
+          "element_value": 20,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [786, 1],
+              [782, 3],
+              [467, 3]
+            ]
+          }
+        },
+        {
+          "attack": 290,
+          "element_value": 23,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [788, 3],
+              [782, 4],
+              [467, 5],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "element_value": 25,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1
+        }
+      ]
+    },
+    {
+      "id": 50110,
+      "rarity": 3,
+      "name": {
+        "default": "Excited Felyne",
+        "fre": "Felyne excité",
+        "spa": "Felyne alborotado",
+        "ger": "Aufgedrehter Felyne",
+        "ita": "Felyne eccitato",
+        "chT": "艾路穿龍棍",
+        "chS": "艾露穿龙棍"
+      },
+      "details": {
+        "default": "A Felyne on two rolls of fuses.\nIt loves its job far too much.",
+        "fre": "Un Felyne sur deux rouleaux de mèche.\nIl aime beaucoup trop son travail.",
+        "spa": "Un Felyne sobre dos rollos de mecha.\nLe gusta demasiado su trabajo.",
+        "ger": "Ein Felyne auf zwei Rollen Zündschnur.\nEr liebt seine Arbeit viel zu sehr.",
+        "ita": "Un Felyne su due rotoli di miccia.\nAma fin troppo il suo lavoro.",
+        "chT": "騎在兩卷導火線上的艾路。\n對自己的工作過於熱情。",
+        "chS": "骑在两卷导火线上的艾露。\n对自己的工作过于热情。"
+      },
+      "price": 3000,
+      "price_change_level": 3,
+      "element": 9,
+      "archive": "arc\\weapon\\tf01\\110",
+      "model": "weapon\\tf01\\tf110\\tf_r110",
+      "offhand_model": "weapon\\tf01\\tf110\\tf_l110",
+      "forge_recipe": {
+        "materials": [
+          [527, 3],
+          [310, 8],
+          [293, 5]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 110,
+          "element_value": 10,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [527, 4],
+              [310, 10],
+              [326, 3]
+            ]
+          }
+        },
+        {
+          "attack": 130,
+          "element_value": 12,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [528, 4],
+              [335, 2],
+              [293, 10]
+            ]
+          }
+        },
+        {
+          "attack": 160,
+          "element_value": 14,
+          "sharpness": [50, 95, 160, 290, 450, 450, 450],
+          "sharpness_level": 5,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [518, 1],
+              [335, 4],
+              [328, 5]
+            ]
+          }
+        },
+        {
+          "attack": 190,
+          "element_value": 16,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [529, 3],
+              [327, 2]
+            ]
+          }
+        },
+        {
+          "attack": 240,
+          "element_value": 18,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [529, 4],
+              [327, 3],
+              [330, 4]
+            ]
+          }
+        },
+        {
+          "attack": 265,
+          "element_value": 20,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1784, 1],
+              [327, 5],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 295,
+          "element_value": 22,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
         }
       ]
     }
