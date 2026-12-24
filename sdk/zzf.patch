@@ -345,30 +345,73 @@ index 0000000..41b1242
 +}
 diff --git a/plugins/mhgu-sdk-runtime/src/species/card.rs b/plugins/mhgu-sdk-runtime/src/species/card.rs
 new file mode 100644
-index 0000000..0a90e85
+index 0000000..0e286ea
 --- /dev/null
 +++ b/plugins/mhgu-sdk-runtime/src/species/card.rs
-@@ -0,0 +1,83 @@
-+//! Hunting log of the player's own guild card. GU lists only its 87 retail monsters there; the
-+//! registered species follow them with the name, hunts and sizes `species_records` already keeps.
-+use super::{CHARACTER, DEFINITIONS, custom::FIRST};
+@@ -0,0 +1,145 @@
++//! Sizes of registered species and their rows in the player's own hunting log (guild card).
++//! GU then draws both as it does for its own monsters: name, centimetres and crowns.
++use super::{CHARACTER, DEFINITIONS, MonsterKind, custom::FIRST};
 +use crate::gu::{gu, read, set};
++use alloc::vec::Vec;
++use mhgu_sdk::sync::Shared;
 +
++/// Length in cm of a 100% specimen. Voljang: its published small crown, 1276.8 cm, is GU's 90%.
++const LENGTHS: [(MonsterKind, f32); 1] = [(MonsterKind(111), 1418.67)];
++
++const PAGE: u32 = 0x418;
 +const ROWS: u32 = 0x424; // u32[87]: heap rows, freed with the card window
 +const COUNT: u32 = 0x580;
-+// shortcut: a hunter with all 87 retail monsters in the log has no room for more; give the extra
-+// rows a page of their own when someone gets there.
-+const MAX_ROWS: u8 = 87;
++const GU_ROWS: usize = 87;
++const PER_PAGE: usize = 9;
 +
-+// A variant can share its template's retail layout: that row stays GU's.
-+fn custom(layout: u16) -> Option<[u16; 4]> {
-+    if usize::from(layout) < FIRST {
-+        return None;
++// GU's row: species u16, hunts u16, captures u16, largest and smallest f32, then the crowns
++// (large silver, small gold, large gold) and "seen" as bytes.
++type Row = [u32; 5];
++// Rows past GU's array. The count is a byte, so the log ends at 255 rows.
++static MORE: Shared<Vec<Row>> = Shared::new(Vec::new());
++
++pub(super) fn length(kind: MonsterKind) -> Option<f32> {
++    LENGTHS.iter().find(|row| row.0 == kind).map(|row| row.1)
++}
++
++// Length in cm and GU's crown (1 large gold, 2 large silver, 3 small gold, 255 none).
++fn specimen(kind: MonsterKind, size: u16) -> Option<(f32, u8)> {
++    let full = length(kind).filter(|_| size != 0)?;
++    // The limits GU gives Rajang.
++    let crown = match size {
++        ..=90 => 3,
++        123.. => 1,
++        117.. => 2,
++        _ => 255,
++    };
++    Some((full * f32::from(size) / 100., crown))
++}
++
++#[forge::hook(offset = 0x67310)]
++unsafe fn measure(table: u32, raw: u32, size: u32, out: u32) -> u32 {
++    if let (Ok(id), Ok(size)) = (u16::try_from(raw), u16::try_from(size))
++        && let Some((cm, crown)) = specimen(MonsterKind(id), size)
++    {
++        unsafe {
++            set(out, 0, crown);
++            set(out, 4, cm);
++        }
++        return 0;
 +    }
-+    DEFINITIONS.with(|defs| {
-+        let kind = defs.iter().find(|(_, d)| d.layout == u32::from(layout))?.0;
-+        CHARACTER.with(|save| save.species_records.get(&kind.get()).copied())
-+    })
++    original!(table, raw, size, out)
++}
++
++fn row(kind: MonsterKind, [largest, smallest, slain, captured]: [u16; 4]) -> Row {
++    let (large, crown) = specimen(kind, largest).unwrap_or((0., 255));
++    let (small, tiny) = specimen(kind, smallest).unwrap_or((0., 255));
++    [
++        u32::from(kind.get()) | u32::from((slain + captured).min(9999)) << 16,
++        captured.into(),
++        large.to_bits(),
++        small.to_bits(),
++        u32::from_le_bytes([(crown == 2).into(), (tiny == 3).into(), (crown == 1).into(), 1]),
++    ]
 +}
 +
 +#[forge::hook(offset = 0x5a3e30)]
@@ -377,60 +420,79 @@ index 0000000..0a90e85
 +    if !unsafe { crate::weapon::guild::own(read(window, 80)) } {
 +        return result;
 +    }
-+    DEFINITIONS.with(|defs| {
++    let rows: Vec<Row> = DEFINITIONS.with(|defs| {
 +        CHARACTER.with(|save| {
-+            for (kind, d) in defs.iter() {
-+                let Some(&[_, _, slain, captured]) = save.species_records.get(&kind.get()) else {
-+                    continue;
-+                };
-+                unsafe {
-+                    let count: u8 = read(window, COUNT);
-+                    if slain + captured == 0 || count >= MAX_ROWS || (d.layout as usize) < FIRST {
-+                        continue;
-+                    }
-+                    let row = gu!(0x7af37c, 20);
-+                    if row == 0 {
-+                        return;
-+                    }
-+                    set(row, 0, [0u32; 5]);
-+                    set(row, 0, d.layout as u16);
-+                    set(row, 2, (slain + captured).min(9999));
-+                    set(row, 4, captured);
-+                    set(window, ROWS + 4 * u32::from(count), row);
-+                    set(window, COUNT, count + 1);
-+                }
++            // A variant can share its template's retail layout: that row stays GU's.
++            defs.iter()
++                .filter(|(_, d)| d.layout as usize >= FIRST)
++                .filter_map(|(&kind, _)| {
++                    let &record = save.species_records.get(&kind.get())?;
++                    (record[2] + record[3] != 0).then(|| row(kind, record))
++                })
++                .collect()
++        })
++    });
++    MORE.with(|more| unsafe {
++        more.clear();
++        for row in rows {
++            let count = usize::from(read::<u8>(window, COUNT));
++            if count == 255 {
++                return;
 +            }
-+        });
++            if count < GU_ROWS {
++                let at = gu!(0x7af37c, 20);
++                if at == 0 {
++                    return;
++                }
++                set(at, 0, row);
++                set(window, ROWS + 4 * count as u32, at);
++            } else {
++                more.push(row);
++            }
++            set(window, COUNT, count as u8 + 1);
++        }
 +    });
 +    result
 +}
 +
-+// GU has no size table for these species: like Hunter's Notes, show the size as a
-+// percentage of the usual one, and no crown.
-+#[forge::hook(offset = 0x5a9938)]
-+unsafe fn draw_row(window: u32, part: u32, row: u32) -> u32 {
-+    let result = original!(window, part, row);
++// GU reads the page's rows straight from its array of 87. A page that needs more is drawn as the
++// second page of a shorter log, so the page arrows stay on.
++#[forge::hook(offset = 0x5a9320)]
++unsafe fn draw_page(window: u32) -> u32 {
 +    unsafe {
-+        let layout: u16 = read(row, 0);
-+        let Some([largest, smallest, ..]) = custom(layout) else {
-+            return result;
-+        };
-+        let messages: u32 = read(forge::mem::text_addr(), 0x1899220);
-+        let name = gu!(0x55bc4c, messages, 3, u32::from(layout));
-+        gu!(0x56e808, window, part, 5, name);
-+        for (cell, size) in [(6, smallest), (8, largest)] {
-+            if size != 0 {
-+                let format = c"%u%%".as_ptr() as u32;
-+                gu!(0x56e7b8, window, part, cell, format, u32::from(size));
-+            }
++        let page: u32 = read(window, PAGE);
++        let count: u8 = read(window, COUNT);
++        let first = page as usize * PER_PAGE;
++        let last = usize::from(count).min(first + PER_PAGE);
++        if last <= GU_ROWS || first >= last {
++            return original!(window);
 +        }
++        let mut shown = [0u32; PER_PAGE];
++        MORE.with(|more| {
++            for (at, i) in shown.iter_mut().zip(first..last) {
++                *at = match i.checked_sub(GU_ROWS) {
++                    None => read(window, ROWS + 4 * i as u32),
++                    Some(i) => more[i].as_ptr() as u32,
++                };
++            }
++        });
++        let second = ROWS + 4 * PER_PAGE as u32;
++        let saved: [u32; PER_PAGE] = read(window, second);
++        set(window, second, shown);
++        set(window, PAGE, 1u32);
++        set(window, COUNT, (PER_PAGE + last - first) as u8);
++        let result = original!(window);
++        set(window, second, saved);
++        set(window, PAGE, page);
++        set(window, COUNT, count);
++        result
 +    }
-+    result
 +}
 +
 +pub(super) fn install(base: u32) {
++    forge::install_hook!(base, measure);
 +    forge::install_hook!(base, build_log);
-+    forge::install_hook!(base, draw_row);
++    forge::install_hook!(base, draw_page);
 +}
 diff --git a/plugins/mhgu-sdk-runtime/src/species/mod.rs b/plugins/mhgu-sdk-runtime/src/species/mod.rs
 index 8c9aadc..1b0e7a6 100644
@@ -452,6 +514,40 @@ index 8c9aadc..1b0e7a6 100644
      }
      if result == 0 {
          crate::monster_rewards::try_activate_pending();
+diff --git a/plugins/mhgu-sdk-runtime/src/species/notes.rs b/plugins/mhgu-sdk-runtime/src/species/notes.rs
+index c3be13d..3c1e67f 100644
+--- a/plugins/mhgu-sdk-runtime/src/species/notes.rs
++++ b/plugins/mhgu-sdk-runtime/src/species/notes.rs
+@@ -98,7 +98,7 @@ unsafe extern "C" fn register(raw: *const notes::Registration) -> i32 {
+             tips: key + 1,
+             pages,
+             capturable: def.capturable,
+-            calibrated_size: 0,
++            calibrated_size: super::card::length(def.kind).is_some().into(),
+             reserved: 0,
+         };
+         book.push(Box::leak(Box::new(Note {
+@@ -268,7 +268,7 @@ unsafe fn draw_list(panel: u32) -> u32 {
+     }
+ }
+ 
+-// GU's size calibration table contains only retail monsters. Display the saved
++// A species without a known length: display the saved
+ // scale relative to the base specimen without inventing a length or crown.
+ #[forge::hook(offset = 0x5b20b0)]
+ unsafe fn detail(panel: u32) -> u32 {
+@@ -278,7 +278,10 @@ unsafe fn detail(panel: u32) -> u32 {
+         if list == 0 || cursor(panel, 36) != 0 {
+             return result;
+         }
+-        let Some(row) = selected(list).and_then(custom_row) else {
++        let Some(row) = selected(list)
++            .and_then(custom_row)
++            .filter(|row| row.calibrated_size == 0)
++        else {
+             return result;
+         };
+         let record = crate::species::player_record(row.kind.get().into()).unwrap_or_default();
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/guild.rs b/plugins/mhgu-sdk-runtime/src/weapon/guild.rs
 index 97546c9..00cae0b 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/guild.rs
