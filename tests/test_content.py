@@ -3,6 +3,7 @@
 import json
 import re
 from pathlib import Path
+from typing import Any
 
 CONTENT = Path(__file__).resolve().parent.parent / "content"
 MAX_ROWS = 9  # rows under a heading on a control page
@@ -11,6 +12,9 @@ MAX_MATERIALS = 4  # the smithy has four rows
 MAX_STYLE_LINE = 39  # the Change Style box
 # every language MHGU has: English for the rest, so nothing falls back to Chinese
 LANGUAGES = {"default", "fre", "spa", "ger", "ita", "chT", "chS"}
+COLOURS, FULL_BAR = 7, 450  # of a sharpness bar
+GREEN, WHITE = 3, 5  # red is 0
+LOW_RANK_RARITY = 3  # these start in Low Rank, where GU has almost no blue
 
 
 def test_every_weapon_has_its_own_id_and_text_in_every_language() -> None:
@@ -47,6 +51,31 @@ def test_every_weapon_level_costs_materials_and_hits_harder() -> None:
                 assert 0 < len(items) == len(set(items)) <= MAX_MATERIALS and potion not in items
             attack = [level["attack"] for level in weapon["levels"]]
             assert attack == sorted(set(attack)), weapon["id"]
+
+
+def top_colour(level: dict[str, Any]) -> tuple[int, int]:
+    """The best sharpness colour a level shows (0 red ... 6 purple) and how long it is."""
+    bar = 150 + 25 * level["sharpness_level"]  # GU's own bar length
+    colour = next(i for i, end in enumerate(level["sharpness"]) if end >= bar)
+    return colour, bar - level["sharpness"][colour - 1]
+
+
+def test_every_upgrade_improves_the_sharpness_and_loses_nothing() -> None:
+    for path in sorted((CONTENT / "equipment" / "weapon").rglob("*.json")):
+        for weapon in json.loads(path.read_text(encoding="utf-8"))["equipments"]:
+            levels = weapon["levels"]
+            for level in levels:
+                bounds = level["sharpness"]
+                assert bounds == sorted(bounds)
+                assert (len(bounds), bounds[-1]) == (COLOURS, FULL_BAR)
+            tops = [top_colour(level) for level in levels]
+            assert tops == sorted(set(tops)), weapon["id"]
+            for key in ("slots", "affinity", "element_value"):
+                values = [level.get(key, 0) for level in levels]
+                assert values == sorted(values), (weapon["id"], key)
+            if weapon["rarity"] <= LOW_RANK_RARITY:
+                assert tops[0][0] <= GREEN, weapon["id"]
+            assert tops[-1][0] >= WHITE, weapon["id"]  # all of them end in G Rank
 
 
 def test_every_style_has_text_and_controls_in_every_language() -> None:

@@ -23,6 +23,7 @@
         "chS": "用普通钢铁打造的穿龙棍。\n结实可靠，不易损坏。"
       },
       "price": 1200,
+      "price_change_level": 4,
       "archive": "arc\\weapon\\tf01\\109",
       "model": "weapon\\tf01\\tf109\\tf_r109",
       "offhand_model": "weapon\\tf01\\tf109\\tf_l109",
@@ -35,8 +36,8 @@
       "levels": [
         {
           "attack": 110,
-          "sharpness": [40, 80, 150, 450, 450, 450, 450],
-          "sharpness_level": 0,
+          "sharpness": [50, 105, 190, 450, 450, 450, 450],
+          "sharpness_level": 1,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -47,7 +48,7 @@
         },
         {
           "attack": 130,
-          "sharpness": [40, 80, 150, 450, 450, 450, 450],
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
           "sharpness_level": 1,
           "slots": 0,
           "upgrade_recipe": {
@@ -59,9 +60,71 @@
         },
         {
           "attack": 150,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
           "sharpness_level": 2,
-          "slots": 1
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [329, 4],
+              [332, 1]
+            ]
+          }
+        },
+        {
+          "attack": 180,
+          "sharpness": [50, 90, 155, 265, 450, 450, 450],
+          "sharpness_level": 4,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [334, 3],
+              [332, 2]
+            ]
+          }
+        },
+        {
+          "attack": 210,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [330, 4],
+              [333, 1]
+            ]
+          }
+        },
+        {
+          "attack": 260,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [331, 3],
+              [330, 4],
+              [333, 1]
+            ]
+          }
+        },
+        {
+          "attack": 295,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [331, 5],
+              [333, 3],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 330,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 2
         }
       ]
     },
@@ -103,8 +166,8 @@
         {
           "attack": 130,
           "element_value": 10,
-          "sharpness": [40, 80, 150, 450, 450, 450, 450],
-          "sharpness_level": 1,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -117,8 +180,8 @@
         {
           "attack": 150,
           "element_value": 12,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 2,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -131,9 +194,66 @@
         {
           "attack": 180,
           "element_value": 15,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 4,
-          "slots": 1
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [686, 4],
+              [692, 1],
+              [461, 2]
+            ]
+          }
+        },
+        {
+          "attack": 205,
+          "element_value": 17,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [684, 3],
+              [687, 2],
+              [462, 2]
+            ]
+          }
+        },
+        {
+          "attack": 255,
+          "element_value": 20,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [687, 4],
+              [694, 2],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 285,
+          "element_value": 23,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [696, 3],
+              [690, 2],
+              [462, 4],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 315,
+          "element_value": 26,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
         }
       ]
     },
@@ -173,8 +293,8 @@
         {
           "attack": 130,
           "affinity": 20,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 2,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -187,8 +307,8 @@
         {
           "attack": 160,
           "affinity": 25,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 3,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -201,8 +321,50 @@
         {
           "attack": 190,
           "affinity": 30,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 5,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [529, 3],
+              [312, 8],
+              [330, 3]
+            ]
+          }
+        },
+        {
+          "attack": 240,
+          "affinity": 30,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [529, 4],
+              [422, 2],
+              [331, 3]
+            ]
+          }
+        },
+        {
+          "attack": 270,
+          "affinity": 30,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [529, 6],
+              [518, 2],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 295,
+          "affinity": 30,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
           "slots": 2
         }
       ]
@@ -245,8 +407,8 @@
         {
           "attack": 190,
           "element_value": 22,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 5,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -259,8 +421,8 @@
         {
           "attack": 220,
           "element_value": 26,
-          "sharpness": [40, 90, 150, 240, 350, 450, 450],
-          "sharpness_level": 6,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -274,8 +436,37 @@
         {
           "attack": 260,
           "element_value": 30,
-          "sharpness": [40, 90, 150, 240, 350, 450, 450],
-          "sharpness_level": 8,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1207, 4],
+              [1212, 1],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 290,
+          "element_value": 33,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1204, 5],
+              [1210, 3],
+              [1215, 1],
+              [338, 1]
+            ]
+          }
+        },
+        {
+          "attack": 315,
+          "element_value": 35,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
           "slots": 2
         }
       ]
@@ -318,8 +509,8 @@
         {
           "attack": 210,
           "element_value": 16,
-          "sharpness": [40, 80, 140, 220, 450, 450, 450],
-          "sharpness_level": 6,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -332,8 +523,8 @@
         {
           "attack": 240,
           "element_value": 19,
-          "sharpness": [40, 90, 150, 240, 350, 450, 450],
-          "sharpness_level": 7,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -347,8 +538,37 @@
         {
           "attack": 270,
           "element_value": 22,
-          "sharpness": [40, 90, 150, 240, 350, 450, 450],
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
           "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1072, 4],
+              [1078, 2],
+              [1082, 3]
+            ]
+          }
+        },
+        {
+          "attack": 290,
+          "element_value": 25,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1075, 4],
+              [1085, 3],
+              [1082, 4],
+              [1091, 1]
+            ]
+          }
+        },
+        {
+          "attack": 310,
+          "element_value": 27,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
           "slots": 2
         }
       ]
@@ -391,7 +611,7 @@
         {
           "attack": 300,
           "element_value": 35,
-          "sharpness": [40, 90, 150, 240, 350, 450, 450],
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
           "sharpness_level": 9,
           "slots": 1,
           "upgrade_recipe": {
@@ -405,7 +625,7 @@
         {
           "attack": 320,
           "element_value": 38,
-          "sharpness": [30, 70, 120, 200, 300, 390, 450],
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
           "sharpness_level": 10,
           "slots": 2,
           "upgrade_recipe": {
@@ -420,9 +640,9 @@
         {
           "attack": 335,
           "element_value": 42,
-          "sharpness": [30, 70, 120, 200, 300, 390, 450],
+          "sharpness": [45, 85, 150, 235, 320, 390, 450],
           "sharpness_level": 10,
-          "slots": 3
+          "slots": 2
         }
       ]
     },
@@ -461,8 +681,8 @@
       "levels": [
         {
           "attack": 100,
-          "sharpness_type": 12,
-          "sharpness_level": 0,
+          "sharpness": [50, 105, 190, 450, 450, 450, 450],
+          "sharpness_level": 1,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -473,8 +693,8 @@
         },
         {
           "attack": 120,
-          "sharpness_type": 17,
-          "sharpness_level": 5,
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
+          "sharpness_level": 1,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -485,9 +705,9 @@
         },
         {
           "attack": 145,
-          "sharpness_type": 13,
-          "sharpness_level": 7,
-          "slots": 0,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
+          "slots": 1,
           "upgrade_recipe": {
             "materials": [
               [414, 3],
@@ -497,8 +717,8 @@
         },
         {
           "attack": 180,
-          "sharpness_type": 16,
-          "sharpness_level": 9,
+          "sharpness": [50, 90, 155, 265, 450, 450, 450],
+          "sharpness_level": 4,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -510,8 +730,8 @@
         },
         {
           "attack": 215,
-          "sharpness_type": 18,
-          "sharpness_level": 9,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -522,9 +742,9 @@
         },
         {
           "attack": 265,
-          "sharpness_type": 68,
-          "sharpness_level": 9,
-          "slots": 1,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 2,
           "upgrade_recipe": {
             "materials": [
               [417, 3],
@@ -535,8 +755,8 @@
         },
         {
           "attack": 295,
-          "sharpness_type": 14,
-          "sharpness_level": 10,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
@@ -548,9 +768,9 @@
         },
         {
           "attack": 325,
-          "sharpness_type": 129,
-          "sharpness_level": 10,
-          "slots": 2
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 3
         }
       ]
     },
@@ -590,8 +810,8 @@
         {
           "attack": 90,
           "affinity": 10,
-          "sharpness_type": 12,
-          "sharpness_level": 0,
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
+          "sharpness_level": 1,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -603,8 +823,8 @@
         {
           "attack": 110,
           "affinity": 10,
-          "sharpness_type": 17,
-          "sharpness_level": 5,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -617,8 +837,8 @@
         {
           "attack": 130,
           "affinity": 15,
-          "sharpness_type": 13,
-          "sharpness_level": 7,
+          "sharpness": [50, 90, 155, 265, 450, 450, 450],
+          "sharpness_level": 4,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -630,8 +850,8 @@
         {
           "attack": 160,
           "affinity": 15,
-          "sharpness_type": 16,
-          "sharpness_level": 9,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -644,8 +864,8 @@
         {
           "attack": 190,
           "affinity": 20,
-          "sharpness_type": 18,
-          "sharpness_level": 9,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -657,8 +877,8 @@
         {
           "attack": 245,
           "affinity": 20,
-          "sharpness_type": 68,
-          "sharpness_level": 9,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -670,9 +890,9 @@
         {
           "attack": 270,
           "affinity": 25,
-          "sharpness_type": 14,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
           "sharpness_level": 10,
-          "slots": 2,
+          "slots": 1,
           "upgrade_recipe": {
             "materials": [
               [529, 5],
@@ -684,9 +904,9 @@
         {
           "attack": 295,
           "affinity": 25,
-          "sharpness_type": 129,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
           "sharpness_level": 10,
-          "slots": 2
+          "slots": 1
         }
       ]
     },
@@ -727,8 +947,8 @@
         {
           "attack": 90,
           "element_value": 12,
-          "sharpness_type": 12,
-          "sharpness_level": 0,
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
+          "sharpness_level": 1,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -741,8 +961,8 @@
         {
           "attack": 110,
           "element_value": 13,
-          "sharpness_type": 17,
-          "sharpness_level": 5,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -755,8 +975,8 @@
         {
           "attack": 130,
           "element_value": 14,
-          "sharpness_type": 13,
-          "sharpness_level": 7,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -768,9 +988,9 @@
         {
           "attack": 160,
           "element_value": 15,
-          "sharpness_type": 16,
-          "sharpness_level": 9,
-          "slots": 1,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 0,
           "upgrade_recipe": {
             "materials": [
               [702, 2],
@@ -782,8 +1002,8 @@
         {
           "attack": 190,
           "element_value": 17,
-          "sharpness_type": 18,
-          "sharpness_level": 9,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -795,8 +1015,8 @@
         {
           "attack": 240,
           "element_value": 20,
-          "sharpness_type": 68,
-          "sharpness_level": 9,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -809,8 +1029,8 @@
         {
           "attack": 265,
           "element_value": 23,
-          "sharpness_type": 14,
-          "sharpness_level": 10,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -824,7 +1044,7 @@
         {
           "attack": 295,
           "element_value": 26,
-          "sharpness_type": 129,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
           "sharpness_level": 10,
           "slots": 2
         }
@@ -868,8 +1088,8 @@
         {
           "attack": 90,
           "element_value": 8,
-          "sharpness_type": 12,
-          "sharpness_level": 0,
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
+          "sharpness_level": 1,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -882,8 +1102,8 @@
         {
           "attack": 110,
           "element_value": 10,
-          "sharpness_type": 17,
-          "sharpness_level": 5,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -896,8 +1116,8 @@
         {
           "attack": 130,
           "element_value": 12,
-          "sharpness_type": 13,
-          "sharpness_level": 7,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -909,8 +1129,8 @@
         {
           "attack": 160,
           "element_value": 15,
-          "sharpness_type": 16,
-          "sharpness_level": 9,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -923,8 +1143,8 @@
         {
           "attack": 190,
           "element_value": 17,
-          "sharpness_type": 18,
-          "sharpness_level": 9,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -936,9 +1156,9 @@
         {
           "attack": 245,
           "element_value": 20,
-          "sharpness_type": 68,
-          "sharpness_level": 9,
-          "slots": 2,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 1,
           "upgrade_recipe": {
             "materials": [
               [687, 3],
@@ -950,8 +1170,8 @@
         {
           "attack": 270,
           "element_value": 23,
-          "sharpness_type": 14,
-          "sharpness_level": 10,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
@@ -964,7 +1184,7 @@
         {
           "attack": 295,
           "element_value": 25,
-          "sharpness_type": 129,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
           "sharpness_level": 10,
           "slots": 2
         }
@@ -1008,8 +1228,8 @@
         {
           "attack": 80,
           "element_value": 10,
-          "sharpness_type": 12,
-          "sharpness_level": 0,
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
+          "sharpness_level": 1,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -1022,8 +1242,8 @@
         {
           "attack": 100,
           "element_value": 11,
-          "sharpness_type": 17,
-          "sharpness_level": 5,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -1036,8 +1256,8 @@
         {
           "attack": 120,
           "element_value": 13,
-          "sharpness_type": 13,
-          "sharpness_level": 7,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -1049,8 +1269,8 @@
         {
           "attack": 150,
           "element_value": 14,
-          "sharpness_type": 16,
-          "sharpness_level": 9,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1063,8 +1283,8 @@
         {
           "attack": 180,
           "element_value": 16,
-          "sharpness_type": 18,
-          "sharpness_level": 9,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1076,8 +1296,8 @@
         {
           "attack": 230,
           "element_value": 18,
-          "sharpness_type": 68,
-          "sharpness_level": 9,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1090,8 +1310,8 @@
         {
           "attack": 250,
           "element_value": 20,
-          "sharpness_type": 14,
-          "sharpness_level": 10,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
@@ -1104,7 +1324,7 @@
         {
           "attack": 275,
           "element_value": 22,
-          "sharpness_type": 129,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
           "sharpness_level": 10,
           "slots": 2
         }
@@ -1148,8 +1368,8 @@
         {
           "attack": 120,
           "element_value": 11,
-          "sharpness_type": 17,
-          "sharpness_level": 5,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -1162,9 +1382,9 @@
         {
           "attack": 140,
           "element_value": 13,
-          "sharpness_type": 13,
-          "sharpness_level": 7,
-          "slots": 1,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
+          "slots": 0,
           "upgrade_recipe": {
             "materials": [
               [675, 3],
@@ -1176,8 +1396,8 @@
         {
           "attack": 170,
           "element_value": 15,
-          "sharpness_type": 16,
-          "sharpness_level": 9,
+          "sharpness": [50, 95, 160, 290, 450, 450, 450],
+          "sharpness_level": 5,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1190,8 +1410,8 @@
         {
           "attack": 200,
           "element_value": 18,
-          "sharpness_type": 18,
-          "sharpness_level": 9,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1204,9 +1424,9 @@
         {
           "attack": 255,
           "element_value": 21,
-          "sharpness_type": 68,
-          "sharpness_level": 9,
-          "slots": 2,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
+          "slots": 1,
           "upgrade_recipe": {
             "materials": [
               [679, 3],
@@ -1218,9 +1438,9 @@
         {
           "attack": 285,
           "element_value": 24,
-          "sharpness_type": 14,
-          "sharpness_level": 10,
-          "slots": 2,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1,
           "upgrade_recipe": {
             "materials": [
               [681, 1],
@@ -1233,7 +1453,7 @@
         {
           "attack": 310,
           "element_value": 27,
-          "sharpness_type": 129,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
           "sharpness_level": 10,
           "slots": 2
         }
@@ -1277,9 +1497,9 @@
         {
           "attack": 110,
           "element_value": 12,
-          "sharpness_type": 17,
-          "sharpness_level": 5,
-          "slots": 1,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
+          "slots": 0,
           "upgrade_recipe": {
             "materials": [
               [325, 3],
@@ -1291,8 +1511,8 @@
         {
           "attack": 130,
           "element_value": 14,
-          "sharpness_type": 13,
-          "sharpness_level": 7,
+          "sharpness": [50, 95, 160, 290, 450, 450, 450],
+          "sharpness_level": 5,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1304,8 +1524,8 @@
         {
           "attack": 165,
           "element_value": 17,
-          "sharpness_type": 16,
-          "sharpness_level": 9,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1318,9 +1538,9 @@
         {
           "attack": 195,
           "element_value": 19,
-          "sharpness_type": 18,
-          "sharpness_level": 9,
-          "slots": 2,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
           "upgrade_recipe": {
             "materials": [
               [330, 4],
@@ -1331,9 +1551,9 @@
         {
           "attack": 250,
           "element_value": 23,
-          "sharpness_type": 68,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
           "sharpness_level": 9,
-          "slots": 2,
+          "slots": 1,
           "upgrade_recipe": {
             "materials": [
               [331, 4],
@@ -1345,7 +1565,7 @@
         {
           "attack": 275,
           "element_value": 26,
-          "sharpness_type": 14,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
           "sharpness_level": 10,
           "slots": 2,
           "upgrade_recipe": {
@@ -1359,9 +1579,9 @@
         {
           "attack": 300,
           "element_value": 28,
-          "sharpness_type": 129,
+          "sharpness": [45, 85, 150, 235, 320, 390, 450],
           "sharpness_level": 10,
-          "slots": 3
+          "slots": 2
         }
       ]
     },
@@ -1403,8 +1623,8 @@
         {
           "attack": 115,
           "element_value": 12,
-          "sharpness_type": 17,
-          "sharpness_level": 5,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -1417,8 +1637,8 @@
         {
           "attack": 135,
           "element_value": 14,
-          "sharpness_type": 13,
-          "sharpness_level": 7,
+          "sharpness": [50, 90, 155, 265, 450, 450, 450],
+          "sharpness_level": 4,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -1430,8 +1650,8 @@
         {
           "attack": 170,
           "element_value": 16,
-          "sharpness_type": 16,
-          "sharpness_level": 9,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1444,8 +1664,8 @@
         {
           "attack": 200,
           "element_value": 18,
-          "sharpness_type": 18,
-          "sharpness_level": 9,
+          "sharpness": [55, 95, 165, 270, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1457,8 +1677,8 @@
         {
           "attack": 255,
           "element_value": 22,
-          "sharpness_type": 68,
-          "sharpness_level": 9,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1471,9 +1691,9 @@
         {
           "attack": 285,
           "element_value": 25,
-          "sharpness_type": 14,
-          "sharpness_level": 10,
-          "slots": 2,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1,
           "upgrade_recipe": {
             "materials": [
               [1114, 1],
@@ -1486,7 +1706,7 @@
         {
           "attack": 315,
           "element_value": 27,
-          "sharpness_type": 129,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
           "sharpness_level": 10,
           "slots": 2
         }
@@ -1530,8 +1750,8 @@
         {
           "attack": 120,
           "element_value": 10,
-          "sharpness_type": 17,
-          "sharpness_level": 5,
+          "sharpness": [50, 90, 155, 190, 450, 450, 450],
+          "sharpness_level": 1,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -1544,8 +1764,8 @@
         {
           "attack": 140,
           "element_value": 12,
-          "sharpness_type": 13,
-          "sharpness_level": 7,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -1557,8 +1777,8 @@
         {
           "attack": 175,
           "element_value": 14,
-          "sharpness_type": 16,
-          "sharpness_level": 9,
+          "sharpness": [50, 90, 155, 265, 450, 450, 450],
+          "sharpness_level": 4,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -1571,8 +1791,8 @@
         {
           "attack": 205,
           "element_value": 16,
-          "sharpness_type": 18,
-          "sharpness_level": 9,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1584,8 +1804,8 @@
         {
           "attack": 260,
           "element_value": 20,
-          "sharpness_type": 68,
-          "sharpness_level": 9,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1598,8 +1818,8 @@
         {
           "attack": 290,
           "element_value": 23,
-          "sharpness_type": 14,
-          "sharpness_level": 10,
+          "sharpness": [55, 95, 165, 265, 365, 450, 450],
+          "sharpness_level": 8,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1613,9 +1833,9 @@
         {
           "attack": 320,
           "element_value": 25,
-          "sharpness_type": 129,
-          "sharpness_level": 10,
-          "slots": 2
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1
         }
       ]
     },
@@ -1657,8 +1877,8 @@
         {
           "attack": 110,
           "element_value": 10,
-          "sharpness_type": 17,
-          "sharpness_level": 5,
+          "sharpness": [50, 90, 155, 215, 450, 450, 450],
+          "sharpness_level": 2,
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
@@ -1671,8 +1891,8 @@
         {
           "attack": 130,
           "element_value": 12,
-          "sharpness_type": 13,
-          "sharpness_level": 7,
+          "sharpness": [50, 90, 155, 240, 450, 450, 450],
+          "sharpness_level": 3,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1685,8 +1905,8 @@
         {
           "attack": 160,
           "element_value": 14,
-          "sharpness_type": 16,
-          "sharpness_level": 9,
+          "sharpness": [50, 95, 160, 290, 450, 450, 450],
+          "sharpness_level": 5,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1699,8 +1919,8 @@
         {
           "attack": 190,
           "element_value": 16,
-          "sharpness_type": 18,
-          "sharpness_level": 9,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1712,8 +1932,8 @@
         {
           "attack": 240,
           "element_value": 18,
-          "sharpness_type": 68,
-          "sharpness_level": 9,
+          "sharpness": [55, 100, 175, 285, 365, 450, 450],
+          "sharpness_level": 8,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
@@ -1726,8 +1946,8 @@
         {
           "attack": 265,
           "element_value": 20,
-          "sharpness_type": 14,
-          "sharpness_level": 10,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
@@ -1740,7 +1960,7 @@
         {
           "attack": 295,
           "element_value": 22,
-          "sharpness_type": 129,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
           "sharpness_level": 10,
           "slots": 2
         }
