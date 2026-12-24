@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/branding/logo.png" width="560" alt="Monster Hunter Generations Ultimate ZZF Hunting Legacy"></p>
 <p align="center"><b>Monster Hunter Frontier, dentro de Generations Ultimate</b></p>
-<p align="center"><img src="https://img.shields.io/badge/status-pre--alpha-orange" alt="Estado: pre-alfa"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="Licencia: GPL-3.0-or-later"></a> <img src="https://img.shields.io/badge/MHGU-1.4.0-c0392b" alt="MHGU 1.4.0"> <img src="https://img.shields.io/badge/runs%20on-MHGU%20PC%20Recomp-555" alt="Funciona en MHGU PC Recomp"> <a href="https://github.com/swogvex/MHGU-ZZF/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/swogvex/MHGU-ZZF/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a></p>
+<p align="center"><img src="https://img.shields.io/badge/status-pre--alpha-orange" alt="Estado: pre-alfa"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="Licencia: GPL-3.0-or-later"></a> <img src="https://img.shields.io/badge/MHGU-1.4.0-c0392b" alt="MHGU 1.4.0"> <img src="https://img.shields.io/badge/runs%20on-MHGU%20PC%20Recomp-555" alt="Funciona en MHGU PC Recomp"> <a href="https://github.com/swogvex/MHGU-ZZF/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/swogvex/MHGU-ZZF/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a> <a href="https://discord.gg/Gqjgq5bZWg"><img src="https://img.shields.io/badge/Discord-entrar-5865F2" alt="Entra en el servidor de Discord"></a></p>
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
 <p align="center"><a href="#hoja-de-ruta">Hoja de ruta</a> · <a href="#cómo-funciona">Cómo funciona</a> · <a href="#monstruos">Monstruos</a> · <a href="#instalar">Instalar</a> · <a href="COMPATIBILITY.es.md">Compatibilidad</a> · <a href="#colaborar">Colaborar</a></p>
 
@@ -68,6 +68,7 @@ Todos los pasos en [la guía de la 0.1.0](https://github.com/swogvex/MHGU-ZZF/bl
 
 - **¿Has encontrado un fallo o tienes una idea?** Abre una [incidencia](../../issues/new/choose).
 - **¿Quieres probar o programar?** Empieza por [CONTRIBUTING.md](CONTRIBUTING.md) y la [guía para probadores](docs/testing/TESTERS.md).
+- **¿Quieres hablar o buscar grupo?** Entra en el [servidor de Discord](https://discord.gg/Gqjgq5bZWg).
 - **¿Un problema de seguridad?** Sigue [SECURITY.md](SECURITY.md), nunca una incidencia pública.
 
 ## Créditos
