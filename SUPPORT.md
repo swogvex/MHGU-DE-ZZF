@@ -8,4 +8,4 @@
 > [!IMPORTANT]
 > ZZF problems belong here, never in MHGU Recomp's, 403JT's or Definitive Edition's trackers. Their authors do not support ZZF.
 
-A community Discord is planned; this page will link it when it opens.
+You can also ask in the [Discord server](https://discord.gg/Gqjgq5bZWg): `#install-help` in English, `#ayuda-instalacion` in Spanish.
