@@ -540,7 +540,7 @@ index ebc8004..0f5b033 100644
              0
          }
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/menu.rs b/plugins/mhgu-sdk-runtime/src/weapon/menu.rs
-index af664dc..ace4392 100644
+index af664dc..b6a328b 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/menu.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/menu.rs
 @@ -4,15 +4,15 @@ use super::{gu, icon, inventory, profile, read, set};
@@ -585,6 +585,33 @@ index af664dc..ace4392 100644
                      }
                      gu!(0x57f468, panel, ptr, 0, equipment, 0, flags, 0, 0);
                  });
+@@ -409,6 +411,18 @@ unsafe fn status_weapon(ui: u32) -> u32 {
+     out
+ }
+ 
++// The heading of the skill points page draws the class of the native record.
++#[forge::hook(offset = 0x631830)]
++unsafe fn skill_points_page(ui: u32, first: u32, details: u32, equipment: u32, compared: u32) -> u32 {
++    let out = original!(ui, first, details, equipment, compared);
++    unsafe {
++        if let Some(weapon) = records::display(equipment) {
++            gu!(0x56e6a8, ui, 55, 1, 0, u32::from(weapon.definition.kind.icon));
++        }
++    }
++    out
++}
++
+ // cUIOStatusEquipWindow is also used for the equipment rows in My Set.
+ #[forge::hook(offset = 0x630268)]
+ unsafe fn equipment_overview(ui: u32) -> u32 {
+@@ -575,6 +589,7 @@ pub(super) fn install(base: u32) {
+     forge::install_hook!(base, status_style);
+     forge::install_hook!(base, status_style_small);
+     forge::install_hook!(base, status_weapon);
++    forge::install_hook!(base, skill_points_page);
+     forge::install_hook!(base, sharpness_detail);
+     forge::install_hook!(base, equipment_name);
+     forge::install_hook!(base, equipment_overview);
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/mod.rs b/plugins/mhgu-sdk-runtime/src/weapon/mod.rs
 index 55e3154..517e3b8 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/mod.rs
