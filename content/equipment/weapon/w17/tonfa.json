@@ -34,7 +34,8 @@
       },
       "model": "weapon\\frontier\\tonfa\\wi010",
       "offhand_model": "weapon\\frontier\\tonfa\\wi010_off",
-      "price": 600,
+      "price": 680,
+      "price_change_level": 4,
       "shop": true,
       "forge_recipe": {
         "materials": [
@@ -163,7 +164,7 @@
       },
       "model": "weapon\\frontier\\tonfa\\wk007",
       "offhand_model": "weapon\\frontier\\tonfa\\wk007_off",
-      "price": 500000,
+      "price": 55000,
       "forge_recipe": {
         "materials": [
           [1380, 3],

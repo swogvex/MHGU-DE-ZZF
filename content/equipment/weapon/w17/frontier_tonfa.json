@@ -87,6 +87,7 @@
         "chS": "用怪鸟的素材制成的穿龙棍。\n每次攻击都会喷出火焰。"
       },
       "price": 3000,
+      "price_change_level": 3,
       "element": 1,
       "archive": "arc\\weapon\\tf01\\126",
       "model": "weapon\\tf01\\tf126\\tf_r126",
@@ -157,7 +158,7 @@
         "chT": "模仿梅拉路製成的穿龍棍。\n輕巧靈活，會心率高。",
         "chS": "模仿梅拉露制成的穿龙棍。\n轻巧灵活，会心率高。"
       },
-      "price": 5000,
+      "price": 8500,
       "archive": "arc\\weapon\\tf01\\108",
       "model": "weapon\\tf01\\tf108\\tf_r108",
       "offhand_model": "weapon\\tf01\\tf108\\tf_l108",
@@ -373,7 +374,7 @@
         "chT": "用黑龍的素材製成的穿龍棍。\n蘊含傳說中的黑暗力量。",
         "chS": "用黑龙的素材制成的穿龙棍。\n蕴含传说中的黑暗力量。"
       },
-      "price": 200000,
+      "price": 70000,
       "element": 4,
       "archive": "arc\\weapon\\tf01\\144",
       "model": "weapon\\tf01\\tf144\\tf_r144",

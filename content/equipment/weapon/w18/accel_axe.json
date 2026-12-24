@@ -24,7 +24,8 @@
         "chS": "搭载喷射推进机构的新型重斧。\n将自身重量化为速度。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe001",
-      "price": 600,
+      "price": 680,
+      "price_change_level": 3,
       "shop": true,
       "forge_recipe": {
         "materials": [
@@ -139,7 +140,8 @@
         "chS": "强化了高温燃烧室的火属性爆速斧。\n每次喷射都会卷起灼热气浪。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe002",
-      "price": 4000,
+      "price": 3000,
+      "price_change_level": 2,
       "forge_recipe": {
         "materials": [
           [1345, 4],
@@ -251,7 +253,7 @@
         "chS": "在推进回路中导入雷光能量。\n以疾风迅雷般的突进斩断猎物。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe003",
-      "price": 6000,
+      "price": 10000,
       "forge_recipe": {
         "materials": [
           [1269, 4],

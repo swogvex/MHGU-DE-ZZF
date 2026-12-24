@@ -33,7 +33,8 @@
         "chS": "运用西方流传的技术打造的\n第一把磁斩锤。能够操纵磁力。"
       },
       "model": "weapon\\frontier\\magnet_spike\\wk400",
-      "price": 600,
+      "price": 680,
+      "price_change_level": 4,
       "shop": true,
       "forge_recipe": {
         "materials": [
@@ -160,7 +161,7 @@
         "chS": "运用在天廊发现的未知技术\n制成的武器。扩展性出色。"
       },
       "model": "weapon\\frontier\\magnet_spike\\wk451",
-      "price": 20000,
+      "price": 40000,
       "forge_recipe": {
         "materials": [
           [331, 5],
