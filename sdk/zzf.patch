@@ -439,10 +439,21 @@ index 97546c9..515a73b 100644
          let out = if max_extra > stock_max && tab <= 3 {
              // Allow the native legend and zoom logic to see the largest value
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/hud.rs b/plugins/mhgu-sdk-runtime/src/weapon/hud.rs
-index 8e09e91..7e801b7 100644
+index 8e09e91..59d7fb7 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/hud.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/hud.rs
-@@ -210,7 +210,8 @@ impl PanelLayout {
+@@ -87,6 +87,10 @@ unsafe fn group(layout: u32, index: u32) -> u32 {
+     }
+ }
+ 
++unsafe fn shown(node: u32) -> bool {
++    node != 0 && unsafe { read::<u32>(node, 84) } & 3 == 3
++}
++
+ unsafe fn polygons(node: u32, expected_members: u32) -> Option<[u32; 2]> {
+     unsafe {
+         if read::<u32>(node, 212) != BAR_TEMPLATE || gu!(0xa38ffc, node) != expected_members {
+@@ -210,7 +214,8 @@ impl PanelLayout {
                          let corner = [0f32; 2];
                          gu!(0x545d60, layout, caption.index, 1, corner.as_ptr() as u32);
                          caption.position(layout, [PANEL_CENTER, PANEL_LABEL_Y]);
@@ -452,6 +463,33 @@ index 8e09e91..7e801b7 100644
                          gu!(
                              0xa537d0,
                              message,
+@@ -593,7 +598,7 @@ unsafe fn update_status(widget: u32) -> u32 {
+         if root == 0 {
+             return out;
+         }
+-        let sample = if read::<u32>(root, 84) & 3 == 3 {
++        let sample = if shown(root) && shown(group(layout, SHARPNESS)) {
+             let actor = local_hunter();
+             style::controlled_entry(actor).and_then(|entry| {
+                 let callback = entry.meter.load(Ordering::Acquire);
+@@ -615,7 +620,16 @@ unsafe fn update_status(widget: u32) -> u32 {
+ #[forge::hook(offset = 0x544cc8)]
+ unsafe fn update(layout: u32) -> u32 {
+     let out = original!(layout);
+-    if unsafe { layout_role(layout) } == LayoutRole::Weapon {
++    let role = unsafe { layout_role(layout) };
++    // At the quest end GU hides the sharpness gauge and stops update_status,
++    // but keeps drawing HUD0.
++    if role == LayoutRole::Status
++        && METER.with(|state| state.owner == layout)
++        && !unsafe { shown(group(layout, SHARPNESS)) }
++    {
++        unsafe { update_meter(layout, group(layout, HUD_ROOT), None) };
++    }
++    if role == LayoutRole::Weapon {
+         // The render callback only needs the selection, never a hunter pointer.
+         let extended = unsafe { style::controlled_entry(local_hunter()) }
+             .is_some_and(|entry| entry.kind.is_some());
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/inventory.rs b/plugins/mhgu-sdk-runtime/src/weapon/inventory.rs
 index ebc8004..0f5b033 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/inventory.rs
