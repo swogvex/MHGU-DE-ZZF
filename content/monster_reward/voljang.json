@@ -1,0 +1,116 @@
+{
+  "rewards": [
+    {
+      "species": 111,
+      "rank": 2,
+      "groups": [
+        {
+          "condition": "part_break_1",
+          "entries": [
+            {
+              "item": 33350,
+              "quantity": 1,
+              "weight": 65
+            },
+            {
+              "item": 33347,
+              "quantity": 1,
+              "weight": 25
+            },
+            {
+              "item": 33349,
+              "quantity": 1,
+              "weight": 10
+            }
+          ]
+        },
+        {
+          "condition": "part_break_2",
+          "entries": [
+            {
+              "item": 33351,
+              "quantity": 1,
+              "weight": 70
+            },
+            {
+              "item": 33346,
+              "quantity": 1,
+              "weight": 30
+            }
+          ]
+        },
+        {
+          "condition": "part_break_3",
+          "entries": [
+            {
+              "item": 33352,
+              "quantity": 1,
+              "weight": 75
+            },
+            {
+              "item": 33348,
+              "quantity": 1,
+              "weight": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "species": 111,
+      "rank": 4,
+      "groups": [
+        {
+          "condition": "part_break_1",
+          "entries": [
+            {
+              "item": 33357,
+              "quantity": 1,
+              "weight": 65
+            },
+            {
+              "item": 33354,
+              "quantity": 1,
+              "weight": 25
+            },
+            {
+              "item": 33356,
+              "quantity": 1,
+              "weight": 10
+            }
+          ]
+        },
+        {
+          "condition": "part_break_2",
+          "entries": [
+            {
+              "item": 33358,
+              "quantity": 1,
+              "weight": 70
+            },
+            {
+              "item": 33353,
+              "quantity": 1,
+              "weight": 30
+            }
+          ]
+        },
+        {
+          "condition": "part_break_3",
+          "entries": [
+            {
+              "item": 33359,
+              "quantity": 1,
+              "weight": 75
+            },
+            {
+              "item": 33355,
+              "quantity": 1,
+              "weight": 25
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

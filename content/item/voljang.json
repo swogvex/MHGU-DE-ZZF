@@ -1,0 +1,394 @@
+{
+  "items": [
+    {
+      "id": 31714,
+      "rarity": 8,
+      "max_carry": 99,
+      "sell_price": 15000,
+      "icon_type": 22,
+      "icon_color": 1,
+      "name": {
+        "eng": "Abyssal Origin Blood",
+        "fre": "Sang des abysses",
+        "spa": "Sangre abisal",
+        "ger": "Urblut des Abgrunds",
+        "ita": "Sangue abissale",
+        "chT": "始淵的黎血",
+        "chS": "始渊的黎血"
+      },
+      "description": {
+        "eng": "Blood of monsters as old as the\nland itself. It still beats, slow\nand steady, inside the bottle.",
+        "fre": "Sang de monstres aussi vieux que\nla terre. Il bat encore, lent et\nrégulier, dans le flacon.",
+        "spa": "Sangre de monstruos tan antiguos\ncomo la tierra. Aún late, lenta\ny constante, dentro del frasco.",
+        "ger": "Blut von Wesen, so alt wie das\nLand selbst. Langsam und stetig\npocht es noch in der Flasche.",
+        "ita": "Sangue di mostri antichi quanto\nla terra. Batte ancora, lento e\ncostante, nella boccetta.",
+        "chT": "與大地同壽的魔物之血。\n在瓶中仍緩緩搏動，\n從未停歇。",
+        "chS": "与大地同寿的怪物之血。\n在瓶中仍缓缓搏动，\n从未停歇。"
+      }
+    },
+    {
+      "id": 33346,
+      "rarity": 5,
+      "max_carry": 99,
+      "sell_price": 3000,
+      "icon_type": 50,
+      "icon_color": 10,
+      "name": {
+        "eng": "Voljang Shell",
+        "fre": "Carapace Voljang",
+        "spa": "Caparazón de Voljang",
+        "ger": "Voljang-Panzer",
+        "ita": "Voljang: corazza",
+        "chT": "紅蓮獅子的殼",
+        "chS": "红莲狮子的壳"
+      },
+      "description": {
+        "eng": "Shell from a Voljang. It has taken\nso much heat that no forge fire\ncan mark it.",
+        "fre": "Carapace de Voljang. Elle a tant\nchauffé que le feu de la forge\nne la marque plus.",
+        "spa": "Caparazón de un Voljang. Ha pasado\ntanto calor que el fuego de la\nforja no le deja marca.",
+        "ger": "Panzer eines Voljang. Er hat so\nviel Hitze erlebt, dass kein\nSchmiedefeuer Spuren hinterlässt.",
+        "ita": "Corazza di Voljang. Ha sopportato\ntanto calore che il fuoco della\nforgia non la segna più.",
+        "chT": "紅蓮獅子的外殼。\n長年受烈焰烘烤，\n連鍛爐的火也傷不了它。",
+        "chS": "红莲狮子的外壳。\n长年受烈焰烘烤，\n连锻炉的火也伤不了它。"
+      }
+    },
+    {
+      "id": 33347,
+      "rarity": 5,
+      "max_carry": 99,
+      "sell_price": 2700,
+      "icon_type": 10,
+      "icon_color": 10,
+      "name": {
+        "eng": "Voljang Fang",
+        "fre": "Croc Voljang",
+        "spa": "Colmillo de Voljang",
+        "ger": "Voljang-Reißzahn",
+        "ita": "Voljang: zanna",
+        "chT": "紅蓮獅子的牙",
+        "chS": "红莲狮子的牙"
+      },
+      "description": {
+        "eng": "Fang of a Voljang, stained black\nby smoke. It smells of ash even\nafter a week in the river.",
+        "fre": "Croc de Voljang noirci par la\nfumée. Il sent la cendre même\naprès une semaine à la rivière.",
+        "spa": "Colmillo de Voljang, negro por el\nhumo. Huele a ceniza aunque lo\ndejes una semana en el río.",
+        "ger": "Reißzahn, vom Rauch geschwärzt.\nEr riecht selbst nach einer\nWoche im Fluss noch nach Asche.",
+        "ita": "Zanna di Voljang annerita dal\nfumo. Sa di cenere anche dopo\nuna settimana nel fiume.",
+        "chT": "被煙燻黑的獠牙。\n在河裡泡上一星期，\n仍帶著灰燼的氣味。",
+        "chS": "被烟熏黑的獠牙。\n在河里泡上一星期，\n仍带着灰烬的气味。"
+      }
+    },
+    {
+      "id": 33348,
+      "rarity": 5,
+      "max_carry": 99,
+      "sell_price": 2280,
+      "icon_type": 11,
+      "icon_color": 7,
+      "name": {
+        "eng": "Voljang Hide",
+        "fre": "Peau Voljang",
+        "spa": "Piel de Voljang",
+        "ger": "Voljang-Haut",
+        "ita": "Voljang: pelle",
+        "chT": "紅蓮獅子的皮",
+        "chS": "红莲狮子的皮"
+      },
+      "description": {
+        "eng": "Hide from under a Voljang's shell.\nSoft, easy to sew, and still\nwarm days after the hunt.",
+        "fre": "Peau cachée sous la carapace.\nSouple, facile à coudre et\nencore tiède après des jours.",
+        "spa": "Piel bajo el caparazón de un\nVoljang. Suave, fácil de coser\ny tibia días después de la caza.",
+        "ger": "Haut unter dem Panzer. Weich,\nleicht zu nähen und noch Tage\nnach der Jagd warm.",
+        "ita": "Pelle sotto la corazza. Morbida,\nfacile da cucire e ancora calda\ngiorni dopo la caccia.",
+        "chT": "紅蓮獅子外殼下的皮。\n柔軟而容易縫製，\n狩獵數日後仍有餘溫。",
+        "chS": "红莲狮子外壳下的皮。\n柔软而容易缝制，\n狩猎数日后仍有余温。"
+      }
+    },
+    {
+      "id": 33349,
+      "rarity": 6,
+      "max_carry": 99,
+      "sell_price": 4800,
+      "icon_type": 22,
+      "icon_color": 1,
+      "name": {
+        "eng": "Voljang Blood",
+        "fre": "Sang Voljang",
+        "spa": "Sangre de Voljang",
+        "ger": "Voljang-Blut",
+        "ita": "Voljang: sangue",
+        "chT": "紅蓮獅子的血",
+        "chS": "红莲狮子的血"
+      },
+      "description": {
+        "eng": "Blood of a Voljang. It simmers in\nthe bottle. Handle it with\ngloves, never near powder.",
+        "fre": "Sang de Voljang. Il frémit dans\nle flacon. Gants obligatoires,\nloin de toute poudre.",
+        "spa": "Sangre de un Voljang. Hierve en el\nfrasco. Úsala con guantes y\nlejos de la pólvora.",
+        "ger": "Blut eines Voljang. Es siedet in\nder Flasche. Nur mit Handschuhen\nund nie neben Schießpulver.",
+        "ita": "Sangue di Voljang. Sobbolle nella\nboccetta. Usare i guanti e\ntenere lontano dalla polvere.",
+        "chT": "紅蓮獅子的血液。\n在瓶中也持續沸騰，\n務必戴上手套並遠離火藥。",
+        "chS": "红莲狮子的血液。\n在瓶中也持续沸腾，\n务必戴上手套并远离火药。"
+      }
+    },
+    {
+      "id": 33350,
+      "rarity": 6,
+      "max_carry": 99,
+      "sell_price": 3200,
+      "icon_type": 10,
+      "icon_color": 1,
+      "name": {
+        "eng": "Voljang Horn",
+        "fre": "Corne Voljang",
+        "spa": "Cuerno de Voljang",
+        "ger": "Voljang-Horn",
+        "ita": "Voljang: corno",
+        "chT": "紅蓮獅子的角",
+        "chS": "红莲狮子的角"
+      },
+      "description": {
+        "eng": "Long, curved horn of a Voljang.\nIts weight alone tells how hard\nthose headbutts land.",
+        "fre": "Longue corne courbe de Voljang.\nSon poids seul explique la\nforce de ses coups de tête.",
+        "spa": "Cuerno largo y curvo de un\nVoljang. Basta su peso para\nentender la fuerza que tiene.",
+        "ger": "Langes, krummes Horn. Schon das\nGewicht verrät die Wucht\nseiner Kopfstöße.",
+        "ita": "Lungo corno ricurvo di Voljang.\nBasta il peso per capire quanto\nfanno male le sue testate.",
+        "chT": "紅蓮獅子彎曲的長角。\n光憑重量，\n就能想見頭槌的威力。",
+        "chS": "红莲狮子弯曲的长角。\n光凭重量，\n就能想见头槌的威力。"
+      }
+    },
+    {
+      "id": 33351,
+      "rarity": 6,
+      "max_carry": 99,
+      "sell_price": 3420,
+      "icon_type": 9,
+      "icon_color": 1,
+      "name": {
+        "eng": "Voljang Flint",
+        "fre": "Silex Voljang",
+        "spa": "Pedernal de Voljang",
+        "ger": "Voljang-Zündstein",
+        "ita": "Voljang: selce",
+        "chT": "紅蓮獅子的火石",
+        "chS": "红莲狮子的火石"
+      },
+      "description": {
+        "eng": "Red flint pried off a Voljang's\nknuckles. Cooks fight smiths\nover who gets to keep it.",
+        "fre": "Silex rouge pris sur ses\nphalanges. Cuisiniers et\nforgerons se le disputent.",
+        "spa": "Pedernal rojo de los nudillos de\nun Voljang. Cocineros y herreros\nse pelean por quedárselo.",
+        "ger": "Roter Stein von den Knöcheln\neines Voljang. Köche und\nSchmiede streiten sich darum.",
+        "ita": "Selce rossa tolta dalle nocche\ndi un Voljang. Cuochi e fabbri\nlitigano per averla.",
+        "chT": "從紅蓮獅子指節取下的紅石。\n廚師與鐵匠，\n總為它爭執不休。",
+        "chS": "从红莲狮子指节取下的红石。\n厨师与铁匠，\n总为它争执不休。"
+      }
+    },
+    {
+      "id": 33352,
+      "rarity": 6,
+      "max_carry": 99,
+      "sell_price": 4500,
+      "icon_type": 13,
+      "icon_color": 10,
+      "name": {
+        "eng": "Voljang Tail",
+        "fre": "Queue Voljang",
+        "spa": "Cola de Voljang",
+        "ger": "Voljang-Schwanz",
+        "ita": "Voljang: coda",
+        "chT": "紅蓮獅子的尾巴",
+        "chS": "红莲狮子的尾巴"
+      },
+      "description": {
+        "eng": "Short, heavy tail of a Voljang.\nIt keeps the beast steady when\nit rears up on its hind legs.",
+        "fre": "Queue courte et lourde. Elle\ngarde le Voljang en équilibre\nquand il se dresse.",
+        "spa": "Cola corta y pesada. Mantiene en\nequilibrio al Voljang cuando se\nalza sobre las patas traseras.",
+        "ger": "Kurzer, schwerer Schwanz. Er hält\nden Voljang im Gleichgewicht,\nwenn er sich aufrichtet.",
+        "ita": "Coda corta e pesante. Tiene in\nequilibrio il Voljang quando si\nalza sulle zampe posteriori.",
+        "chT": "短而沉重的尾巴。\n紅蓮獅子以後腳站起時，\n全靠它保持平衡。",
+        "chS": "短而沉重的尾巴。\n红莲狮子以后脚站起时，\n全靠它保持平衡。"
+      }
+    },
+    {
+      "id": 33353,
+      "rarity": 7,
+      "max_carry": 99,
+      "sell_price": 7500,
+      "icon_type": 50,
+      "icon_color": 10,
+      "name": {
+        "eng": "Heavy Voljang Shell",
+        "fre": "Carapace lourde Voljang",
+        "spa": "Capar. pesado Voljang",
+        "ger": "Voljang-Schwerpanzer",
+        "ita": "Voljang: corazza pes.",
+        "chT": "紅蓮獅子的重殼",
+        "chS": "红莲狮子的重壳"
+      },
+      "description": {
+        "eng": "Shell of a seasoned Voljang.\nBlades that could cut the rest\nof it slide right off.",
+        "fre": "Carapace d'un Voljang aguerri.\nMême les lames qui entament le\nreste glissent dessus.",
+        "spa": "Caparazón de un Voljang curtido.\nHasta las hojas que cortan todo\nlo demás resbalan en él.",
+        "ger": "Panzer eines erfahrenen Voljang.\nKlingen, die sonst alles\nschneiden, gleiten daran ab.",
+        "ita": "Corazza di un Voljang esperto.\nAnche le lame che tagliano\nil resto ci scivolano sopra.",
+        "chT": "身經百戰的紅蓮獅子之殼。\n能斬斷一切的利刃，\n也只會從表面滑過。",
+        "chS": "身经百战的红莲狮子之壳。\n能斩断一切的利刃，\n也只会从表面滑过。"
+      }
+    },
+    {
+      "id": 33354,
+      "rarity": 7,
+      "max_carry": 99,
+      "sell_price": 6750,
+      "icon_type": 10,
+      "icon_color": 10,
+      "name": {
+        "eng": "Voljang Hardfang",
+        "fre": "Croc lourd Voljang",
+        "spa": "Colmillo pesado Voljang",
+        "ger": "Voljang-Hartreißzahn",
+        "ita": "Voljang: zanna dura",
+        "chT": "紅蓮獅子的重牙",
+        "chS": "红莲狮子的重牙"
+      },
+      "description": {
+        "eng": "Fang as hard as good steel. Few\nhunters have seen one up close\nand kept both arms.",
+        "fre": "Croc dur comme le bon acier.\nPeu l'ont vu de près et ont\ngardé leurs deux bras.",
+        "spa": "Colmillo duro como el acero.\nPocos lo han visto de cerca\ny conservan los dos brazos.",
+        "ger": "Reißzahn, hart wie guter Stahl.\nWer ihn aus der Nähe sah, hat\nselten noch beide Arme.",
+        "ita": "Zanna dura come l'acciaio. Pochi\nl'hanno vista da vicino e hanno\nancora entrambe le braccia.",
+        "chT": "堅硬如鋼的獠牙。\n近看過它，\n還能雙臂健全的人不多。",
+        "chS": "坚硬如钢的獠牙。\n近看过它，\n还能双臂健全的人不多。"
+      }
+    },
+    {
+      "id": 33355,
+      "rarity": 7,
+      "max_carry": 99,
+      "sell_price": 5700,
+      "icon_type": 11,
+      "icon_color": 7,
+      "name": {
+        "eng": "Thick Voljang Hide",
+        "fre": "Peau épaisse Voljang",
+        "spa": "Piel gruesa Voljang",
+        "ger": "Voljang-Haut, dick",
+        "ita": "Voljang: pelle spessa",
+        "chT": "紅蓮獅子的厚皮",
+        "chS": "红莲狮子的厚皮"
+      },
+      "description": {
+        "eng": "Very thick hide. A cloak made of\nit keeps out both the desert sun\nand the northern snow.",
+        "fre": "Peau très épaisse. Une cape en\nprotège du soleil du désert\ncomme des neiges du nord.",
+        "spa": "Piel muy gruesa. Una capa hecha\ncon ella protege del sol del\ndesierto y de la nieve del norte.",
+        "ger": "Sehr dicke Haut. Ein Mantel daraus\nschützt vor Wüstensonne\nund Schnee zugleich.",
+        "ita": "Pelle molto spessa. Un mantello\ncosì protegge dal sole del\ndeserto e dalla neve.",
+        "chT": "極為厚實的皮。\n製成斗篷後，\n烈日與風雪都能抵擋。",
+        "chS": "极为厚实的皮。\n制成斗篷后，\n烈日与风雪都能抵挡。"
+      }
+    },
+    {
+      "id": 33356,
+      "rarity": 8,
+      "max_carry": 99,
+      "sell_price": 12000,
+      "icon_type": 22,
+      "icon_color": 1,
+      "name": {
+        "eng": "Voljang Fireblood",
+        "fre": "Sang ardent Voljang",
+        "spa": "Sangre ígnea Voljang",
+        "ger": "Voljang-Glutblut",
+        "ita": "Voljang: sangue ardente",
+        "chT": "紅蓮獅子的炎血",
+        "chS": "红莲狮子的炎血"
+      },
+      "description": {
+        "eng": "Blood that glows in the dark. A\ndrop sets oil alight, so it\ntravels in a stone flask.",
+        "fre": "Sang qui luit dans le noir. Une\ngoutte enflamme l'huile : on le\ngarde dans un flacon de pierre.",
+        "spa": "Sangre que brilla en la oscuridad.\nUna gota prende el aceite: hay\nque llevarla en frasco de piedra.",
+        "ger": "Blut, das im Dunkeln glüht. Ein\nTropfen entzündet Öl: Man trägt\nes in Steinflaschen.",
+        "ita": "Sangue che brilla al buio. Una\ngoccia incendia l'olio: si porta\nin una fiasca di pietra.",
+        "chT": "在黑暗中發光的血液。\n一滴便能點燃油脂，\n只能以石瓶攜帶。",
+        "chS": "在黑暗中发光的血液。\n一滴便能点燃油脂，\n只能以石瓶携带。"
+      }
+    },
+    {
+      "id": 33357,
+      "rarity": 8,
+      "max_carry": 99,
+      "sell_price": 8000,
+      "icon_type": 10,
+      "icon_color": 1,
+      "name": {
+        "eng": "Voljang Hardhorn",
+        "fre": "Vouge Voljang",
+        "spa": "Asta de Voljang",
+        "ger": "Voljang-Harthorn",
+        "ita": "Voljang: corno duro",
+        "chT": "紅蓮獅子的剛角",
+        "chS": "红莲狮子的刚角"
+      },
+      "description": {
+        "eng": "Huge, dark horn of a veteran\nVoljang. Each scar on it is a\nrival that did not walk away.",
+        "fre": "Énorme corne d'un vieux Voljang.\nChaque entaille est un rival\nqui n'est pas reparti.",
+        "spa": "Enorme cuerno de un Voljang\nveterano. Cada marca es un rival\nque no volvió a casa.",
+        "ger": "Riesiges Horn eines alten\nVoljang. Jede Kerbe steht für\neinen Rivalen, der nie heimkam.",
+        "ita": "Enorme corno di un Voljang\nveterano. Ogni tacca è un rivale\nche non è tornato a casa.",
+        "chT": "老練紅蓮獅子的巨大黑角。\n每一道傷痕，\n都是一名倒下的對手。",
+        "chS": "老练红莲狮子的巨大黑角。\n每一道伤痕，\n都是一名倒下的对手。"
+      }
+    },
+    {
+      "id": 33358,
+      "rarity": 8,
+      "max_carry": 99,
+      "sell_price": 8550,
+      "icon_type": 9,
+      "icon_color": 1,
+      "name": {
+        "eng": "Heavy Voljang Flint",
+        "fre": "Silex lourd Voljang",
+        "spa": "Pedernal pesado Voljang",
+        "ger": "Schwerer Voljang-Stein",
+        "ita": "Voljang: selce pesante",
+        "chT": "紅蓮獅子的重火石",
+        "chS": "红莲狮子的重火石"
+      },
+      "description": {
+        "eng": "Flint too heavy for a common\nhammer. The sparks it throws\nburn through a leather apron.",
+        "fre": "Silex trop lourd pour un marteau\nordinaire. Ses étincelles\npercent un tablier de cuir.",
+        "spa": "Pedernal que un martillo normal\nno puede partir. Sus chispas\natraviesan un delantal de cuero.",
+        "ger": "Zu schwer für einen normalen\nHammer. Seine Funken brennen\nsich durch Lederschürzen.",
+        "ita": "Selce troppo dura per un normale\nmartello. Le sue scintille\nbucano un grembiule di cuoio.",
+        "chT": "普通鐵鎚敲不動的火石。\n迸出的火花，\n足以燒穿皮圍裙。",
+        "chS": "普通铁锤敲不动的火石。\n迸出的火花，\n足以烧穿皮围裙。"
+      }
+    },
+    {
+      "id": 33359,
+      "rarity": 8,
+      "max_carry": 99,
+      "sell_price": 11250,
+      "icon_type": 13,
+      "icon_color": 10,
+      "name": {
+        "eng": "Voljang Lash",
+        "fre": "Fouet Voljang",
+        "spa": "Látigo de Voljang",
+        "ger": "Voljang-Peitsche",
+        "ita": "Voljang: sferza",
+        "chT": "紅蓮獅子的剛尾",
+        "chS": "红莲狮子的刚尾"
+      },
+      "description": {
+        "eng": "Tail of a mighty Voljang. One\nsweep turns the ground in front\nof it into a wall of fire.",
+        "fre": "Queue d'un puissant Voljang. D'un\nbalayage, la bête dresse un\nmur de feu.",
+        "spa": "Cola de un Voljang poderoso. De un\nbarrido levanta un muro de\nfuego delante de él.",
+        "ger": "Schwanz eines mächtigen Voljang.\nEin Hieb, und vor ihm steht\neine Feuerwand.",
+        "ita": "Coda di un Voljang possente. Con\nuna spazzata la bestia alza\nun muro di fuoco.",
+        "chT": "強大紅蓮獅子的尾巴。\n橫掃一擊，\n前方便化為一面火牆。",
+        "chS": "强大红莲狮子的尾巴。\n横扫一击，\n前方便化为一面火墙。"
+      }
+    }
+  ]
+}

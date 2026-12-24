@@ -4,7 +4,7 @@ ZZF is released under [GPL-3.0-or-later](LICENSE). It relies on, or learns from,
 
 | Project | Licence | How ZZF uses it | Code included |
 |---|---|---|:-:|
-| [mhgu-mods](https://github.com/super-wzk/mhgu-mods) by super-wzk and contributors | MIT (its Accel Axe: MIT, Copyright (c) 2026 knivesphere) | The base ZZF is built on: its SDK and weapon plugins run the Magnet Spike, Tonfa, Accel Axe and Extreme styles. The player builds the weapon plugins; ZZF ships its own build of the SDK | Yes: `sdk/zzf.patch` changes its SDK, and the release zip holds the result, `mhgu-sdk.nro` (`tools/build_sdk.py`); `content/style/text.json` follows its style manuals, translated and rewritten; `content/equipment/weapon/` holds its weapon tables (`plugins/magnet-spike`, `plugins/tonfa`, `plugins/accel-axe`, commit bb7437a) with ZZF's own English and Spanish text |
+| [mhgu-mods](https://github.com/super-wzk/mhgu-mods) by super-wzk and contributors | MIT (its Accel Axe: MIT, Copyright (c) 2026 knivesphere) | The base ZZF is built on: its SDK and weapon plugins run the Magnet Spike, Tonfa, Accel Axe and Extreme styles. The player builds the weapon plugins; ZZF ships its own build of the SDK | Yes: `sdk/zzf.patch` changes its SDK, and the release zip holds the result, `mhgu-sdk.nro` (`tools/build_sdk.py`); `content/style/text.json` follows its style manuals, translated and rewritten; `content/equipment/weapon/` holds its weapon tables (`plugins/magnet-spike`, `plugins/tonfa`, `plugins/accel-axe`, commit bb7437a) with ZZF's own English and Spanish text; `voljang.json` in `content/item/` and `content/quest/` starts from the tables of its `plugins/em111-voljang`: numbers, icons, unlocks and most Chinese names |
 | [MHGU Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition) | GPL-3.0-or-later | Required base of ZZF 0.1.0; from 0.4.0 ZZF does not use it | Yes: `plugin/src/title.c` (its `module/title.c` and the rGUI vtable copy of `module/wystone_ui.c`); `tools/make_title.py` (texture encoder trimmed from its `tools/tex.py`) |
 | [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) | GPL-3.0 | Required by ZZF 0.1.0. From 0.4.0 its plugin is not used; the player takes the models of ZZF's own Tonfas and Magnet Spikes from it | Names only: the English names of most Tonfas in `content/equipment/weapon/w17/frontier_tonfa.json`; no model |
 | [MHGU Recomp](https://github.com/morerokk/MHGURecomp) | MIT | The PC port ZZF runs on | No |
@@ -18,7 +18,7 @@ ZZF is released under [GPL-3.0-or-later](LICENSE). It relies on, or learns from,
 
 ## mhgu-mods licence
 
-The SDK, its patch, the control lists and the weapon tables above are under this licence; for the Accel Axe table the copyright line is "Copyright (c) 2026 knivesphere (Bilibili)".
+The SDK, its patch, the control lists, the weapon tables and Voljang's tables above are under this licence; for the Accel Axe table the copyright line is "Copyright (c) 2026 knivesphere (Bilibili)".
 
 ```text
 MIT License
