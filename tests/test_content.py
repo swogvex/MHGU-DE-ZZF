@@ -7,6 +7,7 @@ from pathlib import Path
 CONTENT = Path(__file__).resolve().parent.parent / "content"
 MAX_ROWS = 9  # rows under a heading on a control page
 MAX_LINE = 38  # the smithy box (CONTRIBUTING.md, "Text and languages")
+MAX_MATERIALS = 4  # the smithy has four rows
 MAX_STYLE_LINE = 39  # the Change Style box
 # every language MHGU has: English for the rest, so nothing falls back to Chinese
 LANGUAGES = {"default", "fre", "spa", "ger", "ita", "chT", "chS"}
@@ -29,6 +30,20 @@ def test_every_weapon_has_its_own_id_and_text_in_every_language() -> None:
     tonfas = [50000 + model for model in (69, 108, 109, 118, 126, 144)]
     magnet_spikes = [50300 + model for model in (3, 5, 8, 26)]
     assert sorted(ids) == prototypes + tonfas + magnet_spikes
+
+
+def test_every_weapon_level_costs_materials_and_hits_harder() -> None:
+    potion = 9  # what mhgu-mods' placeholder recipes ask for
+    for path in sorted((CONTENT / "equipment" / "weapon").rglob("*.json")):
+        for weapon in json.loads(path.read_text(encoding="utf-8"))["equipments"]:
+            *steps, last = weapon["levels"]
+            recipes = [weapon["forge_recipe"], *(level["upgrade_recipe"] for level in steps)]
+            assert "upgrade_recipe" not in last
+            for recipe in recipes:
+                items = [item for item, _ in recipe["materials"]]
+                assert 0 < len(items) == len(set(items)) <= MAX_MATERIALS and potion not in items
+            attack = [level["attack"] for level in weapon["levels"]]
+            assert attack == sorted(set(attack)), weapon["id"]
 
 
 def test_every_style_has_text_and_controls_in_every_language() -> None:

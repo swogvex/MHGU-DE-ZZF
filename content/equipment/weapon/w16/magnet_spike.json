@@ -33,11 +33,13 @@
         "chS": "运用西方流传的技术打造的\n第一把磁斩锤。能够操纵磁力。"
       },
       "model": "weapon\\frontier\\magnet_spike\\wk400",
-      "price": 100,
+      "price": 680,
+      "price_change_level": 4,
       "shop": true,
       "forge_recipe": {
         "materials": [
-          [9, 1]
+          [407, 4],
+          [318, 2]
         ]
       },
       "effects": [
@@ -51,7 +53,8 @@
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [407, 5],
+              [408, 2]
             ]
           }
         },
@@ -62,7 +65,8 @@
           "slots": 0,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [409, 4],
+              [320, 3]
             ]
           }
         },
@@ -73,7 +77,8 @@
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [413, 3],
+              [329, 3]
             ]
           }
         },
@@ -84,7 +89,8 @@
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [427, 2],
+              [329, 5]
             ]
           }
         },
@@ -95,7 +101,8 @@
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [426, 3],
+              [330, 3]
             ]
           }
         },
@@ -106,7 +113,8 @@
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [422, 4],
+              [428, 1]
             ]
           }
         },
@@ -117,7 +125,9 @@
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [428, 3],
+              [333, 2],
+              [337, 2]
             ]
           }
         },
@@ -151,7 +161,7 @@
         "chS": "运用在天廊发现的未知技术\n制成的武器。扩展性出色。"
       },
       "model": "weapon\\frontier\\magnet_spike\\wk451",
-      "price": 20000,
+      "price": 40000,
       "forge_recipe": {
         "materials": [
           [331, 5],

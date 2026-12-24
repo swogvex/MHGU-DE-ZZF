@@ -24,11 +24,13 @@
         "chS": "搭载喷射推进机构的新型重斧。\n将自身重量化为速度。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe001",
-      "price": 100,
+      "price": 680,
+      "price_change_level": 3,
       "shop": true,
       "forge_recipe": {
         "materials": [
-          [9, 1]
+          [318, 5],
+          [317, 2]
         ]
       },
       "levels": [
@@ -39,7 +41,8 @@
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [320, 4],
+              [324, 2]
             ]
           }
         },
@@ -50,7 +53,8 @@
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [329, 3],
+              [335, 2]
             ]
           }
         },
@@ -61,18 +65,21 @@
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [329, 5],
+              [334, 4],
+              [332, 1]
             ]
           }
         },
         {
-          "attack": 220,
+          "attack": 210,
           "sharpness_type": 16,
           "sharpness_level": 9,
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [330, 3],
+              [327, 2]
             ]
           }
         },
@@ -83,7 +90,9 @@
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [330, 5],
+              [327, 4],
+              [333, 2]
             ]
           }
         },
@@ -94,7 +103,9 @@
           "slots": 3,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [289, 4],
+              [333, 3],
+              [337, 2]
             ]
           }
         },
@@ -108,7 +119,7 @@
     },
     {
       "id": 4610,
-      "rarity": 4,
+      "rarity": 3,
       "element": 1,
       "name": {
         "default": "Blazing Accel Axe",
@@ -129,41 +140,90 @@
         "chS": "强化了高温燃烧室的火属性爆速斧。\n每次喷射都会卷起灼热气浪。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe002",
-      "price": 100,
-      "shop": true,
+      "price": 3000,
+      "price_change_level": 2,
       "forge_recipe": {
         "materials": [
-          [9, 1]
+          [1345, 4],
+          [1348, 3],
+          [460, 2]
         ]
       },
       "levels": [
         {
-          "attack": 170,
-          "element_value": 24,
+          "attack": 130,
+          "element_value": 20,
           "sharpness_type": 13,
           "sharpness_level": 7,
           "slots": 1,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [1346, 4],
+              [1355, 2],
+              [461, 1]
             ]
           }
         },
         {
-          "attack": 230,
-          "element_value": 32,
+          "attack": 160,
+          "element_value": 22,
+          "sharpness_type": 16,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1349, 4],
+              [1352, 3],
+              [461, 3],
+              [1364, 1]
+            ]
+          }
+        },
+        {
+          "attack": 200,
+          "element_value": 25,
           "sharpness_type": 18,
           "sharpness_level": 9,
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [1347, 4],
+              [1356, 2],
+              [462, 2]
             ]
           }
         },
         {
-          "attack": 310,
-          "element_value": 42,
+          "attack": 250,
+          "element_value": 30,
+          "sharpness_type": 14,
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1350, 4],
+              [1353, 3],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 290,
+          "element_value": 34,
+          "sharpness_type": 14,
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1350, 6],
+              [1358, 2],
+              [1365, 1]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "element_value": 38,
           "sharpness_type": 129,
           "sharpness_level": 10,
           "slots": 2
@@ -172,7 +232,7 @@
     },
     {
       "id": 4611,
-      "rarity": 6,
+      "rarity": 4,
       "element": 3,
       "name": {
         "default": "Lightning Accel Axe",
@@ -193,44 +253,95 @@
         "chS": "在推进回路中导入雷光能量。\n以疾风迅雷般的突进斩断猎物。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe003",
-      "price": 100,
-      "shop": true,
+      "price": 10000,
       "forge_recipe": {
         "materials": [
-          [9, 1]
+          [1269, 4],
+          [1272, 3],
+          [463, 2]
         ]
       },
       "levels": [
         {
-          "attack": 200,
+          "attack": 120,
           "affinity": 10,
-          "element_value": 28,
-          "sharpness_type": 16,
-          "sharpness_level": 9,
-          "slots": 2,
+          "element_value": 20,
+          "sharpness_type": 13,
+          "sharpness_level": 7,
+          "slots": 1,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [1270, 4],
+              [1276, 2],
+              [464, 1]
             ]
           }
         },
         {
-          "attack": 270,
+          "attack": 150,
+          "affinity": 10,
+          "element_value": 22,
+          "sharpness_type": 16,
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1273, 4],
+              [1282, 2],
+              [464, 3],
+              [1290, 1]
+            ]
+          }
+        },
+        {
+          "attack": 190,
+          "affinity": 10,
+          "element_value": 25,
+          "sharpness_type": 18,
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1271, 4],
+              [1277, 2],
+              [465, 2]
+            ]
+          }
+        },
+        {
+          "attack": 240,
+          "affinity": 10,
+          "element_value": 29,
+          "sharpness_type": 68,
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1280, 3],
+              [1285, 1],
+              [465, 3]
+            ]
+          }
+        },
+        {
+          "attack": 280,
           "affinity": 15,
-          "element_value": 36,
+          "element_value": 33,
           "sharpness_type": 14,
           "sharpness_level": 10,
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [1271, 6],
+              [1285, 2],
+              [1291, 1]
             ]
           }
         },
         {
-          "attack": 320,
+          "attack": 310,
           "affinity": 15,
-          "element_value": 45,
+          "element_value": 37,
           "sharpness_type": 129,
           "sharpness_level": 10,
           "slots": 3
@@ -239,7 +350,7 @@
     },
     {
       "id": 4865,
-      "rarity": 7,
+      "rarity": 6,
       "element": 5,
       "name": {
         "default": "Supreme Icefang Accel Axe",
@@ -260,31 +371,67 @@
         "chS": "采用极寒冷却喷嘴的霸玉爆速斧。\n每次喷射都会留下冰霜。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe007",
-      "price": 100,
-      "shop": true,
+      "price": 16000,
       "forge_recipe": {
         "materials": [
-          [9, 1]
+          [1144, 4],
+          [1146, 3],
+          [1148, 2],
+          [466, 2]
         ]
       },
       "levels": [
         {
-          "attack": 220,
-          "affinity": 20,
-          "element_value": 30,
+          "attack": 180,
+          "affinity": 10,
+          "element_value": 24,
+          "sharpness_type": 16,
+          "sharpness_level": 9,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1144, 6],
+              [1152, 3],
+              [1153, 1],
+              [466, 3]
+            ]
+          }
+        },
+        {
+          "attack": 210,
+          "affinity": 15,
+          "element_value": 27,
           "sharpness_type": 18,
           "sharpness_level": 9,
           "slots": 2,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [1147, 4],
+              [1149, 2],
+              [467, 2]
             ]
           }
         },
         {
-          "attack": 310,
+          "attack": 260,
+          "affinity": 20,
+          "element_value": 31,
+          "sharpness_type": 14,
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1145, 5],
+              [1149, 4],
+              [1154, 1],
+              [467, 4]
+            ]
+          }
+        },
+        {
+          "attack": 300,
           "affinity": 25,
-          "element_value": 42,
+          "element_value": 37,
           "sharpness_type": 131,
           "sharpness_level": 10,
           "slots": 2
@@ -293,7 +440,7 @@
     },
     {
       "id": 4866,
-      "rarity": 10,
+      "rarity": 9,
       "element": 1,
       "name": {
         "default": "Supreme Inferno Accel Axe",
@@ -314,31 +461,50 @@
         "chS": "解放了推进核心的终极火属性爆速斧。\n炽烈爆破与高速回旋焚尽强敌。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe006",
-      "price": 100,
-      "shop": true,
+      "price": 40000,
       "forge_recipe": {
         "materials": [
-          [9, 1]
+          [1570, 4],
+          [1582, 2],
+          [462, 3]
         ]
       },
       "levels": [
         {
+          "attack": 270,
+          "affinity": 10,
+          "element_value": 34,
+          "sharpness_type": 14,
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1570, 5],
+              [1576, 2],
+              [1573, 1]
+            ]
+          }
+        },
+        {
           "attack": 300,
           "affinity": 10,
-          "element_value": 40,
+          "element_value": 37,
           "sharpness_type": 131,
           "sharpness_level": 10,
           "slots": 3,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [1570, 6],
+              [1576, 3],
+              [1582, 4],
+              [337, 2]
             ]
           }
         },
         {
-          "attack": 340,
-          "affinity": 15,
-          "element_value": 48,
+          "attack": 330,
+          "affinity": 10,
+          "element_value": 40,
           "sharpness_type": 131,
           "sharpness_level": 12,
           "slots": 3
@@ -367,32 +533,50 @@
         "chS": "追求极致轻量化的霸玉爆速斧。\n喷射滞空与俯冲斩击无人能挡。"
       },
       "model": "weapon\\xr\\accel_axe\\acaxe005",
-      "price": 100,
-      "shop": true,
+      "price": 60000,
       "forge_recipe": {
         "materials": [
-          [9, 1]
+          [1691, 4],
+          [1693, 4],
+          [1695, 2]
         ]
       },
       "levels": [
         {
-          "attack": 320,
-          "affinity": 20,
-          "sharpness_type": 131,
+          "attack": 300,
+          "affinity": 10,
+          "sharpness_type": 14,
           "sharpness_level": 10,
-          "slots": 3,
+          "slots": 2,
           "upgrade_recipe": {
             "materials": [
-              [9, 1]
+              [1691, 5],
+              [1699, 2],
+              [1697, 1]
+            ]
+          }
+        },
+        {
+          "attack": 330,
+          "affinity": 15,
+          "sharpness_type": 131,
+          "sharpness_level": 10,
+          "slots": 2,
+          "upgrade_recipe": {
+            "materials": [
+              [1693, 6],
+              [1701, 3],
+              [1699, 3],
+              [337, 3]
             ]
           }
         },
         {
           "attack": 350,
-          "affinity": 25,
+          "affinity": 15,
           "sharpness_type": 131,
           "sharpness_level": 12,
-          "slots": 3
+          "slots": 2
         }
       ]
     }

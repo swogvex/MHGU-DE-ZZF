@@ -85,7 +85,7 @@
         "chT": "形似紅色鯉魚的磁斬錘。\n總是滴著水，十分奇特。",
         "chS": "形似红色鲤鱼的磁斩锤。\n总是滴着水，十分奇特。"
       },
-      "price": 5000,
+      "price": 8500,
       "element": 2,
       "archive": "arc\\weapon\\w05\\003",
       "model": "weapon\\w05\\mbg003\\mbg003",
@@ -155,7 +155,7 @@
         "chT": "形似巨大夾肉麵包的磁斬錘。\n吃飽了才有力氣狩獵。",
         "chS": "形似巨大夹肉面包的磁斩锤。\n吃饱了才有力气狩猎。"
       },
-      "price": 8000,
+      "price": 10000,
       "archive": "arc\\weapon\\w05\\026",
       "model": "weapon\\w05\\mbg026\\mbg026",
       "forge_recipe": {
