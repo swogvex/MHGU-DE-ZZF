@@ -585,6 +585,19 @@ index af664dc..ace4392 100644
                      }
                      gu!(0x57f468, panel, ptr, 0, equipment, 0, flags, 0, 0);
                  });
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/model/part_motion.rs b/plugins/mhgu-sdk-runtime/src/weapon/model/part_motion.rs
+index fd446bc..6936ac6 100644
+--- a/plugins/mhgu-sdk-runtime/src/weapon/model/part_motion.rs
++++ b/plugins/mhgu-sdk-runtime/src/weapon/model/part_motion.rs
+@@ -213,7 +213,7 @@ unsafe fn track(part: u32, actor: u32) -> Option<()> {
+         let motions = registered(equipment, index)?;
+         // The standalone shop and smithy viewer uses the display transforms
+         // at part +5132. Like GU 3078B8, leave wrist and back sockets to hunters.
+-        if equipment.offhand.is_some() && read(actor + 5064) == 3 {
++        if read(actor + 5064) == 3 {
+             return None;
+         }
+         let motion = gu!(0x53a058, actor);
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/style/manual.rs b/plugins/mhgu-sdk-runtime/src/weapon/style/manual.rs
 index 3ad6cbf..d0ecede 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/style/manual.rs
@@ -881,9 +894,21 @@ index a100247..5cb2cea 100644
  }
  
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs
-index ba1b3ad..89b9020 100644
+index ba1b3ad..1fb1a93 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/native.rs
+@@ -35,9 +35,9 @@ pub(super) fn preview_pose(id: u16) -> (u16, u16) {
+     {
+         return (u16::from(n.kind) + 7, 1);
+     }
+-    if inventory::definition(id).is_some_and(|item| item.offhand.is_some()) {
++    if let Some(item) = inventory::definition(id) {
+         // 4AD8CC sets both display transforms and render flags for GU Dual Blades.
+-        return (18, 1);
++        return (if item.offhand.is_some() { 18 } else { 7 }, 1);
+     }
+     let equipment = unsafe { inventory::current_equipment() };
+     if equipment == 0 {
 @@ -252,11 +252,45 @@ unsafe fn details(catalogue: &Catalogue, original: impl FnOnce() -> u32) -> u32
          return original();
      };
