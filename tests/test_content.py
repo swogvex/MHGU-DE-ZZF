@@ -14,6 +14,9 @@ MAX_STYLE_LINE = 39  # the Change Style box
 LANGUAGES = {"default", "fre", "spa", "ger", "ita", "chT", "chS"}
 COLOURS, FULL_BAR = 7, 450  # of a sharpness bar
 GREEN, WHITE = 3, 5  # red is 0
+HIGH_RANK, G_RANK = (5, 6), (7, 8)  # rarities of materials, from 0 as GU stores them
+G4, FULL = 4, 100  # the reward rank of G-star 4; what a reward group's weights add up to
+MAX_QUEST_LINES = 7
 LOW_RANK_RARITY = 3  # these start in Low Rank, where GU has almost no blue
 
 
@@ -102,3 +105,43 @@ def test_every_style_has_text_and_controls_in_every_language() -> None:
     for source, text in file["prompts"].items():
         assert set(text) == LANGUAGES
         assert all(0 < len(x) <= MAX_LINE for x in text.values()), source
+
+
+def test_voljang_items_quests_and_rewards_fit_the_game() -> None:
+    def table(name: str) -> Any:
+        return json.loads((CONTENT / name / "voljang.json").read_text(encoding="utf-8"))
+
+    languages = LANGUAGES - {"default"} | {"eng"}  # the SDK's item tables name English
+    items = {item["id"]: item for item in table("item")["items"]}
+    # mhgu-mods' own numbers for these materials: a save keeps them, so they never move
+    assert sorted(items) == [31714, *range(33346, 33360)]
+    for item in items.values():
+        assert item["rarity"] in HIGH_RANK + G_RANK
+        for text, lines, latin, chinese in (
+            (item["name"], 1, 25, 8),
+            (item["description"], 3, 36, 17),
+        ):
+            assert set(text) == languages
+            for language, value in text.items():
+                rows = value.split("\n")
+                assert len(rows) <= lines, value
+                limit = chinese if language[:2] == "ch" else latin
+                assert all(0 < len(row) <= limit for row in rows), value
+    quests = {quest["quest_id"]: quest for quest in table("quest")["quests"]}
+    assert {number: quest["star"] for number, quest in quests.items()} == {
+        11000011: 7,
+        11000012: 14,
+    }
+    for texts in table("quest_text").values():
+        assert set(texts) == languages
+        for language, text in texts.items():
+            rows = text["description"].split("\n")
+            assert len(rows) <= MAX_QUEST_LINES and all(
+                len(x) <= (17 if language[:2] == "ch" else 40) for x in rows
+            )
+    assert {int(number) for number in table("quest_text")} == set(quests)
+    for row in table("monster_reward")["rewards"]:
+        for group in row["groups"]:
+            assert sum(entry["weight"] for entry in group["entries"]) == FULL
+            for entry in group["entries"]:  # High Rank pays High Rank materials
+                assert (items[entry["item"]]["rarity"] in G_RANK) == (row["rank"] == G4)

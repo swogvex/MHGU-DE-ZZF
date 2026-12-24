@@ -229,6 +229,16 @@ status = "ready"
 limit = [0, 65535]
 source = "mhgu-mods bb7437a: equipment/manifest.rs takes weapon IDs up to 65535, one number space for every class; 50144 and 50303 bought, saved and hunted with (2026-12-23)"
 
+[spaces.sdk_item]
+status = "ready"
+limit = [2991, 65534]
+source = "mhgu-mods bb7437a: item/manifest.rs takes item IDs 2991..=65534 (its save file keeps the whole ID)"
+
+[spaces.sdk_quest]
+status = "ready"
+limit = [10000000, 4294967295]
+source = "mhgu-mods bb7437a: quest/manifest.rs takes quest IDs from 10000000 up"
+
 # Kinds of ID Frontier content will need that no source has described yet (owner, 2026-12-17).
 [spaces.sound_effect]
 status = "research"
@@ -255,6 +265,18 @@ space = "item"
 by = "GU"
 range = [0, 2990]
 source = "[DE] notes/items-append.md: rItemData holds 2991 records (2977..2990 DUMMY, now DE's)"
+
+[[taken]]
+space = "sdk_item"
+by = "mhgu-mods"
+range = [20000, 39999]
+source = "mhgu-mods bb7437a, docs/content-ids.md: 20000 + Frontier's item ID; Voljang 31714 and 33346-33359 (content/item/voljang.json)"
+
+[[taken]]
+space = "sdk_quest"
+by = "mhgu-mods"
+range = [11000000, 11999999]
+source = "mhgu-mods bb7437a, docs/content-ids.md: its Frontier quests; Voljang 11000010-11000012, ZZF uses the last two (content/quest/voljang.json)"
 
 [[taken]]
 space = "sdk_weapon"

@@ -1,0 +1,90 @@
+{
+  "11000011": {
+    "eng": {
+      "title": "Fists of Fire",
+      "client": "Shrine Caretaker",
+      "objective": "Slay a Voljang",
+      "description": "I sweep the Sanctuary once a year.\nThis time something was waiting: a\nhorned beast that struck its fists\ntogether and burst into flames! I\nleft my broom there. Never mind the\nbroom, though: please, hunter, get\nthat thing out before it all burns!"
+    },
+    "fre": {
+      "title": "Les poings en feu",
+      "client": "Gardien du sanctuaire",
+      "objective": "Tuer 1 Voljang",
+      "description": "Je balaie le Sanctuaire une fois par\nan. Cette fois, une bête cornue m'y\nattendait : elle a cogné ses poings\net pris feu ! J'y ai laissé mon balai.\nTant pis pour le balai : chasseur,\nchassez-la avant que tout ne brûle !"
+    },
+    "spa": {
+      "title": "Puños de fuego",
+      "client": "Guardián del santuario",
+      "objective": "Abate un Voljang",
+      "description": "Barro la Zona Sagrada una vez al año.\nEsta vez me esperaba una bestia con\ncuernos: ¡chocó los puños y empezó a\narder! Me dejé allí la escoba. Pero la\nescoba da igual: cazador, por favor,\n¡échala antes de que se queme todo!"
+    },
+    "ger": {
+      "title": "Fäuste aus Feuer",
+      "client": "Hüter des Heiligtums",
+      "objective": "Erlege einen Voljang.",
+      "description": "Einmal im Jahr fege ich das Heiligtum.\nDiesmal wartete dort eine gehörnte\nBestie: Sie schlug die Fäuste zusammen\nund stand in Flammen! Mein Besen liegt\nnoch dort. Egal: Bitte, Jäger, vertreib\nsie, bevor alles niederbrennt!"
+    },
+    "ita": {
+      "title": "Pugni di fuoco",
+      "client": "Custode del santuario",
+      "objective": "Uccidi un Voljang",
+      "description": "Spazzo il Santuario una volta l'anno.\nStavolta mi aspettava una bestia con\nle corna: ha battuto i pugni e ha preso\nfuoco! Ho lasciato lì la scopa. Ma\nlascia stare la scopa: cacciatore,\ncacciala prima che bruci tutto!"
+    },
+    "chT": {
+      "title": "燃燒的雙拳",
+      "client": "禁足地的看守人",
+      "objective": "討伐1頭紅蓮獅子",
+      "description": "我每年都會去打掃禁足地一次。\n這回卻有隻長角的野獸在那裡，\n雙拳一碰，全身就燒了起來！\n我連掃帚都丟在那了。\n掃帚不要緊，獵人啊，\n請在一切燒光前趕走牠！"
+    },
+    "chS": {
+      "title": "燃烧的双拳",
+      "client": "禁入区域的看守人",
+      "objective": "讨伐1头红莲狮子",
+      "description": "我每年都会去打扫禁入区域一次。\n这回却有只长角的野兽在那里，\n双拳一碰，全身就烧了起来！\n我连扫帚都丢在那了。\n扫帚不要紧，猎人啊，\n请在一切烧光前赶走它！"
+    }
+  },
+  "11000012": {
+    "eng": {
+      "title": "The Lion That Swallowed the Sun",
+      "client": "Retired Volcano Miner",
+      "objective": "Slay a Voljang",
+      "description": "Forty years underground, and I only\nran once: from a black lion with fire\nin its veins. It fell from the sky and\nthe rock melted. Now they say one is\nin the Sanctuary, bigger than mine.\nMy legs are done for. Lend me yours,\nhunter, and finish it."
+    },
+    "fre": {
+      "title": "Le lion qui avala le soleil",
+      "client": "Mineur retraité",
+      "objective": "Tuer 1 Voljang",
+      "description": "Quarante ans sous terre, et je n'ai fui\nqu'une fois : devant un lion noir au\nsang de feu. Il est tombé du ciel et la\nroche a fondu. On en signale un au\nSanctuaire, plus gros que le mien. Mes\njambes sont fichues. Prêtez-moi les\nvôtres, chasseur : achevez-le."
+    },
+    "spa": {
+      "title": "El león que se tragó el sol",
+      "client": "Minero jubilado",
+      "objective": "Abate un Voljang",
+      "description": "Cuarenta años bajo tierra y solo huí\nuna vez: de un león negro con fuego en\nlas venas. Cayó del cielo y la roca se\nderritió. Dicen que hay uno en la Zona\nSagrada, más grande que el mío. Mis\npiernas ya no dan para más. Préstame\nlas tuyas, cazador, y acaba con él."
+    },
+    "ger": {
+      "title": "Der Löwe, der die Sonne fraß",
+      "client": "Bergmann im Ruhestand",
+      "objective": "Erlege einen Voljang.",
+      "description": "Vierzig Jahre unter Tage, und nur\neinmal bin ich gerannt: vor einem\nschwarzen Löwen mit Feuer im Blut.\nEr fiel vom Himmel, und der Fels\nschmolz. Nun ist einer im Heiligtum,\ngrößer als meiner. Meine Beine sind\nhin. Leih mir deine, Jäger!"
+    },
+    "ita": {
+      "title": "Il leone che inghiottì il sole",
+      "client": "Minatore in pensione",
+      "objective": "Uccidi un Voljang",
+      "description": "Quarant'anni sottoterra e sono fuggito\nuna volta sola: da un leone nero col\nfuoco nelle vene. Cadde dal cielo e la\nroccia si sciolse. Dicono che ce ne sia\nuno nel Santuario, più grosso del mio.\nLe mie gambe non vanno più. Prestami\nle tue, cacciatore, e finiscilo."
+    },
+    "chT": {
+      "title": "吞下太陽的獅子",
+      "client": "退休的火山礦工",
+      "objective": "討伐1頭紅蓮獅子",
+      "description": "在地底挖了四十年，\n我只逃過一次。\n那是頭血中帶火的黑獅子，\n牠從天而降，岩石都熔化了。\n聽說禁足地又出現一頭，\n比我見過的還大。\n獵人，替我了結牠吧。"
+    },
+    "chS": {
+      "title": "吞下太阳的狮子",
+      "client": "退休的火山矿工",
+      "objective": "讨伐1头红莲狮子",
+      "description": "在地底挖了四十年，\n我只逃过一次。\n那是头血中带火的黑狮子，\n它从天而降，岩石都熔化了。\n听说禁入区域又出现一头，\n比我见过的还大。\n猎人，替我了结它吧。"
+    }
+  }
+}
