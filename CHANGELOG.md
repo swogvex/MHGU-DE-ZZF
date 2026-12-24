@@ -23,7 +23,7 @@ All notable changes to ZZF are listed here, newest first. The format follows [Ke
 - Six Tonfas (Steel Ende, Kut-Ku Jember, Excited Melynx, Flaming Rathalos Tonfa, Brachy Feeling, Fatalis Tonfa) and four Magnet Spikes (Iron, Carp, Sandwich, Frost), from rarity 1 to 10, forged and upgraded with the game's own materials up to the end of G Rank. Their looks are 403JT's models, which the player prepares with `fix_weapon_models.py` (INSTALL, section 2).
 - Names, descriptions, control lists and hunt prompts of the new weapons and Extreme styles in every language MHGU has (`content/style/text.json`), with the game's own names for moves. They follow the language of the save. Also a colour of its own for each new weapon in the Guild Card's weapon usage chart.
 - The shop and smithy pictures of the Magnet Spikes and Accel Axes are centred, whatever weapon the hunter carries.
-- The weapon gauges of the Magnet Spike, Tonfa, Accel Axe and Extreme styles leave the screen with the rest of the HUD when a quest ends.
+- The weapon gauges of the Magnet Spike, Tonfa and Accel Axe leave the screen with the rest of the HUD when a quest ends.
 - The smithy shows the description page of the new weapons, as it does for the game's own.
 - The Accel Axe, and the Extreme styles of Great Sword, Dual Blades, Long Sword, Switch Axe, Sword & Shield and Gunlance, with the Magnet Spike and Tonfa of mhgu-mods. Their tables are in `content/`.
 - ZZF's own title screen: the Press A screen shows ZZF's logo over its own background, in place of the game's picture, in every language (`tools/make_title.py`, in the release zip as `romfs/nativeNX/zzf/title.tex`; `plugin/src/title.c`, ported from Definitive Edition's title swap).
