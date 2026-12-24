@@ -1402,3 +1402,19 @@ index ba1b3ad..1fb1a93 100644
      }
      0
  }
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/upgrade.rs b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/upgrade.rs
+index 937204a..92aabb0 100644
+--- a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/upgrade.rs
++++ b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/upgrade.rs
+@@ -259,6 +259,11 @@ pub(super) unsafe fn details(owner: u32, item: WeaponInstance) -> u32 {
+             ),
+             _ => src,
+         };
++        // Its list shares the forge list's header, which still names the last weapon seen there.
++        if let Some(entry) = inventory::definition(dst.0) {
++            put(owner + 11600, entry.equipment.rarity - 1);
++            put(owner + 11606, crate::weapon::menu::owned_count(dst.0).0 as u16);
++        }
+         if !comparing {
+             show(owner, 5, dst);
+         } else {
