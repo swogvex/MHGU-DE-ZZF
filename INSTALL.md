@@ -48,7 +48,7 @@ The new weapons and styles need files made from Monster Hunter Frontier and Mons
 
 First extract the whole ZZF zip into a new folder (not inside `mods\`). Next to its `INSTALL-ZZF.bat`, put your files in a folder called `player-files`, with the paths that `player-files.sha256` lists (`player-files\romfs\nativeNX\plugins\tonfa.nro`, and so on). Keep that folder: you need it again for every update.
 
-The 16 Tonfas and nine Magnet Spikes with looks of their own use the models of 403JT's [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2, which need a small fix first. Install [Python](https://www.python.org/downloads/) 3.12 or later and extract 403JT's zip anywhere outside `mods\`. Then open the ZZF folder in Explorer, type `cmd` in its address bar, press Enter and run these two commands, with the path of the extracted `Magnet-Spike` folder in place of `<Magnet-Spike>` (if Windows does not find `python`, write `py` instead):
+The 17 Tonfas and nine Magnet Spikes with looks of their own use the models of 403JT's [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2, which need a small fix first. Install [Python](https://www.python.org/downloads/) 3.12 or later and extract 403JT's zip anywhere outside `mods\`. Then open the ZZF folder in Explorer, type `cmd` in its address bar, press Enter and run these two commands, with the path of the extracted `Magnet-Spike` folder in place of `<Magnet-Spike>` (if Windows does not find `python`, write `py` instead):
 
 ```bat
 python fix_weapon_models.py "<Magnet-Spike>\romfs\nativeNX\arc\weapon\tf01" "player-files\romfs\nativeNX\arc\weapon\tf01"

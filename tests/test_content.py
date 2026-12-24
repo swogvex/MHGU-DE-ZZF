@@ -36,7 +36,7 @@ def test_every_weapon_has_its_own_id_and_text_in_every_language() -> None:
     # mhgu-mods gives out 10000-49999 (its tools/weapon_ids.py), so ZZF starts at 50000
     tonfas = [
         50000 + model
-        for model in (20, 24, 28, 40, 42, 49, 64, 69, 73, 105, 108, 109, 110, 118, 126, 144)
+        for model in (20, 24, 28, 40, 42, 49, 64, 69, 73, 88, 105, 108, 109, 110, 118, 126, 144)
     ]
     magnet_spikes = [50300 + model for model in (2, 3, 5, 8, 19, 26, 37, 38, 39)]
     assert sorted(ids) == prototypes + tonfas + magnet_spikes
