@@ -9,11 +9,13 @@ The models are the player's own files: neither folder belongs in this repository
 import struct
 import sys
 import zlib
+from collections.abc import Callable
 from pathlib import Path
 
 MODEL = 0x58A15856  # GU's resource type of a .mod
 VERSION = 0xD4  # of a GU .mod
 ENTRY = 80
+SIZE = 0x1FFFFFFF  # the bits of an entry's third word that hold its unpacked size
 JOINT = 24
 IDENTITY = struct.pack("<16f", *(float(i % 5 == 0) for i in range(16)))
 
@@ -43,7 +45,12 @@ def stored(data: bytes) -> bytes:
     return bytes(out) + struct.pack(">I", zlib.adler32(data))
 
 
-def fix_archive(data: bytes) -> bytes:
+def model_only(_name: str, kind: int, data: bytes) -> bytes:
+    return fix_model(data) if kind == MODEL else data
+
+
+def fix_archive(data: bytes, change: Callable[[str, int, bytes], bytes] = model_only) -> bytes:
+    """The archive after change(name, kind, contents); entries it leaves alone stay as they were."""
     magic, _version, count = struct.unpack_from("<4sHH", data)
     if magic != b"ARC\0":
         raise ValueError("not a GU archive")
@@ -52,12 +59,16 @@ def fix_archive(data: bytes) -> bytes:
     start = min(struct.unpack_from("<I", data, header + ENTRY * i + 76)[0] for i in range(count))
     for i in range(count):
         entry = bytearray(data[header + ENTRY * i : header + ENTRY * (i + 1)])
-        kind, size, _, offset = struct.unpack_from("<4I", entry, 64)
+        kind, size, unpacked, offset = struct.unpack_from("<4I", entry, 64)
         blob = data[offset : offset + size]
         if len(blob) != size:
             raise ValueError("archive cut short")
-        if kind == MODEL:
-            blob = stored(fix_model(zlib.decompress(blob)))
+        if kind == MODEL or blob[:1] == b"\x78":  # a model that is not zlib is an error
+            before = zlib.decompress(blob)
+            after = change(entry[:64].split(b"\0")[0].decode("ascii"), kind, before)
+            if after != before:
+                blob = stored(after)
+                struct.pack_into("<I", entry, 72, unpacked & ~SIZE | len(after))
         struct.pack_into("<I", entry, 68, len(blob))
         struct.pack_into("<I", entry, 76, start + len(body))
         table += entry
