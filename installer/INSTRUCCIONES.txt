@@ -10,6 +10,7 @@ INSTALAR
   3. Pon la carpeta "player-files" junto a INSTALL-ZZF.bat.
   4. Haz doble clic en INSTALL-ZZF.bat y pega la carpeta de MHGU Recomp.
   5. Para jugar, abre mhgurecomp.exe.
+  El DLC gratuito del juego no pide ningún paso: MHGU Recomp lo añade solo a tu partida.
 
 ACTUALIZAR
   Haz doble clic en UPDATE-ZZF.bat, que el instalador deja junto a mhgurecomp.exe. Nunca toca tu partida.

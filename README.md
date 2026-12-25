@@ -63,6 +63,8 @@ Frontier opens beside the base game and grows with it:
 2. Get the **player files** (below).
 3. Extract ZZF's zip, open **`INSTALL-ZZF.bat`** and play.
 
+**The free DLC comes by itself:** MHGU Recomp puts the 125 event quests, the 40 challenge quests and the item packs in your save. There is nothing to download or add.
+
 Every step is in **[INSTALL.md](INSTALL.md)**, and the tested versions in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ### Player files: two ways

@@ -30,6 +30,8 @@ flowchart LR
 3. Ponlos en la carpeta `data` de Recomp: `data\exefs\main` y `data\romfs\nativeNX\…` (unos 35.500 archivos, 12,3 GB).
 4. Abre `mhgurecomp.exe` una vez. Si llega a la pantalla de título, la base funciona.
 
+**El DLC gratuito va incluido.** La descarga de Recomp trae las misiones de evento y los desafíos, los lotes de objetos y los felynes en su carpeta `bonus`, y los copia en la partida a partir del segundo arranque, si la partida aún no los tiene. No hay que añadir nada: basta con no borrar esa carpeta y dejar `BonusContent = On`.
+
 <details>
 <summary><b>Consejo: controla las actualizaciones</b></summary>
 

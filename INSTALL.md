@@ -30,6 +30,8 @@ flowchart LR
 3. Put them in Recomp's `data` folder: `data\exefs\main` and `data\romfs\nativeNX\…` (about 35,500 files, 12.3 GB).
 4. Start `mhgurecomp.exe` once. If it reaches the title screen, the base works.
 
+**The free DLC is included.** Recomp's download brings the event and challenge quests, item packs and Palicoes in its `bonus` folder and copies them into your save, from the second start on, if the save has none yet. There is nothing to add: just keep that folder and `BonusContent = On`.
+
 <details>
 <summary><b>Tip: keep updates under control</b></summary>
 

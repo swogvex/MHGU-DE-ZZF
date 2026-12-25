@@ -16,7 +16,7 @@
 | Converters (Python and Rust) | Read your own files and write game archives on your PC | Files that are damaged or crafted to attack the tool |
 | Save file | Keeps what ZZF adds in its own file | Loss of progress |
 
-ZZF never asks for passwords, keys or accounts, never downloads game files, and has no online service of its own. The installer downloads nothing. `UPDATE-ZZF.bat` runs only when you open it: it asks GitHub for ZZF's latest release, downloads that zip over HTTPS and installs it only if its SHA-256 matches the one GitHub publishes. It sends nothing about you. Online play goes through MHGU Recomp.
+ZZF's programs never ask for passwords, keys or accounts, never download game files, and use no online service of ZZF's own. The player files page linked in the guides is a separate website with its own password: never type there one that you use anywhere else. The installer downloads nothing. `UPDATE-ZZF.bat` runs only when you open it: it asks GitHub for ZZF's latest release, downloads that zip over HTTPS and installs it only if its SHA-256 matches the one GitHub publishes. It sends nothing about you. Online play goes through MHGU Recomp.
 
 ## Report a vulnerability
 
