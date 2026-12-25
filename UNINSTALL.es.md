@@ -44,7 +44,7 @@ ZZF tendrá una herramienta que hace la copia y quita el equipo de ZZF por ti. M
 
 ## Carpetas que dejó el instalador
 
-`INSTALL-ZZF.bat` guarda lo que sustituyó en `zzf-backups\<fecha-hora>`, junto a `mhgurecomp.exe`. Para volver a lo que tenías antes de una instalación, cierra el juego, borra la carpeta nueva `MHGU-ZZF` de `mods\` y mueve a `mods\` lo que haya en esa carpeta de copias. Si no, puedes borrarla.
+`INSTALL-ZZF.bat` guarda lo que sustituyó en `zzf-backups\<fecha-hora>`, junto a `mhgurecomp.exe`. Para volver a lo que tenías antes de una instalación, cierra el juego, borra la carpeta nueva `MHGU-ZZF` de `mods\` y mueve a `mods\` lo que haya en esa carpeta de copias. Si no, puedes borrarla. Borra también `UPDATE-ZZF.bat`.
 
 ## Volver a Definitive Edition
 

@@ -192,6 +192,17 @@ def test_updater_installs_the_new_version_and_touches_nothing_else(
     assert snapshot(recomp) == before
 
 
+def test_an_old_player_files_folder_never_replaces_the_right_file(tmp_path: Path) -> None:
+    rel, recomp = setup(tmp_path)
+    assert run(rel, recomp, "-Yes")[0] == 0
+    (rel / "player-files" / PLUGINS / "tonfa.nro").write_bytes(b"old version")
+    before = (recomp / "mods" / "MHGU-ZZF" / PLUGINS / "tonfa.nro").read_bytes()
+    code, out = run(rel, recomp, "-Yes")
+    assert code == 0
+    assert "NOTE" not in out
+    assert (recomp / "mods" / "MHGU-ZZF" / PLUGINS / "tonfa.nro").read_bytes() == before
+
+
 def test_updater_refuses_a_damaged_download(tmp_path: Path, github: str) -> None:
     rel, recomp = setup(tmp_path)
     assert run(rel, recomp, "-Yes")[0] == 0

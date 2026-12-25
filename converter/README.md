@@ -8,6 +8,7 @@ An optional tool for anyone who wants to add their own models to MHGU. It turns 
 2. Describe each model in `models.json` (below). The file already describes Voljang's gear, as an example. Models that are not in the folder are skipped.
 3. Double-click `CONVERT-MODELS.bat` and paste your MHGU Recomp folder. The archives appear in `converted`.
 4. Copy them to `mods\MHGU-ZZF\romfs\nativeNX\arc\frontier`, and name the new archive in a gear table of `mods\MHGU-ZZF\romfs\nativeNX\table\equipment`. The tables follow the format of [mhgu-mods](https://github.com/super-wzk/mhgu-mods).
+5. **Keep a copy of both outside `mods`:** installing or updating ZZF replaces the whole `MHGU-ZZF` folder (the old one goes to `zzf-backups`), so step 4 has to be done again.
 
 Only use models you are allowed to use, and do not share files made from a game.
 
@@ -45,6 +46,7 @@ Una herramienta opcional para quien quiera añadir sus propios modelos a MHGU. C
 2. Describe cada modelo en `models.json` (abajo). El archivo ya describe el equipo de Voljang, como ejemplo. Los modelos que no estén en la carpeta se saltan.
 3. Haz doble clic en `CONVERT-MODELS.bat` y pega la carpeta de MHGU Recomp. Los archivos salen en `converted`.
 4. Cópialos en `mods\MHGU-ZZF\romfs\nativeNX\arc\frontier` y nombra el archivo nuevo en una tabla de equipo de `mods\MHGU-ZZF\romfs\nativeNX\table\equipment`. Las tablas siguen el formato de [mhgu-mods](https://github.com/super-wzk/mhgu-mods).
+5. **Guarda una copia de los dos fuera de `mods`:** instalar o actualizar ZZF cambia la carpeta `MHGU-ZZF` entera (la anterior va a `zzf-backups`), así que hay que repetir el paso 4.
 
 Usa solo modelos que tengas permiso para usar y no compartas archivos sacados de un juego.
 

@@ -57,9 +57,10 @@ $list = @([IO.File]::ReadAllLines((Join-Path $here 'player-files.sha256')) | Whe
     ForEach-Object { , @($_.Substring(0, 64), $_.Substring(66)) })  # "<sha-256>  <path>", as sha256sum writes it
 # A file the player did not bring again is taken from the ZZF already installed, so an update only needs the new ones.
 $files = @(foreach ($line in $list) {
-        $found = @($PlayerFiles, $dest) | ForEach-Object { Join-Path $_ $line[1] } |
-            Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
-        [pscustomobject]@{ Sha = $line[0]; Name = $line[1]; From = $found }
+        $found = @(@($PlayerFiles, $dest) | ForEach-Object { Join-Path $_ $line[1] } |
+            Where-Object { Test-Path -LiteralPath $_ -PathType Leaf })
+        $right = @($found | Where-Object { (Get-Sha $_) -eq $line[0] })  # an old player-files folder never wins
+        [pscustomobject]@{ Name = $line[1]; Right = $right.Count -gt 0; From = @($right + $found)[0] }
     })
 $missing = @($files | Where-Object { -not $_.From })
 if ($missing.Count -gt 0) {
@@ -67,7 +68,7 @@ if ($missing.Count -gt 0) {
     Stop-Install "$($missing.Count) of the $($files.Count) player files are missing, those listed above. Put them in '$PlayerFiles' (INSTALL.md, section 2)." `
         "faltan $($missing.Count) de los $($files.Count) archivos del jugador, los de la lista de arriba. Ponlos en '$PlayerFiles' (INSTALL.es.md, apartado 2)."
 }
-$other = @($files | Where-Object { (Get-Sha $_.From) -ne $_.Sha })
+$other = @($files | Where-Object { -not $_.Right })
 if ($other.Count -gt 0) {
     $other | ForEach-Object { Write-Host "  - $($_.Name)" }
     Say 'NOTE: the files above are not the ones ZZF was tested with. They are installed anyway.' `

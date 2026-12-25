@@ -10,6 +10,5 @@ if not exist "%RECOMP%\data\romfs\nativeNX\arc\" (
   pause
   exit /b 1
 )
-zzf-convert.exe models "%RECOMP%\data\romfs\nativeNX\arc" converted models.json
-echo The result is in the "converted" folder. / El resultado esta en la carpeta "converted".
+"%~dp0zzf-convert.exe" models "%RECOMP%\data\romfs\nativeNX\arc" converted models.json && echo The result is in the "converted" folder. / El resultado esta en la carpeta "converted".
 pause

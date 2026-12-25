@@ -65,6 +65,7 @@ impl<'a> Glb<'a> {
         let stride = self.json["bufferViews"][view]["byteStride"]
             .as_u64()
             .unwrap_or((size * N) as u64) as usize;
+        ensure!(stride >= size * N, "bad accessor");
         let data = self.view(view)?;
         let start = a["byteOffset"].as_u64().unwrap_or(0) as usize;
         (0..index(&a["count"])?)
@@ -101,6 +102,8 @@ impl<'a> Glb<'a> {
                     png::Transformations::normalize_to_color8() | png::Transformations::ALPHA,
                 );
                 let mut reader = decoder.read_info()?;
+                let (w, h) = reader.info().size();
+                ensure!(w.max(h) <= 8192, "a texture is bigger than 8192");
                 let mut px = vec![0; reader.output_buffer_size().context("texture too big")?];
                 let info = reader.next_frame(&mut px)?;
                 px.truncate(info.buffer_size());

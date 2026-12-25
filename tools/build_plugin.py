@@ -165,7 +165,10 @@ def package(built: dict[str, Path], converter: Path, out: Path, ver: str) -> Pat
             entry = zipfile.ZipInfo(path, date_time=ZIP_DATE)
             entry.compress_type = zipfile.ZIP_DEFLATED
             entry.external_attr = 0o644 << 16
-            z.writestr(entry, data)
+            if path.endswith((".bat", ".ps1", ".txt")):  # Windows line ends, whatever Git left
+                z.writestr(entry, data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+            else:
+                z.writestr(entry, data)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     print(f"{archive}: SHA-256 {digest}")
     return archive

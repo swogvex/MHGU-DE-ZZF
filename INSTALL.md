@@ -37,9 +37,9 @@ In `mhgurecomp.ini`, `Updates = Off` stops automatic updates. ZZF says in [COMPA
 </details>
 
 <details>
-<summary><b>Play in Spanish</b></summary>
+<summary><b>Change the language</b></summary>
 
-MHGU has no in-game language option: a new save takes the language Recomp gives the game, and keeps it. To play in Spanish, start the game with `MHGU_LANG=es` (for example a `.bat` file next to `mhgurecomp.exe` with `set MHGU_LANG=es`, then `mhgurecomp.exe`). ZZF's texts always follow the language of the save, in every language MHGU has (English, French, Spanish, German, Italian, Traditional and Simplified Chinese). MHGU has no Japanese or Korean and shows English for them, and so does ZZF.
+In the game's main menu: *Options*, *Language Selection*. MHGU has English, French, Spanish, German, Italian, and Traditional and Simplified Chinese; ZZF's texts always follow it.
 </details>
 
 ## 2. Your player files
@@ -92,7 +92,7 @@ If there is no `zzf:` line at all, ZZF did not load: check the folder name and i
 
 ## Update
 
-Close the game and double-click `UPDATE-ZZF.bat`, which the installer leaves next to `mhgurecomp.exe`. It downloads only ZZF's new version, checks it and installs it. Your save, the game and your player files stay as they are, and the old version is kept in `zzf-backups`.
+Close the game and double-click `UPDATE-ZZF.bat`, which the installer leaves next to `mhgurecomp.exe`. It downloads only ZZF's new version, checks it and installs it. Your save, the game and your player files stay as they are, and the old version is kept in `zzf-backups`. Did you add models of your own to `MHGU-ZZF`? Copy them back from there.
 
 Read the release notes first: they say if the version needs another Recomp or new player files. New player files go in a `player-files` folder next to `mhgurecomp.exe`. You can also update by hand: extract the new zip into a new folder and run its `INSTALL-ZZF.bat`.
 

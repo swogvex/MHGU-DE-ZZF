@@ -44,7 +44,7 @@ ZZF will ship a tool that makes the backup and removes ZZF gear for you. Until t
 
 ## Folders the installer left
 
-`INSTALL-ZZF.bat` keeps what it replaced in `zzf-backups\<date-time>`, next to `mhgurecomp.exe`. To go back to what you had before an install, close the game, delete the new `MHGU-ZZF` folder from `mods\` and move what is in that backup folder into `mods\`. Otherwise you can delete it.
+`INSTALL-ZZF.bat` keeps what it replaced in `zzf-backups\<date-time>`, next to `mhgurecomp.exe`. To go back to what you had before an install, close the game, delete the new `MHGU-ZZF` folder from `mods\` and move what is in that backup folder into `mods\`. Otherwise you can delete it. Delete `UPDATE-ZZF.bat` too.
 
 ## Going back to Definitive Edition
 

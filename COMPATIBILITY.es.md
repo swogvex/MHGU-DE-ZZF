@@ -6,7 +6,7 @@
 
 </div>
 
-ZZF añade al juego y nunca sustituye un archivo del juego base. Va por su cuenta (desde la 0.4.0): no usa Definitive Edition y no es compatible con ella. Los choques vienen de dos mods que ocupan el mismo hueco libre: el mismo ID, fila de tabla, carpeta de escenario, fila de menú o bytes de código. Esta página dice qué necesita ZZF y qué deja libre.
+ZZF añade al juego y nunca sustituye un archivo del juego base. Va por su cuenta: no usa Definitive Edition y no es compatible con ella. Los choques vienen de dos mods que ocupan el mismo hueco libre: el mismo ID, fila de tabla, carpeta de escenario, fila de menú o bytes de código. Esta página dice qué necesita ZZF y qué deja libre.
 
 ## Versiones probadas
 

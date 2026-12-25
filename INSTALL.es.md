@@ -37,9 +37,9 @@ En `mhgurecomp.ini`, `Updates = Off` detiene las actualizaciones automáticas. [
 </details>
 
 <details>
-<summary><b>Jugar en español</b></summary>
+<summary><b>Cambiar el idioma</b></summary>
 
-MHGU no tiene opción de idioma dentro del juego: una partida nueva toma el idioma que Recomp da al juego, y lo conserva. Para jugar en español, abre el juego con la variable `MHGU_LANG=es` (por ejemplo, un archivo `.bat` junto a `mhgurecomp.exe` con `set MHGU_LANG=es` y después `mhgurecomp.exe`). Los textos de ZZF siguen siempre el idioma de la partida, en todos los que tiene MHGU (inglés, francés, español, alemán, italiano, chino tradicional y simplificado). MHGU no tiene japonés ni coreano y en su lugar muestra inglés; ZZF también.
+En el menú principal del juego: *Opciones*, *Selección de idioma*. MHGU tiene inglés, francés, español, alemán, italiano y chino tradicional y simplificado; los textos de ZZF siguen siempre al del juego.
 </details>
 
 ## 2. Tus archivos del jugador
@@ -92,7 +92,7 @@ Si no hay ninguna línea `zzf:`, ZZF no se cargó: revisa el nombre de la carpet
 
 ## Actualizar
 
-Cierra el juego y haz doble clic en `UPDATE-ZZF.bat`, que el instalador deja junto a `mhgurecomp.exe`. Descarga solo la versión nueva de ZZF, la comprueba y la instala. Tu partida, el juego y tus archivos del jugador se quedan como están, y la versión anterior se guarda en `zzf-backups`.
+Cierra el juego y haz doble clic en `UPDATE-ZZF.bat`, que el instalador deja junto a `mhgurecomp.exe`. Descarga solo la versión nueva de ZZF, la comprueba y la instala. Tu partida, el juego y tus archivos del jugador se quedan como están, y la versión anterior se guarda en `zzf-backups`. ¿Habías añadido modelos propios a `MHGU-ZZF`? Vuelve a copiarlos desde ahí.
 
 Lee antes las notas de la versión: dicen si necesita otro Recomp o archivos del jugador nuevos. Los archivos nuevos van en una carpeta `player-files` junto a `mhgurecomp.exe`. También puedes actualizar a mano: extrae el zip nuevo en una carpeta nueva y abre su `INSTALL-ZZF.bat`.
 

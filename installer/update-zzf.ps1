@@ -38,12 +38,12 @@ try {
     $install = Join-Path $work 'zzf\zzf-files\install-zzf.ps1'
     $new = Join-Path $recomp 'player-files'  # where new player files go when a version needs them
     $shell = (Get-Process -Id $PID).Path
-    & $shell -NoProfile -ExecutionPolicy Bypass -File $install -RecompDir $recomp -PlayerFiles $new -Yes
+    & $shell -NoProfile -ExecutionPolicy Bypass -File $install -RecompDir $recomp -PlayerFiles $new
     $code = $LASTEXITCODE
 } catch {
     Say "NOT UPDATED: $($_.Exception.Message)" 'SIN ACTUALIZAR. No se ha cambiado nada.'
     $code = 1
 } finally {
-    if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force }
+    if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue }
 }
 exit $code
