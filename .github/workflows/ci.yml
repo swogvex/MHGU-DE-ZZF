@@ -63,6 +63,22 @@ jobs:
           --inline-suppr --error-exitcode=1 --suppress=missingIncludeSystem --quiet
           -DZZF_VERSION='"ci"' -I plugin/src plugin/src/zzf.c plugin/src/title.c
 
+  converter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust's nightly toolchain
+        run: rustup toolchain install nightly-2026-12-23 --profile minimal --component clippy,rustfmt
+      - name: Test the model converter (warnings are errors)
+        working-directory: converter
+        run: |
+          cargo +nightly-2026-12-23 fmt --check
+          cargo +nightly-2026-12-23 clippy --locked --all-targets -- -D warnings
+          cargo +nightly-2026-12-23 test --locked
+
   secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 10

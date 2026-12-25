@@ -1233,6 +1233,483 @@ index ae49bf9..25b681c 100644
      } else {
          // Request the retail resources if the expanded request failed or the
          // displayed slot changed. Stage 2 waits for those tickets as usual.
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/profile.rs b/plugins/mhgu-sdk-runtime/src/weapon/profile.rs
+index b0b545b..867a662 100644
+--- a/plugins/mhgu-sdk-runtime/src/weapon/profile.rs
++++ b/plugins/mhgu-sdk-runtime/src/weapon/profile.rs
+@@ -210,28 +210,24 @@ unsafe fn advertised(equipment: u32, flags: u32) -> u32 {
+ // The two retail senders copy cEquip before serializing. Only the copy
+ // carries extension jewels; the native weapon keeps its own decorations.
+ unsafe fn send_equipment(
+-    equipment: u32, flags: u32, target: Option<u32>, send: impl FnOnce(u32) -> u32,
++    equipment: u32, flags: u32, send: impl FnOnce(u32) -> u32,
+ ) -> u32 {
+     if equipment == 0 || unsafe { read::<u8>(equipment + 1236) } == 15 {
+         return send(equipment);
+     }
+     let custom = flags & EQUIPMENT_MASK == EQUIPMENT_TAG;
+-    if !custom && !native::enabled() {
+-        return send(equipment);
+-    }
+     let shown = unsafe { records::display(equipment) };
+     let wide = shown.filter(|w| w.definition.native.is_some());
+     let jewels = shown.filter(|w| custom && w.definition.native.is_none())
+         .map(|w| w.jewels).filter(|&j| unsafe { read::<[u16; 3]>(equipment + 34) } != j);
+-    let negotiate = native::enabled()
+-        && (wide.is_some() || native::targets().into_iter().any(|ready| ready));
+-    if !negotiate && jewels.is_none() {
++    let stamp = wide.is_some() || native::active();
++    if !stamp && jewels.is_none() {
+         return send(equipment);
+     }
+     let mut copy = unsafe { read::<[u32; 344]>(equipment) };
+     let at = copy.as_mut_ptr() as u32;
+-    if negotiate {
+-        unsafe { native::prepare(equipment, at, target, wide, flags) };
++    if stamp {
++        unsafe { native::prepare(at, wide, flags) };
+     }
+     if let Some(jewels) = jewels {
+         unsafe { super::set(at, 34, jewels) };
+@@ -249,34 +245,7 @@ unsafe fn broadcast(process: u32, equipment: u32, flags: u32) -> u32 {
+         return 0;
+     }
+     let flags = unsafe { advertised(equipment, flags) };
+-    let result =
+-        unsafe { send_equipment(equipment, flags, None, |eq| original!(process, eq, flags)) };
+-    if native::enabled() && (flags & !STOCK_FLAGS == 0 || flags & TAG_MASK == TAG) {
+-        if equipment == 0
+-            || !unsafe { records::display(equipment) }
+-                .is_some_and(|w| w.definition.native.is_some())
+-            || unsafe { read::<[u8; 32]>(equipment + 1332) } != [0; 32]
+-        {
+-            return result;
+-        }
+-        let session: u32 = unsafe { read(forge::mem::text_addr() + 0x188ca48) };
+-        let local = if session == 0 {
+-            u32::MAX
+-        } else {
+-            unsafe { gu!(0x3f8398, session) }
+-        };
+-        let network: u32 = unsafe { read(forge::mem::text_addr() + NETWORK) };
+-        for (slot, ready) in native::targets().into_iter().enumerate() {
+-            if ready
+-                && slot as u32 != local
+-                && network != 0
+-                && unsafe { gu!(0x22d8b4, network, slot as u32) } == 1
+-            {
+-                unsafe { gu!(0x202764, process, equipment, 0, slot as u32) };
+-            }
+-        }
+-    }
+-    result
++    unsafe { send_equipment(equipment, flags, |eq| original!(process, eq, flags)) }
+ }
+ 
+ #[forge::hook(offset = 0x202764)]
+@@ -286,7 +255,7 @@ unsafe fn unicast(process: u32, equipment: u32, flags: u32, target: u32) -> u32
+     }
+     let flags = unsafe { advertised(equipment, flags) };
+     unsafe {
+-        send_equipment(equipment, flags, Some(target), |eq| {
++        send_equipment(equipment, flags, |eq| {
+             original!(process, eq, flags, target)
+         })
+     }
+@@ -300,6 +269,10 @@ unsafe fn receive(process: u32, packet: u32, sender: u32) {
+     if crate::weapon::party::simulated_slot(sender as usize) {
+         return;
+     }
++    // A stale profile is dropped whole, with its GU half.
++    let Ok(native) = (unsafe { native::decode(packet, sender as usize) }) else {
++        return;
++    };
+     crate::weapon::party::discard(sender as usize);
+     unsafe {
+         let prior = ROOM
+@@ -308,11 +281,7 @@ unsafe fn receive(process: u32, packet: u32, sender: u32) {
+         let flags: u32 = read(packet + ATTR);
+         let manager: u32 = read(forge::mem::text_addr() + MANAGER);
+         let extension = flags & EQUIPMENT_MASK == EQUIPMENT_TAG;
+-        let update = if native::enabled() {
+-            let Some(update) = native::decode(packet, sender as usize) else { return; };
+-            Some(update)
+-        } else { None };
+-        let native = update.as_ref().and_then(|u| u.display).filter(|_| !extension);
++        let native = native.filter(|_| !extension);
+         let style = (extension || flags & TAG_MASK == TAG || native.is_some()).then(|| PeerStyle {
+             native,
+             upgrade: extension.then_some((flags >> 17) as u8),
+@@ -325,9 +294,6 @@ unsafe fn receive(process: u32, packet: u32, sender: u32) {
+         });
+         original!(process, packet, sender);
+         RECEIVING.with(|pending| *pending = previous);
+-        if update.is_some_and(|u| u.reply) {
+-            selection_changed();
+-        }
+         let shown = |display: DisplayEquipment| (display.definition.equipment.id, display.upgrade);
+         if manager != 0 && prior.map(shown) != style.and_then(peer_display).map(shown) {
+             let actor: u32 = read(manager + 28 + sender * 4);
+@@ -357,10 +323,6 @@ unsafe fn replace_equipment(manager: u32, slot: u32, equipment: u32) -> u32 {
+             sender == slot && address == equipment && style.manager == manager
+         }).map(|(_, _, style)| style)
+     });
+-    if equipment != 0 && next.is_none() && RECEIVING.with(|pending| pending.is_none())
+-        && unsafe { read::<u8>(equipment + 1236) } == 15 {
+-        native::clear(Some(slot as usize));
+-    }
+     let previous = ROOM.with(|room| room[slot as usize].profile.take());
+     let room = manager + 7004 + 1376 * slot;
+     let extended = next.and_then(peer_display).is_some()
+@@ -399,7 +361,7 @@ unsafe fn remove_player(manager: u32, slot: u32) -> u32 {
+ 
+ #[forge::hook(offset = 0x273be0)]
+ unsafe fn reset_manager(manager: u32) -> u32 {
+-    native::clear(None);
++    native::reset();
+     unsafe { controller::reset() };
+     crate::weapon::party::clear(None);
+     ROOM.with(|room| room.fill(RoomSlot::default()));
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/profile/native.rs b/plugins/mhgu-sdk-runtime/src/weapon/profile/native.rs
+index e6285f4..3ce258c 100644
+--- a/plugins/mhgu-sdk-runtime/src/weapon/profile/native.rs
++++ b/plugins/mhgu-sdk-runtime/src/weapon/profile/native.rs
+@@ -1,12 +1,15 @@
+-//! A complete netPlData carries a stock fallback and, for a negotiated
+-//! recipient only, the identity for that very same snapshot. 201498 sends
+-//! all 32 mTempOwnerName bytes. A human with an empty owner uses no bytes
+-//! after the first NUL. 202894 copies the string with strncpy, not memcpy.
++//! One complete native weapon snapshot per netPlData, for both GU senders.
++//! 201DE8 serializes the six mParam words of all seven records. Armor
++//! (kinds 1..5) has no gun, kinsect or talisman union. Only borrow a
++//! *zeroed*, inactive union in the outgoing copy. Keep every name byte,
++//! the weapon-specific parameters and the original mAttr interpretation.
+ use super::{DisplayEquipment, PLAYERS, read};
+ use crate::equipment::wide::mix;
+-use crate::weapon::{records, set};
++use crate::weapon::{decorations::fits, set};
+ use mhgu_sdk::sync::Shared;
+ 
++const MAGIC: u32 = u32::from_le_bytes(*b"WID2");
++
+ fn signature(w: DisplayEquipment, flags: u32) -> Option<u32> {
+     let n = w.definition.native?;
+     let mut hash = crate::equipment::manager::weapon_profile(
+@@ -28,209 +31,159 @@ fn signature(w: DisplayEquipment, flags: u32) -> Option<u32> {
+     } else if flags & !super::STOCK_FLAGS != 0 {
+         return None;
+     }
++    hash = mix(hash, u32::from(w.upgrade));
++    for jewel in w.jewels {
++        hash = mix(hash, u32::from(jewel));
++    }
+     Some(hash)
+ }
+ 
+-use crate::weapon::decorations::fits;
+-
+-const OWNER: u32 = 1332;
+-const TEMP_OWNER: u32 = 1436;
+-const MAGIC: u32 = u32::from_le_bytes(*b"WID1");
++// Never use the charm, weapon or a record owned by another extension.
++unsafe fn envelope(equipment: u32, sending: bool) -> Option<u32> {
++    (1..=5).find_map(|slot| unsafe {
++        let record = equipment + 24 + 44 * slot;
++        let p = record + 16;
++        let kind = u32::from(read::<u16>(record + 4) & 31);
++        if kind != 0 && kind != slot {
++            return None;
++        }
++        let matches = if sending {
++            read::<[u32; 6]>(p) == [0; 6]
++        } else {
++            read::<u32>(p) == MAGIC
++        };
++        matches.then_some(p)
++    })
++}
+ 
+-#[derive(Default, Clone, Copy)]
++#[derive(Clone, Copy, Default)]
+ struct Peer {
+     session: u32,
+     last: u16,
+     retired: u32,
+ }
+-struct Channel {
+-    session: u32,
+-    serial: u16,
+-    peers: [Peer; PLAYERS],
++
++impl Peer {
++    fn leave(&mut self) {
++        if self.session != 0 {
++            self.retired = self.session;
++            self.session = 0;
++        }
++    }
++
++    fn accept(&mut self, session: u32, serial: u16) -> bool {
++        if session == 0 || self.retired == session {
++            return false;
++        }
++        if self.session != session {
++            self.leave();
++            self.session = session;
++        } else if !(1..0x8000).contains(&serial.wrapping_sub(self.last)) {
++            return false;
++        }
++        self.last = serial;
++        true
++    }
+ }
+-static CHANNEL: Shared<Channel> = Shared::new(Channel {
+-    session: 0,
+-    serial: 0,
+-    peers: [Peer {
++
++static PEERS: Shared<[Peer; PLAYERS]> = Shared::new(
++    [Peer {
+         session: 0,
+         last: 0,
+         retired: 0,
+     }; PLAYERS],
+-});
++);
++static SENDER: Shared<(u32, u16)> = Shared::new((0, 0));
+ 
+-// Remember the departed session separately. A reordered announcement
+-// followed by an old unicast must not attach to the next occupant.
+ pub(super) fn leave(slot: usize) {
+-    CHANNEL.with(|state| {
+-        if let Some(peer) = state.peers.get_mut(slot) {
+-            if peer.session != 0 {
+-                peer.retired = peer.session;
+-            }
+-            peer.session = 0;
+-            peer.last = 0;
++    PEERS.with(|peers| {
++        if let Some(peer) = peers.get_mut(slot) {
++            peer.leave();
+         }
+     });
+ }
+ 
+-pub(super) fn clear(slot: Option<usize>) {
+-    CHANNEL.with(|state| {
+-        if let Some(slot) = slot {
+-            if let Some(peer) = state.peers.get_mut(slot) {
+-                peer.session = 0;
+-                peer.last = 0;
+-            }
+-        } else {
+-            state.peers.fill(Peer::default());
+-            state.session = 0;
+-            state.serial = 0;
+-        }
+-    });
++pub(super) fn reset() {
++    // A local rejoin may meet the same peers still in their original session.
++    PEERS.with(|peers| peers.fill(Peer::default()));
++    SENDER.with(|sender| *sender = (0, 0));
+ }
+ 
+-pub(super) fn targets() -> [bool; PLAYERS] {
+-    CHANNEL.with(|state| state.peers.map(|p| p.session != 0))
++pub(super) fn active() -> bool {
++    SENDER.with(|sender| sender.0 != 0)
+ }
+ 
+-pub(super) unsafe fn prepare(
+-    source: u32,
+-    copy: u32,
+-    target: Option<u32>,
+-    shown: Option<DisplayEquipment>,
+-    flags: u32,
+-) {
++pub(super) unsafe fn prepare(copy: u32, shown: Option<DisplayEquipment>, flags: u32) {
+     unsafe {
++        // Even if no transport space or definition is available, GU gets a
++        // legal Lv.1 row of this class. No backing jewels or engine pointers.
+         if let Some(w) = shown {
+-            // Never expose the physical backing weapon's type, sockets,
+-            // transmog, gunner or kinsect parameters on a different class.
+             set(copy, 28, [0u32; 10]);
+             set(copy, 28, w.carrier());
+             set(copy, 1236, w.definition.native.unwrap().kind);
+         }
+-        if read::<[u8; 32]>(source + OWNER) != [0; 32]
+-            || read::<u8>(source + 1236) == 15
+-            || flags & !super::STOCK_FLAGS != 0
+-                && flags & super::TAG_MASK != super::TAG
+-                && flags & super::EQUIPMENT_MASK != super::EQUIPMENT_TAG
+-            || shown.is_none() && !targets().into_iter().any(|active| active)
+-        {
++        let Some(p) = envelope(copy, true) else {
+             return;
+-        }
+-        let (session, echo, serial) = CHANNEL.with(|state| {
+-            if state.session == 0 {
+-                // GU 83EC90 wraps nn::os::GetSystemTick. No persistent player ID.
++        };
++        let (session, serial) = SENDER.with(|(session, serial)| {
++            if *session == 0 {
++                // GU 83EC90 wraps GetSystemTick. Never transmit a local instance ID.
+                 let tick: unsafe extern "C" fn() -> u64 =
+                     core::mem::transmute(forge::mem::text_addr() + 0x83ec90);
+                 let time = tick();
+-                state.session = ((time as u32) ^ (time >> 32) as u32).max(1);
++                *session = ((time as u32) ^ (time >> 32) as u32).max(1);
+             }
+-            let echo = target
+-                .and_then(|s| state.peers.get(s as usize))
+-                .map_or(0, |p| p.session);
+-            state.serial = state.serial.wrapping_add(1);
+-            (state.session, echo, state.serial)
++            *serial = serial.wrapping_add(1);
++            (*session, *serial)
+         });
+-        // A broadcast only advertises capability. Old clients still receive
+-        // an empty, NUL-terminated owner and the unchanged mAttr layout.
+-        set(copy, OWNER + 4, MAGIC);
+-        set(copy, OWNER + 8, session);
+-        set(copy, OWNER + 12, echo);
+-        set(copy, OWNER + 16, serial);
+-        if echo != 0
+-            && let Some(w) = shown
++        set(p, 0, MAGIC);
++        set(p, 4, session);
++        set(p, 8, serial);
++        // A zero ID is an explicit return to GU or to the independent tag.
++        if let Some(w) = shown
+             && let Some(n) = w.definition.native
+             && let Some(hash) = signature(w, flags)
+         {
+-            set(copy, OWNER + 18, w.definition.equipment.id.get());
+-            set(copy, OWNER + 20, w.upgrade as u8);
+-            set(copy, OWNER + 21, n.kind);
+-            set(copy, OWNER + 22, w.jewels);
+-            set(copy, OWNER + 28, hash);
++            set(p, 10, w.definition.equipment.id.get());
++            set(p, 12, w.upgrade as u8);
++            set(p, 13, n.kind);
++            set(p, 14, w.jewels);
++            set(p, 20, hash);
+         }
+     }
+ }
+ 
+-pub(super) struct Update {
+-    pub display: Option<DisplayEquipment>,
+-    pub reply: bool,
+-}
+-
+-pub(super) unsafe fn decode(packet: u32, sender: usize) -> Option<Update> {
+-    let p = packet + TEMP_OWNER;
+-    let basic = Update {
+-        display: None,
+-        reply: false,
+-    };
++// Err discards the entire stale profile, including its GU half. Ok(None)
++// still applies the ordinary profile, replacing any earlier extension.
++pub(super) unsafe fn decode(packet: u32, sender: usize) -> Result<Option<DisplayEquipment>, ()> {
+     unsafe {
+-        if read::<u32>(p) != 0 || read::<u32>(p + 4) != MAGIC || read::<u8>(packet + 1244) == 15 {
+-            clear(Some(sender));
+-            return Some(basic);
++        let Some(p) = envelope(packet + 8, false) else {
++            return Ok(None);
++        };
++        let session = read::<u32>(p + 4);
++        let serial = read::<u16>(p + 8);
++        let id = read::<u16>(p + 10);
++        let rank = read::<u8>(p + 12);
++        let kind = read::<u8>(p + 13);
++        let jewels = read::<[u16; 3]>(p + 14);
++        let checksum = read::<u32>(p + 20);
++        set(p, 0, [0u32; 6]);
++        if !PEERS.with(|peers| peers[sender].accept(session, serial)) {
++            return Err(());
+         }
+-        let session = read::<u32>(p + 8);
+-        let echo = read::<u32>(p + 12);
+-        let serial = read::<u16>(p + 16);
+-        let id = read::<u16>(p + 18);
+-        let rank = read::<u8>(p + 20);
+-        let kind = read::<u8>(p + 21);
+-        let jewels = read::<[u16; 3]>(p + 22);
+-        let checksum = read::<u32>(p + 28);
+-        // The padding is not player data. Strip it before dispatching GU.
+-        set(p, 4, [0u32; 7]);
+-        if session == 0 {
+-            clear(Some(sender));
+-            return Some(basic);
++        if id == 0 {
++            return Ok(None);
+         }
+-        let reply = CHANNEL.with(|state| {
+-            if echo != 0 && echo != state.session {
+-                return None;
+-            }
+-            let peer = &mut state.peers[sender];
+-            if peer.retired == session {
+-                return None;
+-            }
+-            let new = peer.session != session;
+-            if !new && !(1..0x8000).contains(&serial.wrapping_sub(peer.last)) {
+-                return None;
+-            }
+-            // Only an announcement can introduce a new peer. A stale direct
+-            // packet after a slot was recycled must never rebind that slot.
+-            if new && echo != 0 {
+-                return None;
+-            }
+-            *peer = Peer {
+-                session,
+-                last: serial,
+-                retired: if new && peer.session != 0 {
+-                    peer.session
+-                } else {
+-                    peer.retired
+-                },
+-            };
+-            Some(new)
+-        })?;
+-        let mut update = Update {
+-            display: None,
+-            reply,
+-        };
+-        if id == 0
+-            || echo == 0
++        // The sender's stock carrier: first row of the class and no attachments.
++        if id < 256
+             || kind != read::<u8>(packet + 1244)
+-            || read::<u32>(packet + 36) & !0x8000 != (u32::from(kind) + 7 | (1 << 16))
++            || read::<u32>(packet + 36) & !0x8000 != ((u32::from(kind) + 7) | (1 << 16))
+         {
+-            return Some(update);
++            return Ok(None);
+         }
+-        if let Some(mut display) = records::DisplayEquipment::registered(id, u16::from(rank))
+-            && let Some(n) = display.definition.native
+-            && n.kind == kind
+-            && signature(display, read(packet + super::ATTR)) == Some(checksum)
+-            && fits(display, jewels)
+-        {
+-            display.jewels = jewels;
+-            update.display = Some(display);
+-        }
+-        Some(update)
++        Ok(DisplayEquipment::registered(id, u16::from(rank))
++            .filter(|w| w.definition.native.is_some_and(|n| n.kind == kind) && fits(*w, jewels))
++            .map(|w| DisplayEquipment { jewels, ..w })
++            .filter(|&w| signature(w, read(packet + super::ATTR)) == Some(checksum)))
+     }
+ }
+-
+-pub(super) fn enabled() -> bool {
+-    crate::equipment::wide::enabled()
+-}
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/skills.rs b/plugins/mhgu-sdk-runtime/src/weapon/skills.rs
 new file mode 100644
 index 0000000..c46c185

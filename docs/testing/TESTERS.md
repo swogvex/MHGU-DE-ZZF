@@ -9,7 +9,7 @@
 ## Before you test
 
 - [ ] Back up your save. Use a **new character** for tests when the release notes ask for one.
-- [ ] Install the exact versions the release notes list (Recomp, ZZF and your player files; from 0.4.0 never Definitive Edition or 403JT's Magnet Spike + Tonfa beside ZZF).
+- [ ] Install the exact versions the release notes list (Recomp, ZZF and your player files; never Definitive Edition or 403JT's Magnet Spike + Tonfa beside ZZF).
 - [ ] Turn on Recomp's FPS counter: in `mhgurecomp.ini`, `ShowFPS = On`.
 
 > [!TIP]

@@ -1,4 +1,4 @@
 @echo off
-rem ZZF installer: see install-zzf.ps1 next to this file.
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install-zzf.ps1" %*
+rem ZZF installer: see zzf-files\install-zzf.ps1.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0zzf-files\install-zzf.ps1" %*
 pause

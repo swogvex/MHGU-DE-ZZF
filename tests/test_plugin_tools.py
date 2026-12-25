@@ -152,42 +152,56 @@ def test_release_zip_holds_the_plugin_and_title_in_the_install_folder(tmp_path: 
     title.write_bytes(b"TEX\0 test bytes")
     sdk = tmp_path / "sdk.nro"
     sdk.write_bytes(b"NRO0 test SDK")
-    first = build_plugin.package(nro, sdk, title, tmp_path, "9.9.9")
+    converter = tmp_path / "zzf-convert.exe"
+    converter.write_bytes(b"MZ test bytes")
+    built = {
+        build_plugin.PLUGIN_PATH: nro,
+        build_plugin.SDK_PATH: sdk,
+        build_plugin.TITLE_PATH: title,
+    }
+    first = build_plugin.package(built, converter, tmp_path, "9.9.9")
     assert first.name == "MHGU-ZZF-9.9.9.zip"
     with zipfile.ZipFile(first) as z:
         assert z.namelist() == [
-            "MHGU-ZZF/romfs/nativeNX/plugins/zzf.nro",
-            "MHGU-ZZF/romfs/nativeNX/plugins/mhgu-sdk.nro",
-            "MHGU-ZZF/romfs/nativeNX/zzf/title.tex",
-            "MHGU-ZZF/romfs/nativeNX/table/equipment/armor/voljang_blademaster.json",
-            "MHGU-ZZF/romfs/nativeNX/table/equipment/armor/voljang_gunner.json",
-            "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w04/voljang.json",
-            "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w07/voljang.json",
-            "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w08/voljang.json",
-            "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w11/voljang.json",
-            "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w12/voljang.json",
-            "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w16/frontier_magnet_spike.json",
-            "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w16/magnet_spike.json",
-            "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w17/frontier_tonfa.json",
-            "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w17/tonfa.json",
-            "MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w18/accel_axe.json",
-            "MHGU-ZZF/romfs/nativeNX/table/item/voljang.json",
-            "MHGU-ZZF/romfs/nativeNX/table/monster_reward/voljang.json",
-            "MHGU-ZZF/romfs/nativeNX/table/quest/voljang.json",
-            "MHGU-ZZF/romfs/nativeNX/table/quest_text/voljang.json",
-            "MHGU-ZZF/romfs/nativeNX/table/style/text.json",
             "INSTALL-ZZF.bat",
-            "install-zzf.ps1",
-            "player-files.sha256",
-            "fix_weapon_models.py",
-            "LICENSE",
-            "THIRD_PARTY_NOTICES.md",
+            "INSTRUCCIONES.txt",
+            "IMPORTANT.txt",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/plugins/zzf.nro",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/plugins/mhgu-sdk.nro",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/zzf/title.tex",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/armor/voljang_blademaster.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/armor/voljang_gunner.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w04/voljang.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w07/voljang.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w08/voljang.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w11/voljang.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w12/voljang.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w16/frontier_magnet_spike.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w16/magnet_spike.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w17/frontier_tonfa.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w17/tonfa.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w18/accel_axe.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/item/voljang.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/monster_reward/voljang.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/quest/voljang.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/style/text.json",
+            "zzf-files/MHGU-ZZF/version.txt",
+            "zzf-files/MHGU-ZZF/update-zzf.ps1",
+            "zzf-files/install-zzf.ps1",
+            "zzf-files/player-files.sha256",
+            "zzf-files/UPDATE-ZZF.bat",
+            "zzf-files/LICENSE",
+            "zzf-files/THIRD_PARTY_NOTICES.md",
+            "converter/zzf-convert.exe",
+            "converter/CONVERT-MODELS.bat",
+            "converter/models.json",
+            "converter/README.md",
         ]
-        assert z.read(z.namelist()[0]) == nro.read_bytes()
-        assert z.read(z.namelist()[1]) == sdk.read_bytes()
-        assert z.read(z.namelist()[2]) == title.read_bytes()
+        assert z.read(z.namelist()[3]) == nro.read_bytes()
+        assert z.read(z.namelist()[4]) == sdk.read_bytes()
+        assert z.read(z.namelist()[5]) == title.read_bytes()
     again = first.read_bytes()
-    build_plugin.package(nro, sdk, title, tmp_path, "9.9.9")
+    build_plugin.package(built, converter, tmp_path, "9.9.9")
     assert first.read_bytes() == again
 
 

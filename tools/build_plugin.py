@@ -30,9 +30,12 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
 VERSION_FILE = PLUGIN / "VERSION"
 INSTALLER = ROOT / "installer"
-FIX_MODELS = "fix_weapon_models.py"  # the player runs it on 403JT's models (INSTALL.md)
+CONVERTER = ROOT / "converter"
+CONVERTER_FILES = ("CONVERT-MODELS.bat", "models.json", "README.md")
 LICENCES = ("LICENSE", "THIRD_PARTY_NOTICES.md")
-INSTALLER_FILES = ("INSTALL-ZZF.bat", "install-zzf.ps1", "player-files.sha256")
+FILES = "zzf-files"  # everything of the zip that the player does not open
+GUIDES = ("INSTALL-ZZF.bat", "INSTRUCCIONES.txt", "IMPORTANT.txt")
+INSTALLER_FILES = ("install-zzf.ps1", "player-files.sha256", "UPDATE-ZZF.bat")
 WINDOWS_LLVM = Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")) / "LLVM" / "bin"
 TARGET = "armv7a-none-eabi"
 CFLAGS = [
@@ -67,6 +70,8 @@ TITLE_PATH = "romfs/nativeNX/zzf/title.tex"
 # The tables the MHGU SDK reads (weapons, styles, texts); in the repository, without game folders.
 CONTENT = ROOT / "content"
 CONTENT_PATH = "romfs/nativeNX/table"
+QUEST_TEXT = CONTENT / "quest_text"  # tools/prepare_voljang.py writes it into the quest files
+UPDATER = "update-zzf.ps1"
 # A fixed date makes the zip depend on its files only.
 ZIP_DATE = (2026, 1, 1, 0, 0, 0)
 LDFLAGS = ["-shared", "--hash-style=sysv", "-z", "max-page-size=0x1000", "--no-undefined-version"]
@@ -128,27 +133,42 @@ def build(llvm_bin: Path | None, out: Path) -> Path:
     return nro
 
 
-def package(nro: Path, sdk: Path, title: Path, out: Path, ver: str) -> Path:
-    """Write the release zip: ZZF's own files in ``MHGU-ZZF/``, the installer beside it."""
+def build_converter() -> Path:
+    """Build ``converter/``: it turns .glb models into game archives (Windows, Rust)."""
+    flags = [f"--remap-path-prefix={folder}=zzf" for folder in (ROOT, Path.home())]
+    env = {**os.environ, "CARGO_ENCODED_RUSTFLAGS": "\x1f".join(flags)}
+    subprocess.run(["cargo", "build", "--release", "--locked"], cwd=CONVERTER, env=env, check=True)
+    exe = CONVERTER / "target" / "release" / "zzf-convert.exe"
+    build_sdk.refuse_paths(exe.read_bytes(), [ROOT, Path.home()])
+    return exe
+
+
+def package(built: dict[str, Path], converter: Path, out: Path, ver: str) -> Path:
+    """Write the release zip. ``built``: path in the mod folder -> built file."""
     archive = out / f"{MOD_FOLDER}-{ver}.zip"
-    files = [
-        (f"{MOD_FOLDER}/{PLUGIN_PATH}", nro),
-        (f"{MOD_FOLDER}/{SDK_PATH}", sdk),
-        (f"{MOD_FOLDER}/{TITLE_PATH}", title),
-    ]
+    mod = f"{FILES}/{MOD_FOLDER}"
+    files = [(name, (INSTALLER / name).read_bytes()) for name in GUIDES]
+    files += [(f"{mod}/{path}", src.read_bytes()) for path, src in built.items()]
     files += [
-        (f"{MOD_FOLDER}/{CONTENT_PATH}/{src.relative_to(CONTENT).as_posix()}", src)
+        (f"{mod}/{CONTENT_PATH}/{src.relative_to(CONTENT).as_posix()}", src.read_bytes())
         for src in sorted(CONTENT.rglob("*.json"))
+        if src.parent != QUEST_TEXT
     ]
-    files += [(name, INSTALLER / name) for name in INSTALLER_FILES]
-    files.append((FIX_MODELS, ROOT / "tools" / FIX_MODELS))
-    files += [(name, ROOT / name) for name in LICENCES]
+    files.append((f"{mod}/version.txt", f"{ver}\n".encode()))
+    files.append((f"{mod}/{UPDATER}", (INSTALLER / UPDATER).read_bytes()))
+    files += [(f"{FILES}/{name}", (INSTALLER / name).read_bytes()) for name in INSTALLER_FILES]
+    files += [(f"{FILES}/{name}", (ROOT / name).read_bytes()) for name in LICENCES]
+    files.append((f"converter/{converter.name}", converter.read_bytes()))
+    files += [(f"converter/{name}", (CONVERTER / name).read_bytes()) for name in CONVERTER_FILES]
     with zipfile.ZipFile(archive, "w") as z:
-        for path, src in files:
+        for path, data in files:
             entry = zipfile.ZipInfo(path, date_time=ZIP_DATE)
             entry.compress_type = zipfile.ZIP_DEFLATED
             entry.external_attr = 0o644 << 16
-            z.writestr(entry, src.read_bytes())
+            if path.endswith((".bat", ".ps1", ".txt")):  # Windows line ends, whatever Git left
+                z.writestr(entry, data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+            else:
+                z.writestr(entry, data)
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     print(f"{archive}: SHA-256 {digest}")
     return archive
@@ -167,7 +187,8 @@ def main(argv: list[str]) -> int:
         import make_title  # noqa: PLC0415 - Pillow and numpy, needed only for a release
 
         title = make_title.build(args.out / "title")
-        package(nro, build_sdk.NRO, title, args.out, version())
+        built = {PLUGIN_PATH: nro, SDK_PATH: build_sdk.NRO, TITLE_PATH: title}
+        package(built, build_converter(), args.out, version())
     return 0
 
 

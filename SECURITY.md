@@ -12,10 +12,11 @@
 | Part | What it does | Risk we guard against |
 |---|---|---|
 | Forge plugin (C17) | Runs inside the game through MHGU Recomp | Crashes, memory errors, broken saves |
-| Converters (Python) | Read your own game and Frontier files and write ZZF's data on your PC | Files that are damaged or crafted to attack the tool |
+| Installer and updater (PowerShell) | Put ZZF in Recomp's `mods` folder and keep a backup of what they replace | A damaged or swapped download, a half-done install |
+| Converters (Python and Rust) | Read your own files and write game archives on your PC | Files that are damaged or crafted to attack the tool |
 | Save file | Keeps what ZZF adds in its own file | Loss of progress |
 
-ZZF never asks for passwords, keys or accounts, never downloads game files, and has no online service of its own. ZZF's planned installer will download only the published release files of the mods ZZF carries (Magnet Spike + Tonfa by 403JT), at a pinned version checked by SHA-256. Online play goes through MHGU Recomp.
+ZZF never asks for passwords, keys or accounts, never downloads game files, and has no online service of its own. The installer downloads nothing. `UPDATE-ZZF.bat` runs only when you open it: it asks GitHub for ZZF's latest release, downloads that zip over HTTPS and installs it only if its SHA-256 matches the one GitHub publishes. It sends nothing about you. Online play goes through MHGU Recomp.
 
 ## Report a vulnerability
 

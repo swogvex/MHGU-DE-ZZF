@@ -3,8 +3,8 @@
 # Runs on Windows PowerShell 5.1 and PowerShell 7. What it replaces is moved to zzf-backups\<time> next to
 # mhgurecomp.exe first (never inside mods, where Recomp could load it), so the install can be undone by hand.
 param(
-    [string]$RecompDir = '',   # the folder with mhgurecomp.exe; default: this script's folder, else asked
-    [string]$PlayerFiles = '', # the player's own files; default: the player-files folder next to this script
+    [string]$RecompDir = '',   # the folder with mhgurecomp.exe; default: the folder of INSTALL-ZZF.bat, else asked
+    [string]$PlayerFiles = '', # the player's own files; default: the player-files folder next to INSTALL-ZZF.bat
     [switch]$Yes               # do not ask before taking 403JT's Magnet-Spike out
 )
 $ErrorActionPreference = 'Stop'
@@ -22,14 +22,15 @@ function Stop-Install([string]$en, [string]$es) {
 function Get-Sha([string]$path) { (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() }
 function Get-Full([string]$path) { [IO.Path]::GetFullPath($path).TrimEnd('\', '/') }
 
-$here = $PSScriptRoot
+$here = $PSScriptRoot               # zzf-files, inside the extracted zip
+$top = Split-Path -Parent $here
 $source = Join-Path $here $ZZF_FOLDER
 if (-not (Test-Path -LiteralPath (Join-Path $source 'romfs'))) {
-    Stop-Install "the $ZZF_FOLDER folder is not next to this script: extract the whole ZZF zip first." `
-        "la carpeta $ZZF_FOLDER no esta junto a este script: extrae primero el zip de ZZF entero."
+    Stop-Install "the $ZZF_FOLDER folder is missing: extract the whole ZZF zip first." `
+        "la carpeta $ZZF_FOLDER no esta: extrae primero el zip de ZZF entero."
 }
 if ($RecompDir -eq '') {
-    $RecompDir = $here
+    $RecompDir = $top
     if (-not (Test-Path -LiteralPath (Join-Path $RecompDir 'mhgurecomp.exe'))) {
         $RecompDir = (Read-Host 'MHGU Recomp folder (the one with mhgurecomp.exe) / Carpeta de MHGU Recomp (la de mhgurecomp.exe)').Trim('"', ' ')
     }
@@ -50,18 +51,26 @@ if (Test-Path -LiteralPath (Join-Path $mods 'MHGU Definitive Edition')) {
 if ($null -ne (Get-Process -Name 'mhgurecomp' -ErrorAction SilentlyContinue)) {
     Stop-Install 'the game is running: close it first.' 'el juego esta abierto: cierralo primero.'
 }
-if ($PlayerFiles -eq '') { $PlayerFiles = Join-Path $here 'player-files' }
+if ($PlayerFiles -eq '') { $PlayerFiles = Join-Path $top 'player-files' }
+$dest = Join-Path $mods $ZZF_FOLDER
 $list = @([IO.File]::ReadAllLines((Join-Path $here 'player-files.sha256')) | Where-Object { $_ -ne '' } |
     ForEach-Object { , @($_.Substring(0, 64), $_.Substring(66)) })  # "<sha-256>  <path>", as sha256sum writes it
-$missing = @($list | Where-Object { -not (Test-Path -LiteralPath (Join-Path $PlayerFiles $_[1]) -PathType Leaf) })
+# A file the player did not bring again is taken from the ZZF already installed, so an update only needs the new ones.
+$files = @(foreach ($line in $list) {
+        $found = @(@($PlayerFiles, $dest) | ForEach-Object { Join-Path $_ $line[1] } |
+            Where-Object { Test-Path -LiteralPath $_ -PathType Leaf })
+        $right = @($found | Where-Object { (Get-Sha $_) -eq $line[0] })  # an old player-files folder never wins
+        [pscustomobject]@{ Name = $line[1]; Right = $right.Count -gt 0; From = @($right + $found)[0] }
+    })
+$missing = @($files | Where-Object { -not $_.From })
 if ($missing.Count -gt 0) {
-    $missing | ForEach-Object { Write-Host "  - $($_[1])" }
-    Stop-Install "$($missing.Count) of the $($list.Count) player files listed above are missing in '$PlayerFiles' (INSTALL.md, section 2)." `
-        "faltan $($missing.Count) de los $($list.Count) archivos del jugador, los de la lista de arriba, en '$PlayerFiles' (INSTALL.es.md, apartado 2)."
+    $missing | ForEach-Object { Write-Host "  - $($_.Name)" }
+    Stop-Install "$($missing.Count) of the $($files.Count) player files are missing, those listed above. Put them in '$PlayerFiles' (INSTALL.md, section 2)." `
+        "faltan $($missing.Count) de los $($files.Count) archivos del jugador, los de la lista de arriba. Ponlos en '$PlayerFiles' (INSTALL.es.md, apartado 2)."
 }
-$other = @($list | Where-Object { (Get-Sha (Join-Path $PlayerFiles $_[1])) -ne $_[0] })
+$other = @($files | Where-Object { -not $_.Right })
 if ($other.Count -gt 0) {
-    $other | ForEach-Object { Write-Host "  - $($_[1])" }
+    $other | ForEach-Object { Write-Host "  - $($_.Name)" }
     Say 'NOTE: the files above are not the ones ZZF was tested with. They are installed anyway.' `
         'AVISO: los archivos de arriba no son los que se probaron con ZZF. Se instalan igualmente.'
 }
@@ -77,7 +86,6 @@ $backups = Join-Path (Join-Path $RecompDir 'zzf-backups') $stamp
 
 # Everything checked: now change the mods folder; on any error, put back what was there
 $order = Join-Path $mods 'load_order.txt'
-$dest = Join-Path $mods $ZZF_FOLDER
 $moved = @()  # folders renamed so far: @(path, backup)
 $copying = $false
 $orderSaved = $false
@@ -101,17 +109,20 @@ try {
     }
     $copying = $true
     Copy-Item -LiteralPath $source -Destination $dest -Recurse
-    foreach ($file in $list) {
-        $to = Join-Path $dest $file[1]
+    foreach ($file in $files) {
+        $from = $file.From
+        if ($from.StartsWith("$dest\") -or $from.StartsWith("$dest/")) { $from = Join-Path (Join-Path $backups $ZZF_FOLDER) $file.Name }
+        $to = Join-Path $dest $file.Name
         New-Item -ItemType Directory -Path (Split-Path $to) -Force | Out-Null
-        Copy-Item -LiteralPath (Join-Path $PlayerFiles $file[1]) -Destination $to
+        Copy-Item -LiteralPath $from -Destination $to
     }
-    Say "Installed $ZZF_FOLDER with $($list.Count) player files." "Instalado $ZZF_FOLDER con $($list.Count) archivos del jugador."
+    Say "Installed $ZZF_FOLDER with $($files.Count) player files." "Instalado $ZZF_FOLDER con $($files.Count) archivos del jugador."
     # load_order.txt: the other mods keep their order, ZZF goes last; Recomp marks a mod turned off as "# off: <name>"
     $ours = "^\s*(#\s*off:\s*)?($MS_FOLDER|$ZZF_FOLDER)\s*$"
     $lines = @($lines | Where-Object { $_.Trim() -ne '' -and $_ -notmatch $ours })
     $lines += $ZZF_FOLDER
     [IO.File]::WriteAllText($order, (($lines -join "`n") + "`n"))  # UTF-8 without BOM, as Recomp writes it
+    Copy-Item -LiteralPath (Join-Path $here 'UPDATE-ZZF.bat') -Destination $RecompDir -Force
     Say "load_order.txt: $($lines -join ', ')" "load_order.txt: $($lines -join ', ')"
 } catch {
     $why = $_.Exception.Message
@@ -132,5 +143,5 @@ try {
 }
 
 Write-Host ''
-Say 'Done. Start the game; log.txt should say "zzf: ... on". Keep your player-files folder for the next update.' `
-    'Listo. Abre el juego; log.txt debe decir "zzf: ... on". Guarda tu carpeta player-files para la proxima version.'
+Say 'Done. To play, open mhgurecomp.exe. To get a new version of ZZF later, open UPDATE-ZZF.bat, next to it.' `
+    'Listo. Para jugar, abre mhgurecomp.exe. Para tener mas adelante una version nueva de ZZF, abre UPDATE-ZZF.bat, que esta al lado.'

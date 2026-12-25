@@ -1,0 +1,23 @@
+﻿MHGU ZZF - READ THIS FIRST
+
+You need: Windows 10 or 11 (64-bit), MHGU Recomp with your own copy of MHGU 1.4.0, and the player files
+(files ZZF cannot include). The full guide says which Recomp version to use and where the player files go:
+https://github.com/swogvex/MHGU-ZZF/blob/main/INSTALL.md
+
+INSTALL
+  1. Back up your save.
+  2. Extract this whole zip into a new folder, not inside "mods".
+  3. Put the "player-files" folder next to INSTALL-ZZF.bat.
+  4. Double-click INSTALL-ZZF.bat and paste your MHGU Recomp folder.
+  5. To play, open mhgurecomp.exe.
+
+UPDATE
+  Double-click UPDATE-ZZF.bat, which the installer leaves next to mhgurecomp.exe. It never touches your save.
+
+REMOVE IT
+  Never just delete the mod folder: follow https://github.com/swogvex/MHGU-ZZF/blob/main/UNINSTALL.md
+
+WHAT IS IN THIS ZIP
+  INSTALL-ZZF.bat   installs ZZF
+  zzf-files         the mod itself; do not change it
+  converter         an optional tool for people who want to add their own models

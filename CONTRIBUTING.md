@@ -68,9 +68,10 @@ To try it, run `python tools/build_plugin.py --package`, extract the zip, put yo
 `INSTALL-ZZF.bat` and run it ([INSTALL.md](INSTALL.md)). The bench install must not have Definitive Edition.
 
 A release ships the exact `zzf.nro`, `mhgu-sdk.nro` and `title.tex` that were tested in game (the picture needs the
-pinned Pillow and numpy of `requirements-dev.txt`). `python tools/build_plugin.py --package` builds both and writes
-`build/plugin/MHGU-ZZF-<version>.zip` (the `MHGU-ZZF` folder of [INSTALL.md](INSTALL.md)), then prints its SHA-256 for
-the release notes. Check that the `zzf.nro`, `mhgu-sdk.nro` and `title.tex` hashes match the ones on the test bench. CI
+pinned Pillow and numpy of `requirements-dev.txt`). `python tools/build_plugin.py --package` builds the plugin, the
+picture and the converter, and writes
+`build/plugin/MHGU-ZZF-<version>.zip` (installer, mod and converter), then prints its SHA-256 for
+the release notes. The SDK must be built first. Check that the `zzf.nro`, `mhgu-sdk.nro` and `title.tex` hashes match the ones on the test bench. CI
 builds the plugin with Ubuntu's LLVM 18 only to check it; that file differs byte for byte and is never released.
 
 Before every commit, run the same checks as CI:
@@ -81,6 +82,10 @@ ruff check . && ruff format --check .
 mypy
 pytest -q
 ```
+
+## The model converter
+
+[`converter/`](converter/README.md) is an optional Rust program for people who want to add models. `build_plugin.py --package` builds it for the release zip; to work on it, run `cargo build --release` and `cargo test --release` in that folder (CI runs the tests).
 
 ## README diagrams
 

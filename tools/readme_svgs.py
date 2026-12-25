@@ -15,8 +15,8 @@ THEMES = {
         "s": "#59636e",
         "card": "#f6f8fa",
         "cardl": "#d1d9e0",
-        "acc": "#fbefff",
-        "accl": "#8250df",
+        "acc": "#ddf4ff",
+        "accl": "#0969da",
         "dat": "#fff8c5",
         "datl": "#9a6700",
         "done": "#1a7f37",
@@ -26,8 +26,8 @@ THEMES = {
         "s": "#9198a1",
         "card": "#151b23",
         "cardl": "#3d444d",
-        "acc": "#271b3d",
-        "accl": "#c297ff",
+        "acc": "#10243a",
+        "accl": "#58a6ff",
         "dat": "#2e2510",
         "datl": "#e3b341",
         "done": "#3fb950",
@@ -42,10 +42,10 @@ ROADMAP = [
     ("0.0.x", "FPS baseline", "Medición de FPS", DONE),
     ("0.1.0", "Tonfa + Magnet Spike", "Tonfa + Magnet Spike", DONE),
     ("0.2.0", "Spanish", "Español", DONE),
-    ("0.3.0", "Progression plan", "Plan de progresión", DONE),
-    ("0.4.0", "Stand-alone core", "Base propia", NOW),
-    ("0.5.0", "First monster + map", "Primer monstruo + mapa", NEXT),
-    ("0.6.0", "Accel Axe", "Accel Axe", NEXT),
+    ("0.3.0", "Progression", "Progresión", DONE),
+    ("0.4.0", "Stand-alone core", "Base propia", DONE),
+    ("0.5.0", "Voljang + Accel Axe", "Voljang + Accel Axe", DONE),
+    ("0.6.0", "Map + new quests", "Mapa + misiones", NOW),
     ("0.7.0", "Mezeporta", "Mezeporta", NEXT),
     ("0.8.0+", "Monster packs", "Paquetes de monstruos", NEXT),
     ("1.0.0", "Full loop", "Recorrido completo", NEXT),
@@ -57,15 +57,15 @@ LABEL_ES = {"Phase 0": "Fase 0"}
 TEXT: dict[str, dict[str, Any]] = {
     "en": {
         "roadmap_alt": "Roadmap: Phase 0, 0.0.x FPS baseline, 0.1.0 Tonfa and Magnet Spike, 0.2.0 "
-        "Spanish and 0.3.0 progression plan done; 0.4.0 stand-alone core in progress; then 0.5.0 "
-        "first monster and map, 0.6.0 Accel Axe, 0.7.0 Mezeporta, 0.8.0 and later monster packs, "
-        "1.0.0 full loop",
+        "Spanish, 0.3.0 progression, 0.4.0 stand-alone core and 0.5.0 Voljang and Accel Axe done; "
+        "0.6.0 map and new quests in progress; then 0.7.0 Mezeporta, 0.8.0 and later monster "
+        "packs, 1.0.0 full loop",
         "legend": ("Done", "In progress", "Planned"),
-        "how_alt": "How ZZF fits from 0.4.0: your MHGU 1.4.0 runs on MHGU Recomp with mhgu-mods "
-        "and ZZF; Frontier files from your own copy are converted on your PC; what ZZF adds is "
-        "saved in a file of its own",
+        "how_alt": "How ZZF fits: your MHGU 1.4.0 runs on MHGU Recomp with mhgu-mods "
+        "and ZZF; the installer checks the player files you add and puts everything in one mod; "
+        "UPDATE-ZZF.bat brings later versions; what ZZF adds is saved in a file of its own",
         "lane1": "WHAT YOU RUN",
-        "lane2": "BUILT ON YOUR PC, NEVER SHIPPED",
+        "lane2": "THE FILES ZZF CANNOT INCLUDE",
         "top": [
             ("MHGU 1.4.0", "your own dump", "dat"),
             ("MHGU Recomp", "PC port by morerokk", "card"),
@@ -73,12 +73,12 @@ TEXT: dict[str, dict[str, Any]] = {
             ("ZZF", "content and installer", "acc"),
         ],
         "bottom": [
-            ("Your Frontier files", "on your PC", "dat"),
-            ("ReFrontier", "unpacks the files", "card"),
-            ("Blender add-on", "models and motions", "card"),
-            ("mhgu-mods tools", "write local data", "acc"),
+            ("Player files", "you add them", "dat"),
+            ("INSTALL-ZZF.bat", "checks every file", "card"),
+            ("mods\\MHGU-ZZF", "one mod, with backup", "card"),
+            ("UPDATE-ZZF.bat", "later versions", "acc"),
         ],
-        "local": "local data",
+        "local": "updates",
         "foot1": 'Saves: <tspan class="mono">system</tspan> stays vanilla · what ZZF adds has '
         "its own file. ZZF replaces Definitive Edition: use one or the other.",
         "foot2": "This repository holds code only: no game files, keys or saves.",
@@ -93,15 +93,16 @@ TEXT: dict[str, dict[str, Any]] = {
     },
     "es": {
         "roadmap_alt": "Hoja de ruta: Fase 0, medición de FPS 0.0.x, 0.1.0 Tonfa y Magnet Spike, "
-        "0.2.0 español y 0.3.0 plan de progresión hechos; 0.4.0 base propia en curso; después "
-        "0.5.0 primer monstruo y mapa, 0.6.0 Accel Axe, 0.7.0 Mezeporta, 0.8.0 y siguientes "
+        "0.2.0 español, 0.3.0 progresión, 0.4.0 base propia y 0.5.0 Voljang y Accel Axe hechos; "
+        "0.6.0 mapa y misiones nuevas en curso; después 0.7.0 Mezeporta, 0.8.0 y siguientes "
         "paquetes de monstruos, 1.0.0 recorrido completo",
         "legend": ("Hecho", "En curso", "Previsto"),
-        "how_alt": "Cómo encaja ZZF desde la 0.4.0: tu MHGU 1.4.0 funciona en MHGU Recomp con "
-        "mhgu-mods y ZZF; los archivos de Frontier de tu copia se convierten en tu PC; lo que "
-        "añade ZZF se guarda en su propio archivo",
+        "how_alt": "Cómo encaja ZZF: tu MHGU 1.4.0 funciona en MHGU Recomp con "
+        "mhgu-mods y ZZF; el instalador comprueba los archivos del jugador que añades y lo pone "
+        "todo en un solo mod; UPDATE-ZZF.bat trae las versiones siguientes; lo que añade ZZF se "
+        "guarda en su propio archivo",
         "lane1": "LO QUE EJECUTAS",
-        "lane2": "SE CREA EN TU PC, NUNCA SE REPARTE",
+        "lane2": "LOS ARCHIVOS QUE ZZF NO PUEDE INCLUIR",
         "top": [
             ("MHGU 1.4.0", "tu propio volcado", "dat"),
             ("MHGU Recomp", "port de PC de morerokk", "card"),
@@ -109,12 +110,12 @@ TEXT: dict[str, dict[str, Any]] = {
             ("ZZF", "contenido e instalador", "acc"),
         ],
         "bottom": [
-            ("Archivos de Frontier", "en tu PC", "dat"),
-            ("ReFrontier", "abre los archivos", "card"),
-            ("Add-on de Blender", "modelos y movimientos", "card"),
-            ("Herramientas mhgu-mods", "crean datos locales", "acc"),
+            ("Archivos del jugador", "los añades tú", "dat"),
+            ("INSTALL-ZZF.bat", "comprueba cada archivo", "card"),
+            ("mods\\MHGU-ZZF", "un mod, con copia", "card"),
+            ("UPDATE-ZZF.bat", "versiones siguientes", "acc"),
         ],
-        "local": "datos locales",
+        "local": "actualiza",
         "foot1": 'Partidas: <tspan class="mono">system</tspan> queda intacto · lo que añade ZZF va '
         "en su propio archivo. ZZF sustituye a Definitive Edition: usa uno u otro.",
         "foot2": "Este repositorio solo tiene código: ni archivos del juego, ni claves, ni "
@@ -210,13 +211,12 @@ def roadmap(lang: str, c: dict[str, str]) -> str:
     )
     xy = [(80 + 148 * i, 80) for i in range(6)] + [(820 - 185 * i, 220) for i in range(5)]
     last_done = max(i for i, step in enumerate(ROADMAP) if step[3] == DONE)
-    # shortcut: the green line runs along the top row only; make it follow the U-turn once a
-    # bottom-row step is done.
+    turn = "" if xy[last_done][1] == xy[0][1] else "H820C960 80 960 220 820 220"
     out = [
         head((960, 310), t["roadmap_alt"], c, extra),
         f'<path d="M80 80H820C960 80 960 220 820 220H80" stroke="{c["cardl"]}" '
         'stroke-width="3" fill="none"/>\n',
-        f'<path class="prog" d="M80 80H{xy[last_done][0]}" fill="none"/>\n',
+        f'<path class="prog" pathLength="800" d="M80 80{turn}H{xy[last_done][0]}" fill="none"/>\n',
     ]
     for (label, en, es, state), (x, y) in zip(ROADMAP, xy, strict=True):
         out.append(node(x, y, state, c))
