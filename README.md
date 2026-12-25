@@ -74,7 +74,7 @@ ZZF's releases hold no Capcom files, so the player files come separately:
 | | For whom | How |
 |---|---|---|
 | **1 · Make them** | Anyone happy to use a few tools | [Make them yourself](INSTALL.md#make-the-player-files-yourself), step by step |
-| **2 · The files page** | Anyone who feels lazy, or cannot find or make them | A web page to find them: coming soon |
+| **2 · The files page** | Anyone who feels lazy, or cannot find or make them | A web page to find them: coming soon. [ZZF Hunting Legacy](https://zzf-hunting-legacy.vercel.app/) is the author's private page, with a password |
 
 Either way, the game itself has to be your own copy.
 

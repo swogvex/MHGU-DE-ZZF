@@ -53,7 +53,7 @@ Las armas, los estilos y los monstruos de ZZF necesitan archivos que son de Capc
 Hay dos formas de conseguirlos:
 
 - **Hacerlos** con unas cuantas herramientas, a partir de tu propio juego y de los mods de los que salen: [paso a paso](#hacer-los-archivos-del-jugador-uno-mismo).
-- **Encontrarlos en la página de archivos**, para quien le dé pereza, o no los encuentre o no pueda hacerlos: próximamente.
+- **Encontrarlos en la página de archivos**, para quien le dé pereza, o no los encuentre o no pueda hacerlos: próximamente. [ZZF Hunting Legacy](https://zzf-hunting-legacy.vercel.app/) es la página privada del autor, con contraseña.
 
 Después:
 
