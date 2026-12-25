@@ -1,10 +1,16 @@
-"""installer/install-zzf.ps1 on a fake Recomp folder with fake player files."""
+"""install-zzf.ps1 and update-zzf.ps1 on a fake Recomp folder with fake player files."""
 
 import hashlib
+import json
 import re
 import shutil
 import subprocess
+import zipfile
+from collections.abc import Iterator
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 
 import pytest
 
@@ -17,16 +23,20 @@ PLUGINS = "romfs/nativeNX/plugins"
 def setup(tmp: Path) -> tuple[Path, Path]:
     """An extracted release with its player files, and a Recomp folder with older mods."""
     rel = tmp / "release"
-    (rel / "MHGU-ZZF" / PLUGINS).mkdir(parents=True)
-    (rel / "MHGU-ZZF" / PLUGINS / "zzf.nro").write_bytes(b"new zzf")
-    shutil.copy(ROOT / "installer" / "install-zzf.ps1", rel)
+    files = rel / "zzf-files"
+    (files / "MHGU-ZZF" / PLUGINS).mkdir(parents=True)
+    (files / "MHGU-ZZF" / PLUGINS / "zzf.nro").write_bytes(b"new zzf")
+    (files / "MHGU-ZZF" / "version.txt").write_bytes(b"0.5.0\n")
+    shutil.copy(ROOT / "installer" / "update-zzf.ps1", files / "MHGU-ZZF")
+    for name in ("install-zzf.ps1", "UPDATE-ZZF.bat"):
+        shutil.copy(ROOT / "installer" / name, files)
     names = (f"{PLUGINS}/tonfa.nro", "romfs/nativeNX/arc/frontier/tonfa.arc")
     for name in names:
         file = rel / "player-files" / name
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_bytes(name.encode())
     lines = [f"{hashlib.sha256(n.encode()).hexdigest()}  {n}\n" for n in names]
-    (rel / "player-files.sha256").write_text("".join(lines), encoding="ascii")
+    (files / "player-files.sha256").write_text("".join(lines), encoding="ascii")
     recomp = tmp / "recomp"
     for mod in ("MHGU-ZZF", "Magnet-Spike"):
         (recomp / "mods" / mod).mkdir(parents=True)
@@ -39,9 +49,11 @@ def setup(tmp: Path) -> tuple[Path, Path]:
 
 
 def run(rel: Path, recomp: Path, *more: str) -> tuple[int, str]:
-    script = str(rel / "install-zzf.ps1")
-    args = [str(SHELL), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script]
-    args += ["-RecompDir", str(recomp), *more]
+    return shell(rel / "zzf-files" / "install-zzf.ps1", "-RecompDir", str(recomp), *more)
+
+
+def shell(script: Path, *more: str) -> tuple[int, str]:
+    args = [str(SHELL), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script), *more]
     done = subprocess.run(
         args, stdin=subprocess.DEVNULL, capture_output=True, check=False, timeout=120
     )
@@ -120,6 +132,75 @@ def test_puts_everything_back_when_a_step_fails(tmp_path: Path) -> None:
     order.mkdir()  # reading it fails after the mod was installed
     before = snapshot(recomp)
     assert run(rel, recomp, "-Yes")[0] == 1
+    assert snapshot(recomp) == before
+
+
+def test_an_update_keeps_the_player_files_already_installed(tmp_path: Path) -> None:
+    rel, recomp = setup(tmp_path)
+    assert run(rel, recomp, "-Yes")[0] == 0
+    installed = snapshot(recomp / "mods")
+    assert (recomp / "UPDATE-ZZF.bat").exists()
+    shutil.rmtree(rel / "player-files")
+    shutil.rmtree(recomp / "zzf-backups")  # its name is the second it was made in
+    assert run(rel, recomp, "-Yes")[0] == 0
+    assert snapshot(recomp / "mods") == installed
+
+
+@pytest.fixture
+def github(tmp_path: Path) -> Iterator[str]:
+    """What the updater asks GitHub, from a local folder: version 0.6.0 of the release."""
+    (tmp_path / "web").mkdir()
+    handler = partial(SimpleHTTPRequestHandler, directory=str(tmp_path / "web"))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        yield f"http://127.0.0.1:{server.server_port}"
+        server.shutdown()
+
+
+def publish(tmp: Path, rel: Path, url: str, version: str, digest: str = "") -> None:
+    (rel / "zzf-files" / "MHGU-ZZF" / "version.txt").write_text(version, encoding="ascii")
+    (rel / "zzf-files" / "MHGU-ZZF" / PLUGINS / "zzf.nro").write_bytes(b"newer zzf")
+    name = f"MHGU-ZZF-{version}.zip"
+    with zipfile.ZipFile(tmp / "web" / name, "w") as z:
+        for path, data in snapshot(rel).items():
+            if not path.startswith("player-files/"):
+                z.writestr(path, data)
+    digest = digest or hashlib.sha256((tmp / "web" / name).read_bytes()).hexdigest()
+    asset = {"name": name, "digest": f"sha256:{digest}", "browser_download_url": f"{url}/{name}"}
+    release = {"tag_name": f"v{version}", "assets": [asset]}
+    (tmp / "web" / "latest.json").write_text(json.dumps(release), encoding="utf-8")
+
+
+def test_updater_installs_the_new_version_and_touches_nothing_else(
+    tmp_path: Path, github: str
+) -> None:
+    rel, recomp = setup(tmp_path)
+    assert run(rel, recomp, "-Yes")[0] == 0
+    (recomp / "save_0").mkdir()
+    (recomp / "save_0" / "system").write_bytes(b"save")
+    publish(tmp_path, rel, github, "0.6.0")
+    mod = recomp / "mods" / "MHGU-ZZF"
+    code, out = shell(mod / "update-zzf.ps1", "-Api", f"{github}/latest.json")
+    assert code == 0, out
+    assert (mod / PLUGINS / "zzf.nro").read_bytes() == b"newer zzf"
+    assert (mod / PLUGINS / "tonfa.nro").exists()
+    assert (recomp / "save_0" / "system").read_bytes() == b"save"
+    before = snapshot(recomp)
+    code, out = shell(mod / "update-zzf.ps1", "-Api", f"{github}/latest.json")
+    assert code == 0
+    assert "up to date" in out
+    assert snapshot(recomp) == before
+
+
+def test_updater_refuses_a_damaged_download(tmp_path: Path, github: str) -> None:
+    rel, recomp = setup(tmp_path)
+    assert run(rel, recomp, "-Yes")[0] == 0
+    publish(tmp_path, rel, github, "0.6.0", digest="0" * 64)
+    before = snapshot(recomp)
+    script = recomp / "mods" / "MHGU-ZZF" / "update-zzf.ps1"
+    code, out = shell(script, "-Api", f"{github}/latest.json")
+    assert code == 1
+    assert "damaged" in out
     assert snapshot(recomp) == before
 
 
