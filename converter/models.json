@@ -1,0 +1,160 @@
+[
+  {
+    "archive": "volja_ignik",
+    "parts": [
+      {
+        "name": "weapon\\volja\\ignik",
+        "file": "Volja Ignik (melee 14741).glb",
+        "kind": "weapon",
+        "meshes": [0, 5],
+        "scale": 0.94,
+        "glow": [1]
+      },
+      {
+        "name": "weapon\\volja\\ignik_off",
+        "file": "Volja Ignik (melee 14741).glb",
+        "kind": "weapon",
+        "meshes": [3],
+        "scale": 0.94,
+        "raise": {
+          "top": [
+            [80, 14],
+            [95, 0],
+            [120, -2.5],
+            [145, 0],
+            [170, 12],
+            [185, 18],
+            [205, 23],
+            [220, 22],
+            [240, 15],
+            [252, 5]
+          ],
+          "bottom": [[80, -19], [95, -19], [120, -20], [150, -16], [175, -7], [200, 4], [220, 9], [252, 0]],
+          "lift": [
+            [60, 0],
+            [80, 2],
+            [95, 12],
+            [110, 14.5],
+            [120, 14.5],
+            [145, 13],
+            [170, 5],
+            [185, 3],
+            [205, 3],
+            [225, 8],
+            [235, 13],
+            [252, 12]
+          ],
+          "bottom_lift": [[150, 0.3], [180, 0], [190, -1], [205, -1], [225, 0]]
+        }
+      }
+    ]
+  },
+  {
+    "archive": "volja_irapto",
+    "parts": [
+      {
+        "name": "weapon\\volja\\irapto",
+        "file": "Volja Irapto (melee 14735).glb",
+        "kind": "weapon",
+        "meshes": [0, 1],
+        "scale": 0.61,
+        "glow": [1]
+      },
+      {
+        "name": "weapon\\volja\\irapto_off",
+        "file": "Volja Irapto (melee 14735).glb",
+        "kind": "weapon",
+        "meshes": [2, 3],
+        "scale": 0.68,
+        "glow": [1]
+      }
+    ]
+  },
+  {
+    "archive": "volja_punikes",
+    "parts": [
+      {
+        "name": "weapon\\volja\\punikes",
+        "file": "Volja Punikes (melee 14750).glb",
+        "kind": "hunting-horn",
+        "meshes": [0, 1],
+        "scale": 0.94,
+        "glow": [1]
+      }
+    ]
+  },
+  {
+    "archive": "volja_tenak",
+    "parts": [
+      {
+        "name": "weapon\\volja\\tenak",
+        "file": "Volja Tenak (melee 14756).glb",
+        "kind": "switch-axe",
+        "meshes": [0, 1],
+        "glow": [1]
+      }
+    ]
+  },
+  {
+    "archive": "volja_charla",
+    "parts": [
+      {
+        "name": "weapon\\volja\\charla",
+        "file": "Volja Charla (ranged 3530).glb",
+        "kind": "heavy-bowgun",
+        "meshes": [0, 1, 2, 3, 4],
+        "glow": [3, 4]
+      }
+    ]
+  },
+  {
+    "archive": "volja_11877_m",
+    "parts": [
+      {"name": "armor\\head\\m_11877", "file": "Voljang Helm (head 10837, male).glb", "kind": "armour"},
+      {
+        "name": "armor\\body\\m_11877",
+        "file": "Voljang Mail (chest 9953, male).glb",
+        "kind": "armour",
+        "cape": "bone12"
+      },
+      {"name": "armor\\arm\\m_11877", "file": "Voljang Arms (arms 9944, male).glb", "kind": "armour"},
+      {"name": "armor\\wst\\m_11877", "file": "Voljang Coil (waist 10166, male).glb", "kind": "armour"},
+      {"name": "armor\\leg\\m_11877", "file": "Voljang Greaves (legs 9968, male).glb", "kind": "armour"}
+    ]
+  },
+  {
+    "archive": "volja_11877_f",
+    "parts": [
+      {"name": "armor\\head\\f_11877", "file": "Voljang Helm (head 10837, female).glb", "kind": "armour"},
+      {
+        "name": "armor\\body\\f_11877",
+        "file": "Voljang Mail (chest 9953, female).glb",
+        "kind": "armour",
+        "cape": "bone12"
+      },
+      {"name": "armor\\arm\\f_11877", "file": "Voljang Arms (arms 9944, female).glb", "kind": "armour"},
+      {"name": "armor\\wst\\f_11877", "file": "Voljang Coil (waist 10166, female).glb", "kind": "armour"},
+      {"name": "armor\\leg\\f_11877", "file": "Voljang Greaves (legs 9968, female).glb", "kind": "armour"}
+    ]
+  },
+  {
+    "archive": "volja_11878_m",
+    "parts": [
+      {"name": "armor\\head\\m_11878", "file": "Voljang Cap (head 10843, male).glb", "kind": "armour"},
+      {"name": "armor\\body\\m_11878", "file": "Voljang Vest (chest 9959, male).glb", "kind": "armour"},
+      {"name": "armor\\arm\\m_11878", "file": "Voljang Guard (arms 9950, male).glb", "kind": "armour"},
+      {"name": "armor\\wst\\m_11878", "file": "Voljang Coat (waist 10172, male).glb", "kind": "armour"},
+      {"name": "armor\\leg\\m_11878", "file": "Voljang Leggings (legs 9974, male).glb", "kind": "armour"}
+    ]
+  },
+  {
+    "archive": "volja_11878_f",
+    "parts": [
+      {"name": "armor\\head\\f_11878", "file": "Voljang Cap (head 10843, female).glb", "kind": "armour"},
+      {"name": "armor\\body\\f_11878", "file": "Voljang Vest (chest 9959, female).glb", "kind": "armour"},
+      {"name": "armor\\arm\\f_11878", "file": "Voljang Guard (arms 9950, female).glb", "kind": "armour"},
+      {"name": "armor\\wst\\f_11878", "file": "Voljang Coat (waist 10172, female).glb", "kind": "armour"},
+      {"name": "armor\\leg\\f_11878", "file": "Voljang Leggings (legs 9974, female).glb", "kind": "armour"}
+    ]
+  }
+]

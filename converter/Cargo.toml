@@ -1,0 +1,13 @@
+[package]
+name = "zzf-convert"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-or-later"
+
+[dependencies]
+anyhow = "1"
+glam = "0.33"
+mhgu-resource = { git = "https://github.com/super-wzk/mhgu-mods", rev = "bb7437a2d53996c14dd3019b97c16293096cff9a" }
+png = "0.18"
+serde_json = "1"

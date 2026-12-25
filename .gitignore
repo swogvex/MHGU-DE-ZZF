@@ -44,3 +44,8 @@ desktop.ini
 
 # FPS measurements (tools/measure_fps.py)
 results.csv
+
+# The converter: built files and the models a person converts
+target/
+converter/models/
+converter/converted/
