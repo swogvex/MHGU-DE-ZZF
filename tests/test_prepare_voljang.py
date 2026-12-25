@@ -5,7 +5,7 @@ import zlib
 
 import pytest
 from fix_weapon_models import ENTRY, SIZE, fix_archive
-from prepare_voljang import MESSAGE, PARTS, ROWS, change, prepared
+from prepare_voljang import MESSAGE, PARTS, QUEST, ROWS, change, prepared
 from test_fix_weapon_models import archive
 
 
@@ -49,6 +49,22 @@ def test_quest_text_changes_and_the_game_s_own_lines_stay() -> None:
     assert fields[4] == "Abate un Voljang" and "\r\n" in fields[2]
     with pytest.raises(ValueError, match="quest text"):
         change("questData_11000011_spa", MESSAGE, text("t", "c"))
+
+
+def test_quest_ranks_change_and_nothing_else() -> None:
+    def quest(number: int, *ranks: int) -> bytes:
+        return struct.pack("<12xI89x3B111x", number, *ranks)
+
+    for number, theirs, ours in (
+        (11000011, (47, 69, 62), (30, 69, 62)),
+        (11000012, (80, 122, 118), (52, 105, 118)),
+        (11000001, (24, 26, 20), (24, 26, 20)),
+    ):
+        after = change("questData_x", QUEST, quest(number, *theirs))
+        assert after == quest(number, *ours)
+        assert change("questData_x", QUEST, after) == after
+    with pytest.raises(ValueError, match="quest data"):
+        change("questData_11000012", QUEST, quest(11000012, 80, 7, 118))
 
 
 def test_an_archive_with_nothing_of_voljang_is_refused() -> None:

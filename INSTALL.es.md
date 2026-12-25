@@ -66,7 +66,7 @@ Solo los necesitas una vez: las actualizaciones aprovechan los que ya están ins
 [`player-files.sha256`](installer/player-files.sha256) tiene la lista de archivos con su ruta. Necesitas [Python](https://www.python.org/downloads/) 3.12 o posterior y este repositorio (*Code*, *Download ZIP*); ejecuta los comandos en su carpeta `tools`.
 
 - **Tipos de arma, estilos Extreme y Voljang:** los plugins y archivos de [mhgu-mods](https://github.com/super-wzk/mhgu-mods), commit `bb7437a` (su `docs/build.md`, en chino, explica cómo se hacen).
-- **Textos y recompensas de Voljang:** `python prepare_voljang.py <carpeta nativeNX de mhgu-mods> <carpeta nativeNX de player-files>`.
+- **Textos, recompensas, vida y ataque en rango G de Voljang:** `python prepare_voljang.py <carpeta nativeNX de mhgu-mods> <carpeta nativeNX de player-files>`.
 - **Modelos de Tonfas y Magnet Spikes:** el [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2 de 403JT. Ejecuta `python fix_weapon_models.py <carpeta de 403JT> <carpeta de player-files>` una vez con `arc\weapon\tf01` y otra con `arc\weapon\w05`.
 - **Equipo de Voljang:** tus propios modelos, convertidos en archivos del juego con el [conversor de modelos](converter/README.md#conversor-de-modelos-de-zzf) de ZZF.
 

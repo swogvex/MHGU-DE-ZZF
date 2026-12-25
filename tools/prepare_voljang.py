@@ -1,9 +1,11 @@
-"""Give the player's own Voljang files (mhgu-mods) ZZF's quest texts and part-break rewards.
+"""Give the player's own Voljang files (mhgu-mods) ZZF's quest texts, rewards, health and attack.
 
 usage: python prepare_voljang.py <player nativeNX folder> <output folder>
 
 mhgu-mods breaks the head, arms and tail without a reward: this names a reward slot for each, which
 content/monster_reward/voljang.json fills. The texts are in content/quest_text/voljang.json.
+Its G-star 4 quest also hits twice as hard as the game's own, and MHGU Recomp gives both quests
+half as much health again: this brings them to the level of the game's own quests.
 The files are the player's own: neither folder belongs in this repository.
 """
 
@@ -17,10 +19,22 @@ from fix_weapon_models import fix_archive
 TEXTS = Path(__file__).resolve().parent.parent / "content" / "quest_text" / "voljang.json"
 PARTS = 0x1BBC291E  # GU's resource types: a monster's parts table (.dtp) and a text (.gmd)
 MESSAGE = 0x242BB29A
+QUEST = 0x1BBFD18E
 ROWS = 77  # where the break rows of a .dtp start: part, hits, hits, reward slot
 BREAKS = {(0, 2): 1, (2, 1): 2, (1, 1): 2, (6, 2): 3}  # head, one arm, other arm, tail
 LABEL = 40  # where the label of a .gmd starts; the texts follow it
 LINES = 7  # texts of a quest
+QUEST_ID = 12  # in a quest's data
+HEALTH, ATTACK = 105, 106  # its ranks: rows of the game's em_nando_tbl
+# Rank 122 is x12.8. The game's G-star 4 quests go from 97 (x6.2) to 120, and Voljang's own hits
+# are about 40 % stronger than its monsters': 105 (x7.0) leaves it a little above their Rajang.
+# MHGU Recomp takes a quest number like 11000012 for a village quest and multiplies its health by
+# 1.5 in the Hub ([Village Quests] HubHP): 30 (x1.0) and 52 (x1.66) give back mhgu-mods' x1.5 and
+# x2.5, in line with the game's own 7-star and G-star 4 quests.
+RANKS = {  # quest: rank: mhgu-mods' value, ZZF's
+    11000011: {HEALTH: (47, 30)},
+    11000012: {HEALTH: (80, 52), ATTACK: (122, 105)},
+}
 
 
 def reward_breaks(data: bytes) -> bytes:
@@ -47,9 +61,21 @@ def quest_text(data: bytes, text: dict[str, str]) -> bytes:
     return bytes(out)
 
 
+def quest_data(data: bytes) -> bytes:
+    (quest,) = struct.unpack_from("<I", data, QUEST_ID)
+    out = bytearray(data)
+    for at, (theirs, ours) in RANKS.get(quest, {}).items():
+        if data[at] not in (theirs, ours):
+            raise ValueError("not the quest data ZZF knows")
+        out[at] = ours
+    return bytes(out)
+
+
 def change(name: str, kind: int, data: bytes) -> bytes:
     if kind == PARTS:
         return reward_breaks(data)
+    if kind == QUEST:
+        return quest_data(data)
     if kind == MESSAGE:  # its name ends in questData_<quest>_<language>
         _, quest, language = name.rsplit("_", 2)
         return quest_text(data, json.loads(TEXTS.read_text(encoding="utf-8"))[quest][language])
@@ -58,7 +84,8 @@ def change(name: str, kind: int, data: bytes) -> bytes:
 
 def prepared(path: str, data: bytes) -> bytes:
     file = Path(path)
-    out = fix_archive(data, change) if file.suffix == ".arc" else change(file.stem, MESSAGE, data)
+    kind = QUEST if file.suffix == ".ext" else MESSAGE
+    out = fix_archive(data, change) if file.suffix == ".arc" else change(file.stem, kind, data)
     if out == data:
         raise ValueError(f"{path}: nothing to change, is it an original Voljang file?")
     return out
@@ -75,6 +102,7 @@ def main() -> int:
         return 2
     quests = json.loads(TEXTS.read_text(encoding="utf-8"))
     files = [source / "arc/enemy/em111_00.arc"]
+    files += [source / f"loc/quest/questData/questData_{quest}.ext" for quest in RANKS]
     for quest, texts in quests.items():
         files.append(source / f"loc/arc/quest/q{quest}.arc")
         files += [source / f"{x}/quest/questData/questData_{quest}_{x}.gmd" for x in texts]

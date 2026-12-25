@@ -8,7 +8,8 @@ The first version with content. It brings together everything planned from 0.2.0
 
 ### Added
 
-- **Voljang**, the first monster from Frontier: two quests, "Fists of Fire" (Hub 7★) and "The Lion That Swallowed the Sun" (Pub G★4), 15 materials for High and G Rank, rewards for breaking its head, arms and tail, and its size and crowns in the Hunter's Notes and the Guild Card's hunting log.
+- **Voljang**, the first monster from Frontier: two quests, "Fists of Fire" (Hub 7★) and "The Lion That Swallowed the Sun" (Pub G★4), 15 materials for High and G Rank, rewards for breaking its head, arms and tail, and its size and crowns in the Hunter's Notes and the Guild Card's hunting log. Its health and its G Rank attack are set to the level of the game's own quests.
+- Voljang has its own icon, the same one in the game and in the guides.
 - **Voljang's gear**, with its Frontier looks: Volja Irapto (Dual Blades), Volja Ignik (Long Sword), Volja Punikes (Hunting Horn), Volja Tenak (Switch Axe), Volja Charla (Heavy Bowgun) and Volja Carmeli (Tonfa), and two armour sets, Blademaster (Attack, Expert, Guts) and Gunner (Attack, Expert, Potential), for both bodies. It is forged with Voljang's materials in High Rank and grows into G Rank.
 - **Magnet Spike, Tonfa and Accel Axe**, with 18 Tonfas (Volja Carmeli among them), ten Magnet Spikes and five Accel Axes besides the prototypes. They are forged with the game's own materials, cost and hit like the game's own weapons of the same rarity, and reach the end of G Rank.
 - **Six Extreme styles:** Great Sword, Dual Blades, Long Sword, Switch Axe, Sword & Shield and Gunlance.
@@ -37,6 +38,7 @@ The first version with content. It brings together everything planned from 0.2.0
 ### Development
 
 - ZZF's ID registry, `allocations.toml`, and `tools/check_allocations.py`: no ZZF ID may touch the game's, and a released ID never moves.
+- `tools/make_icon.py` turns a picture into a monster's icon, for the guides and for the game.
 - `tools/prepare_voljang.py` and `tools/fix_weapon_models.py` prepare a player's own files.
 
 ## [0.1.0] - 2026-12-16
