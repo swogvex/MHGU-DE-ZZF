@@ -1280,7 +1280,7 @@ index fd446bc..6936ac6 100644
          }
          let motion = gu!(0x53a058, actor);
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/model/parts.rs b/plugins/mhgu-sdk-runtime/src/weapon/model/parts.rs
-index ae49bf9..d5f5d2a 100644
+index ae49bf9..e9261da 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/model/parts.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/model/parts.rs
 @@ -1,5 +1,5 @@
@@ -1327,7 +1327,7 @@ index ae49bf9..d5f5d2a 100644
 +        && let Some(native) = unsafe { active_display(actor) }.and_then(|w| w.definition.native)
 +    {
 +        // GU opens the class's common motion archives here. Preview hunters
-+        // keep the retail path: `prepare` looks their weapon up unprojected.
++        // do it below: `prepare` looks their weapon up unprojected.
 +        let equipment = unsafe { read(actor + 5060) };
 +        if equipment != 0 && unsafe { read(actor + 5068) } & 8 == 0 {
 +            return unsafe {
