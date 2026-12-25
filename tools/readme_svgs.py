@@ -1,6 +1,7 @@
 """Write the README pictures in assets/readme/: how it works, the way up and the roadmap.
 
-Light and dark, English and Spanish. Run after changing the roadmap:
+Light and dark, English and Spanish, each on its own background: GitHub can show the light picture
+on a dark page (its theme and the system's need not match). Run after changing the roadmap:
 ``python tools/readme_svgs.py``. Every animation plays for under five seconds and ends on the
 full picture; readers who ask for less motion get that picture at once.
 """
@@ -10,9 +11,11 @@ from typing import Any
 
 OUT = Path(__file__).resolve().parent.parent / "assets" / "readme"
 WIDTH = 880
+EDGE = 16  # room around the drawing, inside the background
 
 THEMES = {
     "light": {
+        "page": "#ffffff",
         "text": "#1f2328",
         "soft": "#59636e",
         "line": "#d1d9e0",
@@ -23,6 +26,7 @@ THEMES = {
         "tick": "#ffffff",
     },
     "dark": {
+        "page": "#0d1117",
         "text": "#e6edf3",
         "soft": "#9198a1",
         "line": "#3d444d",
@@ -116,6 +120,7 @@ FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,
 
 def svg(height: int, alt: str, c: dict[str, str], motion: str, body: list[str]) -> str:
     """An SVG with the shared styles. ``motion`` runs only when the reader allows it."""
+    wide, tall = WIDTH + 2 * EDGE, height + 2 * EDGE
     css = (
         f"text{{font-family:{FONT};fill:{c['text']};text-anchor:middle}}"
         ".t{font-size:16px;font-weight:600}"
@@ -133,10 +138,11 @@ def svg(height: int, alt: str, c: dict[str, str], motion: str, body: list[str]) 
         f"{motion}}}"
     )
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
-        f'viewBox="0 0 {WIDTH} {height}" role="img" aria-label="{alt}">\n<style>{css}</style>\n'
-        + "\n".join(body)
-        + "\n</svg>\n"
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{wide}" height="{tall}" '
+        f'viewBox="{-EDGE} {-EDGE} {wide} {tall}" role="img" aria-label="{alt}">\n'
+        f"<style>{css}</style>\n"
+        f'<rect x="{0.5 - EDGE}" y="{0.5 - EDGE}" width="{wide - 1}" height="{tall - 1}" rx="12" '
+        f'fill="{c["page"]}" stroke="{c["line"]}"/>\n' + "\n".join(body) + "\n</svg>\n"
     )
 
 
