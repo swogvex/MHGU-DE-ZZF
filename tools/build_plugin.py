@@ -9,8 +9,9 @@ Usage::
 
 LLVM is looked for on PATH, then in its default Windows folder. ``--package`` also writes the
 release zip, ``MHGU-ZZF-<version>.zip``: the ``MHGU-ZZF`` folder (the plugin, the SDK of
-tools/build_sdk.py, which must be built first, the title picture of tools/make_title.py and the
-tables of ``content/``), the installer and the licences, and prints its SHA-256."""
+tools/build_sdk.py, which must be built first, the title picture of tools/make_title.py, the
+monster icons of ``assets/monsters`` and the tables of ``content/``), the installer and the
+licences, and prints its SHA-256."""
 
 from __future__ import annotations
 
@@ -67,6 +68,8 @@ PLUGIN_PATH = "romfs/nativeNX/plugins/zzf.nro"
 SDK_PATH = "romfs/nativeNX/plugins/mhgu-sdk.nro"
 # ZZF's title picture (tools/make_title.py), where plugin/src/title.c points the Press A screen.
 TITLE_PATH = "romfs/nativeNX/zzf/title.tex"
+# The monsters' icons, where their plugins look for them.
+ICONS = {"voljang.png": "romfs/nativeNX/GUI/frontier/species/em111_00.tex"}
 # The tables the MHGU SDK reads (weapons, styles, texts); in the repository, without game folders.
 CONTENT = ROOT / "content"
 CONTENT_PATH = "romfs/nativeNX/table"
@@ -184,10 +187,16 @@ def main(argv: list[str]) -> int:
         p.error("run tools/build_sdk.py first: the release zip ships its SDK")
     nro = build(args.llvm_bin, args.out)
     if args.package:
-        import make_title  # noqa: PLC0415 - Pillow and numpy, needed only for a release
+        import make_icon  # noqa: PLC0415 - Pillow and numpy, needed only for a release
+        import make_title  # noqa: PLC0415
+        from PIL import Image  # noqa: PLC0415
 
         title = make_title.build(args.out / "title")
         built = {PLUGIN_PATH: nro, SDK_PATH: build_sdk.NRO, TITLE_PATH: title}
+        for picture, path in ICONS.items():
+            built[path] = args.out / Path(path).name
+            with Image.open(ROOT / "assets" / "monsters" / picture) as icon:
+                built[path].write_bytes(make_icon.tex_rgba(icon))
         package(built, build_converter(), args.out, version())
     return 0
 

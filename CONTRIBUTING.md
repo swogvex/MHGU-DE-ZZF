@@ -87,6 +87,10 @@ pytest -q
 
 [`converter/`](converter/README.md) is an optional Rust program for people who want to add models. `build_plugin.py --package` builds it for the release zip; to work on it, run `cargo build --release` and `cargo test --release` in that folder (CI runs the tests).
 
+## Monster icons
+
+One picture serves the game and the guides. `python tools/make_icon.py <picture> assets/monsters/<monster>.png` cuts it, removes its black background and saves it at 256 x 256; add its game path to `ICONS` in `tools/build_plugin.py`. The picture must not come from a Capcom game, and `THIRD_PARTY_NOTICES.md` says who made it.
+
 ## README diagrams
 
 The roadmap, how-it-works and way-up pictures in `assets/readme/` (light and dark, English and Spanish) are written by `python tools/readme_svgs.py`. Change the roadmap there, never by hand.

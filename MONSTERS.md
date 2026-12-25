@@ -10,7 +10,7 @@ Every Frontier monster in ZZF, with where to find it and what it gives. Quests f
 
 ## Voljang
 
-<img src="assets/monsters/voljang.svg" width="96" align="right" alt="">
+<img src="assets/monsters/voljang.png" width="96" align="right" alt="">
 
 A horned black lion with fire in its blood. **In ZZF since 0.5.0.**
 

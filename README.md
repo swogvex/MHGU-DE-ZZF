@@ -38,7 +38,7 @@ Moving from 0.1.0: [Coming from Definitive Edition](INSTALL.md#coming-from-defin
 
 <table>
 <tr>
-<td align="center" width="110"><a href="MONSTERS.md#voljang"><img src="assets/monsters/voljang.svg" width="72" alt=""><br>Voljang</a></td>
+<td align="center" width="110"><a href="MONSTERS.md#voljang"><img src="assets/monsters/voljang.png" width="72" alt=""><br>Voljang</a></td>
 </tr>
 </table>
 

@@ -38,7 +38,7 @@ Para pasar de la 0.1.0: [Si vienes de Definitive Edition](INSTALL.es.md#si-viene
 
 <table>
 <tr>
-<td align="center" width="110"><a href="MONSTERS.es.md#voljang"><img src="assets/monsters/voljang.svg" width="72" alt=""><br>Voljang</a></td>
+<td align="center" width="110"><a href="MONSTERS.es.md#voljang"><img src="assets/monsters/voljang.png" width="72" alt=""><br>Voljang</a></td>
 </tr>
 </table>
 
