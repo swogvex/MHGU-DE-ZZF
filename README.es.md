@@ -4,7 +4,7 @@
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
 <p align="center"><a href="#cómo-funciona">Cómo funciona</a> · <a href="#monstruos">Monstruos</a> · <a href="#nuevas-formas-de-cazar">Armas y estilos</a> · <a href="#instalar">Instalar</a> · <a href="#hoja-de-ruta">Hoja de ruta</a> · <a href="#colaborar">Colaborar</a></p>
 
-MHGU ZZF (Zenith Zone Frontier) es una expansión no oficial y gratuita para Monster Hunter Generations Ultimate en [MHGU Recomp](https://github.com/morerokk/MHGURecomp) que añade el contenido de Monster Hunter Frontier: sus tipos de arma (Magnet Spike y Tonfa incluidas), sus monstruos (completos, con sus movimientos, efectos, música, misiones, equipo y notas de cazador), sus mapas y Mezeporta. Añade, nunca sustituye: el juego base queda intacto.
+MHGU ZZF (Zenith Zone Frontier) es una expansión no oficial y gratuita para Monster Hunter Generations Ultimate en [MHGU Recomp](https://github.com/morerokk/MHGURecomp) que añade el contenido de Monster Hunter Frontier: sus tipos de arma (Magnet Spike y Tonfa incluidas), sus monstruos (completos, con sus movimientos, efectos, música, misiones, equipo y Notas de cazador), sus mapas y Mezeporta. Añade, nunca sustituye: el juego base queda intacto.
 
 > [!IMPORTANT]
 > ZZF lo hace una sola persona. Los problemas de ZZF se comunican aquí, nunca a Definitive Edition, MHGU Recomp ni 403JT.
@@ -42,7 +42,7 @@ Para pasar de la 0.1.0: [Si vienes de Definitive Edition](INSTALL.es.md#si-viene
 </tr>
 </table>
 
-Cada monstruo llega completo, con sus misiones, materiales, equipo y Notas del cazador. Los detalles están en **[MONSTERS.es.md](MONSTERS.es.md)**.
+Cada monstruo llega completo, con sus misiones, materiales, equipo y Notas de cazador. Los detalles están en **[MONSTERS.es.md](MONSTERS.es.md)**.
 
 Frontier se abre junto al juego base y crece con él:
 
