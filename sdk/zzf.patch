@@ -1227,7 +1227,7 @@ index 55e3154..40f559a 100644
      party::install();
      quest_equipment::install(base);
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/model.rs b/plugins/mhgu-sdk-runtime/src/weapon/model.rs
-index 5754b22..c797b0b 100644
+index 5754b22..990d5ad 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/model.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/model.rs
 @@ -192,6 +192,13 @@ unsafe fn offhand(actor: u32) -> u32 {
@@ -1238,7 +1238,7 @@ index 5754b22..c797b0b 100644
 +        // 15-22) as it builds it. Join it, or the late part is never drawn.
 +        const VIEW: u32 = 0xff << 15;
 +        let primary = read(actor + 9120);
-+        if primary != 0 {
++        if primary != 0 && read(actor + 5064) == 2 {
 +            set(part, 12, read(part + 12) & !VIEW | read(primary + 12) & VIEW);
 +        }
          part
