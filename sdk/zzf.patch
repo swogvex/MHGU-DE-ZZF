@@ -1227,10 +1227,24 @@ index 55e3154..40f559a 100644
      party::install();
      quest_equipment::install(base);
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/model.rs b/plugins/mhgu-sdk-runtime/src/weapon/model.rs
-index 5754b22..9ae36e8 100644
+index 5754b22..c797b0b 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/model.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/model.rs
-@@ -262,15 +262,18 @@ unsafe fn bind(part: u32, args: *const [u32; 10]) -> u32 {
+@@ -192,6 +192,13 @@ unsafe fn offhand(actor: u32) -> u32 {
+         // GU normally registers all existing parts immediately after 288248.
+         // A late-created slot must join the same sUnit update and draw group.
+         gu!(0x27acd8, actor);
++        // A menu moves its preview hunter to a view of its own (+12, bits
++        // 15-22) as it builds it. Join it, or the late part is never drawn.
++        const VIEW: u32 = 0xff << 15;
++        let primary = read(actor + 9120);
++        if primary != 0 {
++            set(part, 12, read(part + 12) & !VIEW | read(primary + 12) & VIEW);
++        }
+         part
+     }
+ }
+@@ -262,15 +269,18 @@ unsafe fn bind(part: u32, args: *const [u32; 10]) -> u32 {
              binding[2] = pwl.disp_type;
              binding[3] = carry_type(native.kind, pwl.carry_type);
          }
@@ -1266,7 +1280,7 @@ index fd446bc..6936ac6 100644
          }
          let motion = gu!(0x53a058, actor);
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/model/parts.rs b/plugins/mhgu-sdk-runtime/src/weapon/model/parts.rs
-index ae49bf9..25b681c 100644
+index ae49bf9..d5f5d2a 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/model/parts.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/model/parts.rs
 @@ -1,5 +1,5 @@
@@ -1303,7 +1317,7 @@ index ae49bf9..25b681c 100644
          if mesh != 0 {
              gu!(0x306e98, part, 4);
          } else {
-@@ -58,6 +59,22 @@ unsafe fn supply(part: u32, mesh: u32) {
+@@ -58,21 +59,47 @@ unsafe fn supply(part: u32, mesh: u32) {
  unsafe fn request(actor: u32, slot: u32, number: u32) -> u32 {
      // A new native request supersedes a timed-out slot, even for the same ID.
      LATE.with(|jobs| jobs.remove(&(actor, slot)));
@@ -1326,7 +1340,34 @@ index ae49bf9..25b681c 100644
      if !(7..=8).contains(&slot) || unsafe { read(actor + 5064) } != 2 {
          return original!(actor, slot, number);
      }
-@@ -267,11 +284,18 @@ unsafe fn prepare(actor: u32, slot: u32, part: u32) -> u32 {
+     let index = (slot - 7) as usize;
+     let part = unsafe { read(actor + 9092 + 4 * slot) };
++    let weapon = unsafe { selection(actor) };
+     let custom = number != u32::MAX
+         && part != 0
+-        && unsafe { selection(actor) }
++        && weapon
+             .and_then(|w| w.part_model(index).or(w.model))
+             .is_some_and(|model| !matches!(request_mesh(model), Load::Missing));
+     REQUESTS.with(|jobs| jobs[index] = custom.then_some((actor, part)));
+     if custom {
+         // 2899FC already accepted the request. 288954 still waits for the
+         // body (and for the main part before the offhand) before preparation.
+-        0
++        // An added native weapon also needs its class's motion archives, or
++        // `supply` finds none: a bowgun then stays unfolded on the back.
++        match weapon.and_then(|w| w.native) {
++            Some(native) if crate::equipment::wide::enabled() => unsafe {
++                inventory::with_weapon_kind(read(actor + 5060), native.kind, || {
++                    original!(actor, slot, number)
++                })
++            },
++            _ => 0,
++        }
+     } else {
+         original!(actor, slot, number)
+     }
+@@ -267,11 +294,18 @@ unsafe fn prepare(actor: u32, slot: u32, part: u32) -> u32 {
              return unsafe { gu!(0x306e98, part, 6) };
          }
          let Some(weapon) = weapon else { return native() };
@@ -1347,7 +1388,7 @@ index ae49bf9..25b681c 100644
          };
          // GU may only have requested the primary. Its native bind also attaches
          // a registered offhand, so prepare both before handing over the primary.
-@@ -280,7 +304,7 @@ unsafe fn prepare(actor: u32, slot: u32, part: u32) -> u32 {
+@@ -280,7 +314,7 @@ unsafe fn prepare(actor: u32, slot: u32, part: u32) -> u32 {
          {
              return 0;
          }
@@ -1356,7 +1397,7 @@ index ae49bf9..25b681c 100644
          return 0;
      }
      if role != 2 {
-@@ -289,7 +313,8 @@ unsafe fn prepare(actor: u32, slot: u32, part: u32) -> u32 {
+@@ -289,7 +323,8 @@ unsafe fn prepare(actor: u32, slot: u32, part: u32) -> u32 {
      if REQUESTS.with(|jobs| jobs[index]) != Some((actor, part)) {
          return native();
      }
@@ -1366,7 +1407,18 @@ index ae49bf9..25b681c 100644
          if let Some(model) = w.part_model(index) {
              request_mesh(model)
          } else if w.model.is_some() {
-@@ -302,8 +327,8 @@ unsafe fn prepare(actor: u32, slot: u32, part: u32) -> u32 {
+@@ -298,12 +333,18 @@ unsafe fn prepare(actor: u32, slot: u32, part: u32) -> u32 {
+             Load::Missing
+         }
+     });
+-    if matches!(state, Load::Pending) {
++    // The primary's bind also attaches the offhand, once: wait for both.
++    if matches!(state, Load::Pending)
++        || index == 0
++            && weapon
++                .and_then(|w| w.part_model(1))
++                .is_some_and(|offhand| matches!(request_mesh(offhand), Load::Pending))
++    {
          return 0;
      }
      REQUESTS.with(|jobs| jobs[index] = None);
