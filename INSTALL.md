@@ -53,7 +53,7 @@ ZZF's weapons, styles and monsters need files that belong to Capcom or to other 
 There are two ways to get them:
 
 - **Make them** with a few tools, from your own game and the mods they come from: [step by step](#make-the-player-files-yourself).
-- **Find them on the files page**, for anyone who feels lazy, or cannot find or make them: [ZZF Hunting Legacy](https://zzf-hunting-legacy.vercel.app/). Its password is on [ZZF's Discord](https://discord.gg/Gqjgq5bZWg).
+- **Find them on the files page**, for anyone who feels lazy, or cannot find or make them: coming soon.
 
 Then:
 
