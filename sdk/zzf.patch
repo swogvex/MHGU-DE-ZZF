@@ -1,3 +1,16 @@
+diff --git a/plugins/mhgu-sdk-runtime/docs/equipment.md b/plugins/mhgu-sdk-runtime/docs/equipment.md
+index e97d7f7..06a639a 100644
+--- a/plugins/mhgu-sdk-runtime/docs/equipment.md
++++ b/plugins/mhgu-sdk-runtime/docs/equipment.md
+@@ -183,7 +183,7 @@ SDK 在 GU 存档对象的更新入口 `3E6434` 读取角色加载和保存的
+ 
+ ### 旧档迁移
+ 
+-选角预览和读取不会把 V1 写成 V2。[转换程序](../src/save/legacy.rs)保留原有独立武器实例号、强化、装饰品、当前穿戴的独立武器、箱内顺序、组合和其他角色资料。首次成功保存时，SDK 先将 V1 原始字节写入同目录的 `mhgu-sdk-<角色槽>.v1.bak`，校验并提交后才写入 V2。备份失败会保留原档。后续 V2 保存不再轮换这份备份，也不会自动从中回退。旧程序遗留的 `.bak` 和 `.tmp` 仅用于恢复缺失或截断的角色文件。遇到未知版本或其他角色槽的文件时停止写入。
++选角预览和读取不会把 V1 写成 V2。[转换程序](../src/save/legacy.rs)保留原有独立武器实例号、强化、装饰品、当前穿戴的独立武器、箱内顺序、组合和其他角色资料。首次成功保存时，SDK 先将 V1 原始字节写入同目录的 `mhgu-sdk-<角色槽>.v1.bak`，校验并提交后才写入 V2。备份失败会保留原档。后续 V2 保存不再轮换这份备份，也不会自动从中回退。每次 V2 保存前，SDK 先将上一份有效资料写入 `mhgu-sdk-<角色槽>.bak` 并提交。`.bak` 和旧程序遗留的 `.tmp` 仅用于恢复截断的角色文件；角色文件缺失时视为没有扩展资料，不会恢复。遇到未知版本或其他角色槽的文件时停止写入。
+ 
+ 角色存档版本仍为 `2`。V1 和早期 V2 的 `weapons` 数组在读取时忽略，下次成功保存时移除。旧数组中的扩展风格选择不迁移，首次读档沿用 GU 的原版风格和当前狩技。组合上单独保存的风格、狩技和 SP 标记不受影响。
+ 
 diff --git a/plugins/mhgu-sdk-runtime/src/equipment/grid.rs b/plugins/mhgu-sdk-runtime/src/equipment/grid.rs
 index 12db928..4c30a87 100644
 --- a/plugins/mhgu-sdk-runtime/src/equipment/grid.rs
@@ -526,6 +539,137 @@ index 0000000..41b1242
 +pub(crate) fn code() -> &'static str {
 +    CODES[language()]
 +}
+diff --git a/plugins/mhgu-sdk-runtime/src/save/fs.rs b/plugins/mhgu-sdk-runtime/src/save/fs.rs
+index b65b494..6bc1821 100644
+--- a/plugins/mhgu-sdk-runtime/src/save/fs.rs
++++ b/plugins/mhgu-sdk-runtime/src/save/fs.rs
+@@ -109,16 +109,6 @@ pub(super) fn write_in_place(path: &CStr, bytes: &[u8]) -> Result<()> {
+     check(code, "write+flush", path)
+ }
+ 
+-pub(super) fn rename(from: &CStr, to: &CStr) -> Result<()> {
+-    let code = unsafe {
+-        import!(
+-            0x13f0430,
+-            extern "C" fn(*const c_char, *const c_char) -> u32
+-        )(from.as_ptr(), to.as_ptr())
+-    };
+-    check(code, "rename", from)
+-}
+-
+ pub(crate) fn commit(mount: &CStr) -> Result<()> {
+     let code = unsafe { import!(0x13f0db4, extern "C" fn(*const c_char) -> u32)(mount.as_ptr()) };
+     if code != 0 && (code & 0x1ff) == 2 {
+diff --git a/plugins/mhgu-sdk-runtime/src/save/native.rs b/plugins/mhgu-sdk-runtime/src/save/native.rs
+index d77c826..53f0a50 100644
+--- a/plugins/mhgu-sdk-runtime/src/save/native.rs
++++ b/plugins/mhgu-sdk-runtime/src/save/native.rs
+@@ -33,37 +33,26 @@ fn path(slot: u8, suffix: &str) -> CString {
+     .unwrap()
+ }
+ 
+-// Prefer a valid main file; if main is missing or corrupted, recover from a valid
+-// .bak or .tmp left by an interrupted replacement or older build.
++// Prefer a valid main file; if it is cut short, recover from .bak, the save before
++// it, or from a .tmp left by an older build. A missing main file means no character
++// data: the player took it out, and .bak may belong to another save.
+ fn recover(slot: u8, main: &CStr, temp: &CStr, backup: &CStr) -> fs::Result<bool> {
+-    let main_exists = match fs::read(main, LIMIT)? {
++    match fs::read(main, LIMIT)? {
+         // Only a missing/truncated file may fall back to an old rotation.
+         // Never roll an unknown version or a different character back to V1.
+         Some(bytes) if serde_json::from_slice::<Header>(&bytes).is_ok() => return Ok(true),
+-        Some(_) => true,
+-        None => false,
+-    };
+-    if let Some(bytes) = fs::read(backup, LIMIT)? {
+-        if Save::decode(&bytes, slot).is_some() {
+-            if main_exists {
+-                fs::remove(main)?;
+-            }
+-            fs::rename(backup, main)?;
+-            return Ok(true);
+-        }
+-        let _ = fs::remove(backup);
++        Some(_) => {}
++        None => return Ok(false),
+     }
+-    if let Some(bytes) = fs::read(temp, LIMIT)? {
+-        if Save::decode(&bytes, slot).is_some() {
+-            if main_exists {
+-                fs::remove(main)?;
+-            }
+-            fs::rename(temp, main)?;
+-            return Ok(true);
++    for old in [backup, temp] {
++        if let Some(bytes) = fs::read(old, LIMIT)?.filter(|b| Save::decode(b, slot).is_some()) {
++            // Never remove main first: if this write fails, main must stay cut
++            // short, not missing, so the next load tries again.
++            write_checked(main, &bytes)?;
++            break;
+         }
+-        fs::remove(temp)?;
+     }
+-    Ok(main_exists)
++    Ok(true)
+ }
+ 
+ fn empty(slot: u8) -> Save {
+@@ -95,7 +84,6 @@ fn load(slot: u8) -> fs::Result<Session> {
+         let removed_weapons = saved.data.obsolete_weapons.take().is_some();
+         let legacy = (saved.version == 1).then_some(bytes);
+         let _ = fs::remove(&temp);
+-        let _ = fs::remove(&backup);
+         let mount = CString::new(savedata::mount_point()).unwrap();
+         let _ = fs::commit(&mount);
+         return Ok(Session {
+@@ -117,14 +105,10 @@ pub(crate) fn preview_weapon(slot: u8) -> Option<(super::OwnedWeapon, [u16; 3])>
+         return None;
+     }
+     let _mount = Mount::open().ok()?;
+-    let mut bytes = None;
+-    for suffix in [".json", ".bak", ".tmp"] {
+-        bytes = fs::read(&path(slot, suffix), LIMIT).ok()?;
+-        if bytes.is_some() {
+-            break;
+-        }
++    let mut bytes = fs::read(&path(slot, ".json"), LIMIT).ok()??;
++    if serde_json::from_slice::<Header>(&bytes).is_err() {
++        bytes = fs::read(&path(slot, ".bak"), LIMIT).ok()??;
+     }
+-    let bytes = bytes?;
+     let equipment_box = Save::decode(&bytes, slot)?.data.equipment_box;
+     let weapon = *equipment_box.weapon(equipment_box.equipped?)?;
+     Some((weapon.into(), weapon.decorations))
+@@ -184,9 +168,14 @@ fn persist(file: &Save, legacy: Option<&[u8]>) -> fs::Result<()> {
+     let temp = path(file.slot, ".tmp");
+     let backup = path(file.slot, ".bak");
+     let mount = CString::new(savedata::mount_point()).unwrap();
+-    // Clean up any legacy .tmp/.bak files left by older builds before writing directly.
+     let _ = fs::remove(&temp);
+-    let _ = fs::remove(&backup);
++    // The main file is overwritten in place: a crash halfway would cut it short. Keep
++    // the save before this one, committed first. A V1 file has its own .v1.bak.
++    if legacy.is_none()
++        && let Some(old) = fs::read(&main, LIMIT)?.filter(|old| Save::decode(old, file.slot).is_some()) {
++        write_checked(&backup, &old)?;
++        fs::commit(&mount)?;
++    }
+     if let Some(old) = legacy {
+         let path = path(file.slot, ".v1.bak");
+         if fs::read(&path, LIMIT)?.as_deref() != Some(old) {
+@@ -208,6 +197,11 @@ fn persist(file: &Save, legacy: Option<&[u8]>) -> fs::Result<()> {
+ 
+ fn create(slot: u8) {
+     let file = empty(slot);
++    // The files of a character deleted from this slot must not come back.
++    if let Ok(_mount) = Mount::open() {
++        let _ = fs::remove(&path(slot, ".json"));
++        let _ = fs::remove(&path(slot, ".bak"));
++    }
+     let result = persist(&file, None);
+     if let Err(reason) = &result {
+         error!("mhgu-sdk: failed to save new character data slot={slot}: {reason}");
 diff --git a/plugins/mhgu-sdk-runtime/src/species/card.rs b/plugins/mhgu-sdk-runtime/src/species/card.rs
 new file mode 100644
 index 0000000..0e286ea
@@ -1371,7 +1515,7 @@ index b0b545b..867a662 100644
      crate::weapon::party::clear(None);
      ROOM.with(|room| room.fill(RoomSlot::default()));
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/profile/native.rs b/plugins/mhgu-sdk-runtime/src/weapon/profile/native.rs
-index e6285f4..3ce258c 100644
+index e6285f4..a154336 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/profile/native.rs
 +++ b/plugins/mhgu-sdk-runtime/src/weapon/profile/native.rs
 @@ -1,12 +1,15 @@
@@ -1395,7 +1539,7 @@ index e6285f4..3ce258c 100644
  fn signature(w: DisplayEquipment, flags: u32) -> Option<u32> {
      let n = w.definition.native?;
      let mut hash = crate::equipment::manager::weapon_profile(
-@@ -28,209 +31,159 @@ fn signature(w: DisplayEquipment, flags: u32) -> Option<u32> {
+@@ -28,209 +31,160 @@ fn signature(w: DisplayEquipment, flags: u32) -> Option<u32> {
      } else if flags & !super::STOCK_FLAGS != 0 {
          return None;
      }
@@ -1490,7 +1634,8 @@ index e6285f4..3ce258c 100644
 -            peer.last = 0;
 +    PEERS.with(|peers| {
 +        if let Some(peer) = peers.get_mut(slot) {
-+            peer.leave();
++            // The same player may come back to this slot in the same session.
++            *peer = Peer::default();
          }
      });
  }

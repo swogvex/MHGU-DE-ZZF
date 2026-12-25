@@ -29,6 +29,8 @@ The first version with content. It brings together everything planned from 0.2.0
 - Added weapons of the game's own classes show the right rarity, fold or close on the hunter's back and stay visible on the character select screen and to other players online. A missing weapon model no longer hides the reason: the game goes on, and the weapon is invisible.
 - Chest pieces worn without gloves show the hunter's own arms, and Voljang's cape moves with the hunter.
 - Critical Element, Offensive Guard and the status screen treat the Tonfa like Dual Blades, the Magnet Spike like a Charge Blade and the Accel Axe like a Switch Axe, not like a Great Sword.
+- ZZF's part of the save (`mhgu-sdk-<slot>.json`) keeps its previous version as `mhgu-sdk-<slot>.bak`, and the game reads it when the main file is cut short. A file the player took out is no longer brought back from an old copy.
+- A hunter who leaves an online session and comes back shows their added weapons again.
 - The new weapons' gauges stay up while the in-quest menu is open and leave with the rest of the HUD when a quest ends. The smithy shows their description page, and their pictures are centred.
 
 ### Development
