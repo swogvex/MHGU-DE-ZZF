@@ -29,6 +29,9 @@
       "sound_request": 22,
       "sound_material": 1,
       "model": "weapon\\volja\\tenak",
+      "pwl": {
+        "gmk_mot_no": 20
+      },
       "forge_recipe": {
         "materials": [
           [33346, 4],
