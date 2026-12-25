@@ -1,35 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="292" viewBox="0 0 960 292" role="img" aria-label="Cómo encaja ZZF: tu MHGU 1.4.0 funciona en MHGU Recomp con mhgu-mods y ZZF; el instalador comprueba los archivos del jugador que añades y lo pone todo en un solo mod; UPDATE-ZZF.bat trae las versiones siguientes; lo que añade ZZF se guarda en su propio archivo">
-<style>
-text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#1f2328}
-.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace}
-.t{font-size:16px;font-weight:600}
-.s{font-size:14px;fill:#59636e}
-.lane{font-size:12px;font-weight:600;letter-spacing:.08em;fill:#59636e}
-.card{fill:#f6f8fa;stroke:#d1d9e0;stroke-width:1}
-.acc{fill:#ddf4ff;stroke:#0969da;stroke-width:1.5}
-.dat{fill:#fff8c5;stroke:#9a6700;stroke-width:1}
-.arrow{stroke:#59636e;stroke-width:1.5;fill:none}
-.flow{stroke:#0969da;stroke-width:1.5;fill:none;stroke-dasharray:4 4;animation:flow 1.2s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-16}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.prog{stroke-dashoffset:0}}
-</style>
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59636e"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0969da"/></marker></defs>
-<text class="lane" x="0" y="16">LO QUE EJECUTAS</text>
-<rect class="dat" x="0" y="28" width="210" height="64" rx="8"/><text class="t" x="105.0" y="57" text-anchor="middle">MHGU 1.4.0</text><text class="s" x="105.0" y="75" text-anchor="middle">tu propio volcado</text>
-<rect class="card" x="250" y="28" width="210" height="64" rx="8"/><text class="t" x="355.0" y="57" text-anchor="middle">MHGU Recomp</text><text class="s" x="355.0" y="75" text-anchor="middle">port de PC de morerokk</text>
-<rect class="card" x="500" y="28" width="210" height="64" rx="8"/><text class="t" x="605.0" y="57" text-anchor="middle">mhgu-mods</text><text class="s" x="605.0" y="75" text-anchor="middle">armas y estilos</text>
-<rect class="acc" x="750" y="28" width="210" height="64" rx="8"/><text class="t" x="855.0" y="57" text-anchor="middle">ZZF</text><text class="s" x="855.0" y="75" text-anchor="middle">contenido e instalador</text>
-<text class="lane" x="0" y="146">LOS ARCHIVOS QUE ZZF NO PUEDE INCLUIR</text>
-<rect class="dat" x="0" y="158" width="210" height="64" rx="8"/><text class="t" x="105.0" y="187" text-anchor="middle">Archivos del jugador</text><text class="s" x="105.0" y="205" text-anchor="middle">los añades tú</text>
-<rect class="card" x="250" y="158" width="210" height="64" rx="8"/><text class="t" x="355.0" y="187" text-anchor="middle">INSTALL-ZZF.bat</text><text class="s" x="355.0" y="205" text-anchor="middle">comprueba cada archivo</text>
-<rect class="card" x="500" y="158" width="210" height="64" rx="8"/><text class="t" x="605.0" y="187" text-anchor="middle">mods\MHGU-ZZF</text><text class="s" x="605.0" y="205" text-anchor="middle">un mod, con copia</text>
-<rect class="acc" x="750" y="158" width="210" height="64" rx="8"/><text class="t" x="855.0" y="187" text-anchor="middle">UPDATE-ZZF.bat</text><text class="s" x="855.0" y="205" text-anchor="middle">versiones siguientes</text>
-<path class="arrow" d="M214 60H246" marker-end="url(#a)"/>
-<path class="arrow" d="M214 190H246" marker-end="url(#a)"/>
-<path class="arrow" d="M464 60H496" marker-end="url(#a)"/>
-<path class="arrow" d="M464 190H496" marker-end="url(#a)"/>
-<path class="arrow" d="M714 60H746" marker-end="url(#a)"/>
-<path class="arrow" d="M714 190H746" marker-end="url(#a)"/>
-<path class="flow" d="M855 156V96" marker-end="url(#b)"/><text class="s" x="864" y="131">actualiza</text>
-<text class="s" x="0" y="262">Partidas: <tspan class="mono">system</tspan> queda intacto · lo que añade ZZF va en su propio archivo. ZZF sustituye a Definitive Edition: usa uno u otro.</text><text class="s" x="0" y="284">Este repositorio solo tiene código: ni archivos del juego, ni claves, ni partidas.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="168" viewBox="0 0 880 168" role="img" aria-label="Cómo funciona. 1, tus archivos: MHGU 1.4.0, MHGU Recomp y los archivos del jugador. 2, INSTALL-ZZF.bat los comprueba y crea un solo mod. 3, a jugar. UPDATE-ZZF.bat trae cada versión nueva y nunca toca la partida">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#1f2328;text-anchor:middle}.t{font-size:16px;font-weight:600}.s{font-size:13px;fill:#59636e}.row{font-size:13px;font-weight:600;fill:#59636e;text-anchor:start}.card{fill:#f6f8fa;stroke:#d1d9e0}.on{fill:#ddf4ff;stroke:#0969da}.off{fill:none;stroke:#d1d9e0;stroke-dasharray:4 4}.way{fill:none;stroke:#d1d9e0;stroke-width:2;stroke-linecap:round}.go{fill:none;stroke:#0969da;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media (prefers-reduced-motion:no-preference){@keyframes draw{from{stroke-dashoffset:1}}@keyframes rise{from{opacity:0;transform:translateY(6px)}}.c0{animation:rise .5s 0.10s ease-out backwards}.c1{animation:rise .5s 0.70s ease-out backwards}.c2{animation:rise .5s 1.30s ease-out backwards}.a1{animation:draw .5s .45s ease-out backwards}.a2{animation:draw .5s 1.05s ease-out backwards}.back{animation:draw 1s 1.9s ease-in-out backwards}.note{animation:rise .5s 2.6s ease-out backwards}}</style>
+<g class="c0"><rect class="card" x="1" y="15" width="262" height="96" rx="10"/><circle cx="132" cy="15" r="13" fill="#0969da"/><text x="132" y="20" style="fill:#ffffff;font-size:14px;font-weight:700">1</text><text class="t" x="132" y="53">Tus archivos</text><text class="s" x="132" y="76">MHGU 1.4.0 y MHGU Recomp</text><text class="s" x="132" y="95">+ los archivos del jugador</text></g>
+<g class="c1"><rect class="on" x="309" y="15" width="262" height="96" rx="10"/><circle cx="440" cy="15" r="13" fill="#0969da"/><text x="440" y="20" style="fill:#ffffff;font-size:14px;font-weight:700">2</text><text class="t" x="440" y="53">INSTALL-ZZF.bat</text><text class="s" x="440" y="76">comprueba todo, guarda copia</text><text class="s" x="440" y="95">y crea un solo mod</text></g>
+<path class="go a1" pathLength="1" stroke-dasharray="1 1" d="M273 63H299M293 57L299 63L293 69"/>
+<g class="c2"><rect class="card" x="617" y="15" width="262" height="96" rx="10"/><circle cx="748" cy="15" r="13" fill="#0969da"/><text x="748" y="20" style="fill:#ffffff;font-size:14px;font-weight:700">3</text><text class="t" x="748" y="53">A jugar</text><text class="s" x="748" y="76">tu partida, tu idioma</text><text class="s" x="748" y="95">todo nuevo, nada sustituido</text></g>
+<path class="go a2" pathLength="1" stroke-dasharray="1 1" d="M581 63H607M601 57L607 63L601 69"/>
+<path class="go back" pathLength="1" stroke-dasharray="1 1" d="M748 117V126Q748 136 738 136H450Q440 136 440 126V118M434 124L440 118L446 124"/>
+<g class="note"><text class="s" x="594" y="158">UPDATE-ZZF.bat trae cada versión nueva · la partida se queda como está</text></g>
 </svg>

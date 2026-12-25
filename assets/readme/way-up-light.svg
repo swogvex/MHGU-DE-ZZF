@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="122" viewBox="0 0 880 122" role="img" aria-label="The way up. Frontier opens beside the base game: Frontier Low after Village 2-star, planned; Frontier High with High Rank, Voljang at Hub 7-star; Frontier G with G Rank, Voljang at G4; Supremacy and Zenith after G4, planned">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#1f2328;text-anchor:middle}.t{font-size:16px;font-weight:600}.s{font-size:13px;fill:#59636e}.row{font-size:13px;font-weight:600;fill:#59636e;text-anchor:start}.card{fill:#f6f8fa;stroke:#d1d9e0}.on{fill:#ddf4ff;stroke:#0969da}.off{fill:none;stroke:#d1d9e0;stroke-dasharray:4 4}.way{fill:none;stroke:#d1d9e0;stroke-width:2;stroke-linecap:round}.go{fill:none;stroke:#0969da;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media (prefers-reduced-motion:no-preference){@keyframes draw{from{stroke-dashoffset:1}}@keyframes rise{from{opacity:0;transform:translateY(6px)}}.c0{animation:rise .5s 0.30s ease-out backwards}.c1{animation:rise .5s 0.60s ease-out backwards}.c2{animation:rise .5s 0.90s ease-out backwards}.c3{animation:rise .5s 1.20s ease-out backwards}.d0{animation:draw .5s 0.10s ease-out backwards}.d1{animation:draw .5s 0.40s ease-out backwards}.d2{animation:draw .5s 0.70s ease-out backwards}.d3{animation:draw .5s 1.00s ease-out backwards}}</style>
+<text class="row" x="0" y="23">Base game</text>
+<text class="row" x="0" y="95">Frontier</text>
+<path class="way" d="M98 40H874"/>
+<text class="t" x="186" y="22">Village 2★</text><circle cx="186" cy="40" r="6" fill="#f6f8fa" stroke="#59636e" stroke-width="2"/>
+<g class="c0"><rect class="off" x="93" y="68" width="186" height="52" rx="10"/><text class="t" x="186" y="90">Frontier Low</text><text class="s" x="186" y="109">planned</text></g>
+<text class="t" x="386" y="22">High Rank</text><circle cx="386" cy="40" r="6" fill="#0969da" stroke="#0969da" stroke-width="2"/>
+<path class="go d1" pathLength="1" stroke-dasharray="1 1" d="M386 48V66"/>
+<g class="c1"><rect class="on" x="293" y="68" width="186" height="52" rx="10"/><text class="t" x="386" y="90">Frontier High</text><text class="s" x="386" y="109">Voljang · Hub 7★</text></g>
+<text class="t" x="586" y="22">G Rank</text><circle cx="586" cy="40" r="6" fill="#0969da" stroke="#0969da" stroke-width="2"/>
+<path class="go d2" pathLength="1" stroke-dasharray="1 1" d="M586 48V66"/>
+<g class="c2"><rect class="on" x="493" y="68" width="186" height="52" rx="10"/><text class="t" x="586" y="90">Frontier G</text><text class="s" x="586" y="109">Voljang · G★4</text></g>
+<text class="t" x="786" y="22">After G★4</text><circle cx="786" cy="40" r="6" fill="#f6f8fa" stroke="#59636e" stroke-width="2"/>
+<g class="c3"><rect class="off" x="693" y="68" width="186" height="52" rx="10"/><text class="t" x="786" y="90">Supremacy · Zenith</text><text class="s" x="786" y="109">planned</text></g>
+</svg>
