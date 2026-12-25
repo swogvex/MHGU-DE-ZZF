@@ -91,6 +91,7 @@ def test_lists_the_other_mods_when_there_was_no_load_order(tmp_path: Path) -> No
     mods = recomp / "mods"
     (mods / "load_order.txt").unlink()
     (mods / "Other").mkdir()
+    (mods / "_MHGU Definitive Edition").mkdir()  # turned off: it must stay off
     assert run(rel, recomp, "-Yes")[0] == 0
     assert (mods / "load_order.txt").read_bytes() == b"Other\nMHGU-ZZF\n"
 
@@ -111,13 +112,13 @@ def test_says_when_a_player_file_is_another_version(tmp_path: Path) -> None:
     assert "tonfa.nro" in out
 
 
-@pytest.mark.parametrize("case", ["missing file", "Definitive Edition", "inside mods"])
+@pytest.mark.parametrize("case", ["missing file", "Definitive Edition 6.0.1", "inside mods"])
 def test_refuses_and_changes_nothing(tmp_path: Path, case: str) -> None:
     rel, recomp = setup(tmp_path)
     if case == "missing file":
         (rel / "player-files" / PLUGINS / "tonfa.nro").unlink()
-    elif case == "Definitive Edition":
-        (recomp / "mods" / "MHGU Definitive Edition").mkdir()
+    elif case == "Definitive Edition 6.0.1":
+        (recomp / "mods" / f"MHGU {case}").mkdir()
     else:
         rel = Path(shutil.copytree(rel, recomp / "mods" / "zzf-zip"))
     before = snapshot(recomp)
@@ -141,7 +142,6 @@ def test_an_update_keeps_the_player_files_already_installed(tmp_path: Path) -> N
     installed = snapshot(recomp / "mods")
     assert (recomp / "UPDATE-ZZF.bat").exists()
     shutil.rmtree(rel / "player-files")
-    shutil.rmtree(recomp / "zzf-backups")  # its name is the second it was made in
     assert run(rel, recomp, "-Yes")[0] == 0
     assert snapshot(recomp / "mods") == installed
 
@@ -190,6 +190,45 @@ def test_updater_installs_the_new_version_and_touches_nothing_else(
     assert code == 0
     assert "up to date" in out
     assert snapshot(recomp) == before
+
+
+@pytest.mark.parametrize(
+    ("order", "code"),
+    [
+        ("_MHGU Definitive Edition\n", 1),
+        ("Other\n", 0),
+        ("# Written by the Mods tab\nOther\n", 1),
+        ("# Written by the Mods tab\n# off: _MHGU Definitive Edition\n", 0),
+    ],
+)
+def test_knows_when_an_underscore_folder_is_on(tmp_path: Path, order: str, code: int) -> None:
+    rel, recomp = setup(tmp_path)
+    (recomp / "mods" / "_MHGU Definitive Edition").mkdir()
+    (recomp / "mods" / "load_order.txt").write_bytes(order.encode())
+    assert run(rel, recomp, "-Yes")[0] == code
+
+
+def test_takes_out_a_renamed_magnet_spike(tmp_path: Path) -> None:
+    rel, recomp = setup(tmp_path)
+    mods = recomp / "mods"
+    (mods / "Magnet-Spike").rename(mods / "Magnet-Spike-v0.5.2")
+    (mods / "load_order.txt").write_bytes(b"Magnet-Spike-v0.5.2\nOther\n")
+    assert run(rel, recomp)[0] == 1
+    assert run(rel, recomp, "-Yes")[0] == 0
+    assert (mods / "load_order.txt").read_bytes() == b"Other\nMHGU-ZZF\n"
+    assert not (mods / "Magnet-Spike-v0.5.2").exists()
+
+
+def test_an_install_cut_short_finds_its_files_in_the_backup(tmp_path: Path) -> None:
+    rel, recomp = setup(tmp_path)
+    assert run(rel, recomp, "-Yes")[0] == 0
+    installed = snapshot(recomp / "mods")
+    shutil.rmtree(rel / "player-files")
+    cut = recomp / "zzf-backups" / "29991231-235959"
+    cut.mkdir()
+    (recomp / "mods" / "MHGU-ZZF").rename(cut / "MHGU-ZZF")
+    assert run(rel, recomp, "-Yes")[0] == 0
+    assert snapshot(recomp / "mods") == installed
 
 
 def test_an_old_player_files_folder_never_replaces_the_right_file(tmp_path: Path) -> None:

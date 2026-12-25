@@ -24,19 +24,19 @@
 
 1. Cierra el juego.
 2. Quita la carpeta `MHGU-ZZF` de `mods\` y su línea de `mods\load_order.txt`.
-3. Vuelve a poner tus copias de `system` y `system_backup` en tu carpeta de partidas, y saca de ella los archivos `mhgu-sdk-<hueco>.json`.
+3. Vuelve a poner tus copias de `system` y `system_backup` en tu carpeta de partidas, y saca de ella todos los archivos `mhgu-sdk-*`.
 
 ### B · Limpiar primero
 
 Con ZZF **todavía instalado**:
 
 1. Equípate un arma y una armadura del juego base.
-2. Borra todos los sets de equipo que usen equipo de ZZF.
+2. Borra todos los sets de equipo que usen equipo de ZZF, y deshaz el aspecto de ZZF que hayas puesto a otra pieza de armadura.
 3. Vende todas las armas y armaduras de ZZF desde la Caja de equipo.
 4. Vuelve a los límites del juego base: 99 de cada objeto por hueco, 2300 huecos de objetos, 2000 piezas de equipo y 40 sets de equipo. El juego sin ZZF no ve lo que pase de ahí.
 5. Guarda, cierra el juego y después quita la carpeta `MHGU-ZZF` y su línea en `load_order.txt`.
 
-Los archivos `mhgu-sdk-<hueco>.json` de la carpeta de partidas tienen lo que añade ZZF: consérvalos si piensas volver, y cópialos y restáuralos siempre junto a `system`.
+Los archivos `mhgu-sdk-<hueco>.json` de la carpeta de partidas tienen lo que añade ZZF: consérvalos si piensas volver, y cópialos y restáuralos siempre junto a `system`. Las copias automáticas de Recomp no los incluyen.
 
 ### C · Herramienta de desinstalación
 

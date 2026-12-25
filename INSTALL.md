@@ -20,7 +20,7 @@ flowchart LR
 
 - [ ] Windows 10 or 11, 64-bit, with a GPU that supports Vulkan 1.2.
 - [ ] Your **own** copy of Monster Hunter Generations Ultimate with the **1.4.0** update.
-- [ ] A backup of your save. Keep it outside the game folders.
+- [ ] A backup of your whole `save_0` folder ([where it is](#use-another-save)). Keep it outside the game folders.
 - [ ] **No Definitive Edition.** They never run together: use one or the other.
 
 ## 1. MHGU Recomp
@@ -100,9 +100,9 @@ Read the release notes first: they say if the version needs another Recomp or ne
 
 MHGU keeps its save in `save_0`, by default in `%APPDATA%\MHGURecomp\save\save_0` (paste that path into Explorer's address bar). To use another one:
 
-1. Close the game and copy the whole `save_0` folder somewhere safe.
+1. Close the game and copy the whole `save_0` folder somewhere safe. Recomp's own backups keep only `system` and `system_backup`, not ZZF's files.
 2. Put the two files of the other save, `system` and `system_backup`, in `save_0`. Both must come from the same save, of MHGU 1.4.0 for Switch or Recomp.
-3. If that save was played with ZZF, bring its `mhgu-sdk-<slot>.json` files too. If not, move the ones in `save_0` out: they belong to the save you replaced.
+3. Move every `mhgu-sdk-*` file out of `save_0`: they belong to the save you replaced. If the other save was played with ZZF, put its own `mhgu-sdk-*` files there.
 
 ## Something went wrong?
 

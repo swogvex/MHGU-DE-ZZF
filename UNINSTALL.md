@@ -24,19 +24,19 @@
 
 1. Close the game.
 2. Remove the `MHGU-ZZF` folder from `mods\` and its line from `mods\load_order.txt`.
-3. Put your backed-up `system` and `system_backup` back in your save folder, and move the `mhgu-sdk-<slot>.json` files out of it.
+3. Put your backed-up `system` and `system_backup` back in your save folder, and move every `mhgu-sdk-*` file out of it.
 
 ### B · Clean up first
 
 With ZZF **still installed**:
 
 1. Equip a weapon and armour from the base game.
-2. Delete every equipment set that uses ZZF gear.
+2. Delete every equipment set that uses ZZF gear, and undo any ZZF look you put on another piece of armour.
 3. Sell all ZZF weapons and armour from the Equipment Box.
 4. Go back within the base game's limits: 99 of each item per slot, 2300 item slots, 2000 pieces of equipment and 40 equipment sets. The game without ZZF does not see what is past them.
 5. Save, close the game, then remove the `MHGU-ZZF` folder and its line in `load_order.txt`.
 
-The files `mhgu-sdk-<slot>.json` in the save folder hold what ZZF adds: keep them if you plan to come back, and always back them up and restore them together with `system`.
+The files `mhgu-sdk-<slot>.json` in the save folder hold what ZZF adds: keep them if you plan to come back, and always back them up and restore them together with `system`. Recomp's own backups do not include them.
 
 ### C · Uninstall tool
 

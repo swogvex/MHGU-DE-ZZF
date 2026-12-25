@@ -20,7 +20,7 @@ flowchart LR
 
 - [ ] Windows 10 u 11 de 64 bits, con una tarjeta gráfica compatible con Vulkan 1.2.
 - [ ] Tu **propia** copia de Monster Hunter Generations Ultimate con la actualización **1.4.0**.
-- [ ] Una copia de seguridad de tu partida, fuera de las carpetas del juego.
+- [ ] Una copia de toda tu carpeta `save_0` ([dónde está](#usar-otra-partida)), fuera de las carpetas del juego.
 - [ ] **Sin Definitive Edition.** Nunca funcionan juntos: usa uno u otro.
 
 ## 1. MHGU Recomp
@@ -100,9 +100,9 @@ Lee antes las notas de la versión: dicen si necesita otro Recomp o archivos del
 
 MHGU guarda la partida en `save_0`, normalmente en `%APPDATA%\MHGURecomp\save\save_0` (pega esa ruta en la barra de direcciones del Explorador). Para usar otra:
 
-1. Cierra el juego y copia la carpeta `save_0` entera en un sitio seguro.
+1. Cierra el juego y copia la carpeta `save_0` entera en un sitio seguro. Las copias automáticas de Recomp solo guardan `system` y `system_backup`, no los archivos de ZZF.
 2. Pon en `save_0` los dos archivos de la otra partida, `system` y `system_backup`. Los dos tienen que ser de la misma partida, de MHGU 1.4.0 de Switch o de Recomp.
-3. Si esa partida se jugó con ZZF, trae también sus archivos `mhgu-sdk-<hueco>.json`. Si no, saca los que haya en `save_0`: son de la partida que has sustituido.
+3. Saca de `save_0` todos los archivos `mhgu-sdk-*`: son de la partida que has sustituido. Si la otra partida se jugó con ZZF, pon ahí sus propios archivos `mhgu-sdk-*`.
 
 ## ¿Algo ha ido mal?
 
