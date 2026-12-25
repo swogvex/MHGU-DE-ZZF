@@ -2,73 +2,100 @@
 <p align="center"><b>Monster Hunter Frontier, brought into Generations Ultimate</b></p>
 <p align="center"><img src="https://img.shields.io/badge/status-pre--alpha-orange" alt="Status: pre-alpha"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="License: GPL-3.0-or-later"></a> <img src="https://img.shields.io/badge/MHGU-1.4.0-c0392b" alt="MHGU 1.4.0"> <img src="https://img.shields.io/badge/runs%20on-MHGU%20PC%20Recomp-555" alt="Runs on MHGU PC Recomp"> <a href="https://github.com/swogvex/MHGU-ZZF/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/swogvex/MHGU-ZZF/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a> <a href="https://discord.gg/Gqjgq5bZWg"><img src="https://img.shields.io/badge/Discord-join-5865F2" alt="Join the Discord server"></a></p>
 <p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
-<p align="center"><a href="#roadmap">Roadmap</a> · <a href="#how-it-works">How it works</a> · <a href="#monsters">Monsters</a> · <a href="#install">Install</a> · <a href="COMPATIBILITY.md">Compatibility</a> · <a href="#contributing">Contributing</a></p>
+<p align="center"><a href="#how-it-works">How it works</a> · <a href="#monsters">Monsters</a> · <a href="#new-ways-to-hunt">Weapons and styles</a> · <a href="#install">Install</a> · <a href="#roadmap">Roadmap</a> · <a href="#contributing">Contributing</a></p>
 
 MHGU ZZF (Zenith Zone Frontier) is an unofficial, free expansion for Monster Hunter Generations Ultimate on [MHGU Recomp](https://github.com/morerokk/MHGURecomp) that adds the content of Monster Hunter Frontier: its weapon types (Magnet Spike and Tonfa built in), its monsters (whole, with their moves, effects, music, quests, gear and Hunter's Notes), its maps and Mezeporta. It adds, never replaces: the base game stays intact.
 
 > [!IMPORTANT]
 > ZZF is made by one person. Report ZZF problems here, never to Definitive Edition, MHGU Recomp or 403JT.
 
-## Roadmap
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/roadmap-dark.svg">
-  <img src="assets/readme/roadmap-light.svg" width="100%" alt="Roadmap: Phase 0, 0.0.x FPS baseline, 0.1.0 Tonfa and Magnet Spike, 0.2.0 Spanish, 0.3.0 progression, 0.4.0 stand-alone core and 0.5.0 Voljang and Accel Axe done; 0.6.0 map and new quests in progress; then 0.7.0 Mezeporta, 0.8.0 and later monster packs, 1.0.0 full loop">
-</picture>
-
-Each version ships only after it passes the in-game test at **30 and 60 FPS**, the automatic checks and a review that tries to break it. 0.5.0 brings 0.2.0 to 0.4.0 with it.
-
 ## How it works
-
-ZZF stands alone on [mhgu-mods](https://github.com/super-wzk/mhgu-mods): it does not need Definitive Edition and does not run beside it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/how-it-works-dark.svg">
-  <img src="assets/readme/how-it-works-light.svg" width="100%" alt="Your MHGU 1.4.0 runs on MHGU Recomp with mhgu-mods and ZZF; the installer checks the player files you add and puts everything in one mod; UPDATE-ZZF.bat brings later versions; what ZZF adds is saved in a file of its own">
+  <img src="assets/readme/how-it-works-light.svg" width="100%" alt="How it works. 1, your files: MHGU 1.4.0, MHGU Recomp and the player files. 2, INSTALL-ZZF.bat checks them and builds one mod. 3, play. UPDATE-ZZF.bat brings each new version and never touches your save">
 </picture>
 
-Frontier runs as a second track next to the base game: it opens after the village 2★ quests and grows as you climb, up to Supremacy and Zenith after G★4.
+ZZF is one mod that runs by itself on MHGU Recomp. The zip holds ZZF's own work; the files that belong to Capcom or to other authors are added by each player, and the installer checks them one by one.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/two-tracks-dark.svg">
-  <img src="assets/readme/two-tracks-light.svg" width="100%" alt="Two tracks: the base game goes Low, High and G Rank; Frontier Low opens after village 2-star, Frontier High with High Rank, Frontier G with G Rank 1-star, then Supremacy and Zenith">
-</picture>
+<details>
+<summary><b>What changed since 0.1.0?</b></summary>
+
+Version 0.1.0 was a first step inside another mod. ZZF is now a mod of its own:
+
+| | 0.1.0 | From 0.5.0 |
+|---|---|---|
+| **Needs** | Definitive Edition and 403JT's Magnet Spike + Tonfa | Neither: ZZF runs without them, never beside them |
+| **Built on** | Definitive Edition | [mhgu-mods](https://github.com/super-wzk/mhgu-mods), with ZZF's own changes |
+| **Adds** | Nothing yet, only a line in `log.txt` | A monster, three weapon types, six styles, gear and quests |
+| **Installed** | By hand, third in the load order | `INSTALL-ZZF.bat`, everything in one folder |
+| **Updated** | By hand | `UPDATE-ZZF.bat` |
+
+Moving from 0.1.0: [Coming from Definitive Edition](INSTALL.md#coming-from-definitive-edition).
+</details>
 
 ## Monsters
 
-| Monster | From | Quests | Gear |
-|---|:-:|---|---|
-| **Voljang** | 0.5.0 | "Fists of Fire" (Hub 7★), "The Lion That Swallowed the Sun" (Hub G★4) | Six weapons and two armour sets, for both bodies |
+<table>
+<tr>
+<td align="center" width="110"><a href="MONSTERS.md#voljang"><img src="assets/monsters/voljang.svg" width="72" alt=""><br>Voljang</a></td>
+</tr>
+</table>
 
-Every monster arrives whole: quests, materials, rewards, Hunter's Notes, gear and texts in every language MHGU has.
+Each monster comes complete, with its quests, materials, gear and Hunter's Notes. The details are in **[MONSTERS.md](MONSTERS.md)**.
+
+Frontier opens beside the base game and grows with it:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/way-up-dark.svg">
+  <img src="assets/readme/way-up-light.svg" width="100%" alt="The way up. Frontier opens beside the base game: Frontier Low after Village 2-star, planned; Frontier High with High Rank, Voljang at Hub 7-star; Frontier G with G Rank, Voljang at G4; Supremacy and Zenith after G4, planned">
+</picture>
 
 ## New ways to hunt
 
-- **Three weapon types:** Magnet Spike, Tonfa and Accel Axe, each with its own weapons to forge and upgrade up to G Rank.
+- **Three weapon types:** Magnet Spike, Tonfa and Accel Axe, each with weapons to forge and upgrade up to G Rank.
 - **Six Extreme styles:** Great Sword, Dual Blades, Long Sword, Switch Axe, Sword & Shield and Gunlance.
+- **Every language MHGU has**, always the one the game is set to.
 
 ## Install
 
 1. Install **MHGU Recomp** with your own copy of MHGU 1.4.0.
-2. Get the **player files**, the ones ZZF cannot include.
+2. Get the **player files** (below).
 3. Extract ZZF's zip, open **`INSTALL-ZZF.bat`** and play.
 
-Full steps in [INSTALL.md](INSTALL.md). Later versions: open `UPDATE-ZZF.bat`; your save stays as it is.
+Every step is in **[INSTALL.md](INSTALL.md)**, and the tested versions in [COMPATIBILITY.md](COMPATIBILITY.md).
+
+### Player files: two ways
+
+ZZF's releases hold no Capcom files, so the player files come separately:
+
+| | For whom | How |
+|---|---|---|
+| **1 · Make them** | Anyone happy to use a few tools | [Make them yourself](INSTALL.md#make-the-player-files-yourself), step by step |
+| **2 · The files page** | Anyone who feels lazy, or cannot find or make them | <!-- OWNER: put the address of the page here and in README.es.md, INSTALL.md and INSTALL.es.md. -->A web page to find them: coming soon |
+
+Either way, the game itself has to be your own copy.
 
 > [!WARNING]
 > - **Back up your save first.** Remove ZZF only with [UNINSTALL.md](UNINSTALL.md): deleting the folder while you wear, store or keep ZZF gear in an equipment set makes the game crash or the hunter fail to load.
-> - **Online:** everyone in the group needs the same versions of Recomp and ZZF.
+> - **Online:** everyone in the group needs the same versions of Recomp and ZZF, and the same player files.
 
-## Add your own models
+## Roadmap
 
-The zip also has an optional [model converter](converter/README.md): anyone who wants to add models can turn `.glb` weapons and armour into files the game reads. You do not need it to play.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/roadmap-dark.svg">
+  <img src="assets/readme/roadmap-light.svg" width="100%" alt="Roadmap. Done: 0.1 to 0.4 foundations, 0.5.0 Voljang with three weapon types and six styles. Next: 0.6.0 first map, new quests and Palico gear. Planned: 0.7.0 Mezeporta, 0.8.0 and later more monsters, 1.0.0 the full journey">
+</picture>
+
+A version ships only after the in-game test at **30 and 60 FPS**, the automatic checks and a review that tries to break it. What each one brought is in the [CHANGELOG](CHANGELOG.md).
 
 ## Contributing
 
-- **Found a bug or have an idea?** Open an [issue](../../issues/new/choose).
-- **Want to test or write code?** Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [tester guide](docs/testing/TESTERS.md).
-- **Want to talk or find a group?** Join the [Discord server](https://discord.gg/Gqjgq5bZWg).
-- **Security problem?** Follow [SECURITY.md](SECURITY.md), never a public issue.
+- **A bug or an idea?** Open an [issue](../../issues/new/choose), or see [SUPPORT.md](SUPPORT.md) first.
+- **Testing or writing code?** Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [tester guide](docs/testing/TESTERS.md).
+- **Your own models?** The zip has an optional [model converter](converter/README.md) for `.glb` weapons and armour.
+- **Talking or finding a group?** Join the [Discord server](https://discord.gg/Gqjgq5bZWg).
+- **A security problem?** Follow [SECURITY.md](SECURITY.md), never a public issue.
 
 ## Credits
 
