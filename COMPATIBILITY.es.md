@@ -40,7 +40,7 @@ ZZF se queda en estas versiones a propósito: solo pasa a una nueva después de 
 | Equipo de Voljang | armas 13530, 24735, 24741, 24750 y 24756, armaduras 11877 y 11878 |
 | Estilos Extreme | estilos 10 a 15: gran espada, espadas dobles, espada larga, hacha espada, espada y escudo, lanza pistola |
 
-Salvo las armas propias de ZZF y el equipo de Voljang, son los números de mhgu-mods, así que en ellos sus partidas y las de ZZF coinciden. mhgu-mods solo no conoce el equipo propio de ZZF: no juegues sin ZZF una partida que lo tenga. Todos se guardan en la carpeta de partidas en `mhgu-sdk-<hueco>.json`, junto a la partida del juego.
+Salvo las armas propias de ZZF y el equipo de Voljang, son los números de mhgu-mods, así que en ellos sus partidas y las de ZZF coinciden. mhgu-mods solo no conoce el equipo propio de ZZF: no juegues sin ZZF una partida que lo tenga. Las armas y los objetos se guardan en la carpeta de partidas en `mhgu-sdk-<hueco>.json`, junto a la partida del juego; las armaduras van en la propia partida del juego, así que sigue [UNINSTALL.es.md](UNINSTALL.es.md) antes de quitar ZZF.
 
 ## Sin probar
 
