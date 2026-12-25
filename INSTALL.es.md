@@ -40,22 +40,28 @@ En `mhgurecomp.ini`, `Updates = Off` detiene las actualizaciones automáticas. [
 <summary><b>Cambiar el idioma</b></summary>
 
 En el menú principal del juego: *Opciones*, *Selección de idioma*. MHGU tiene inglés, francés, español, alemán, italiano y chino tradicional y simplificado; los textos de ZZF siguen siempre al del juego.
+
+Si un idioma muestra textos que no son suyos (portugués al elegir *English*, por ejemplo), la copia del juego lleva una traducción de aficionados que lo sustituyó. ZZF nunca cambia los textos del juego: extrae `romfs` otra vez de una copia sin modificar.
 </details>
 
 ## 2. Tus archivos del jugador
 
 Las armas, los estilos y los monstruos de ZZF necesitan archivos que son de Capcom o de otros autores, así que **el zip de ZZF no los incluye**. Van en una carpeta llamada `player-files`.
 
-<!-- OWNER: replace the word "próximamente" with the address of the page. The same line is in INSTALL.md. -->
-**Página de los archivos del jugador:** próximamente
+Hay dos formas de conseguirlos:
+
+- **Hacerlos** con unas cuantas herramientas, a partir de tu propio juego y de los mods de los que salen: [paso a paso](#hacer-los-archivos-del-jugador-uno-mismo).
+<!-- OWNER: replace the word "próximamente" with the address of the page. Also in INSTALL.md, README.md and README.es.md. -->
+- **Encontrarlos en la página de archivos**, para quien le dé pereza, o no los encuentre o no pueda hacerlos: próximamente.
+
+Después:
 
 1. Extrae el zip de ZZF entero en una carpeta nueva, no dentro de `mods\`.
 2. Pon la carpeta `player-files` junto a `INSTALL-ZZF.bat`. Dentro solo hay una carpeta `romfs`.
 
 Solo los necesitas una vez: las actualizaciones aprovechan los que ya están instalados, y las notas de cada versión avisan si hacen falta archivos nuevos.
 
-<details>
-<summary><b>Hacerlos tú mismo</b></summary>
+### Hacer los archivos del jugador uno mismo
 
 [`player-files.sha256`](installer/player-files.sha256) tiene la lista de archivos con su ruta. Necesitas [Python](https://www.python.org/downloads/) 3.12 o posterior y este repositorio (*Code*, *Download ZIP*); ejecuta los comandos en su carpeta `tools`.
 
@@ -63,7 +69,6 @@ Solo los necesitas una vez: las actualizaciones aprovechan los que ya están ins
 - **Textos y recompensas de Voljang:** `python prepare_voljang.py <carpeta nativeNX original> <carpeta nativeNX de player-files>`.
 - **Modelos de Tonfas y Magnet Spikes:** el [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2 de 403JT. Ejecuta `python fix_weapon_models.py <carpeta original> <carpeta de player-files>` una vez con `arc\weapon\tf01` y otra con `arc\weapon\w05`.
 - **Equipo de Voljang:** tus propios modelos, convertidos en archivos del juego con el [conversor de modelos](converter/README.md#conversor-de-modelos-de-zzf) de ZZF.
-</details>
 
 ## 3. ZZF
 

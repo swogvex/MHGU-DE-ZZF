@@ -40,22 +40,28 @@ In `mhgurecomp.ini`, `Updates = Off` stops automatic updates. ZZF says in [COMPA
 <summary><b>Change the language</b></summary>
 
 In the game's main menu: *Options*, *Language Selection*. MHGU has English, French, Spanish, German, Italian, and Traditional and Simplified Chinese; ZZF's texts always follow it.
+
+If a language shows the wrong text (Portuguese under *English*, for example), the copy of the game holds a fan translation that replaced it. ZZF never changes the game's own texts: extract `romfs` again from an untouched copy.
 </details>
 
 ## 2. Your player files
 
 ZZF's weapons, styles and monsters need files that belong to Capcom or to other authors, so **the ZZF zip does not include them**. They go in a folder called `player-files`.
 
-<!-- OWNER: replace the words "coming soon" with the address of the page. The same line is in INSTALL.es.md. -->
-**Player files page:** coming soon
+There are two ways to get them:
+
+- **Make them** with a few tools, from your own game and the mods they come from: [step by step](#make-the-player-files-yourself).
+<!-- OWNER: replace the words "coming soon" with the address of the page. Also in INSTALL.es.md, README.md and README.es.md. -->
+- **Find them on the files page**, for anyone who feels lazy, or cannot find or make them: coming soon.
+
+Then:
 
 1. Extract the whole ZZF zip into a new folder, not inside `mods\`.
 2. Put the `player-files` folder next to `INSTALL-ZZF.bat`. Inside it there is only a `romfs` folder.
 
 You need these files only once: updates reuse the ones already installed, and the release notes say when a version needs new ones.
 
-<details>
-<summary><b>Make them yourself instead</b></summary>
+### Make the player files yourself
 
 [`player-files.sha256`](installer/player-files.sha256) lists every file and its path. You need [Python](https://www.python.org/downloads/) 3.12 or later and this repository (*Code*, *Download ZIP*); run the commands in its `tools` folder.
 
@@ -63,7 +69,6 @@ You need these files only once: updates reuse the ones already installed, and th
 - **Voljang's texts and rewards:** `python prepare_voljang.py <original nativeNX folder> <player-files nativeNX folder>`.
 - **Tonfa and Magnet Spike models:** 403JT's [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2. Run `python fix_weapon_models.py <original folder> <player-files folder>` once for `arc\weapon\tf01` and once for `arc\weapon\w05`.
 - **Voljang's gear:** your own models, turned into game archives with ZZF's [model converter](converter/README.md).
-</details>
 
 ## 3. ZZF
 

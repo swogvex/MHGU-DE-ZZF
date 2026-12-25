@@ -89,7 +89,7 @@ pytest -q
 
 ## README diagrams
 
-The roadmap, how-it-works and two-tracks pictures in `assets/readme/` (light and dark, English and Spanish) are written by `python tools/readme_svgs.py`. Change the roadmap there, never by hand.
+The roadmap, how-it-works and way-up pictures in `assets/readme/` (light and dark, English and Spanish) are written by `python tools/readme_svgs.py`. Change the roadmap there, never by hand.
 
 ## Code style
 
