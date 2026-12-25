@@ -14,7 +14,7 @@ ZZF añade al juego y nunca sustituye un archivo del juego base. Va por su cuent
 |---|---|:-:|
 | MHGU | 1.4.0, build `FB08F1D20FD1204FE7070672777F869B` | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | MHGU Recomp | 0.22.4 | ![probado](https://img.shields.io/badge/-test%20bench-f5b93a?style=flat-square) |
-| Archivos del jugador | mhgu-mods, y los modelos de armas de 403JT tras `fix_weapon_models.py`; SHA-256 en [`player-files.sha256`](installer/player-files.sha256) | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+| Archivos del jugador | los 81 archivos que ZZF no puede incluir ([INSTALL.es.md](INSTALL.es.md), apartado 2); SHA-256 en [`player-files.sha256`](installer/player-files.sha256) | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | SDK de MHGU | mhgu-mods `bb7437a` con los cambios de ZZF (`sdk/zzf.patch`), en el zip de ZZF | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | Magnet Spike + Tonfa (403JT) | ninguna | ![no compatible](https://img.shields.io/badge/-not%20compatible-555?style=flat-square) |
 | MHGU Definitive Edition | ninguna | ![no compatible](https://img.shields.io/badge/-not%20compatible-555?style=flat-square) |

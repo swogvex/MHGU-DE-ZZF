@@ -7,21 +7,21 @@
 </div>
 
 > [!NOTE]
-> Esta guía es para ZZF desde la 0.4.0, que va por su cuenta: **no** usa Definitive Edition. ¿Vas a instalar la 0.1.0 publicada, que funciona junto a Definitive Edition? Sigue [su propia guía](https://github.com/swogvex/MHGU-ZZF/blob/v0.1.0/INSTALL.md) (solo en inglés).
+> Esta guía es para ZZF desde la 0.5.0, que va por su cuenta: **no** usa Definitive Edition. ¿Sigues en la 0.1.0? Tiene [su propia guía](https://github.com/swogvex/MHGU-ZZF/blob/v0.1.0/INSTALL.md) (solo en inglés).
 
 ```mermaid
 flowchart LR
   A["Tu MHGU 1.4.0"] --> B["1 · MHGU Recomp"] --> C["2 · Tus archivos"] --> D["3 · ZZF"]
-  classDef next fill:#2a1238,stroke:#c13cff,color:#fff
+  classDef next fill:#0b3a5c,stroke:#58a6ff,color:#fff
   class D next
 ```
 
 ## Antes de empezar
 
 - [ ] Windows 10 u 11 de 64 bits, con una tarjeta gráfica compatible con Vulkan 1.2.
-- [ ] Tu **propia** copia de Monster Hunter Generations Ultimate con la actualización **1.4.0**. Nunca descargues archivos del juego.
+- [ ] Tu **propia** copia de Monster Hunter Generations Ultimate con la actualización **1.4.0**.
 - [ ] Una copia de seguridad de tu partida, fuera de las carpetas del juego.
-- [ ] **Sin Definitive Edition.** Desde la 0.4.0 nunca funcionan juntos: usa uno u otro.
+- [ ] **Sin Definitive Edition.** Nunca funcionan juntos: usa uno u otro.
 
 ## 1. MHGU Recomp
 
@@ -44,20 +44,30 @@ MHGU no tiene opción de idioma dentro del juego: una partida nueva toma el idio
 
 ## 2. Tus archivos del jugador
 
-Las armas y los estilos nuevos necesitan archivos hechos a partir de Monster Hunter Frontier y Monster Hunter Explore (el Accel Axe). Son de Capcom, así que **ZZF nunca los reparte**: salvo los modelos de armas del final de este apartado, los haces tú en tu PC con tus propias copias y las herramientas de [mhgu-mods](https://github.com/super-wzk/mhgu-mods) (las tablas de armas de ZZF siguen su commit `bb7437a`; lo explica su `docs/build.md`, en chino).
+Las armas, los estilos y los monstruos de ZZF necesitan archivos que son de Capcom o de otros autores, así que **el zip de ZZF no los incluye**. Van en una carpeta llamada `player-files`.
 
-Primero extrae el zip de ZZF entero en una carpeta nueva (no dentro de `mods\`). Junto a su `INSTALL-ZZF.bat`, pon tus archivos en una carpeta llamada `player-files`, con las rutas que indica `player-files.sha256` (`player-files\romfs\nativeNX\plugins\tonfa.nro`, etc.). Guarda esa carpeta: la necesitas otra vez en cada actualización.
+<!-- OWNER: replace the word "próximamente" with the address of the page. The same line is in INSTALL.md. -->
+**Página de los archivos del jugador:** próximamente
 
-Las 17 Tonfas y las nueve Magnet Spikes con aspecto propio usan los modelos del [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2 de 403JT, que antes necesitan un pequeño arreglo. Instala [Python](https://www.python.org/downloads/) 3.12 o posterior y extrae el zip de 403JT en cualquier sitio fuera de `mods\`. Después abre la carpeta de ZZF en el Explorador, escribe `cmd` en su barra de direcciones, pulsa Intro y ejecuta estos dos comandos, con la ruta de la carpeta `Magnet-Spike` extraída en lugar de `<Magnet-Spike>` (si Windows no encuentra `python`, escribe `py`):
+1. Extrae el zip de ZZF entero en una carpeta nueva, no dentro de `mods\`.
+2. Pon la carpeta `player-files` junto a `INSTALL-ZZF.bat`. Dentro solo hay una carpeta `romfs`.
 
-```bat
-python fix_weapon_models.py "<Magnet-Spike>\romfs\nativeNX\arc\weapon\tf01" "player-files\romfs\nativeNX\arc\weapon\tf01"
-python fix_weapon_models.py "<Magnet-Spike>\romfs\nativeNX\arc\weapon\w05" "player-files\romfs\nativeNX\arc\weapon\w05"
-```
+Solo los necesitas una vez: las actualizaciones aprovechan los que ya están instalados, y las notas de cada versión avisan si hacen falta archivos nuevos.
+
+<details>
+<summary><b>Hacerlos tú mismo</b></summary>
+
+[`player-files.sha256`](installer/player-files.sha256) tiene la lista de archivos con su ruta. Necesitas [Python](https://www.python.org/downloads/) 3.12 o posterior y este repositorio (*Code*, *Download ZIP*); ejecuta los comandos en su carpeta `tools`.
+
+- **Tipos de arma, estilos Extreme y Voljang:** los plugins y archivos de [mhgu-mods](https://github.com/super-wzk/mhgu-mods), commit `bb7437a` (su `docs/build.md`, en chino, explica cómo se hacen).
+- **Textos y recompensas de Voljang:** `python prepare_voljang.py <carpeta nativeNX original> <carpeta nativeNX de player-files>`.
+- **Modelos de Tonfas y Magnet Spikes:** el [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2 de 403JT. Ejecuta `python fix_weapon_models.py <carpeta original> <carpeta de player-files>` una vez con `arc\weapon\tf01` y otra con `arc\weapon\w05`.
+- **Equipo de Voljang:** tus propios modelos, convertidos en archivos del juego con el [conversor de modelos](converter/README.md#conversor-de-modelos-de-zzf) de ZZF.
+</details>
 
 ## 3. ZZF
 
-Cierra el juego. Con tu carpeta `player-files` junto a `INSTALL-ZZF.bat` (apartado 2), haz doble clic en `INSTALL-ZZF.bat` y, cuando lo pida, pega la carpeta de MHGU Recomp (la que tiene `mhgurecomp.exe`). El instalador:
+Cierra el juego. Haz doble clic en `INSTALL-ZZF.bat` y, cuando lo pida, pega la carpeta de MHGU Recomp (la que tiene `mhgurecomp.exe`). El instalador:
 
 - comprueba que no falta ningún archivo del jugador, y nombra los que no son de la versión probada con ZZF;
 - pone ZZF y tus archivos en `mods\MHGU-ZZF`, una sola carpeta, y la deja como última línea de `mods\load_order.txt`, con los demás mods en su orden;
@@ -65,7 +75,7 @@ Cierra el juego. Con tu carpeta `player-files` junto a `INSTALL-ZZF.bat` (aparta
 - guarda lo que sustituye en `zzf-backups\<fecha-hora>`, junto a `mhgurecomp.exe`; puedes borrarlo cuando el juego funcione;
 - se para sin cambiar nada si el juego está abierto, si Definitive Edition está instalado o si falta un archivo del jugador, y lo deja todo como estaba si un paso falla a medias.
 
-Abre el juego una vez, ciérralo y abre `log.txt`. Busca esta línea:
+Para jugar, abre `mhgurecomp.exe`. Para comprobar que ZZF está activo, cierra el juego y abre `log.txt`. Busca esta línea:
 
 ```text
 [forge] [INFO] zzf: <versión> on
@@ -82,9 +92,17 @@ Si no hay ninguna línea `zzf:`, ZZF no se cargó: revisa el nombre de la carpet
 
 ## Actualizar
 
-1. Haz una copia de seguridad de tu partida.
-2. Lee las notas de la versión: dicen qué versión de Recomp y qué archivos del jugador necesita la actualización.
-3. Extrae el zip nuevo en una carpeta nueva y vacía y abre su `INSTALL-ZZF.bat` con tu carpeta `player-files` al lado: guarda la carpeta `MHGU-ZZF` antigua como copia y pone la nueva en su lugar. Nunca copies una versión nueva encima de una antigua.
+Cierra el juego y haz doble clic en `UPDATE-ZZF.bat`, que el instalador deja junto a `mhgurecomp.exe`. Descarga solo la versión nueva de ZZF, la comprueba y la instala. Tu partida, el juego y tus archivos del jugador se quedan como están, y la versión anterior se guarda en `zzf-backups`.
+
+Lee antes las notas de la versión: dicen si necesita otro Recomp o archivos del jugador nuevos. Los archivos nuevos van en una carpeta `player-files` junto a `mhgurecomp.exe`. También puedes actualizar a mano: extrae el zip nuevo en una carpeta nueva y abre su `INSTALL-ZZF.bat`.
+
+## Usar otra partida
+
+MHGU guarda la partida en `save_0`, normalmente en `%APPDATA%\MHGURecomp\save\save_0` (pega esa ruta en la barra de direcciones del Explorador). Para usar otra:
+
+1. Cierra el juego y copia la carpeta `save_0` entera en un sitio seguro.
+2. Pon en `save_0` los dos archivos de la otra partida, `system` y `system_backup`. Los dos tienen que ser de la misma partida, de MHGU 1.4.0 de Switch o de Recomp.
+3. Si esa partida se jugó con ZZF, trae también sus archivos `mhgu-sdk-<hueco>.json`. Si no, saca los que haya en `save_0`: son de la partida que has sustituido.
 
 ## ¿Algo ha ido mal?
 

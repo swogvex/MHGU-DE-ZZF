@@ -7,21 +7,21 @@
 </div>
 
 > [!NOTE]
-> This guide is for ZZF from 0.4.0, which stands alone: it does **not** use Definitive Edition. Installing the released 0.1.0, which runs beside Definitive Edition? Follow [its own guide](https://github.com/swogvex/MHGU-ZZF/blob/v0.1.0/INSTALL.md).
+> This guide is for ZZF from 0.5.0, which stands alone: it does **not** use Definitive Edition. Still on 0.1.0? It has [its own guide](https://github.com/swogvex/MHGU-ZZF/blob/v0.1.0/INSTALL.md).
 
 ```mermaid
 flowchart LR
   A["Your MHGU 1.4.0"] --> B["1 · MHGU Recomp"] --> C["2 · Your player files"] --> D["3 · ZZF"]
-  classDef next fill:#2a1238,stroke:#c13cff,color:#fff
+  classDef next fill:#0b3a5c,stroke:#58a6ff,color:#fff
   class D next
 ```
 
 ## Before you start
 
 - [ ] Windows 10 or 11, 64-bit, with a GPU that supports Vulkan 1.2.
-- [ ] Your **own** copy of Monster Hunter Generations Ultimate with the **1.4.0** update. Never download game files.
+- [ ] Your **own** copy of Monster Hunter Generations Ultimate with the **1.4.0** update.
 - [ ] A backup of your save. Keep it outside the game folders.
-- [ ] **No Definitive Edition.** From 0.4.0 they never run together: use one or the other.
+- [ ] **No Definitive Edition.** They never run together: use one or the other.
 
 ## 1. MHGU Recomp
 
@@ -44,20 +44,30 @@ MHGU has no in-game language option: a new save takes the language Recomp gives 
 
 ## 2. Your player files
 
-The new weapons and styles need files made from Monster Hunter Frontier and Monster Hunter Explore (the Accel Axe). They belong to Capcom, so **ZZF never ships them**: except for the weapon models at the end of this section, you make them on your PC from your own copies, with the tools of [mhgu-mods](https://github.com/super-wzk/mhgu-mods) (ZZF's weapon tables follow its commit `bb7437a`; its `docs/build.md`, in Chinese, explains it).
+ZZF's weapons, styles and monsters need files that belong to Capcom or to other authors, so **the ZZF zip does not include them**. They go in a folder called `player-files`.
 
-First extract the whole ZZF zip into a new folder (not inside `mods\`). Next to its `INSTALL-ZZF.bat`, put your files in a folder called `player-files`, with the paths that `player-files.sha256` lists (`player-files\romfs\nativeNX\plugins\tonfa.nro`, and so on). Keep that folder: you need it again for every update.
+<!-- OWNER: replace the words "coming soon" with the address of the page. The same line is in INSTALL.es.md. -->
+**Player files page:** coming soon
 
-The 17 Tonfas and nine Magnet Spikes with looks of their own use the models of 403JT's [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2, which need a small fix first. Install [Python](https://www.python.org/downloads/) 3.12 or later and extract 403JT's zip anywhere outside `mods\`. Then open the ZZF folder in Explorer, type `cmd` in its address bar, press Enter and run these two commands, with the path of the extracted `Magnet-Spike` folder in place of `<Magnet-Spike>` (if Windows does not find `python`, write `py` instead):
+1. Extract the whole ZZF zip into a new folder, not inside `mods\`.
+2. Put the `player-files` folder next to `INSTALL-ZZF.bat`. Inside it there is only a `romfs` folder.
 
-```bat
-python fix_weapon_models.py "<Magnet-Spike>\romfs\nativeNX\arc\weapon\tf01" "player-files\romfs\nativeNX\arc\weapon\tf01"
-python fix_weapon_models.py "<Magnet-Spike>\romfs\nativeNX\arc\weapon\w05" "player-files\romfs\nativeNX\arc\weapon\w05"
-```
+You need these files only once: updates reuse the ones already installed, and the release notes say when a version needs new ones.
+
+<details>
+<summary><b>Make them yourself instead</b></summary>
+
+[`player-files.sha256`](installer/player-files.sha256) lists every file and its path. You need [Python](https://www.python.org/downloads/) 3.12 or later and this repository (*Code*, *Download ZIP*); run the commands in its `tools` folder.
+
+- **Weapon types, Extreme styles and Voljang:** the plugins and files of [mhgu-mods](https://github.com/super-wzk/mhgu-mods), commit `bb7437a` (its `docs/build.md`, in Chinese, explains how to build them).
+- **Voljang's texts and rewards:** `python prepare_voljang.py <original nativeNX folder> <player-files nativeNX folder>`.
+- **Tonfa and Magnet Spike models:** 403JT's [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2. Run `python fix_weapon_models.py <original folder> <player-files folder>` once for `arc\weapon\tf01` and once for `arc\weapon\w05`.
+- **Voljang's gear:** your own models, turned into game archives with ZZF's [model converter](converter/README.md).
+</details>
 
 ## 3. ZZF
 
-Close the game. With your `player-files` folder next to `INSTALL-ZZF.bat` (section 2), double-click `INSTALL-ZZF.bat` and, when it asks, paste the MHGU Recomp folder (the one with `mhgurecomp.exe`). The installer:
+Close the game. Double-click `INSTALL-ZZF.bat` and, when it asks, paste the MHGU Recomp folder (the one with `mhgurecomp.exe`). The installer:
 
 - checks that no player file is missing, and names the ones that are not the version ZZF was tested with;
 - puts ZZF and your player files into `mods\MHGU-ZZF`, one folder, and makes it the last line of `mods\load_order.txt`, the other mods keeping their order;
@@ -65,7 +75,7 @@ Close the game. With your `player-files` folder next to `INSTALL-ZZF.bat` (secti
 - keeps what it replaces in `zzf-backups\<date-time>`, next to `mhgurecomp.exe`; you can delete it once the game works;
 - stops, changing nothing, if the game is running, Definitive Edition is installed or a player file is missing, and puts everything back if a step fails halfway.
 
-Start the game once, close it and open `log.txt`. Look for this line:
+To play, open `mhgurecomp.exe`. To check that ZZF is on, close the game and open `log.txt`. Look for this line:
 
 ```text
 [forge] [INFO] zzf: <version> on
@@ -82,9 +92,17 @@ If there is no `zzf:` line at all, ZZF did not load: check the folder name and i
 
 ## Update
 
-1. Back up your save.
-2. Read the release notes: they say which Recomp version and player files the update needs.
-3. Extract the new zip into a new empty folder and run its `INSTALL-ZZF.bat` with your `player-files` folder next to it: it keeps the old `MHGU-ZZF` folder as a backup and puts the new one in its place. Never copy a new version over an old one.
+Close the game and double-click `UPDATE-ZZF.bat`, which the installer leaves next to `mhgurecomp.exe`. It downloads only ZZF's new version, checks it and installs it. Your save, the game and your player files stay as they are, and the old version is kept in `zzf-backups`.
+
+Read the release notes first: they say if the version needs another Recomp or new player files. New player files go in a `player-files` folder next to `mhgurecomp.exe`. You can also update by hand: extract the new zip into a new folder and run its `INSTALL-ZZF.bat`.
+
+## Use another save
+
+MHGU keeps its save in `save_0`, by default in `%APPDATA%\MHGURecomp\save\save_0` (paste that path into Explorer's address bar). To use another one:
+
+1. Close the game and copy the whole `save_0` folder somewhere safe.
+2. Put the two files of the other save, `system` and `system_backup`, in `save_0`. Both must come from the same save, of MHGU 1.4.0 for Switch or Recomp.
+3. If that save was played with ZZF, bring its `mhgu-sdk-<slot>.json` files too. If not, move the ones in `save_0` out: they belong to the save you replaced.
 
 ## Something went wrong?
 

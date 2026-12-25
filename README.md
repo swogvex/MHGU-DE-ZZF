@@ -6,9 +6,6 @@
 
 MHGU ZZF (Zenith Zone Frontier) is an unofficial, free expansion for Monster Hunter Generations Ultimate on [MHGU Recomp](https://github.com/morerokk/MHGURecomp) that adds the content of Monster Hunter Frontier: its weapon types (Magnet Spike and Tonfa built in), its monsters (whole, with their moves, effects, music, quests, gear and Hunter's Notes), its maps and Mezeporta. It adds, never replaces: the base game stays intact.
 
-> [!NOTE]
-> **ZZF is changing how it is built.** The released 0.1.0 adds no content and still runs beside [Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition). The plan for the next release: ZZF stands alone, no longer needs Definitive Edition, is built on [mhgu-mods](https://github.com/super-wzk/mhgu-mods) with the Magnet Spike, the Tonfa, the Accel Axe and six Extreme styles, and is **not compatible with Definitive Edition** (use one or the other). It is planned to ship with the first Frontier monster.
-
 > [!IMPORTANT]
 > ZZF is made by one person. Report ZZF problems here, never to Definitive Edition, MHGU Recomp or 403JT.
 
@@ -16,18 +13,18 @@ MHGU ZZF (Zenith Zone Frontier) is an unofficial, free expansion for Monster Hun
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/roadmap-dark.svg">
-  <img src="assets/readme/roadmap-light.svg" width="100%" alt="Roadmap: Phase 0, 0.0.x FPS baseline, 0.1.0 Tonfa and Magnet Spike, 0.2.0 Spanish and 0.3.0 progression plan done; 0.4.0 stand-alone core in progress; then 0.5.0 first monster and map, 0.6.0 Accel Axe, 0.7.0 Mezeporta, 0.8.0 and later monster packs, 1.0.0 full loop">
+  <img src="assets/readme/roadmap-light.svg" width="100%" alt="Roadmap: Phase 0, 0.0.x FPS baseline, 0.1.0 Tonfa and Magnet Spike, 0.2.0 Spanish, 0.3.0 progression, 0.4.0 stand-alone core and 0.5.0 Voljang and Accel Axe done; 0.6.0 map and new quests in progress; then 0.7.0 Mezeporta, 0.8.0 and later monster packs, 1.0.0 full loop">
 </picture>
 
-Each version is small and ships only after it passes the in-game test at **30 and 60 FPS**, the automatic checks and a review that tries to break it. 0.2.0 to 0.4.0 are not released on their own: they ship together with 0.5.0.
+Each version ships only after it passes the in-game test at **30 and 60 FPS**, the automatic checks and a review that tries to break it. 0.5.0 brings 0.2.0 to 0.4.0 with it.
 
 ## How it works
 
-From 0.4.0 (the stand-alone core):
+ZZF stands alone on [mhgu-mods](https://github.com/super-wzk/mhgu-mods): it does not need Definitive Edition and does not run beside it.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/how-it-works-dark.svg">
-  <img src="assets/readme/how-it-works-light.svg" width="100%" alt="Your MHGU 1.4.0 runs on MHGU Recomp with mhgu-mods and ZZF; Frontier files from your own copy are converted on your PC; what ZZF adds is saved in a file of its own">
+  <img src="assets/readme/how-it-works-light.svg" width="100%" alt="Your MHGU 1.4.0 runs on MHGU Recomp with mhgu-mods and ZZF; the installer checks the player files you add and puts everything in one mod; UPDATE-ZZF.bat brings later versions; what ZZF adds is saved in a file of its own">
 </picture>
 
 Frontier runs as a second track next to the base game: it opens after the village 2★ quests and grows as you climb, up to Supremacy and Zenith after G★4.
@@ -39,30 +36,32 @@ Frontier runs as a second track next to the base game: it opens after the villag
 
 ## Monsters
 
-None yet: the first Frontier monster arrives in 0.5.0. Each one appears here when its version ships.
+| Monster | From | Quests | Gear |
+|---|:-:|---|---|
+| **Voljang** | 0.5.0 | "Fists of Fire" (Hub 7★), "The Lion That Swallowed the Sun" (Hub G★4) | Six weapons and two armour sets, for both bodies |
 
-<!-- Add one cell per released monster, five per row. Icons are fan art used with the artist's permission and
-credited in THIRD_PARTY_NOTICES.md, never icons taken from a Capcom game:
-<table>
-<tr>
-<td align="center"><img src="assets/monsters/Name.png" width="72" alt=""><br>Name</td>
-</tr>
-</table>
--->
+Every monster arrives whole: quests, materials, rewards, Hunter's Notes, gear and texts in every language MHGU has.
+
+## New ways to hunt
+
+- **Three weapon types:** Magnet Spike, Tonfa and Accel Axe, each with its own weapons to forge and upgrade up to G Rank.
+- **Six Extreme styles:** Great Sword, Dual Blades, Long Sword, Switch Axe, Sword & Shield and Gunlance.
 
 ## Install
 
-For the released 0.1.0:
+1. Install **MHGU Recomp** with your own copy of MHGU 1.4.0.
+2. Get the **player files**, the ones ZZF cannot include.
+3. Extract ZZF's zip, open **`INSTALL-ZZF.bat`** and play.
 
-1. Install **MHGU Recomp** with your own dump of MHGU 1.4.0.
-2. Install **[Definitive Edition](https://github.com/Scrimas/MHGU-Definitive-Edition#install)**, then **[Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike/blob/main/INSTALL.md)** by 403JT.
-3. Install **ZZF** after them.
-
-Full steps in [the 0.1.0 guide](https://github.com/swogvex/MHGU-ZZF/blob/v0.1.0/INSTALL.md). From the next release: MHGU Recomp and ZZF only, no Definitive Edition ([INSTALL.md](INSTALL.md)); ZZF's installer puts it together with the game files you make from your own copies.
+Full steps in [INSTALL.md](INSTALL.md). Later versions: open `UPDATE-ZZF.bat`; your save stays as it is.
 
 > [!WARNING]
 > - **Back up your save first.** Remove ZZF only with [UNINSTALL.md](UNINSTALL.md): deleting the folder while you wear, store or keep ZZF gear in an equipment set makes the game crash or the hunter fail to load.
-> - **Online:** everyone in the group needs the same versions of Recomp and ZZF (with 0.1.0, also Definitive Edition and Magnet Spike).
+> - **Online:** everyone in the group needs the same versions of Recomp and ZZF.
+
+## Add your own models
+
+The zip also has an optional [model converter](converter/README.md): anyone who wants to add models can turn `.glb` weapons and armour into files the game reads. You do not need it to play.
 
 ## Contributing
 

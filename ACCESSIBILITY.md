@@ -8,7 +8,7 @@ ZZF should be playable and readable by as many hunters as possible. This page sa
 |---|---|
 | Controls | New weapons use the game's own input system, so MHGU Recomp's remapping (keyboard, mouse and controller) covers them |
 | Colour | Gauges and effects added by ZZF never rely on colour alone: they also change shape, size or position |
-| Text | New text follows the game's fonts and sizes, in English and Spanish |
+| Text | New text follows the game's fonts and sizes, in every language MHGU has |
 | Timing | Combo and input windows behave the same at 30 and 60 FPS |
 | Flashing | No new full-screen flashes; strong effects stay short |
 | Difficulty | Frontier monsters are tuned to Generations Ultimate's ranks, with the hardest tiers kept optional |

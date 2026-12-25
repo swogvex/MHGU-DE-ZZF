@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="292" viewBox="0 0 960 292" role="img" aria-label="Cómo encaja ZZF desde la 0.4.0: tu MHGU 1.4.0 funciona en MHGU Recomp con mhgu-mods y ZZF; los archivos de Frontier de tu copia se convierten en tu PC; lo que añade ZZF se guarda en su propio archivo">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="292" viewBox="0 0 960 292" role="img" aria-label="Cómo encaja ZZF: tu MHGU 1.4.0 funciona en MHGU Recomp con mhgu-mods y ZZF; el instalador comprueba los archivos del jugador que añades y lo pone todo en un solo mod; UPDATE-ZZF.bat trae las versiones siguientes; lo que añade ZZF se guarda en su propio archivo">
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#e6edf3}
 .mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace}
@@ -6,30 +6,30 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helveti
 .s{font-size:14px;fill:#9198a1}
 .lane{font-size:12px;font-weight:600;letter-spacing:.08em;fill:#9198a1}
 .card{fill:#151b23;stroke:#3d444d;stroke-width:1}
-.acc{fill:#271b3d;stroke:#c297ff;stroke-width:1.5}
+.acc{fill:#10243a;stroke:#58a6ff;stroke-width:1.5}
 .dat{fill:#2e2510;stroke:#e3b341;stroke-width:1}
 .arrow{stroke:#9198a1;stroke-width:1.5;fill:none}
-.flow{stroke:#c297ff;stroke-width:1.5;fill:none;stroke-dasharray:4 4;animation:flow 1.2s linear infinite}
+.flow{stroke:#58a6ff;stroke-width:1.5;fill:none;stroke-dasharray:4 4;animation:flow 1.2s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-16}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.prog{stroke-dashoffset:0}}
 </style>
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9198a1"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c297ff"/></marker></defs>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9198a1"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker></defs>
 <text class="lane" x="0" y="16">LO QUE EJECUTAS</text>
 <rect class="dat" x="0" y="28" width="210" height="64" rx="8"/><text class="t" x="105.0" y="57" text-anchor="middle">MHGU 1.4.0</text><text class="s" x="105.0" y="75" text-anchor="middle">tu propio volcado</text>
 <rect class="card" x="250" y="28" width="210" height="64" rx="8"/><text class="t" x="355.0" y="57" text-anchor="middle">MHGU Recomp</text><text class="s" x="355.0" y="75" text-anchor="middle">port de PC de morerokk</text>
 <rect class="card" x="500" y="28" width="210" height="64" rx="8"/><text class="t" x="605.0" y="57" text-anchor="middle">mhgu-mods</text><text class="s" x="605.0" y="75" text-anchor="middle">armas y estilos</text>
 <rect class="acc" x="750" y="28" width="210" height="64" rx="8"/><text class="t" x="855.0" y="57" text-anchor="middle">ZZF</text><text class="s" x="855.0" y="75" text-anchor="middle">contenido e instalador</text>
-<text class="lane" x="0" y="146">SE CREA EN TU PC, NUNCA SE REPARTE</text>
-<rect class="dat" x="0" y="158" width="210" height="64" rx="8"/><text class="t" x="105.0" y="187" text-anchor="middle">Archivos de Frontier</text><text class="s" x="105.0" y="205" text-anchor="middle">en tu PC</text>
-<rect class="card" x="250" y="158" width="210" height="64" rx="8"/><text class="t" x="355.0" y="187" text-anchor="middle">ReFrontier</text><text class="s" x="355.0" y="205" text-anchor="middle">abre los archivos</text>
-<rect class="card" x="500" y="158" width="210" height="64" rx="8"/><text class="t" x="605.0" y="187" text-anchor="middle">Add-on de Blender</text><text class="s" x="605.0" y="205" text-anchor="middle">modelos y movimientos</text>
-<rect class="acc" x="750" y="158" width="210" height="64" rx="8"/><text class="t" x="855.0" y="187" text-anchor="middle">Herramientas mhgu-mods</text><text class="s" x="855.0" y="205" text-anchor="middle">crean datos locales</text>
+<text class="lane" x="0" y="146">LOS ARCHIVOS QUE ZZF NO PUEDE INCLUIR</text>
+<rect class="dat" x="0" y="158" width="210" height="64" rx="8"/><text class="t" x="105.0" y="187" text-anchor="middle">Archivos del jugador</text><text class="s" x="105.0" y="205" text-anchor="middle">los añades tú</text>
+<rect class="card" x="250" y="158" width="210" height="64" rx="8"/><text class="t" x="355.0" y="187" text-anchor="middle">INSTALL-ZZF.bat</text><text class="s" x="355.0" y="205" text-anchor="middle">comprueba cada archivo</text>
+<rect class="card" x="500" y="158" width="210" height="64" rx="8"/><text class="t" x="605.0" y="187" text-anchor="middle">mods\MHGU-ZZF</text><text class="s" x="605.0" y="205" text-anchor="middle">un mod, con copia</text>
+<rect class="acc" x="750" y="158" width="210" height="64" rx="8"/><text class="t" x="855.0" y="187" text-anchor="middle">UPDATE-ZZF.bat</text><text class="s" x="855.0" y="205" text-anchor="middle">versiones siguientes</text>
 <path class="arrow" d="M214 60H246" marker-end="url(#a)"/>
 <path class="arrow" d="M214 190H246" marker-end="url(#a)"/>
 <path class="arrow" d="M464 60H496" marker-end="url(#a)"/>
 <path class="arrow" d="M464 190H496" marker-end="url(#a)"/>
 <path class="arrow" d="M714 60H746" marker-end="url(#a)"/>
 <path class="arrow" d="M714 190H746" marker-end="url(#a)"/>
-<path class="flow" d="M855 156V96" marker-end="url(#b)"/><text class="s" x="864" y="131">datos locales</text>
+<path class="flow" d="M855 156V96" marker-end="url(#b)"/><text class="s" x="864" y="131">actualiza</text>
 <text class="s" x="0" y="262">Partidas: <tspan class="mono">system</tspan> queda intacto · lo que añade ZZF va en su propio archivo. ZZF sustituye a Definitive Edition: usa uno u otro.</text><text class="s" x="0" y="284">Este repositorio solo tiene código: ni archivos del juego, ni claves, ni partidas.</text>
 </svg>

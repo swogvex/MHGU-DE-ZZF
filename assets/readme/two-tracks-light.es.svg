@@ -6,14 +6,14 @@ text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helveti
 .s{font-size:14px;fill:#59636e}
 .lane{font-size:12px;font-weight:600;letter-spacing:.08em;fill:#59636e}
 .card{fill:#f6f8fa;stroke:#d1d9e0;stroke-width:1}
-.acc{fill:#fbefff;stroke:#8250df;stroke-width:1.5}
+.acc{fill:#ddf4ff;stroke:#0969da;stroke-width:1.5}
 .dat{fill:#fff8c5;stroke:#9a6700;stroke-width:1}
 .arrow{stroke:#59636e;stroke-width:1.5;fill:none}
-.flow{stroke:#8250df;stroke-width:1.5;fill:none;stroke-dasharray:4 4;animation:flow 1.2s linear infinite}
+.flow{stroke:#0969da;stroke-width:1.5;fill:none;stroke-dasharray:4 4;animation:flow 1.2s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-16}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.prog{stroke-dashoffset:0}}
 </style>
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59636e"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8250df"/></marker></defs>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#59636e"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0969da"/></marker></defs>
 <text class="lane" x="0" y="56">JUEGO BASE</text><text class="lane" x="0" y="188">FRONTIER</text>
 <rect class="card" x="150" y="28" width="230" height="48" rx="8"/><text class="t" x="265.0" y="57.0" text-anchor="middle">Rango Bajo</text>
 <rect class="card" x="420" y="28" width="230" height="48" rx="8"/><text class="t" x="535.0" y="57.0" text-anchor="middle">Rango Alto</text>
