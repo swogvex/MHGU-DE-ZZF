@@ -63,6 +63,8 @@ Frontier opens beside the base game and grows with it:
 2. Get the **player files** (below).
 3. Extract ZZF's zip, open **`INSTALL-ZZF.bat`** and play.
 
+**The free DLC comes by itself:** MHGU Recomp puts the 125 event quests, the 40 challenge quests and the item packs in your save. There is nothing to download or add.
+
 Every step is in **[INSTALL.md](INSTALL.md)**, and the tested versions in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ### Player files: two ways
@@ -72,7 +74,7 @@ ZZF's releases hold no Capcom files, so the player files come separately:
 | | For whom | How |
 |---|---|---|
 | **1 · Make them** | Anyone happy to use a few tools | [Make them yourself](INSTALL.md#make-the-player-files-yourself), step by step |
-| **2 · The files page** | Anyone who feels lazy, or cannot find or make them | <!-- OWNER: put the address of the page here and in README.es.md, INSTALL.md and INSTALL.es.md. -->A web page to find them: coming soon |
+| **2 · The files page** | Anyone who feels lazy, or cannot find or make them | A web page to find them: [ZZF Hunting Legacy](https://zzf-hunting-legacy.vercel.app/). Its password is on [Discord](https://discord.gg/Gqjgq5bZWg) |
 
 Either way, the game itself has to be your own copy.
 

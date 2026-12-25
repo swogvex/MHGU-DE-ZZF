@@ -30,6 +30,8 @@ flowchart LR
 3. Put them in Recomp's `data` folder: `data\exefs\main` and `data\romfs\nativeNX\…` (about 35,500 files, 12.3 GB).
 4. Start `mhgurecomp.exe` once. If it reaches the title screen, the base works.
 
+**The free DLC is included.** Recomp's download brings the event and challenge quests, item packs and Palicoes in its `bonus` folder and copies them into your save, from the second start on, if the save has none yet. There is nothing to add: just keep that folder and `BonusContent = On`.
+
 <details>
 <summary><b>Tip: keep updates under control</b></summary>
 
@@ -51,8 +53,7 @@ ZZF's weapons, styles and monsters need files that belong to Capcom or to other 
 There are two ways to get them:
 
 - **Make them** with a few tools, from your own game and the mods they come from: [step by step](#make-the-player-files-yourself).
-<!-- OWNER: replace the words "coming soon" with the address of the page. Also in INSTALL.es.md, README.md and README.es.md. -->
-- **Find them on the files page**, for anyone who feels lazy, or cannot find or make them: coming soon.
+- **Find them on the files page**, for anyone who feels lazy, or cannot find or make them: [ZZF Hunting Legacy](https://zzf-hunting-legacy.vercel.app/). Its password is on [ZZF's Discord](https://discord.gg/Gqjgq5bZWg).
 
 Then:
 
