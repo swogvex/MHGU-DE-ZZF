@@ -1,0 +1,679 @@
+{
+  "archive": {
+    "male": "arc\\frontier\\volja_11877_m",
+    "female": "arc\\frontier\\volja_11877_f"
+  },
+  "equipments": [
+    {
+      "id": 11877,
+      "part": 0,
+      "sort_id": 11877,
+      "symbol_color": 1,
+      "rarity": 7,
+      "price": 11000,
+      "name": {
+        "default": "Voljang Helm",
+        "fre": "Heaume Voljang",
+        "spa": "Casco de Voljang",
+        "ger": "Voljang-Helm",
+        "ita": "Elmo Voljang",
+        "chT": "紅蓮獅子頭盔",
+        "chS": "红莲狮子头盔"
+      },
+      "details": {
+        "default": "Horns that never cooled frame this\nhelm. Fire seems to bow to it.",
+        "fre": "Des cornes jamais refroidies ornent\nce heaume. Le feu semble s'incliner.",
+        "spa": "Lo coronan cuernos que nunca se\nenfriaron. El fuego parece inclinarse.",
+        "ger": "Nie erkaltete Hörner schmücken ihn.\nDas Feuer scheint sich zu verneigen.",
+        "ita": "Lo ornano corna mai raffreddate.\nIl fuoco sembra inchinarsi.",
+        "chT": "以從未冷卻的獅角為飾。\n火焰也為之俯首。",
+        "chS": "以从未冷却的狮角为饰。\n火焰也为之俯首。"
+      },
+      "male_wearable": true,
+      "female_wearable": true,
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "resistances": [5, -1, -3, -5, 4],
+      "slots": 1,
+      "skills": [
+        [18, 3],
+        [70, 2],
+        [102, 1]
+      ],
+      "model": {
+        "male": "armor\\head\\m_11877",
+        "female": "armor\\head\\f_11877"
+      },
+      "forge_recipe": {
+        "materials": [
+          [33350, 2],
+          [33347, 2],
+          [33346, 2],
+          [461, 2]
+        ]
+      },
+      "levels": [
+        {
+          "defense": 70,
+          "upgrade_recipe": {
+            "materials": [
+              [348, 1]
+            ]
+          }
+        },
+        {
+          "defense": 78,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 86,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 94,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1],
+              [33351, 1]
+            ]
+          }
+        },
+        {
+          "defense": 104,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1],
+              [33350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 116,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33353, 1]
+            ]
+          }
+        },
+        {
+          "defense": 126,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33358, 1]
+            ]
+          }
+        },
+        {
+          "defense": 134,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33357, 1]
+            ]
+          }
+        },
+        {
+          "defense": 146,
+          "limit": true
+        }
+      ]
+    },
+    {
+      "id": 11877,
+      "part": 1,
+      "sort_id": 11877,
+      "symbol_color": 1,
+      "rarity": 7,
+      "price": 11000,
+      "name": {
+        "default": "Voljang Mail",
+        "fre": "Cotte Voljang",
+        "spa": "Malla de Voljang",
+        "ger": "Voljang-Harnisch",
+        "ita": "Cotta Voljang",
+        "chT": "紅蓮獅子鎧甲",
+        "chS": "红莲狮子铠甲"
+      },
+      "details": {
+        "default": "Voljang shell and a ragged black cape\nthat streams like smoke in the wind.",
+        "fre": "Carapace de Voljang et cape noire en\nlambeaux qui file comme la fumée.",
+        "spa": "Caparazón de Voljang y una capa negra\nque ondea al viento como el humo.",
+        "ger": "Voljang-Panzer mit zerfetztem Umhang,\nder wie Rauch im Wind weht.",
+        "ita": "Corazza di Voljang e un mantello nero\nche ondeggia al vento come fumo.",
+        "chT": "紅蓮獅子的甲殼配上殘破黑披風，\n隨風飄動，宛如濃煙。",
+        "chS": "红莲狮子的甲壳配上残破黑披风，\n随风飘动，宛如浓烟。"
+      },
+      "male_wearable": true,
+      "female_wearable": true,
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "resistances": [5, -1, -3, -5, 4],
+      "slots": 1,
+      "skills": [
+        [18, 1],
+        [70, 2],
+        [102, 3]
+      ],
+      "model": {
+        "male": "armor\\body\\m_11877",
+        "female": "armor\\body\\f_11877"
+      },
+      "chain": {
+        "male": "armor\\body\\m_11877",
+        "female": "armor\\body\\f_11877"
+      },
+      "forge_recipe": {
+        "materials": [
+          [33346, 4],
+          [33348, 3],
+          [33351, 2],
+          [461, 2]
+        ]
+      },
+      "levels": [
+        {
+          "defense": 70,
+          "upgrade_recipe": {
+            "materials": [
+              [348, 1]
+            ]
+          }
+        },
+        {
+          "defense": 78,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 86,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 94,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1],
+              [33351, 1]
+            ]
+          }
+        },
+        {
+          "defense": 104,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1],
+              [33350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 116,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33353, 1]
+            ]
+          }
+        },
+        {
+          "defense": 126,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33358, 1]
+            ]
+          }
+        },
+        {
+          "defense": 134,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33357, 1]
+            ]
+          }
+        },
+        {
+          "defense": 146,
+          "limit": true
+        }
+      ]
+    },
+    {
+      "id": 11877,
+      "part": 2,
+      "sort_id": 11877,
+      "symbol_color": 1,
+      "rarity": 7,
+      "price": 11000,
+      "name": {
+        "default": "Voljang Arms",
+        "fre": "Avant-bras Voljang",
+        "spa": "Brazales de Voljang",
+        "ger": "Voljang-Armschienen",
+        "ita": "Parabraccia Voljang",
+        "chT": "紅蓮獅子腕甲",
+        "chS": "红莲狮子腕甲"
+      },
+      "details": {
+        "default": "They glow brighter the harder you\nstrike. Do not touch your face.",
+        "fre": "Plus on frappe fort, plus ils luisent.\nNe vous touchez pas le visage.",
+        "spa": "Brillan más cuanto más fuerte golpeas.\nNo te toques la cara con ellos.",
+        "ger": "Je härter der Schlag, desto heller ihr\nGlühen. Fasst euch nicht ins Gesicht.",
+        "ita": "Più forte colpisci, più brillano.\nMeglio non toccarsi il viso.",
+        "chT": "揮擊越猛，光芒越盛。\n千萬別用它摸臉。",
+        "chS": "挥击越猛，光芒越盛。\n千万别用它摸脸。"
+      },
+      "male_wearable": true,
+      "female_wearable": true,
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "resistances": [5, -1, -3, -5, 4],
+      "slots": 0,
+      "skills": [
+        [18, 2],
+        [70, 3],
+        [102, 1]
+      ],
+      "model": {
+        "male": "armor\\arm\\m_11877",
+        "female": "armor\\arm\\f_11877"
+      },
+      "forge_recipe": {
+        "materials": [
+          [33347, 3],
+          [33346, 2],
+          [33348, 2]
+        ]
+      },
+      "levels": [
+        {
+          "defense": 70,
+          "upgrade_recipe": {
+            "materials": [
+              [348, 1]
+            ]
+          }
+        },
+        {
+          "defense": 78,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 86,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 94,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1],
+              [33351, 1]
+            ]
+          }
+        },
+        {
+          "defense": 104,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1],
+              [33350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 116,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33353, 1]
+            ]
+          }
+        },
+        {
+          "defense": 126,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33358, 1]
+            ]
+          }
+        },
+        {
+          "defense": 134,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33357, 1]
+            ]
+          }
+        },
+        {
+          "defense": 146,
+          "limit": true
+        }
+      ]
+    },
+    {
+      "id": 11877,
+      "part": 3,
+      "sort_id": 11877,
+      "symbol_color": 1,
+      "rarity": 7,
+      "price": 11000,
+      "name": {
+        "default": "Voljang Coil",
+        "fre": "Tassette Voljang",
+        "spa": "Muslera de Voljang",
+        "ger": "Voljang-Beinzeug",
+        "ita": "Falda Voljang",
+        "chT": "紅蓮獅子護裙",
+        "chS": "红莲狮子护裙"
+      },
+      "details": {
+        "default": "Thick hide and flint plates. Sparks\nfly with every step you take.",
+        "fre": "Cuir épais et plaques de silex.\nDes étincelles à chaque pas.",
+        "spa": "Piel gruesa y placas de pedernal.\nCada paso que das suelta chispas.",
+        "ger": "Dicke Haut und Platten aus Zündstein.\nJeder Schritt schlägt Funken.",
+        "ita": "Pelle spessa e piastre di selce.\nOgni passo sprigiona scintille.",
+        "chT": "厚皮綴以火石甲片。\n每走一步都迸出火花。",
+        "chS": "厚皮缀以火石甲片。\n每走一步都迸出火花。"
+      },
+      "male_wearable": true,
+      "female_wearable": true,
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "resistances": [5, -1, -3, -5, 4],
+      "slots": 1,
+      "skills": [
+        [18, 2],
+        [70, 1],
+        [102, 3]
+      ],
+      "model": {
+        "male": "armor\\wst\\m_11877",
+        "female": "armor\\wst\\f_11877"
+      },
+      "forge_recipe": {
+        "materials": [
+          [33348, 3],
+          [33352, 1],
+          [33351, 1]
+        ]
+      },
+      "levels": [
+        {
+          "defense": 70,
+          "upgrade_recipe": {
+            "materials": [
+              [348, 1]
+            ]
+          }
+        },
+        {
+          "defense": 78,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 86,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 94,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1],
+              [33351, 1]
+            ]
+          }
+        },
+        {
+          "defense": 104,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1],
+              [33350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 116,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33353, 1]
+            ]
+          }
+        },
+        {
+          "defense": 126,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33358, 1]
+            ]
+          }
+        },
+        {
+          "defense": 134,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33357, 1]
+            ]
+          }
+        },
+        {
+          "defense": 146,
+          "limit": true
+        }
+      ]
+    },
+    {
+      "id": 11877,
+      "part": 4,
+      "sort_id": 11877,
+      "symbol_color": 1,
+      "rarity": 7,
+      "price": 11000,
+      "name": {
+        "default": "Voljang Greaves",
+        "fre": "Grèves Voljang",
+        "spa": "Grebas de Voljang",
+        "ger": "VoljangBeinschienen",
+        "ita": "Schinieri Voljang",
+        "chT": "紅蓮獅子護腿",
+        "chS": "红莲狮子护腿"
+      },
+      "details": {
+        "default": "Made to walk over lava, they say.\nNobody has come back to confirm it.",
+        "fre": "Faites pour marcher sur la lave,\ndit-on. Nul n'est revenu le confirmer.",
+        "spa": "Dicen que permiten andar sobre lava.\nNadie ha vuelto para confirmarlo.",
+        "ger": "Angeblich kann man damit über Lava\ngehen. Bestätigt hat es noch niemand.",
+        "ita": "Dicono che ci si cammini sulla lava.\nNessuno è tornato a confermarlo.",
+        "chT": "據說能踏過熔岩。\n至今無人歸來證實。",
+        "chS": "据说能踏过熔岩。\n至今无人归来证实。"
+      },
+      "male_wearable": true,
+      "female_wearable": true,
+      "blade_wearable": true,
+      "gunner_wearable": false,
+      "resistances": [5, -1, -3, -5, 4],
+      "slots": 1,
+      "skills": [
+        [18, 2],
+        [70, 2],
+        [102, 2]
+      ],
+      "model": {
+        "male": "armor\\leg\\m_11877",
+        "female": "armor\\leg\\f_11877"
+      },
+      "forge_recipe": {
+        "materials": [
+          [33346, 3],
+          [33348, 2],
+          [33349, 1]
+        ]
+      },
+      "levels": [
+        {
+          "defense": 70,
+          "upgrade_recipe": {
+            "materials": [
+              [348, 1]
+            ]
+          }
+        },
+        {
+          "defense": 78,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 86,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1]
+            ]
+          }
+        },
+        {
+          "defense": 94,
+          "upgrade_recipe": {
+            "materials": [
+              [349, 1],
+              [33351, 1]
+            ]
+          }
+        },
+        {
+          "defense": 104,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 110,
+          "upgrade_recipe": {
+            "materials": [
+              [350, 1],
+              [33350, 1]
+            ]
+          }
+        },
+        {
+          "defense": 116,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33353, 1]
+            ]
+          }
+        },
+        {
+          "defense": 126,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33358, 1]
+            ]
+          }
+        },
+        {
+          "defense": 134,
+          "limit": true,
+          "upgrade_recipe": {
+            "materials": [
+              [352, 1],
+              [33357, 1]
+            ]
+          }
+        },
+        {
+          "defense": 146,
+          "limit": true
+        }
+      ]
+    }
+  ]
+}

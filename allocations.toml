@@ -229,6 +229,11 @@ status = "ready"
 limit = [0, 65535]
 source = "mhgu-mods bb7437a: equipment/manifest.rs takes weapon IDs up to 65535, one number space for every class; 50144 and 50303 bought, saved and hunted with (2026-12-23)"
 
+[spaces.sdk_armor]
+status = "ready"
+limit = [0, 65535]
+source = "mhgu-mods bb7437a: equipment/manifest.rs, one number per series for its five parts"
+
 [spaces.sdk_item]
 status = "ready"
 limit = [2991, 65534]
@@ -282,7 +287,13 @@ source = "mhgu-mods bb7437a, docs/content-ids.md: its Frontier quests; Voljang 1
 space = "sdk_weapon"
 by = "mhgu-mods"
 range = [0, 49999]
-source = "mhgu-mods bb7437a, tools/weapon_ids.py: below 256 GU's own; 4097-4867 its prototypes; 10000-49999 its ranges, partly used"
+source = "mhgu-mods bb7437a, tools/weapon_ids.py: below 256 GU's own; 4097-4867 its prototypes; 10000-49999 its ranges, partly used. ZZF follows its rule 10000 + Frontier's number for Voljang's weapons: 13530, 24735, 24741, 24750, 24756 (content/equipment/weapon/)"
+
+[[taken]]
+space = "sdk_armor"
+by = "mhgu-mods"
+range = [0, 19999]
+source = "mhgu-mods bb7437a, docs/content-ids.md: below 1287 GU's own; 10000 + Frontier's armour number up to 19999; ZZF follows it for Voljang's sets: 11877, 11878 (content/equipment/armor/)"
 
 [[taken]]
 space = "registry_index"

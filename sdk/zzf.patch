@@ -24,7 +24,7 @@ index 00ee26f..ed2ab88 100644
          match self {
              JsonText::Plain(s) => Ok(LocalizedText {
 diff --git a/plugins/mhgu-sdk-runtime/src/equipment/mod.rs b/plugins/mhgu-sdk-runtime/src/equipment/mod.rs
-index 8460396..fa20175 100644
+index 8460396..9d421bd 100644
 --- a/plugins/mhgu-sdk-runtime/src/equipment/mod.rs
 +++ b/plugins/mhgu-sdk-runtime/src/equipment/mod.rs
 @@ -19,6 +19,8 @@ pub(crate) fn install_inventory(base: u32) {
@@ -36,6 +36,167 @@ index 8460396..fa20175 100644
  
  #[cfg_attr(not(target_arch = "arm"), allow(dead_code))]
  #[cfg(any(test, all(target_arch = "arm", target_endian = "little")))]
+@@ -1807,6 +1809,8 @@ mod runtime {
+         unsafe { model::rewrite_arc_path(out_mt_str, case_id, arg4, arg5) }
+     }
+ 
++    pub(crate) use super::model::WeaponResources;
++
+     pub(crate) unsafe fn prepare_native_part(actor: u32, slot: u32, part: u32) -> Option<u32> {
+         unsafe { model::prepare_native_part(actor, slot, part) }
+     }
+diff --git a/plugins/mhgu-sdk-runtime/src/equipment/model.rs b/plugins/mhgu-sdk-runtime/src/equipment/model.rs
+index 906a593..1b8638f 100644
+--- a/plugins/mhgu-sdk-runtime/src/equipment/model.rs
++++ b/plugins/mhgu-sdk-runtime/src/equipment/model.rs
+@@ -388,57 +388,102 @@ pub(crate) unsafe fn prepare_native_part(actor: u32, slot: u32, part: u32) -> Op
+     let mod_key = synthetic_key(&mod_path, KIND_MOD);
+     unsafe {
+         let res_mgr = read::<u32>(forge::mem::text_addr() + 0x18571E8);
+-        let equip_data = read::<u32>(forge::mem::text_addr() + 0x1856B18);
+-        let mod_res = if mod_key != 0 { gu!(0x152960, res_mgr, mod_key) } else { 0 };
+-        gu!(0x3071F8, part, mod_res);
+-        if mod_res != 0 {
+-            gu!(0x887660, mod_res);
+-        }
+-        gu!(0x307238, part, 0);
+-        gu!(0x307278, part, 0);
+-
+-        let is_offhand = u32::from(slot == 8);
+-        let disp = if equip_data != 0 {
+-            gu!(0x13F554, equip_data, u32::from(kind), model_id)
++        let mesh = if mod_key != 0 {
++            gu!(0x152960, res_mgr, mod_key)
+         } else {
+             0
+         };
+-        write::<u32>(part + 5028, disp);
+-        for (track, (fn_off, arg3)) in [
+-            (0x286C2C, 0u32),
+-            (0x286C2C, disp),
+-            (0x286E28, 0u32),
+-            (0x286E28, disp),
+-        ]
+-        .into_iter()
+-        .enumerate()
+-        {
+-            let key = gu!(fn_off, actor, u32::from(kind), arg3, is_offhand);
+-            let res = gu!(0x152960, res_mgr, key);
+-            gu!(0x3072B8, part, res, track as u32);
+-            if res != 0 {
+-                gu!(0x887660, res);
++        let resources = WeaponResources::load(actor, kind, part_slot, model_id, None);
++        resources.prepare(part, mesh);
++        if mesh != 0 {
++            gu!(0x887660, mesh);
++        }
++        Some(gu!(0x306E98, part, 4))
++    }
++}
++
++/// The eight non-mesh fields that GU 289670 passes to 307F18. Both
++/// appended table rows and SDK instances use the same native motion banks.
++/// Each 152960 lookup owns one reference, even when keys repeat.
++pub(crate) struct WeaponResources {
++    pub pwl: [u32; 3],
++    pub handles: [u32; 5],
++}
++
++impl WeaponResources {
++    pub(crate) const NONE: Self = Self { pwl: [0; 3], handles: [0; 5] };
++
++    /// A table without `pwl` keeps the first row: never the carrier's.
++    pub(crate) unsafe fn of(
++        actor: u32,
++        native: &crate::equipment::wide::Native,
++        hand: u32,
++    ) -> Self {
++        unsafe { Self::load(actor, native.kind, hand, 0, Some(native.pwl.unwrap_or_default())) }
++    }
++
++    pub(crate) unsafe fn load(
++        actor: u32,
++        kind: u8,
++        hand: u32,
++        model: u32,
++        declared: Option<mhgu_sdk::weapon::native::NativePlayerWeaponListEntry>,
++    ) -> Self {
++        unsafe {
++            let tables = read::<u32>(forge::mem::text_addr() + 0x1856b18);
++            let manager = read::<u32>(forge::mem::text_addr() + 0x18571e8);
++            let kind = u32::from(kind);
++            let pwl = match declared {
++                Some(row) => [row.gmk_mot_no, row.disp_type, row.carry_type],
++                None if tables != 0 => [
++                    gu!(0x13f554, tables, kind, model),
++                    gu!(0x13f594, tables, kind, model),
++                    gu!(0x13f5d4, tables, kind, model),
++                ],
++                None => [0; 3],
++            };
++            let mut handles = [0; 5];
++            if manager != 0 {
++                let keys = [
++                    gu!(0x286c2c, actor, kind, 0, hand),
++                    gu!(0x286c2c, actor, kind, pwl[0], hand),
++                    gu!(0x286e28, actor, kind, 0, hand),
++                    gu!(0x286e28, actor, kind, pwl[0], hand),
++                    gu!(0x287024, actor, kind, pwl[1]),
++                ];
++                handles = keys.map(|key| {
++                    if key == 0 {
++                        0
++                    } else {
++                        gu!(0x152960, manager, key)
++                    }
++                });
+             }
++            Self { pwl, handles }
+         }
+-        let carry = if equip_data != 0 {
+-            gu!(0x13F594, equip_data, u32::from(kind), model_id)
+-        } else {
+-            0
+-        };
+-        let sub_param = if equip_data != 0 {
+-            gu!(0x13F5D4, equip_data, u32::from(kind), model_id)
+-        } else {
+-            0
+-        };
+-        write::<u32>(part + 5032, carry);
+-        write::<u32>(part + 5036, sub_param);
+-        let carry_key = gu!(0x287024, actor, u32::from(kind), carry);
+-        let carry_res = gu!(0x152960, res_mgr, carry_key);
+-        gu!(0x3072F8, part, carry_res);
+-        if carry_res != 0 {
+-            gu!(0x887660, carry_res);
++    }
++
++    pub(crate) unsafe fn prepare(&self, part: u32, mesh: u32) {
++        unsafe {
++            gu!(0x3071f8, part, mesh);
++            gu!(0x307238, part, 0);
++            gu!(0x307278, part, 0);
++            write(part + 5028, self.pwl);
++            for (track, &handle) in self.handles[..4].iter().enumerate() {
++                gu!(0x3072b8, part, handle, track as u32);
++            }
++            gu!(0x3072f8, part, self.handles[4]);
++        }
++    }
++}
++
++impl Drop for WeaponResources {
++    fn drop(&mut self) {
++        for handle in self.handles {
++            if handle != 0 {
++                unsafe { gu!(0x887660, handle) };
++            }
+         }
+-        Some(gu!(0x306E98, part, 4))
+     }
+ }
+ 
 diff --git a/plugins/mhgu-sdk-runtime/src/equipment/scanner.rs b/plugins/mhgu-sdk-runtime/src/equipment/scanner.rs
 index cc68de7..10aeda1 100644
 --- a/plugins/mhgu-sdk-runtime/src/equipment/scanner.rs
@@ -105,6 +266,28 @@ index cc68de7..10aeda1 100644
      let equipment: &'static WeaponEquipment = Box::leak(Box::new(item.equipment));
      let levels: &'static [EquipmentLevel] = Box::leak(item.levels.into_boxed_slice());
  
+diff --git a/plugins/mhgu-sdk-runtime/src/equipment/tables.rs b/plugins/mhgu-sdk-runtime/src/equipment/tables.rs
+index ef9c292..120dd10 100644
+--- a/plugins/mhgu-sdk-runtime/src/equipment/tables.rs
++++ b/plugins/mhgu-sdk-runtime/src/equipment/tables.rs
+@@ -413,7 +413,7 @@ pub(super) unsafe fn write_weapon_base(
+         write_at::<u8>(row_ptr, 12, entry.snd_material);
+         write_at::<u8>(row_ptr, 13, entry.max_lv_for_limit); // overwritten in sub_13DDB0
+         write_at::<u8>(row_ptr, 14, entry.max_lv_for_limit);
+-        write_at::<u8>(row_ptr, 15, entry.rarity);
++        write_at::<u8>(row_ptr, 15, entry.rarity - 1); // GU counts from 0
+         write_at::<u32>(row_ptr, 16, entry.price);
+         write_at::<u8>(row_ptr, 20, entry.price_change_lv);
+         write_at::<u16>(row_ptr, variant.sort_offset(), entry.sort_id);
+@@ -612,7 +612,7 @@ pub(super) unsafe fn write_armor_series(
+         write_at::<u8>(row_ptr, 28, entry.unique_resist);
+         write_at::<u8>(row_ptr, 29, entry.unique_resist_id);
+         write_at::<[i8; 5]>(row_ptr, 30, entry.resist);
+-        write_at::<u8>(row_ptr, 115, entry.rarity);
++        write_at::<u8>(row_ptr, 115, entry.rarity - 1); // GU counts from 0
+         write_at::<u8>(row_ptr, 116, entry.max_lv);
+         write_at::<u8>(row_ptr, 117, entry.max_lv_for_limit);
+         write_at::<u8>(row_ptr, 118, entry.defense);
 diff --git a/plugins/mhgu-sdk-runtime/src/equipment/wide.rs b/plugins/mhgu-sdk-runtime/src/equipment/wide.rs
 index e5af14f..190d484 100644
 --- a/plugins/mhgu-sdk-runtime/src/equipment/wide.rs
@@ -899,6 +1082,32 @@ index 55e3154..40f559a 100644
      records::install(base);
      party::install();
      quest_equipment::install(base);
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/model.rs b/plugins/mhgu-sdk-runtime/src/weapon/model.rs
+index 5754b22..9ae36e8 100644
+--- a/plugins/mhgu-sdk-runtime/src/weapon/model.rs
++++ b/plugins/mhgu-sdk-runtime/src/weapon/model.rs
+@@ -262,15 +262,18 @@ unsafe fn bind(part: u32, args: *const [u32; 10]) -> u32 {
+             binding[2] = pwl.disp_type;
+             binding[3] = carry_type(native.kind, pwl.carry_type);
+         }
+-        binding[5..].fill(0);
+         // 307F18 calls 277830 before sizing motion layers and binding the mesh.
+         // Project the actual class for both slots, including a late offhand.
+         let bind_slot = |owner: u32, args: &[u32; 10]| {
+             let source = read(actor + 5060);
++            let mut row = *args;
+             if let Some(native) = definition.native && source != 0 && args[4] != 0 {
+-                inventory::with_weapon_kind(source, native.kind, || original!(owner, args))
++                let resources = crate::equipment::WeaponResources::of(actor, native, row[0]);
++                row[5..].copy_from_slice(&resources.handles);
++                inventory::with_weapon_kind(source, native.kind, || original!(owner, &row))
+             } else {
+-                original!(owner, args)
++                row[5..].fill(0);
++                original!(owner, &row)
+             }
+         };
+         let result = bind_slot(part, &binding);
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/model/part_motion.rs b/plugins/mhgu-sdk-runtime/src/weapon/model/part_motion.rs
 index fd446bc..6936ac6 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/model/part_motion.rs
@@ -912,6 +1121,118 @@ index fd446bc..6936ac6 100644
              return None;
          }
          let motion = gu!(0x53a058, actor);
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/model/parts.rs b/plugins/mhgu-sdk-runtime/src/weapon/model/parts.rs
+index ae49bf9..25b681c 100644
+--- a/plugins/mhgu-sdk-runtime/src/weapon/model/parts.rs
++++ b/plugins/mhgu-sdk-runtime/src/weapon/model/parts.rs
+@@ -1,5 +1,5 @@
+ //! Supply registered meshes at GU's weapon-part preparation stage.
+-use super::inventory::RegisteredEquipment;
++use super::inventory::{self, RegisteredEquipment};
+ use super::{active_display, equipment, gu, read, records, request_mesh, resource, set};
+ use crate::weapon::profile;
+ use alloc::collections::{BTreeMap, BTreeSet};
+@@ -34,17 +34,18 @@ unsafe fn selection(actor: u32) -> Option<RegisteredEquipment> {
+         .or_else(|| records::copied(manager + 12508)?.title_equipment())
+ }
+ 
+-unsafe fn supply(part: u32, mesh: u32) {
++unsafe fn supply(actor: u32, part: u32, hand: usize, mesh: u32, weapon: RegisteredEquipment) {
+     // 289670 consumes +4996 and releases the pending reference after binding.
+     // A zero mesh detaches the previous part for single-model weapons.
+     unsafe {
+-        gu!(0x3071f8, part, mesh);
+-        gu!(0x307238, part, 0);
+-        gu!(0x307278, part, 0);
+-        for track in 0..4 {
+-            gu!(0x3072b8, part, 0, track);
+-        }
+-        gu!(0x3072f8, part, 0);
++        // A stowed bowgun folds and a switch axe morphs with these motions.
++        let resources = match weapon.native {
++            Some(native) if mesh != 0 => {
++                crate::equipment::WeaponResources::of(actor, native, hand as u32)
++            }
++            _ => crate::equipment::WeaponResources::NONE,
++        };
++        resources.prepare(part, mesh);
+         if mesh != 0 {
+             gu!(0x306e98, part, 4);
+         } else {
+@@ -58,6 +59,22 @@ unsafe fn supply(part: u32, mesh: u32) {
+ unsafe fn request(actor: u32, slot: u32, number: u32) -> u32 {
+     // A new native request supersedes a timed-out slot, even for the same ID.
+     LATE.with(|jobs| jobs.remove(&(actor, slot)));
++    if (7..=8).contains(&slot)
++        && crate::equipment::wide::enabled()
++        && unsafe { read(actor + 5064) } <= 1
++        && let Some(native) = unsafe { active_display(actor) }.and_then(|w| w.definition.native)
++    {
++        // GU opens the class's common motion archives here. Preview hunters
++        // keep the retail path: `prepare` looks their weapon up unprojected.
++        let equipment = unsafe { read(actor + 5060) };
++        if equipment != 0 && unsafe { read(actor + 5068) } & 8 == 0 {
++            return unsafe {
++                inventory::with_weapon_kind(equipment, native.kind, || {
++                    original!(actor, slot, number)
++                })
++            };
++        }
++    }
+     if !(7..=8).contains(&slot) || unsafe { read(actor + 5064) } != 2 {
+         return original!(actor, slot, number);
+     }
+@@ -267,11 +284,18 @@ unsafe fn prepare(actor: u32, slot: u32, part: u32) -> u32 {
+             return unsafe { gu!(0x306e98, part, 6) };
+         }
+         let Some(weapon) = weapon else { return native() };
+-        let Some(model) = weapon.part_model(index) else { return native() };
++        // `request` opened the archives of the added weapon's class.
++        let fallback = || match weapon.native {
++            Some(added) if crate::equipment::wide::enabled() => unsafe {
++                inventory::with_weapon_kind(read(actor + 5060), added.kind, native)
++            },
++            _ => native(),
++        };
++        let Some(model) = weapon.part_model(index) else { return fallback() };
+         let mesh = match request_mesh(model) {
+             Load::Ready(mesh) => mesh,
+             Load::Pending => return 0,
+-            Load::Missing => return native(),
++            Load::Missing => return fallback(),
+         };
+         // GU may only have requested the primary. Its native bind also attaches
+         // a registered offhand, so prepare both before handing over the primary.
+@@ -280,7 +304,7 @@ unsafe fn prepare(actor: u32, slot: u32, part: u32) -> u32 {
+         {
+             return 0;
+         }
+-        unsafe { supply(part, mesh) };
++        unsafe { supply(actor, part, index, mesh, weapon) };
+         return 0;
+     }
+     if role != 2 {
+@@ -289,7 +313,8 @@ unsafe fn prepare(actor: u32, slot: u32, part: u32) -> u32 {
+     if REQUESTS.with(|jobs| jobs[index]) != Some((actor, part)) {
+         return native();
+     }
+-    let state = unsafe { selection(actor) }.map_or(Load::Missing, |w| {
++    let weapon = unsafe { selection(actor) };
++    let state = weapon.map_or(Load::Missing, |w| {
+         if let Some(model) = w.part_model(index) {
+             request_mesh(model)
+         } else if w.model.is_some() {
+@@ -302,8 +327,8 @@ unsafe fn prepare(actor: u32, slot: u32, part: u32) -> u32 {
+         return 0;
+     }
+     REQUESTS.with(|jobs| jobs[index] = None);
+-    if let Load::Ready(mesh) = state {
+-        unsafe { supply(part, mesh) };
++    if let (Load::Ready(mesh), Some(weapon)) = (state, weapon) {
++        unsafe { supply(actor, part, index, mesh, weapon) };
+     } else {
+         // Request the retail resources if the expanded request failed or the
+         // displayed slot changed. Stage 2 waits for those tickets as usual.
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/skills.rs b/plugins/mhgu-sdk-runtime/src/weapon/skills.rs
 new file mode 100644
 index 0000000..c46c185
@@ -1380,3 +1701,19 @@ index ba1b3ad..1fb1a93 100644
      }
      0
  }
+diff --git a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/upgrade.rs b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/upgrade.rs
+index 937204a..92aabb0 100644
+--- a/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/upgrade.rs
++++ b/plugins/mhgu-sdk-runtime/src/weapon/trade/menu/upgrade.rs
+@@ -259,6 +259,11 @@ pub(super) unsafe fn details(owner: u32, item: WeaponInstance) -> u32 {
+             ),
+             _ => src,
+         };
++        // Its list shares the forge list's header, which still names the last weapon seen there.
++        if let Some(entry) = inventory::definition(dst.0) {
++            put(owner + 11600, entry.equipment.rarity - 1);
++            put(owner + 11606, crate::weapon::menu::owned_count(dst.0).0 as u16);
++        }
+         if !comparing {
+             show(owner, 5, dst);
+         } else {
