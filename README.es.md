@@ -72,7 +72,7 @@ Las versiones de ZZF no llevan archivos de Capcom, así que los archivos del jug
 | | Para quién | Cómo |
 |---|---|---|
 | **1 · Hacerlos** | Para quien no le importe usar unas cuantas herramientas | [Hacer los archivos uno mismo](INSTALL.es.md#hacer-los-archivos-del-jugador-uno-mismo), paso a paso |
-| **2 · La página de archivos** | Para quien le dé pereza, o no los encuentre o no pueda hacerlos | <!-- OWNER: put the address of the page here and in README.md, INSTALL.md and INSTALL.es.md. -->Una página web para encontrarlos: próximamente |
+| **2 · La página de archivos** | Para quien le dé pereza, o no los encuentre o no pueda hacerlos | Una página web para encontrarlos: [ZZF Hunting Legacy](https://zzf-hunting-legacy.vercel.app/) |
 
 En los dos casos, el juego tiene que ser una copia propia.
 

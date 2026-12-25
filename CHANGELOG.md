@@ -2,7 +2,7 @@
 
 All notable changes to ZZF are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.5.0]
+## [0.5.0] - 2026-12-25
 
 The first version with content. It brings together everything planned from 0.2.0 to 0.5.0, and it stands alone: ZZF no longer needs Definitive Edition and does not run beside it.
 
