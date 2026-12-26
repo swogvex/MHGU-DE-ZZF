@@ -6,6 +6,7 @@ import zlib
 import pytest
 from fix_weapon_models import ENTRY, SIZE, fix_archive
 from prepare_voljang import (
+    ARENA,
     BOSS,
     BOSSES,
     LINK,
@@ -19,6 +20,7 @@ from prepare_voljang import (
     VOLCANO,
     VOLJANG,
     ZINOGRE,
+    alone_archive,
     change,
     entries,
     pack,
@@ -155,3 +157,22 @@ def test_a_quest_with_both_monsters() -> None:
     assert [(n, k, d) for n, (k, d) in files.items()] == entries(pack(files))
     with pytest.raises(ValueError, match="quest data"):
         pair_archive(pack({"q": (QUEST, quest(1, (5, 1, 1)))}), zinogre, 11020011)
+
+
+def test_voljang_alone_in_the_volcanic_arena() -> None:
+    name = "loc\\quest\\questData\\questData_11000012"
+    link = b"\0questData_11000012\0"
+    voljang = pack(
+        {
+            "quest\\boss\\setEmMain\\b_m16em111_00": (SPOT, bytes(32)),
+            name: (QUEST, quest(11000012, (VOLJANG, 80, 122))),
+            "loc\\quest\\questLink\\questLink_11000012": (LINK, link),
+        }
+    )
+    number = 11020013
+    files = alone_archive(voljang, number)
+    data = files[name.replace("11000012", "11020013")][1]
+    assert (struct.unpack_from("<I", data, 12)[0], data[20]) == (number, ARENA)
+    assert data[BOSSES + 5 : BOSSES + 7] == bytes((80, 105))
+    link = files["loc\\quest\\questLink\\questLink_11020013"][1]
+    assert link == b"\0questData_11020013\0"

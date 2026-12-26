@@ -81,6 +81,25 @@
         10158,
         10146
       ]
+    },
+    {
+      "quest_id": 11020013,
+      "category": "hub",
+      "star": 14,
+      "group": [
+        0,
+        0,
+        1
+      ],
+      "unlock": {
+        "kind": "mirror",
+        "quest_id": 11408
+      },
+      "required_species": 111,
+      "required_map": 72,
+      "icons": [
+        10158
+      ]
     }
   ]
 }

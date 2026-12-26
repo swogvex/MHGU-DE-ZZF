@@ -7,7 +7,8 @@ content/monster_reward/voljang.json fills. The texts are in content/quest_text/v
 Its G-star 4 quest also hits twice as hard as the game's own, and MHGU Recomp gives both quests
 half as much health again: this brings them to the level of the game's own quests. Both are sent
 to the game's volcano island (map 19), with its Cool Drinks. Two new quests join Voljang and Howling
-Zinogre in the Fortress Ruins (map 71), built like the game's own quests with two monsters.
+Zinogre in the Fortress Ruins (map 71), built like the game's own quests with two monsters. A third
+one is Voljang alone in Frontier's volcanic arena (map 72).
 The files are the player's own: neither folder belongs in this repository.
 """
 
@@ -41,7 +42,7 @@ POSITION = 0x14  # in a place
 SUPPLY_ROWS, SUPPLY_COUNT = 8, 40  # item and quantity
 COOL_DRINK = struct.pack("<2H", 23, 1)
 VOLCANO, VOLCANO_SPOT = 19, (226.0, -23.0, 2647.0)  # where the game's own quests put theirs
-RUINS = 71
+RUINS, ARENA = 71, 72
 # Rank 122 is x12.8. The game's G-star 4 quests go from 97 (x6.2) to 120, and Voljang's own hits
 # are about 40 % stronger than its monsters': 105 (x7.0) leaves it a little above their Rajang.
 # MHGU Recomp takes a quest number like 11000012 for a village quest and multiplies its health by
@@ -58,6 +59,8 @@ PAIRS = {
     11020011: (11000011, 11000002, True, 36, 69),
     11020012: (11000012, 11000003, False, 62, 105),
 }
+ALONE = {11020013: (11000012, 80, 105)}  # the G-star 4 quest again, free of that x1.5
+SOURCES = {x for pair in PAIRS.values() for x in pair[:2]} | {x for x, *_ in ALONE.values()}
 LOOSE = {QUEST: ".ext", LINK: ".qdl", MESSAGE: ".gmd"}  # files that also go outside the archive
 
 
@@ -158,6 +161,25 @@ def pair_data(data: bytes, quest: int, zinogre: bytes) -> bytes:
     return bytes(out)
 
 
+def alone_archive(voljang: bytes, quest: int) -> dict[str, tuple[int, bytes]]:
+    """What the archive of Voljang's quest in the volcanic arena holds, by name."""
+    source, health, attack = ALONE[quest]
+    old, new = str(source), str(quest)
+    out = {}
+    for theirs, kind, original in entries(voljang):
+        name, content = theirs, original
+        if kind in LOOSE:
+            name = name.replace(old, new)
+            content = content.replace(old.encode(), new.encode())
+        if kind == QUEST:
+            data = bytearray(content)
+            struct.pack_into("<I", data, QUEST_ID, quest)
+            data[MAP], data[HEALTH], data[ATTACK] = ARENA, health, attack
+            content = bytes(data)
+        out[name] = (kind, change(name, kind, content))
+    return out
+
+
 def pair_archive(voljang: bytes, zinogre: bytes, quest: int) -> dict[str, tuple[int, bytes]]:
     """What the archive of a quest with both monsters holds, by name."""
     theirs = entries(zinogre)
@@ -225,9 +247,10 @@ def main() -> int:
         files.append(source / f"loc/arc/quest/q{quest}.arc")
         files += [source / f"{x}/quest/questData/questData_{quest}_{x}.gmd" for x in texts]
     done = {file.relative_to(source): prepared(str(file), file.read_bytes()) for file in files}
-    for number, (voljang, zinogre, *_) in PAIRS.items():
-        both = [(source / f"loc/arc/quest/q{x}.arc").read_bytes() for x in (voljang, zinogre)]
-        inside = pair_archive(both[0], both[1], number)
+    archives = {x: (source / f"loc/arc/quest/q{x}.arc").read_bytes() for x in SOURCES}
+    made = {q: pair_archive(archives[a], archives[b], q) for q, (a, b, *_) in PAIRS.items()}
+    made |= {q: alone_archive(archives[a], q) for q, (a, *_) in ALONE.items()}
+    for number, inside in made.items():
         done[Path(f"loc/arc/quest/q{number}.arc")] = pack(inside)
         for entry, (kind, data) in inside.items():
             if kind in LOOSE:

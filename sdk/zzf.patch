@@ -1,8 +1,8 @@
 diff --git a/plugins/frontier-maps/src/lib.rs b/plugins/frontier-maps/src/lib.rs
-index 10626d8..1e4e9b4 100644
+index 10626d8..97c3710 100644
 --- a/plugins/frontier-maps/src/lib.rs
 +++ b/plugins/frontier-maps/src/lib.rs
-@@ -10,18 +10,18 @@ struct Map {
+@@ -10,18 +10,32 @@ struct Map {
  }
  
  const MAPS: &[Map] = &[Map {
@@ -28,6 +28,20 @@ index 10626d8..1e4e9b4 100644
 +        Some(c"Fortress Ruins"),
 +        Some(c"要塞遺跡"),
 +        Some(c"要塞遗迹"),
++    ],
++}, Map {
++    id: MapId(72),
++    areas: 2,
++    names: [
++        Some(c"Volcanic Arena"),
++        Some(c"Volcanic Arena"),
++        Some(c"Volcanic Arena"),
++        Some(c"Arena volcánica"),
++        Some(c"Volcanic Arena"),
++        Some(c"Volcanic Arena"),
++        Some(c"Volcanic Arena"),
++        Some(c"Volcanic Arena"),
++        Some(c"Volcanic Arena"),
      ],
  }];
  

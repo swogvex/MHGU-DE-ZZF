@@ -185,6 +185,7 @@ def test_voljang_items_quests_and_rewards_fit_the_game() -> None:
         11000012: 14,
         11020011: 7,
         11020012: 14,
+        11020013: 14,
     }
     for texts in table("quest_text").values():
         assert set(texts) == languages

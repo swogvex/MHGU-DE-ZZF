@@ -174,5 +174,49 @@
       "objective": "讨伐红莲狮子和极吼雷狼龙",
       "description": "我只是想画张遗迹的地图啊！\n两头怪物在中庭碰上了，\n一头挥拳生火，\n一头嚎叫引雷，谁都不肯走，\n还会攻击踏进去的人，\n也就是你。别被它们夹击，\n顺便帮我把地图捡回来。"
     }
+  },
+  "11020013": {
+    "eng": {
+      "title": "The Forge Beneath the Clouds",
+      "client": "Curious Blacksmith",
+      "objective": "Slay a Voljang",
+      "description": "No furnace of mine burns this hot. At\nnight I see sparks over the old lava\nfields, and I hear a hammer. It's no\nsmith: it's a Voljang, beating the\nground with its fists! Bring me what\nis left of it, hunter. I want to know\nwhat such a fire can forge."
+    },
+    "fre": {
+      "title": "La forge sous les nuages",
+      "client": "Forgeronne curieuse",
+      "objective": "Tuer 1 Voljang",
+      "description": "Aucun de mes fours ne chauffe autant.\nLa nuit, je vois des étincelles sur les\nchamps de lave et j'entends un marteau.\nCe n'est pas un forgeron : c'est un\nVoljang qui frappe le sol ! Rapportez\nce qu'il en reste. Je veux savoir ce\nqu'un tel feu peut forger."
+    },
+    "spa": {
+      "title": "La forja bajo las nubes",
+      "client": "Herrera curiosa",
+      "objective": "Abate un Voljang",
+      "description": "Ningún horno mío quema tanto. De noche\nveo chispas sobre los viejos campos de\nlava y oigo un martillo. No es ningún\nherrero: ¡es un Voljang que golpea el\nsuelo con los puños! Tráeme lo que\nquede de él. Quiero saber qué se puede\nforjar con un fuego así."
+    },
+    "ger": {
+      "title": "Die Schmiede unter den Wolken",
+      "client": "Neugierige Schmiedin",
+      "objective": "Erlege einen Voljang.",
+      "description": "Keiner meiner Öfen brennt so heiß.\nNachts sehe ich Funken über den alten\nLavafeldern und höre einen Hammer.\nDas ist kein Schmied, sondern ein\nVoljang, der auf den Boden schlägt!\nBring mir, was von ihm übrig bleibt.\nWas so ein Feuer wohl schmieden kann?"
+    },
+    "ita": {
+      "title": "La forgia sotto le nubi",
+      "client": "Fabbra curiosa",
+      "objective": "Uccidi un Voljang",
+      "description": "Nessuno dei miei forni scalda tanto.\nDi notte vedo scintille sui vecchi\ncampi di lava e sento un martello. Non\nè un fabbro: è un Voljang che colpisce\nil suolo coi pugni! Portami ciò che ne\nresta, cacciatore. Voglio sapere cosa\nsi può forgiare con un fuoco simile."
+    },
+    "chT": {
+      "title": "雲下的熔爐",
+      "client": "好奇的鐵匠",
+      "objective": "討伐1頭紅蓮獅子",
+      "description": "我的爐子從沒這麼熱過。\n夜裡，古老的熔岩地上\n火花四濺，還傳來錘聲。\n那不是鐵匠，\n而是用雙拳捶地的紅蓮獅子！\n獵人，把牠的素材帶回來，\n我想看看能打造出什麼。"
+    },
+    "chS": {
+      "title": "云下的熔炉",
+      "client": "好奇的铁匠",
+      "objective": "讨伐1头红莲狮子",
+      "description": "我的炉子从没这么热过。\n夜里，古老的熔岩地上\n火花四溅，还传来锤声。\n那不是铁匠，\n而是用双拳捶地的红莲狮子！\n猎人，把它的素材带回来，\n我想看看能打造出什么。"
+    }
   }
 }
