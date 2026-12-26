@@ -167,9 +167,8 @@ def alone_archive(voljang: bytes, quest: int) -> dict[str, tuple[int, bytes]]:
     old, new = str(source), str(quest)
     out = {}
     for theirs, kind, original in entries(voljang):
-        name, content = theirs, original
+        name, content = theirs.replace(old, new), original
         if kind in LOOSE:
-            name = name.replace(old, new)
             content = content.replace(old.encode(), new.encode())
         if kind == QUEST:
             data = bytearray(content)
@@ -188,9 +187,8 @@ def pair_archive(voljang: bytes, zinogre: bytes, quest: int) -> dict[str, tuple[
     old, new = str(PAIRS[quest][0]), str(quest)
     out = {}
     for source, kind, original in entries(voljang):
-        name, content = source, original
+        name, content = source.replace(old, new), original
         if kind in LOOSE:
-            name = name.replace(old, new)
             content = content.replace(old.encode(), new.encode())
         if kind == QUEST:
             content = pair_data(content, quest, data)

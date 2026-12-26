@@ -70,7 +70,10 @@ MAPS_PATH = "romfs/nativeNX/plugins/frontier_maps.nro"
 # ZZF's title picture (tools/make_title.py), where plugin/src/title.c points the Press A screen.
 TITLE_PATH = "romfs/nativeNX/zzf/title.tex"
 # The monsters' icons, where their plugins look for them.
-ICONS = {"voljang.png": "romfs/nativeNX/GUI/frontier/species/em111_00.tex"}
+ICONS = {
+    "voljang.png": "romfs/nativeNX/GUI/frontier/species/em111_00.tex",
+    "howling_zinogre.png": "romfs/nativeNX/GUI/frontier/species/em057_11.tex",
+}
 # The tables the MHGU SDK reads (weapons, styles, texts); in the repository, without game folders.
 CONTENT = ROOT / "content"
 CONTENT_PATH = "romfs/nativeNX/table"

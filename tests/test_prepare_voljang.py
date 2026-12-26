@@ -133,6 +133,7 @@ def test_a_quest_with_both_monsters() -> None:
             f"loc\\quest\\questData\\{name}": (QUEST, quest(11000011, (VOLJANG, 47, 69))),
             "loc\\quest\\questLink\\questLink_11000011": (LINK, bytes(308)),
             f"spa\\quest\\questData\\{name}_spa": (MESSAGE, lines),
+            "quest\\supp\\supp_11000011": (SUPPLIES, bytes(168)),
         }
     )
     zinogre = pack(
@@ -144,6 +145,7 @@ def test_a_quest_with_both_monsters() -> None:
     number = 11020011
     files = pair_archive(voljang, zinogre, number)
     assert not any("11000011" in name for name in files)
+    assert "quest\\supp\\supp_11020011" in files
     assert "quest\\boss\\setEmMain\\b_m70em057_11" in files
     data = files["loc\\quest\\questData\\questData_11020011"][1]
     assert struct.unpack_from("<I", data, 12)[0] == number
@@ -167,6 +169,7 @@ def test_voljang_alone_in_the_volcanic_arena() -> None:
             "quest\\boss\\setEmMain\\b_m16em111_00": (SPOT, bytes(32)),
             name: (QUEST, quest(11000012, (VOLJANG, 80, 122))),
             "loc\\quest\\questLink\\questLink_11000012": (LINK, link),
+            "quest\\supp\\supp_11000012": (SUPPLIES, bytes(168)),
         }
     )
     number = 11020013
@@ -176,3 +179,4 @@ def test_voljang_alone_in_the_volcanic_arena() -> None:
     assert data[BOSSES + 5 : BOSSES + 7] == bytes((80, 105))
     link = files["loc\\quest\\questLink\\questLink_11020013"][1]
     assert link == b"\0questData_11020013\0"
+    assert "quest\\supp\\supp_11020013" in files  # the link asks for it: else the blue box is empty
