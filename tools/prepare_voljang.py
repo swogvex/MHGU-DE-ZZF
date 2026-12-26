@@ -9,6 +9,7 @@ half as much health again: this brings them to the level of the game's own quest
 to the game's volcano island (map 19), with its Cool Drinks. Two new quests join Voljang and Howling
 Zinogre in the Fortress Ruins (map 71), built like the game's own quests with two monsters. A third
 one is Voljang alone in Frontier's volcanic arena (map 72).
+mhgu-mods gives Howling Zinogre's G Rank carves in High Rank too: there it gets the High Rank ones.
 The files are the player's own: neither folder belongs in this repository.
 """
 
@@ -26,6 +27,7 @@ QUEST = 0x1BBFD18E  # a quest's data (.ext), its links (.qdl), where a monster s
 LINK = 0x00E0BB1C
 SPOT = 0x2553701D
 SUPPLIES = 0x54539AEE  # and what the blue box holds
+CARVES = 0x33A84E14  # and what a monster's body and tail give
 ROWS = 77  # where the break rows of a .dtp start: part, hits, hits, reward slot
 BREAKS = {(0, 2): 1, (2, 1): 2, (1, 1): 2, (6, 2): 3}  # head, one arm, other arm, tail
 LABEL = 40  # where the label of a .gmd starts; the texts follow it
@@ -39,6 +41,16 @@ ARRIVALS = 179  # rows of 5: when a monster comes (0 there from the start, 2 aft
 VOLJANG, ZINOGRE = 0x6F, 0xB39
 VOLJANG_SPOT, ZINOGRE_SPOT = "em111_00", "b_m70em057_11"  # how their places end
 POSITION = 0x14  # in a place
+HIGH_CARVES, FIRST_CARVE = "_s2_em057_11", 26  # rows of 4: chance, how many, item
+HIGH_ITEM = {  # Zinogre's G Rank material: its High Rank one
+    1240: 1239,
+    1243: 1242,
+    1246: 1245,
+    1249: 1248,
+    1251: 1250,
+    1254: 1253,
+    1257: 1256,
+}
 SUPPLY_ROWS, SUPPLY_COUNT = 8, 40  # item and quantity
 COOL_DRINK = struct.pack("<2H", 23, 1)
 VOLCANO, VOLCANO_SPOT = 19, (226.0, -23.0, 2647.0)  # where the game's own quests put theirs
@@ -73,6 +85,8 @@ def entries(archive: bytes) -> list[tuple[str, int, bytes]]:
         return data
 
     fix_archive(archive, keep)
+    if len(found) != struct.unpack_from("<H", archive, 6)[0]:
+        raise ValueError("an archive entry is not compressed as the game does")
     return found
 
 
@@ -130,6 +144,14 @@ def moved(data: bytes, spot: tuple[float, float, float]) -> bytes:
     return data[:POSITION] + struct.pack("<3f", *spot) + data[POSITION + 12 :]
 
 
+def high_rank_carves(data: bytes) -> bytes:
+    out = bytearray(data)
+    for at in range(FIRST_CARVE + 2, len(data) - 1, 4):
+        (item,) = struct.unpack_from("<H", data, at)
+        struct.pack_into("<H", out, at, HIGH_ITEM.get(item, item))
+    return bytes(out)
+
+
 def cool_drinks(data: bytes) -> bytes:
     """Four Cool Drinks in the first free rows of the blue box, as the game does on that map."""
     rows = [SUPPLY_ROWS + 4 * i for i in range(SUPPLY_COUNT)]
@@ -172,6 +194,8 @@ def alone_archive(voljang: bytes, quest: int) -> dict[str, tuple[int, bytes]]:
             content = content.replace(old.encode(), new.encode())
         if kind == QUEST:
             data = bytearray(content)
+            if data[BOSSES] != VOLJANG:
+                raise ValueError("not the quest data ZZF knows")
             struct.pack_into("<I", data, QUEST_ID, quest)
             data[MAP], data[HEALTH], data[ATTACK] = ARENA, health, attack
             content = bytes(data)
@@ -205,7 +229,7 @@ def pair_archive(voljang: bytes, zinogre: bytes, quest: int) -> dict[str, tuple[
 
 
 def change(name: str, kind: int, data: bytes) -> bytes:
-    if kind == PARTS:
+    if kind == PARTS and "em057_11" not in name:  # Zinogre's breaks have their slots already
         return reward_breaks(data)
     if kind == QUEST:
         return quest_data(data)
@@ -214,6 +238,8 @@ def change(name: str, kind: int, data: bytes) -> bytes:
         return quest_text(data, json.loads(TEXTS.read_text(encoding="utf-8"))[quest][language])
     if kind == SPOT and name.endswith(VOLJANG_SPOT):
         return moved(data, VOLCANO_SPOT)
+    if kind == CARVES and name.endswith(HIGH_CARVES):
+        data = high_rank_carves(data)
     if kind == SUPPLIES:
         return cool_drinks(data)
     return data
@@ -224,7 +250,7 @@ def prepared(path: str, data: bytes) -> bytes:
     kind = QUEST if file.suffix == ".ext" else MESSAGE
     out = fix_archive(data, change) if file.suffix == ".arc" else change(file.stem, kind, data)
     if out == data:
-        raise ValueError(f"{path}: nothing to change, is it an original Voljang file?")
+        raise ValueError(f"{path}: nothing to change, is it an original mhgu-mods file?")
     return out
 
 
@@ -238,7 +264,7 @@ def main() -> int:
         print("the output folder must be another one")
         return 2
     quests = json.loads(TEXTS.read_text(encoding="utf-8"))
-    files = [source / "arc/enemy/em111_00.arc"]
+    files = [source / "arc/enemy/em111_00.arc", source / "arc/enemy/em057_11.arc"]
     files += [source / f"loc/quest/questData/questData_{quest}.ext" for quest in RANKS]
     for quest in map(str, RANKS):
         texts = quests[quest]
@@ -253,6 +279,9 @@ def main() -> int:
         for entry, (kind, data) in inside.items():
             if kind in LOOSE:
                 done[Path(entry.replace("\\", "/") + LOOSE[kind])] = data
+    root = target.resolve()
+    if not all((root / name).resolve().is_relative_to(root) for name in done):
+        raise ValueError("a quest archive names a file outside the output folder")
     for name, data in done.items():  # written only once every file is right
         (target / name).parent.mkdir(parents=True, exist_ok=True)
         (target / name).write_bytes(data)

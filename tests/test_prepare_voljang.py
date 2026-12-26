@@ -9,6 +9,7 @@ from prepare_voljang import (
     ARENA,
     BOSS,
     BOSSES,
+    CARVES,
     LINK,
     MESSAGE,
     PARTS,
@@ -159,6 +160,23 @@ def test_a_quest_with_both_monsters() -> None:
     assert [(n, k, d) for n, (k, d) in files.items()] == entries(pack(files))
     with pytest.raises(ValueError, match="quest data"):
         pair_archive(pack({"q": (QUEST, quest(1, (5, 1, 1)))}), zinogre, 11020011)
+
+
+def test_zinogre_gives_high_rank_carves_in_high_rank() -> None:
+    rows = struct.pack("<26x2BH2BH4B", 12, 1, 1240, 68, 1, 1251, 255, 255, 0, 0)
+    high = change("enemy\\hagi\\hagi_s2_em057_11", CARVES, rows)
+    assert struct.unpack("<26x2BH2BH4B", high) == (12, 1, 1239, 68, 1, 1250, 255, 255, 0, 0)
+    assert change("enemy\\hagi\\hagi_s4_em057_11", CARVES, rows) == rows
+
+
+def test_a_quest_archive_must_be_whole_and_voljang_s() -> None:
+    archive = bytearray(pack({"q": (QUEST, quest(11000012, (5, 1, 1)))}))
+    with pytest.raises(ValueError, match="quest data"):
+        alone_archive(bytes(archive), 11020013)
+    (at,) = struct.unpack_from("<I", archive, (8 if archive[8] else 12) + 76)
+    archive[at] = 0
+    with pytest.raises(ValueError, match="compressed"):
+        entries(bytes(archive))
 
 
 def test_voljang_alone_in_the_volcanic_arena() -> None:

@@ -201,3 +201,15 @@ def test_voljang_items_quests_and_rewards_fit_the_game() -> None:
             assert sum(entry["weight"] for entry in group["entries"]) == FULL
             for entry in group["entries"]:  # High Rank pays High Rank materials
                 assert (items[entry["item"]]["rarity"] in G_RANK) == (row["rank"] == G4)
+
+
+def test_howling_zinogre_s_breaks_pay_no_g_rank_material_in_high_rank() -> None:
+    g_rank = {1240, 1243, 1246, 1249, 1251, 1254, 1257}  # GU's Zinogre Cortex to Skymerald
+    path = CONTENT / "monster_reward" / "howling_zinogre.json"
+    rewards = json.loads(path.read_text(encoding="utf-8"))["rewards"]
+    assert [row["rank"] for row in rewards] == [2, G4]
+    for row in rewards:
+        for group in row["groups"]:
+            assert sum(entry["weight"] for entry in group["entries"]) == FULL
+            paid = {entry["item"] for entry in group["entries"]}
+            assert bool(paid & g_rank) == (row["rank"] == G4)
