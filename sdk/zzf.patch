@@ -587,7 +587,7 @@ index 0000000..41b1242
 +    CODES[language()]
 +}
 diff --git a/plugins/mhgu-sdk-runtime/src/monster.rs b/plugins/mhgu-sdk-runtime/src/monster.rs
-index e7c040e..23c5bca 100644
+index e7c040e..af47f6a 100644
 --- a/plugins/mhgu-sdk-runtime/src/monster.rs
 +++ b/plugins/mhgu-sdk-runtime/src/monster.rs
 @@ -8,6 +8,7 @@ use core::{
@@ -598,7 +598,7 @@ index e7c040e..23c5bca 100644
      monster::{
          ActionDecision, ActionId, BehaviorEvent, MonsterKind, MonsterSelector, TransitionMode,
          behavior::{
-@@ -661,6 +662,89 @@ unsafe fn action_dispatch(actor: u32, group: u32, slot: i32, mode: i32, extra: i
+@@ -661,6 +662,118 @@ unsafe fn action_dispatch(actor: u32, group: u32, slot: i32, mode: i32, extra: i
      }
  }
  
@@ -629,11 +629,11 @@ index e7c040e..23c5bca 100644
 +    ctx.schedule_emc();
 +}
 +
-+// GU's A134C keeps a slain monster 3600 frames in a quest with waves, then closes its carves, fades
-+// it out and removes it: only then does the next wave come. The death of a ported monster stops at
-+// its first stage, so its body would stay and hold the next one back for good.
++// GU's A134C keeps a slain monster one minute, or three (68E68), then closes its carves, fades it out
++// and removes it: in a quest with waves only then does the next one come. The death of a ported
++// monster stops at its first stage, so its body would stay and hold the next one back for good.
 +unsafe fn remove_body(ctx: &MonsterContext<'_>, actor: u32) {
-+    const WAVES: u32 = 0x4_0108; // the quests 68E68 gives that time to
++    const WAVES: u32 = 0x4_0108;
 +    const PARTS: [u32; 3] = [0x7720, 0x8c10, 0xa100]; // the body's pieces that fade by themselves
 +    let base = forge::mem::text_addr() as u32;
 +    let field = |at: u32| at as *mut u8;
@@ -641,7 +641,6 @@ index e7c040e..23c5bca 100644
 +    if quest == 0
 +        || ctx.current_action().group != 11
 +        || !crate::species::registered(ctx.kind())
-+        || unsafe { *((quest + 0xb8) as *const u32) } & WAVES == 0
 +    {
 +        return;
 +    }
@@ -653,7 +652,9 @@ index e7c040e..23c5bca 100644
 +    let timer = (status + 0x1bc) as *mut f32;
 +    unsafe {
 +        if *stage == 0 {
-+            *timer = 3600.;
++            let waves = *((quest + 0xb8) as *const u32) & WAVES != 0;
++            let long = !waves && *field(quest + 0x5f) != 0;
++            *timer = if long { 10800. } else { 3600. };
 +            *stage = 1;
 +            return;
 +        }
@@ -685,10 +686,38 @@ index e7c040e..23c5bca 100644
 +    }
 +}
 +
++// A monster's hit on another one. Measured over 3.5 minutes: GU's own monsters deal each other some
++// 530, Voljang 500 to 1200, but Howling Zinogre 3700 (his lightning hits many times), so Voljang
++// died without the hunter. This brings him near GU's. Hits on hunters do not go through here.
++#[forge::hook(offset = 0x172bf0)]
++unsafe fn hit_monster(
++    manager: u32,
++    hit: u32,
++    target: u32,
++    point: u32,
++    from: u32,
++    to: u32,
++    part: u32,
++) -> u32 {
++    // whose hit it is, as 172C60 finds it: the monster itself, or the one that threw the shell
++    let monster = |kind: u32, owner: u32| unsafe {
++        (*((hit + kind) as *const u8) == 1).then(|| *((hit + owner) as *const u32))
++    };
++    let owner = monster(16, 12).or_else(|| monster(110, 112)).unwrap_or(0);
++    let power = (hit + 56) as *mut i16;
++    let own = unsafe { *power };
++    let kind = unsafe { MonsterContext::from_raw(owner) }.map(|c| c.kind().0);
++    let share = if kind == Some(HOWLING_ZINOGRE) { 6 } else { 1 };
++    unsafe { *power = own / share };
++    let result = original!(manager, hit, target, point, from, to, part);
++    unsafe { *power = own };
++    result
++}
++
  // AD7B4 calls this once per enabled simulation frame after the actor is initialized.
  #[forge::hook(offset = 0xadb3c)]
  unsafe fn enemy_update(actor: u32) {
-@@ -690,6 +774,8 @@ unsafe fn enemy_update(actor: u32) {
+@@ -690,6 +803,8 @@ unsafe fn enemy_update(actor: u32) {
          is_new_actor = true;
      }
  
@@ -697,6 +726,14 @@ index e7c040e..23c5bca 100644
      if let Some(hooks) = state.match_hooks(&ctx) {
          if let Some(from) = area_changed_from {
              if let Some(on_event) = hooks.on_event {
+@@ -1334,6 +1449,7 @@ pub(super) fn install(base: u32) {
+     }
+     forge::install_hook!(base, action_dispatch);
+     forge::install_hook!(base, enemy_update);
++    forge::install_hook!(base, hit_monster);
+     forge::install_hook!(base, enemy_cmd_tables);
+     forge::install_hook!(base, emc_interpret);
+     forge::install_hook!(base, enemy_dtor);
 diff --git a/plugins/mhgu-sdk-runtime/src/save/fs.rs b/plugins/mhgu-sdk-runtime/src/save/fs.rs
 index b65b494..6bc1821 100644
 --- a/plugins/mhgu-sdk-runtime/src/save/fs.rs
