@@ -9,7 +9,7 @@ The first maps from Frontier. **This version needs new player files:** put them 
 ### Added
 
 - **Two Frontier maps:** the Fortress Ruins, with its whole camp (tent, bed, both boxes, fire and decoration), and Frontier's volcanic arena.
-- **Howling Zinogre**, beside Voljang in two hunts: "When Thunder Answers Fire" (Hub 7★), one after the other, and "A Storm of Fire and Thunder" (Pub G★4), both at once. Breaking its parts gives the game's Zinogre materials. It has its own icon.
+- **Howling Zinogre**, beside Voljang in two hunts: "When Thunder Answers Fire" (Hub 7★), one after the other with a minute to carve in between, and "A Storm of Fire and Thunder" (Pub G★4), both at once. Breaking its parts gives the game's Zinogre materials. It has its own icon.
 - **"The Forge Beneath the Clouds"** (Pub G★4), a Voljang hunt in the volcanic arena.
 - **Volja Kaldera**, Voljang's Accel Axe, from High Rank to the end of G Rank. Frontier has none: this one is ZZF's own design.
 

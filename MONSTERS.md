@@ -21,7 +21,7 @@ A horned black lion with fire in its blood. **In ZZF since 0.5.0.**
 | **Fists of Fire** | Hunters Hub 7★ | Slay a Voljang | At HR 7, with the 7★ Hub quests |
 | **The Lion That Swallowed the Sun** | Hunters' Pub G★4 | Slay a Voljang | At HR 12, with the G★4 quests |
 | **The Forge Beneath the Clouds** | Hunters' Pub G★4 | Slay a Voljang | With the quest above (new in 0.6.0) |
-| **When Thunder Answers Fire** | Hunters Hub 7★ | Slay Voljang and Howling Zinogre, one after the other | At HR 7 (new in 0.6.0) |
+| **When Thunder Answers Fire** | Hunters Hub 7★ | Slay Voljang and Howling Zinogre, one after the other, with a minute to carve in between | At HR 7 (new in 0.6.0) |
 | **A Storm of Fire and Thunder** | Hunters' Pub G★4 | Slay Voljang and Howling Zinogre, both at once | At HR 12 (new in 0.6.0) |
 
 **Where he lives:** the first two quests are in the game's volcano, Ingle Isle; The Forge Beneath the Clouds, in Frontier's volcanic arena; the hunts with two monsters, in Frontier's Fortress Ruins. Like the game's own quests in a single arena, they leave no map in the blue box.

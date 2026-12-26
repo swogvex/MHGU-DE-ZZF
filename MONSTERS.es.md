@@ -21,7 +21,7 @@ Un león negro con cuernos y fuego en la sangre. **En ZZF desde la 0.5.0.**
 | **Puños de fuego** | Campamento de cazadores 7★ | Abate un Voljang | Con RC 7, junto a las misiones de campamento de 7★ |
 | **El león que se tragó el sol** | Taberna de cazadores G★4 | Abate un Voljang | Con RC 12, junto a las misiones de G★4 |
 | **La forja bajo las nubes** | Taberna de cazadores G★4 | Abate un Voljang | Con la misión anterior (nueva en la 0.6.0) |
-| **Cuando el trueno responde** | Campamento de cazadores 7★ | Abate a Voljang y Howling Zinogre, uno tras otro | Con RC 7 (nueva en la 0.6.0) |
+| **Cuando el trueno responde** | Campamento de cazadores 7★ | Abate a Voljang y Howling Zinogre, uno tras otro, con un minuto para extraer materiales | Con RC 7 (nueva en la 0.6.0) |
 | **Tormenta de fuego y trueno** | Taberna de cazadores G★4 | Abate a Voljang y Howling Zinogre, los dos a la vez | Con RC 12 (nueva en la 0.6.0) |
 
 **Dónde vive:** las dos primeras misiones son en el volcán del juego, la Isla Ingel; La forja bajo las nubes, en la arena volcánica de Frontier; las cacerías con dos monstruos, en las Ruinas del fuerte de Frontier. Como en las misiones del propio juego que tienen una sola arena, en el cofre azul no hay mapa.

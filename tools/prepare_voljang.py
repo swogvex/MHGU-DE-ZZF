@@ -32,12 +32,13 @@ ROWS = 77  # where the break rows of a .dtp start: part, hits, hits, reward slot
 BREAKS = {(0, 2): 1, (2, 1): 2, (1, 1): 2, (6, 2): 3}  # head, one arm, other arm, tail
 LABEL = 40  # where the label of a .gmd starts; the texts follow it
 LINES = 7  # texts of a quest
-QUEST_ID, MAP = 12, 20  # in a quest's data
+QUEST_ID, KIND, MAP = 12, 16, 20  # in a quest's data; kind 5 has waves
 BOTH = 29  # 1: both objectives are needed
 FIRST, SECOND = 31, 36  # objectives: kind, monster, how many
 BOSSES, BOSS = 100, 13  # rows: monster, ...
 HEALTH, ATTACK = 105, 106  # the first row's ranks: rows of the game's em_nando_tbl
-ARRIVALS = 179  # rows of 5: when a monster comes (0 there from the start, 2 after a kill)
+WAVES = 178  # how many monsters each wave brings: 0 is one at a time
+ARRIVALS = 179  # rows of 5: when a monster comes (0: from the start or with its wave)
 VOLJANG, ZINOGRE = 0x6F, 0xB39
 VOLJANG_SPOT, ZINOGRE_SPOT = "em111_00", "b_m70em057_11"  # how their places end
 POSITION = 0x14  # in a place
@@ -64,8 +65,8 @@ RANKS = {  # quest: rank: mhgu-mods' value, ZZF's
     11000011: {HEALTH: (47, 30)},
     11000012: {HEALTH: (80, 52), ATTACK: (122, 105)},
 }
-# New quest: Voljang's quest and Zinogre's it is made from, whether Zinogre waits for Voljang's
-# death, health and attack. Recomp leaves these numbers alone; the ranks are the middle of the
+# New quest: Voljang's quest and Zinogre's it is made from, whether Zinogre is a second wave,
+# health and attack. Recomp leaves these numbers alone; the ranks are the middle of the
 # game's own quests with two monsters: 7-star (36 health) and G-star 4 (62 health, 105 attack).
 PAIRS = {
     11020011: (11000011, 11000002, True, 36, 69),
@@ -176,8 +177,9 @@ def pair_data(data: bytes, quest: int, zinogre: bytes) -> bytes:
     struct.pack_into("<BHB", out, SECOND, 1, ZINOGRE, 1)
     out[BOSSES + BOSS : BOSSES + 2 * BOSS] = row
     out[ARRIVALS : ARRIVALS + 10] = bytes(10)
-    if waits:
-        struct.pack_into("<BHB", out, ARRIVALS + 5, 2, VOLJANG, 1)
+    if waits:  # as the game's arena quests: hunt all, and each comes once the body before is gone
+        out[KIND], out[BOTH], out[WAVES] = 5, 0, 0
+        out[FIRST : FIRST + 9] = bytes((3,)).ljust(9, b"\0")
     for at in (HEALTH, HEALTH + BOSS):
         out[at : at + 2] = bytes((health, attack))
     return bytes(out)

@@ -26,6 +26,7 @@ from prepare_voljang import (
     entries,
     pack,
     pair_archive,
+    pair_data,
     prepared,
 )
 from test_fix_weapon_models import archive
@@ -150,12 +151,17 @@ def test_a_quest_with_both_monsters() -> None:
     assert "quest\\boss\\setEmMain\\b_m70em057_11" in files
     data = files["loc\\quest\\questData\\questData_11020011"][1]
     assert struct.unpack_from("<I", data, 12)[0] == number
-    assert (data[20], data[29]) == (RUINS, 1)
-    assert struct.unpack_from("<BHBxBHB", data, 31) == (1, VOLJANG, 1, 1, ZINOGRE, 1)
+    # Zinogre waits: a quest with waves, hunt all, one monster at a time
+    assert (data[16], data[20], data[29], data[178]) == (5, RUINS, 0, 0)
+    assert data[31:40] == b"\3" + bytes(8)
     assert [data[BOSSES + BOSS * i + 5 : BOSSES + BOSS * i + 7] for i in (0, 1)] == [
         b"\x24\x45"
     ] * 2
-    assert data[184:189] == struct.pack("<BHB", 2, VOLJANG, 1) + b"\0"  # Zinogre waits
+    assert data[179:189] == bytes(10)
+    base = quest(11000012, (VOLJANG, 1, 1)), 11020012, quest(11000003, (ZINOGRE, 1, 1))
+    data = pair_data(*base)  # both at once
+    assert (data[16], data[20], data[29]) == (0, RUINS, 1)
+    assert struct.unpack_from("<BHBxBHB", data, 31) == (1, VOLJANG, 1, 1, ZINOGRE, 1)
     assert b"Voljang" in files["spa\\quest\\questData\\questData_11020011_spa"][1]
     assert [(n, k, d) for n, (k, d) in files.items()] == entries(pack(files))
     with pytest.raises(ValueError, match="quest data"):

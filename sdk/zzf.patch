@@ -586,6 +586,117 @@ index 0000000..41b1242
 +pub(crate) fn code() -> &'static str {
 +    CODES[language()]
 +}
+diff --git a/plugins/mhgu-sdk-runtime/src/monster.rs b/plugins/mhgu-sdk-runtime/src/monster.rs
+index e7c040e..23c5bca 100644
+--- a/plugins/mhgu-sdk-runtime/src/monster.rs
++++ b/plugins/mhgu-sdk-runtime/src/monster.rs
+@@ -8,6 +8,7 @@ use core::{
+ };
+ use mhgu_monster_dsl::{Error, em};
+ use mhgu_sdk::{
++    geometry::Bearing,
+     monster::{
+         ActionDecision, ActionId, BehaviorEvent, MonsterKind, MonsterSelector, TransitionMode,
+         behavior::{
+@@ -661,6 +662,89 @@ unsafe fn action_dispatch(actor: u32, group: u32, slot: i32, mode: i32, extra: i
+     }
+ }
+ 
++const HOWLING_ZINOGRE: u16 = 0xb39;
++
++// GU starts a monster that arrives beside the hunters with its own action 0:0 (not the plugin's
++// idle, which the notes also call 0:0). Howling Zinogre's plugin
++// does not play it, so he would stand still until something hit him. Start his script instead,
++// from where his opening pounce (hunters within 1500) reaches the hunter.
++fn enter_mid_hunt(ctx: &mut MonsterContext<'_>) {
++    if ctx.kind().get() != HOWLING_ZINOGRE
++        || ctx.current_action() != ActionId::new(0, 0)
++        || !ctx.locally_owned()
++    {
++        return;
++    }
++    if let Some(hunter) = ctx.hunters_in_area().into_iter().flatten().next() {
++        let spot = ctx.simulation_position();
++        let bearing = Bearing::between_xz((spot[0], spot[2]), (hunter[0], hunter[2]));
++        if bearing.distance > 1400. {
++            let part = 1400. / bearing.distance;
++            let mut near = core::array::from_fn(|i| hunter[i] + (spot[i] - hunter[i]) * part);
++            near[1] = spot[1];
++            ctx.set_motion_position(near);
++        }
++        ctx.set_yaw(bearing.yaw);
++    }
++    ctx.schedule_emc();
++}
++
++// GU's A134C keeps a slain monster 3600 frames in a quest with waves, then closes its carves, fades
++// it out and removes it: only then does the next wave come. The death of a ported monster stops at
++// its first stage, so its body would stay and hold the next one back for good.
++unsafe fn remove_body(ctx: &MonsterContext<'_>, actor: u32) {
++    const WAVES: u32 = 0x4_0108; // the quests 68E68 gives that time to
++    const PARTS: [u32; 3] = [0x7720, 0x8c10, 0xa100]; // the body's pieces that fade by themselves
++    let base = forge::mem::text_addr() as u32;
++    let field = |at: u32| at as *mut u8;
++    let quest = unsafe { *((base + 0x188_ad90) as *const u32) };
++    if quest == 0
++        || ctx.current_action().group != 11
++        || !crate::species::registered(ctx.kind())
++        || unsafe { *((quest + 0xb8) as *const u32) } & WAVES == 0
++    {
++        return;
++    }
++    let status = unsafe { *((actor + 0x1428) as *const u32) };
++    if unsafe { *field(status + 417) } != 255 {
++        return; // still falling
++    }
++    let stage = field(status + 0x550);
++    let timer = (status + 0x1bc) as *mut f32;
++    unsafe {
++        if *stage == 0 {
++            *timer = 3600.;
++            *stage = 1;
++            return;
++        }
++        *timer -= mhgu_sdk::combat::collision::scene_frames();
++        if *timer > 0. {
++            return;
++        }
++        match *stage {
++            1 => {
++                let close: unsafe extern "C" fn(u32) = core::mem::transmute(base + 0xa_c898);
++                close(actor);
++                *((status + 0x5e00) as *mut f32) = 0.;
++                *((status + 0x5e04) as *mut f32) = 120.;
++                for part in PARTS.map(|part| actor + part) {
++                    *((part + 0x1488) as *mut f32) = 0.;
++                    *((part + 0x148c) as *mut f32) = -*((part + 0x1484) as *const f32) / 120.;
++                }
++                *timer = 120.;
++                *stage = 3;
++            }
++            3 => {
++                // shortcut: always gone for good; copy the rest of A185C (81610 and 5CCB) when a
++                // quest brings the same monster back
++                *field(status + 0x5cc1) = 3;
++                *stage = 4;
++            }
++            _ => {}
++        }
++    }
++}
++
+ // AD7B4 calls this once per enabled simulation frame after the actor is initialized.
+ #[forge::hook(offset = 0xadb3c)]
+ unsafe fn enemy_update(actor: u32) {
+@@ -690,6 +774,8 @@ unsafe fn enemy_update(actor: u32) {
+         is_new_actor = true;
+     }
+ 
++    enter_mid_hunt(&mut ctx);
++    unsafe { remove_body(&ctx, actor) };
+     if let Some(hooks) = state.match_hooks(&ctx) {
+         if let Some(from) = area_changed_from {
+             if let Some(on_event) = hooks.on_event {
 diff --git a/plugins/mhgu-sdk-runtime/src/save/fs.rs b/plugins/mhgu-sdk-runtime/src/save/fs.rs
 index b65b494..6bc1821 100644
 --- a/plugins/mhgu-sdk-runtime/src/save/fs.rs
