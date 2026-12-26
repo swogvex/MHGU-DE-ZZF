@@ -89,7 +89,7 @@ pytest -q
 
 ## Monster icons
 
-One picture serves the game and the guides. `python tools/make_icon.py <picture> assets/monsters/<monster>.png` cuts it, removes its black background and saves it at 256 x 256; add its game path to `ICONS` in `tools/build_plugin.py`. The picture must not come from a Capcom game, and `THIRD_PARTY_NOTICES.md` says who made it.
+One picture serves the game and the guides. `python tools/make_icon.py <picture> assets/monsters/<monster>.png` cuts it, removes its black background and saves it at 256 x 256; add its game path to `ICONS` in `tools/build_plugin.py`. The picture must not come from a Capcom game, and `THIRD_PARTY_NOTICES.md` says who made it. In the README tables, keep `valign="top"` on every cell, so a long name does not push its icon up.
 
 ## README diagrams
 

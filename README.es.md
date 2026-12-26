@@ -38,8 +38,8 @@ Para pasar de la 0.1.0: [Si vienes de Definitive Edition](INSTALL.es.md#si-viene
 
 <table>
 <tr>
-<td align="center" width="110"><a href="MONSTERS.es.md#voljang"><img src="assets/monsters/voljang.png" width="72" alt=""><br>Voljang</a></td>
-<td align="center" width="110"><a href="MONSTERS.es.md#howling-zinogre"><img src="assets/monsters/howling_zinogre.png" width="72" alt=""><br>Howling Zinogre</a></td>
+<td align="center" valign="top" width="110"><a href="MONSTERS.es.md#voljang"><img src="assets/monsters/voljang.png" width="72" alt=""><br>Voljang</a></td>
+<td align="center" valign="top" width="110"><a href="MONSTERS.es.md#howling-zinogre"><img src="assets/monsters/howling_zinogre.png" width="72" alt=""><br>Howling Zinogre</a></td>
 </tr>
 </table>
 
