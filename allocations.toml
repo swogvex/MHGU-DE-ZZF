@@ -281,7 +281,7 @@ source = "mhgu-mods bb7437a, docs/content-ids.md: 20000 + Frontier's item ID; Vo
 space = "sdk_quest"
 by = "mhgu-mods"
 range = [11000000, 11999999]
-source = "mhgu-mods bb7437a, docs/content-ids.md: its Frontier quests; Voljang 11000010-11000012, ZZF uses the last two (content/quest/voljang.json)"
+source = "mhgu-mods bb7437a, docs/content-ids.md: its Frontier quests; Voljang 11000010-11000012, ZZF uses the last two; ZZF's own 11020011-11020013, outside the numbers MHGU Recomp counts as village quests (content/quest/voljang.json)"
 
 [[taken]]
 space = "sdk_weapon"
@@ -324,6 +324,12 @@ space = "stage_folder"
 by = "GU"
 range = [0, 27]
 source = "[GU-dump] arc/stage m00..m27"
+
+[[taken]]
+space = "stage_folder"
+by = "mhgu-mods"
+range = [70, 72]
+source = "mhgu-mods bb7437a: sdk::stage takes maps 28..99 and its own is 70; ZZF's are 71, Fortress Ruins, and 72, the volcanic arena (sdk/zzf.patch, plugins/frontier-maps)"
 
 [[taken]]
 space = "ui_icon"
@@ -851,4 +857,11 @@ space = "sdk_weapon"
 name = "ZZF Magnet Spikes"
 range = [50300, 50399]
 source = "owner 2026-12-23: 50300 + the number of 403JT's model"
+released = false
+
+[[zzf]]
+space = "sdk_weapon"
+name = "ZZF Accel Axes"
+range = [50400, 50499]
+source = "owner 2026-12-26: ZZF's own designs, one per monster; Voljang 50400, Howling Zinogre 50401"
 released = false

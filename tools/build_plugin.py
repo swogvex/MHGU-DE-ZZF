@@ -8,10 +8,10 @@ Usage::
     python tools/build_plugin.py [--llvm-bin DIR] [--out DIR] [--package]
 
 LLVM is looked for on PATH, then in its default Windows folder. ``--package`` also writes the
-release zip, ``MHGU-ZZF-<version>.zip``: the ``MHGU-ZZF`` folder (the plugin, the SDK of
-tools/build_sdk.py, which must be built first, the title picture of tools/make_title.py, the
-monster icons of ``assets/monsters`` and the tables of ``content/``), the installer and the
-licences, and prints its SHA-256."""
+release zip, ``MHGU-ZZF-<version>.zip``: the ``MHGU-ZZF`` folder (the plugin, the SDK and maps
+plugin of tools/build_sdk.py, which must be built first, the title picture of
+tools/make_title.py, the monster icons of ``assets/monsters`` and the tables of ``content/``),
+the installer and the licences, and prints its SHA-256."""
 
 from __future__ import annotations
 
@@ -66,10 +66,14 @@ ALLOWED_IMPORTS = frozenset({"forge_log", "forge_mem_getMainTextAddr", "forge_ho
 MOD_FOLDER = "MHGU-ZZF"
 PLUGIN_PATH = "romfs/nativeNX/plugins/zzf.nro"
 SDK_PATH = "romfs/nativeNX/plugins/mhgu-sdk.nro"
+MAPS_PATH = "romfs/nativeNX/plugins/frontier_maps.nro"
 # ZZF's title picture (tools/make_title.py), where plugin/src/title.c points the Press A screen.
 TITLE_PATH = "romfs/nativeNX/zzf/title.tex"
 # The monsters' icons, where their plugins look for them.
-ICONS = {"voljang.png": "romfs/nativeNX/GUI/frontier/species/em111_00.tex"}
+ICONS = {
+    "voljang.png": "romfs/nativeNX/GUI/frontier/species/em111_00.tex",
+    "howling_zinogre.png": "romfs/nativeNX/GUI/frontier/species/em057_11.tex",
+}
 # The tables the MHGU SDK reads (weapons, styles, texts); in the repository, without game folders.
 CONTENT = ROOT / "content"
 CONTENT_PATH = "romfs/nativeNX/table"
@@ -192,7 +196,12 @@ def main(argv: list[str]) -> int:
         from PIL import Image  # noqa: PLC0415
 
         title = make_title.build(args.out / "title")
-        built = {PLUGIN_PATH: nro, SDK_PATH: build_sdk.NRO, TITLE_PATH: title}
+        built = {
+            PLUGIN_PATH: nro,
+            SDK_PATH: build_sdk.NRO,
+            MAPS_PATH: build_sdk.MAPS,
+            TITLE_PATH: title,
+        }
         for picture, path in ICONS.items():
             built[path] = args.out / Path(path).name
             with Image.open(ROOT / "assets" / "monsters" / picture) as icon:

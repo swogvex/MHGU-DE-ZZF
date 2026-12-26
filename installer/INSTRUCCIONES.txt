@@ -14,6 +14,8 @@ INSTALAR
 
 ACTUALIZAR
   Haz doble clic en UPDATE-ZZF.bat, que el instalador deja junto a mhgurecomp.exe. Nunca toca tu partida.
+  La versión 0.6.0 necesita archivos del jugador NUEVOS: pon antes la carpeta "player-files" nueva junto a
+  mhgurecomp.exe.
 
 QUITARLO
   No borres la carpeta del mod sin más: sigue https://github.com/swogvex/MHGU-ZZF/blob/main/UNINSTALL.es.md

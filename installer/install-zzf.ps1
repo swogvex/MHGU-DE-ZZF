@@ -21,6 +21,20 @@ function Stop-Install([string]$en, [string]$es) {
     exit 1
 }
 function Get-Sha([string]$path) { (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() }
+# Empty, or a game archive (header, then 80 bytes an entry) that ends before its contents do
+function Test-Cut([string]$path) {
+    $data = [IO.File]::ReadAllBytes($path)
+    if ($data.Length -eq 0) { return $true }
+    if ($path -notlike '*.arc') { return $false }
+    if ($data.Length -lt 12) { return $true }
+    $header = if ($data[8] -ne 0) { 8 } else { 12 }
+    $count = [BitConverter]::ToUInt16($data, 6)
+    if ($header + 80 * $count -gt $data.Length) { return $true }
+    for ($at = $header; $at -lt $header + 80 * $count; $at += 80) {
+        if ([long][BitConverter]::ToUInt32($data, $at + 68) + [BitConverter]::ToUInt32($data, $at + 76) -gt $data.Length) { return $true }
+    }
+    return $false
+}
 function Get-Full([string]$path) { [IO.Path]::GetFullPath($path).TrimEnd('\', '/') }
 
 $here = $PSScriptRoot               # zzf-files, inside the extracted zip
@@ -70,7 +84,9 @@ $kept = Join-Path $RecompDir 'zzf-backups'  # an install cut short left its file
 if (Test-Path -LiteralPath $kept) {
     $sources += @(Get-ChildItem -LiteralPath $kept -Directory | Sort-Object Name -Descending | ForEach-Object { Join-Path $_.FullName $ZZF_FOLDER })
 }
-$list = @([IO.File]::ReadAllLines((Join-Path $here 'player-files.sha256')) | Where-Object { $_ -ne '' } |
+$table = @([IO.File]::ReadAllLines((Join-Path $here 'player-files.sha256')) | Where-Object { $_ -ne '' })
+$known = @($table | Where-Object { $_ -like '#old *' } | ForEach-Object { $_.Substring(5) })  # files of earlier versions
+$list = @($table | Where-Object { $_ -notlike '#*' } |
     ForEach-Object { , @($_.Substring(0, 64), $_.Substring(66)) })  # "<sha-256>  <path>", as sha256sum writes it
 # A file the player did not bring again is taken from the ZZF already installed, so an update only needs the new ones.
 $files = @(foreach ($line in $list) {
@@ -80,16 +96,27 @@ $files = @(foreach ($line in $list) {
         [pscustomobject]@{ Name = $line[1]; Right = $right.Count -gt 0; From = @($right + $found)[0] }
     })
 $missing = @($files | Where-Object { -not $_.From })
-if ($missing.Count -gt 0) {
-    $missing | ForEach-Object { Write-Host "  - $($_.Name)" }
-    Stop-Install "$($missing.Count) of the $($files.Count) player files are missing, those listed above. Put them in '$PlayerFiles' (INSTALL.md, section 2)." `
-        "faltan $($missing.Count) de los $($files.Count) archivos del jugador, los de la lista de arriba. Ponlos en '$PlayerFiles' (INSTALL.es.md, apartado 2)."
+$other = @($files | Where-Object { $_.From -and -not $_.Right })
+$cut = @($other | Where-Object { Test-Cut $_.From })
+if ($cut.Count -gt 0) {
+    $cut | ForEach-Object { Write-Host "  - $($_.From)" }
+    Stop-Install 'the player files above are damaged: empty or cut short. Copy them again.' `
+        'los archivos del jugador de arriba estan danados: vacios o cortados. Copialos otra vez.'
 }
-$other = @($files | Where-Object { -not $_.Right })
+# Old: only in the ZZF already installed, or a known file of an earlier version. Playing on with it breaks quests online
+$brought = (Get-Full $PlayerFiles) + [IO.Path]::DirectorySeparatorChar
+$outdated = @($other | Where-Object { -not (Get-Full $_.From).StartsWith($brought, [StringComparison]::OrdinalIgnoreCase) -or
+        $known -contains "$(Get-Sha $_.From)  $($_.Name)" })
+if ($missing.Count + $outdated.Count -gt 0) {
+    $missing | ForEach-Object { Write-Host "  - $($_.Name) (missing / falta)" }
+    $outdated | ForEach-Object { Write-Host "  - $($_.Name) (old / antiguo)" }
+    Stop-Install "of the $($files.Count) player files, $($missing.Count) are missing and $($outdated.Count) are from an older version, those listed above. Put the new ones in '$PlayerFiles' (INSTALL.md, section 2; are they your own work? Put your copies there)." `
+        "de los $($files.Count) archivos del jugador, faltan $($missing.Count) y $($outdated.Count) son de una version anterior, los de la lista de arriba. Pon los nuevos en '$PlayerFiles' (INSTALL.es.md, apartado 2; si los has hecho tu, pon ahi los tuyos)."
+}
 if ($other.Count -gt 0) {
     $other | ForEach-Object { Write-Host "  - $($_.Name)" }
-    Say 'NOTE: the files above are not the ones ZZF was tested with. They are installed anyway.' `
-        'AVISO: los archivos de arriba no son los que se probaron con ZZF. Se instalan igualmente.'
+    Say 'NOTE: the files above are not the ones ZZF was tested with. They are installed anyway. To change them later, put the right ones in player-files and open INSTALL-ZZF.bat again.' `
+        'AVISO: los archivos de arriba no son los que se probaron con ZZF. Se instalan igualmente. Para cambiarlos despues, pon los buenos en player-files y abre otra vez INSTALL-ZZF.bat.'
 }
 if (-not $Yes -and $old.Count -gt 0) {
     Say "403JT's Magnet-Spike is installed and will be taken out. First, with it still installed: equip a base-game weapon, clear the equipment sets that use its weapons, sell those weapons, save and back up your save." `
@@ -126,11 +153,11 @@ try {
         $folder = Join-Path $mods $name
         if (-not (Test-Path -LiteralPath $folder)) { continue }
         $backup = Join-Path $backups $name
-        Move-Item -LiteralPath $folder -Destination $backup
+        [IO.Directory]::Move($folder, $backup)  # whole or not at all: Move-Item stops halfway at a file in use
         $moved += , @($folder, $backup)
         Say "Kept the old $name in $backup" "Guardado el $name anterior en $backup"
     }
-    Move-Item -LiteralPath $new -Destination $dest
+    [IO.Directory]::Move($new, $dest)
     $placed = $true
     Say "Installed $ZZF_FOLDER with $($files.Count) player files." "Instalado $ZZF_FOLDER con $($files.Count) archivos del jugador."
     # load_order.txt: the other mods keep their order, ZZF goes last; Recomp marks a mod turned off as "# off: <name>"
@@ -144,7 +171,7 @@ try {
     $why = $_.Exception.Message
     $left = @()  # each step on its own: one that fails must not stop the others
     try { if ($placed -and (Test-Path -LiteralPath $dest)) { Remove-Item -LiteralPath $dest -Recurse -Force } } catch { $left += $dest }
-    foreach ($pair in $moved) { try { Move-Item -LiteralPath $pair[1] -Destination $pair[0] } catch { $left += $pair[0] } }
+    foreach ($pair in $moved) { try { [IO.Directory]::Move($pair[1], $pair[0]) } catch { $left += $pair[0] } }
     try {
         if ($orderSaved) { Copy-Item -LiteralPath (Join-Path $backups 'load_order.txt') -Destination $order -Force }
         elseif (-not $hadOrder -and (Test-Path -LiteralPath $order)) { Remove-Item -LiteralPath $order }

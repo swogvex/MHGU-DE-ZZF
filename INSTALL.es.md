@@ -66,9 +66,11 @@ Solo los necesitas una vez: las actualizaciones aprovechan los que ya están ins
 
 [`player-files.sha256`](installer/player-files.sha256) tiene la lista de archivos con su ruta. Necesitas [Python](https://www.python.org/downloads/) 3.12 o posterior y este repositorio (*Code*, *Download ZIP*); ejecuta los comandos en su carpeta `tools`.
 
-- **Tipos de arma, estilos Extreme y Voljang:** los plugins y archivos de [mhgu-mods](https://github.com/super-wzk/mhgu-mods), commit `bb7437a` (su `docs/build.md`, en chino, explica cómo se hacen).
+- **Tipos de arma, estilos Extreme, Voljang y Howling Zinogre:** los plugins y archivos de [mhgu-mods](https://github.com/super-wzk/mhgu-mods), commit `bb7437a` (su `docs/build.md`, en chino, explica cómo se hacen).
 - **Textos, recompensas, vida y ataque en rango G de Voljang:** `python prepare_voljang.py <carpeta nativeNX de mhgu-mods> <carpeta nativeNX de player-files>`.
 - **Modelos de Tonfas y Magnet Spikes:** el [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2 de 403JT. Ejecuta `python fix_weapon_models.py <carpeta de 403JT> <carpeta de player-files>` una vez con `arc\weapon\tf01` y otra con `arc\weapon\w05`.
+- **Misiones de Voljang:** ese mismo comando crea también las cacerías con Howling Zinogre y la de la arena volcánica.
+- **Los dos mapas de Frontier, Volja Kaldera y Rayo aullante (0.6.0):** todavía no hay ninguna herramienta publicada para hacerlos. Por ahora solo están en la página de archivos.
 - **Equipo de Voljang:** tus propios modelos, convertidos en archivos del juego con el [conversor de modelos](converter/README.md#conversor-de-modelos-de-zzf) de ZZF.
 
 ## 3. ZZF
@@ -100,7 +102,12 @@ Si no hay ninguna línea `zzf:`, ZZF no se cargó: revisa el nombre de la carpet
 
 Cierra el juego y haz doble clic en `UPDATE-ZZF.bat`, que el instalador deja junto a `mhgurecomp.exe`. Descarga solo la versión nueva de ZZF, la comprueba y la instala. Tu partida, el juego y tus archivos del jugador se quedan como están, y la versión anterior se guarda en `zzf-backups`. ¿Habías añadido modelos propios a `MHGU-ZZF`? Vuelve a copiarlos desde ahí.
 
-Lee antes las notas de la versión: dicen si necesita otro Recomp o archivos del jugador nuevos. Los archivos nuevos van en una carpeta `player-files` junto a `mhgurecomp.exe`. También puedes actualizar a mano: extrae el zip nuevo en una carpeta nueva y abre su `INSTALL-ZZF.bat`.
+Lee antes las notas de la versión: dicen si necesita otro Recomp o archivos del jugador nuevos. Los archivos nuevos van en una carpeta `player-files` junto a `mhgurecomp.exe`; si faltan o son antiguos, el actualizador se detiene, te dice cuáles son y no cambia nada. Si haces tú los archivos del jugador, deja ahí tus copias en cada actualización.
+
+> [!IMPORTANT]
+> **La versión 0.6.0 necesita archivos del jugador nuevos** (los mapas, las misiones y las armas nuevas). Pon primero la carpeta `player-files` nueva y después abre `UPDATE-ZZF.bat`.
+
+También puedes actualizar a mano: extrae el zip nuevo en una carpeta nueva y abre su `INSTALL-ZZF.bat`.
 
 ## Usar otra partida
 

@@ -14,7 +14,7 @@ ZZF añade al juego y nunca sustituye un archivo del juego base. Va por su cuent
 |---|---|:-:|
 | MHGU | 1.4.0, build `FB08F1D20FD1204FE7070672777F869B` | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | MHGU Recomp | 0.22.4 | ![probado](https://img.shields.io/badge/-test%20bench-f5b93a?style=flat-square) |
-| Archivos del jugador | los 80 archivos que ZZF no puede incluir ([INSTALL.es.md](INSTALL.es.md), apartado 2); SHA-256 en [`player-files.sha256`](installer/player-files.sha256) | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
+| Archivos del jugador | los 170 archivos que ZZF no puede incluir ([INSTALL.es.md](INSTALL.es.md), apartado 2); SHA-256 en [`player-files.sha256`](installer/player-files.sha256) | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | SDK de MHGU | mhgu-mods `bb7437a` con los cambios de ZZF (`sdk/zzf.patch`), en el zip de ZZF | ![obligatorio](https://img.shields.io/badge/-required-c0392b?style=flat-square) |
 | Magnet Spike + Tonfa (403JT) | ninguna | ![no compatible](https://img.shields.io/badge/-not%20compatible-555?style=flat-square) |
 | MHGU Definitive Edition | ninguna | ![no compatible](https://img.shields.io/badge/-not%20compatible-555?style=flat-square) |
@@ -28,7 +28,7 @@ ZZF se queda en estas versiones a propósito: solo pasa a una nueva después de 
 
 **En línea.** Todos los jugadores de una sala necesitan las mismas versiones de Recomp y ZZF y los mismos archivos del jugador.
 
-**Vida de Voljang.** Está ajustada para el valor normal de MHGU Recomp, `HubHP = 1.5` (`[Village Quests]` en `mhgurecomp.ini`), que también afecta a sus dos misiones. Con otro valor, Voljang tendrá más o menos vida de la prevista; en una sala cuenta el valor del anfitrión.
+**Vida de Voljang.** Está ajustada para el valor normal de MHGU Recomp, `HubHP = 1.5` (`[Village Quests]` en `mhgurecomp.ini`), que también afecta a Puños de fuego y El león que se tragó el sol. Las misiones nuevas de la 0.6.0 no dependen de él. Con otro valor, Voljang tendrá más o menos vida de la prevista; en una sala cuenta el valor del anfitrión.
 
 **Idioma.** Los nombres, descripciones, listas de controles y avisos de caza de las armas y estilos de ZZF están en todos los idiomas que tiene MHGU, y siguen siempre el idioma de la partida ([INSTALL.es.md](INSTALL.es.md)). El francés, alemán, italiano y chino aún no los ha revisado nadie que los hable como lengua materna. Las líneas de ZZF en `log.txt` siempre salen en inglés.
 
@@ -39,10 +39,13 @@ ZZF se queda en estas versiones a propósito: solo pasa a una nueva después de 
 | Magnet Spike | tipo de arma 16, armas 4097 y 4098, y las propias de ZZF entre 50300 y 50399 |
 | Tonfa | tipo de arma 17, armas 4353 y 4354, y las propias de ZZF entre 50000 y 50299 |
 | Accel Axe | tipo de arma 18, armas 4609 a 4611 y 4865 a 4867 |
-| Equipo de Voljang | armas 13530, 24735, 24741, 24750 y 24756, armaduras 11877 y 11878 |
+| Equipo de Voljang | armas 13530, 24735, 24741, 24750 y 24756, y la Accel Axe propia de ZZF, 50400; armaduras 11877 y 11878 |
+| Equipo de Zinogre | Tonfa 50170 y la Accel Axe propia de ZZF, 50401 |
+| Mapas | 71 (Ruinas del fuerte) y 72 (arena volcánica) |
+| Misiones | 11000011 y 11000012, y las propias de ZZF, 11020011 a 11020013 |
 | Estilos Extreme | estilos 10 a 15: gran espada, espadas dobles, espada larga, hacha espada, espada y escudo, lanza pistola |
 
-Salvo las armas propias de ZZF y el equipo de Voljang, son los números de mhgu-mods, así que en ellos sus partidas y las de ZZF coinciden. mhgu-mods solo no conoce el equipo propio de ZZF: no juegues sin ZZF una partida que lo tenga. Las armas y los objetos se guardan en la carpeta de partidas en `mhgu-sdk-<hueco>.json`, junto a la partida del juego; las armaduras van en la propia partida del juego, así que sigue [UNINSTALL.es.md](UNINSTALL.es.md) antes de quitar ZZF.
+Salvo las armas, los mapas y las misiones propios de ZZF y el equipo de Voljang, son los números de mhgu-mods, así que en ellos sus partidas y las de ZZF coinciden. mhgu-mods solo no conoce el equipo propio de ZZF: no juegues sin ZZF una partida que lo tenga. Las armas y los objetos se guardan en la carpeta de partidas en `mhgu-sdk-<hueco>.json`, junto a la partida del juego; las armaduras van en la propia partida del juego, así que sigue [UNINSTALL.es.md](UNINSTALL.es.md) antes de quitar ZZF.
 
 ## Sin probar
 

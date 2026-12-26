@@ -4,7 +4,22 @@ import struct
 import zlib
 
 import pytest
-from fix_weapon_models import ENTRY, IDENTITY, JOINT, MODEL, fix_archive, fix_model, stored
+from fix_weapon_models import (
+    ALPHA,
+    CUTOUT,
+    ENTRY,
+    IDENTITY,
+    JOINT,
+    MATERIALS,
+    MODEL,
+    ROW,
+    SOLID,
+    cut_out,
+    fix_archive,
+    fix_model,
+    stored,
+    weapon,
+)
 
 TABLE = 0x84
 
@@ -59,3 +74,24 @@ def test_stored_stream_is_valid_zlib(size: int) -> None:
 def test_other_files_are_refused(data: bytes) -> None:
     with pytest.raises((ValueError, struct.error, IndexError)):
         fix_model(data)
+
+
+def materials(drawn: int = SOLID) -> bytes:
+    """One material with GU's two choices for a solid surface and one that is not about it."""
+    choices = [(0, solid, name) for name, (solid, _) in ALPHA.items()] + [(0, 5, 6)]
+    row = bytearray(ROW)
+    struct.pack_into("<I", row, 24, 0x2000_0000 | len(choices))
+    struct.pack_into("<I", row, 28, drawn)
+    struct.pack_into("<I", row, 52, 28 + ROW)
+    head = struct.pack("<7I", 0, 0x22, 1, 0, 0, 0, 28)
+    return head + bytes(row) + b"".join(struct.pack("<3I", *choice) for choice in choices)
+
+
+def test_only_the_furry_tonfa_is_cut_out() -> None:
+    fixed = weapon("weapon\\tf01\\tf170\\tf_r170", MATERIALS, materials())
+    assert struct.unpack_from("<I", fixed, 28 + 28) == (CUTOUT,)
+    values = [struct.unpack_from("<3I", fixed, 28 + ROW + 12 * i) for i in range(3)]
+    assert values == [(0, cut, name) for name, (_, cut) in ALPHA.items()] + [(0, 5, 6)]
+    assert weapon("weapon\\tf01\\tf088\\tf_r088", MATERIALS, materials()) == materials()
+    with pytest.raises(ValueError, match="materials"):
+        cut_out(materials(CUTOUT))

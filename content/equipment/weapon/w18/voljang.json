@@ -1,0 +1,113 @@
+{
+  "weapon": 18,
+  "archive": "arc\\frontier\\volja_kaldera",
+  "equipments": [
+    {
+      "id": 50400,
+      "rarity": 7,
+      "name": {
+        "default": "Volja Kaldera",
+        "fre": "Volja Kaldera",
+        "spa": "Volja Kaldera",
+        "ger": "Volja Kaldera",
+        "ita": "Volja Kaldera",
+        "chT": "紅蓮獅子加速斧",
+        "chS": "红莲狮子加速斧"
+      },
+      "details": {
+        "default": "Two horns clasp a blade of lava.\nIts engine roars like Voljang.",
+        "fre": "Deux cornes serrent une lame de lave.\nSon moteur rugit comme Voljang.",
+        "spa": "Dos cuernos abrazan una hoja de lava.\nSu motor ruge como Voljang.",
+        "ger": "Zwei Hörner halten eine Lavaklinge.\nIhr Motor brüllt wie Voljang.",
+        "ita": "Due corna stringono una lama di lava.\nIl motore ruggisce come Voljang.",
+        "chT": "雙角緊扣熔岩之刃。\n引擎咆哮，宛如紅蓮獅子。",
+        "chS": "双角紧扣熔岩之刃。\n引擎咆哮，宛如红莲狮子。"
+      },
+      "price": 20000,
+      "element": 1,
+      "model": "weapon\\volja\\kaldera",
+      "forge_recipe": {
+        "materials": [
+          [33346, 4],
+          [33350, 2],
+          [33351, 3],
+          [461, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 190,
+          "affinity": 10,
+          "element_value": 30,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [33346, 5],
+              [33352, 1],
+              [33349, 1],
+              [334, 3]
+            ]
+          }
+        },
+        {
+          "attack": 205,
+          "affinity": 10,
+          "element_value": 32,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33353, 4],
+              [33354, 2],
+              [462, 2],
+              [330, 4]
+            ]
+          }
+        },
+        {
+          "attack": 260,
+          "affinity": 10,
+          "element_value": 35,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33353, 5],
+              [33358, 3],
+              [33355, 2],
+              [462, 3]
+            ]
+          }
+        },
+        {
+          "attack": 295,
+          "affinity": 10,
+          "element_value": 37,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [33357, 4],
+              [33359, 2],
+              [33356, 1],
+              [31714, 1]
+            ]
+          }
+        },
+        {
+          "attack": 325,
+          "affinity": 10,
+          "element_value": 40,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    }
+  ]
+}

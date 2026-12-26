@@ -4,43 +4,43 @@
       "title": "Fists of Fire",
       "client": "Shrine Caretaker",
       "objective": "Slay a Voljang",
-      "description": "I sweep the Sanctuary once a year.\nThis time something was waiting: a\nhorned beast that struck its fists\ntogether and burst into flames! I\nleft my broom there. Never mind the\nbroom, though: please, hunter, get\nthat thing out before it all burns!"
+      "description": "I come to Ingle Isle once a year, to\nsweep its shrine. This time something\nwas waiting: a horned beast that struck\nits fists together and burst into\nflames! I left my broom there. Never\nmind the broom: please, hunter, get\nthat thing out before it all burns!"
     },
     "fre": {
       "title": "Les poings en feu",
       "client": "Gardien du sanctuaire",
       "objective": "Tuer 1 Voljang",
-      "description": "Je balaie le Sanctuaire une fois par\nan. Cette fois, une bête cornue m'y\nattendait : elle a cogné ses poings\net pris feu ! J'y ai laissé mon balai.\nTant pis pour le balai : chasseur,\nchassez-la avant que tout ne brûle !"
+      "description": "Je viens balayer l'autel de l'Île\nd'Ingle une fois par an. Cette fois,\nune bête cornue m'y attendait : elle a\ncogné ses poings et pris feu ! J'y ai\nlaissé mon balai. Tant pis pour lui :\nchasseur, chassez-la avant que tout ne\nbrûle !"
     },
     "spa": {
       "title": "Puños de fuego",
       "client": "Guardián del santuario",
       "objective": "Abate un Voljang",
-      "description": "Barro la Zona Sagrada una vez al año.\nEsta vez me esperaba una bestia con\ncuernos: ¡chocó los puños y empezó a\narder! Me dejé allí la escoba. Pero la\nescoba da igual: cazador, por favor,\n¡échala antes de que se queme todo!"
+      "description": "Voy a la Isla Ingel una vez al año, a\nbarrer su altar. Esta vez me esperaba\nuna bestia con cuernos: ¡chocó los\npuños y empezó a arder! Me dejé allí la\nescoba. Pero la escoba da igual:\ncazador, por favor, ¡échala antes de\nque se queme todo!"
     },
     "ger": {
       "title": "Fäuste aus Feuer",
       "client": "Hüter des Heiligtums",
       "objective": "Erlege einen Voljang.",
-      "description": "Einmal im Jahr fege ich das Heiligtum.\nDiesmal wartete dort eine gehörnte\nBestie: Sie schlug die Fäuste zusammen\nund stand in Flammen! Mein Besen liegt\nnoch dort. Egal: Bitte, Jäger, vertreib\nsie, bevor alles niederbrennt!"
+      "description": "Einmal im Jahr fege ich den Schrein\nder Kamininsel. Diesmal wartete dort\neine gehörnte Bestie: Sie schlug die\nFäuste zusammen und stand in Flammen!\nMein Besen liegt noch dort. Egal:\nBitte, Jäger, vertreib sie, bevor\nalles niederbrennt!"
     },
     "ita": {
       "title": "Pugni di fuoco",
       "client": "Custode del santuario",
       "objective": "Uccidi un Voljang",
-      "description": "Spazzo il Santuario una volta l'anno.\nStavolta mi aspettava una bestia con\nle corna: ha battuto i pugni e ha preso\nfuoco! Ho lasciato lì la scopa. Ma\nlascia stare la scopa: cacciatore,\ncacciala prima che bruci tutto!"
+      "description": "Vado sull'Isola Focaia una volta\nl'anno, a spazzare l'altare. Stavolta\nmi aspettava una bestia con le corna:\nha battuto i pugni e ha preso fuoco!\nHo lasciato lì la scopa. Ma lasciala\nstare: cacciatore, caccia la bestia\nprima che bruci tutto!"
     },
     "chT": {
       "title": "燃燒的雙拳",
       "client": "禁足地的看守人",
       "objective": "討伐1頭紅蓮獅子",
-      "description": "我每年都會去打掃禁足地一次。\n這回卻有隻長角的野獸在那裡，\n雙拳一碰，全身就燒了起來！\n我連掃帚都丟在那了。\n掃帚不要緊，獵人啊，\n請在一切燒光前趕走牠！"
+      "description": "我每年都會去熔岩島\n打掃一次祭壇。\n這回卻有隻長角的野獸，\n雙拳一碰，全身就燒了起來！\n我連掃帚都丟在那了。\n掃帚不要緊，獵人啊，\n請在一切燒光前趕走牠！"
     },
     "chS": {
       "title": "燃烧的双拳",
       "client": "禁入区域的看守人",
       "objective": "讨伐1头红莲狮子",
-      "description": "我每年都会去打扫禁入区域一次。\n这回却有只长角的野兽在那里，\n双拳一碰，全身就烧了起来！\n我连扫帚都丢在那了。\n扫帚不要紧，猎人啊，\n请在一切烧光前赶走它！"
+      "description": "我每年都会去熔岩岛\n打扫一次祭坛。\n这回却有只长角的野兽，\n双拳一碰，全身就烧了起来！\n我连扫帚都丢在那了。\n扫帚不要紧，猎人啊，\n请在一切烧光前赶走它！"
     }
   },
   "11000012": {
@@ -48,43 +48,175 @@
       "title": "The Lion That Swallowed the Sun",
       "client": "Retired Volcano Miner",
       "objective": "Slay a Voljang",
-      "description": "Forty years underground, and I only\nran once: from a black lion with fire\nin its veins. It fell from the sky and\nthe rock melted. Now they say one is\nin the Sanctuary, bigger than mine.\nMy legs are done for. Lend me yours,\nhunter, and finish it."
+      "description": "Forty years underground, and I only\nran once: from a black lion with fire\nin its veins. It fell from the sky and\nthe rock melted. Now they say one is\non Ingle Isle, bigger than mine. My\nlegs are done for. Lend me yours,\nhunter, and finish it."
     },
     "fre": {
       "title": "Le lion qui avala le soleil",
       "client": "Mineur retraité",
       "objective": "Tuer 1 Voljang",
-      "description": "Quarante ans sous terre, et je n'ai fui\nqu'une fois : devant un lion noir au\nsang de feu. Il est tombé du ciel et la\nroche a fondu. On en signale un au\nSanctuaire, plus gros que le mien. Mes\njambes sont fichues. Prêtez-moi les\nvôtres, chasseur : achevez-le."
+      "description": "Quarante ans sous terre, et je n'ai fui\nqu'une fois : devant un lion noir au\nsang de feu. Il est tombé du ciel et la\nroche a fondu. On en signale un sur\nl'Île d'Ingle, plus gros que le mien.\nMes jambes sont fichues. Prêtez-moi les\nvôtres, chasseur : achevez-le."
     },
     "spa": {
       "title": "El león que se tragó el sol",
       "client": "Minero jubilado",
       "objective": "Abate un Voljang",
-      "description": "Cuarenta años bajo tierra y solo huí\nuna vez: de un león negro con fuego en\nlas venas. Cayó del cielo y la roca se\nderritió. Dicen que hay uno en la Zona\nSagrada, más grande que el mío. Mis\npiernas ya no dan para más. Préstame\nlas tuyas, cazador, y acaba con él."
+      "description": "Cuarenta años bajo tierra y solo huí\nuna vez: de un león negro con fuego en\nlas venas. Cayó del cielo y la roca se\nderritió. Dicen que hay uno en la Isla\nIngel, más grande que el mío. Mis\npiernas ya no dan para más. Préstame\nlas tuyas, cazador, y acaba con él."
     },
     "ger": {
       "title": "Der Löwe, der die Sonne fraß",
       "client": "Bergmann im Ruhestand",
       "objective": "Erlege einen Voljang.",
-      "description": "Vierzig Jahre unter Tage, und nur\neinmal bin ich gerannt: vor einem\nschwarzen Löwen mit Feuer im Blut.\nEr fiel vom Himmel, und der Fels\nschmolz. Nun ist einer im Heiligtum,\ngrößer als meiner. Meine Beine sind\nhin. Leih mir deine, Jäger!"
+      "description": "Vierzig Jahre unter Tage, und nur\neinmal bin ich gerannt: vor einem\nschwarzen Löwen mit Feuer im Blut.\nEr fiel vom Himmel, und der Fels\nschmolz. Nun ist einer auf der\nKamininsel, größer als meiner. Meine\nBeine sind hin. Leih mir deine, Jäger!"
     },
     "ita": {
       "title": "Il leone che inghiottì il sole",
       "client": "Minatore in pensione",
       "objective": "Uccidi un Voljang",
-      "description": "Quarant'anni sottoterra e sono fuggito\nuna volta sola: da un leone nero col\nfuoco nelle vene. Cadde dal cielo e la\nroccia si sciolse. Dicono che ce ne sia\nuno nel Santuario, più grosso del mio.\nLe mie gambe non vanno più. Prestami\nle tue, cacciatore, e finiscilo."
+      "description": "Quarant'anni sottoterra e sono fuggito\nuna volta sola: da un leone nero col\nfuoco nelle vene. Cadde dal cielo e la\nroccia si sciolse. Ce n'è uno sull'Isola\nFocaia, più grosso del mio. Le mie\ngambe non vanno più. Prestami le tue,\ncacciatore, e finiscilo."
     },
     "chT": {
       "title": "吞下太陽的獅子",
       "client": "退休的火山礦工",
       "objective": "討伐1頭紅蓮獅子",
-      "description": "在地底挖了四十年，\n我只逃過一次。\n那是頭血中帶火的黑獅子，\n牠從天而降，岩石都熔化了。\n聽說禁足地又出現一頭，\n比我見過的還大。\n獵人，替我了結牠吧。"
+      "description": "在地底挖了四十年，\n我只逃過一次。\n那是頭血中帶火的黑獅子，\n牠從天而降，岩石都熔化了。\n聽說熔岩島又出現一頭，\n比我見過的還大。\n獵人，替我了結牠吧。"
     },
     "chS": {
       "title": "吞下太阳的狮子",
       "client": "退休的火山矿工",
       "objective": "讨伐1头红莲狮子",
-      "description": "在地底挖了四十年，\n我只逃过一次。\n那是头血中带火的黑狮子，\n它从天而降，岩石都熔化了。\n听说禁入区域又出现一头，\n比我见过的还大。\n猎人，替我了结它吧。"
+      "description": "在地底挖了四十年，\n我只逃过一次。\n那是头血中带火的黑狮子，\n它从天而降，岩石都熔化了。\n听说熔岩岛又出现一头，\n比我见过的还大。\n猎人，替我了结它吧。"
+    }
+  },
+  "11020011": {
+    "eng": {
+      "title": "When Thunder Answers Fire",
+      "client": "Old Fortress Guard",
+      "objective": "Slay Voljang and Howling Zinogre",
+      "description": "The old fortress has stood empty since\nthe siege. Last night its walls lit up\ntwice: first red, then blue. A Voljang\nburned the gate, and something howled\nback from the hills. Beat the first and\nthe second will come. I left supplies\nin the tent. Good luck, hunter!"
+    },
+    "fre": {
+      "title": "Quand le tonnerre répond",
+      "client": "Vieux garde du fort",
+      "objective": "Tuer Voljang et Howling Zinogre",
+      "description": "Le vieux fort est vide depuis le\nsiège. Hier soir, ses murs ont brillé\ndeux fois : en rouge, puis en bleu. Un\nVoljang a brûlé la porte et un\nhurlement lui a répondu. Battez le\npremier, le second viendra. Il y a des\nvivres dans la tente. Bonne chance !"
+    },
+    "spa": {
+      "title": "Cuando el trueno responde",
+      "client": "Viejo guardia del fuerte",
+      "objective": "Abate a Voljang y Howling Zinogre",
+      "description": "La vieja fortaleza está vacía desde el\nasedio. Anoche sus muros brillaron dos\nveces: primero en rojo y luego en azul.\nUn Voljang quemó la puerta, y algo le\naulló desde las colinas. Vence al\nprimero y vendrá el segundo. Hay\nprovisiones en la tienda. ¡Suerte!"
+    },
+    "ger": {
+      "title": "Wenn Donner Feuer antwortet",
+      "client": "Alter Festungswächter",
+      "objective": "Erlege Voljang und Howling Zinogre.",
+      "description": "Die alte Festung steht seit der\nBelagerung leer. Gestern leuchteten\nihre Mauern zweimal: erst rot, dann\nblau. Ein Voljang brannte das Tor ab,\nund etwas heulte zurück. Besiege den\nersten, dann kommt der zweite. Vorräte\nsind im Zelt. Viel Glück, Jäger!"
+    },
+    "ita": {
+      "title": "Quando il tuono risponde",
+      "client": "Vecchia guardia del forte",
+      "objective": "Uccidi Voljang e Howling Zinogre",
+      "description": "La vecchia fortezza è vuota dai tempi\ndell'assedio. Ieri le mura hanno\nbrillato due volte: prima di rosso, poi\ndi blu. Un Voljang ha bruciato la porta\ne qualcosa gli ha ululato. Batti il\nprimo e verrà il secondo. Le provviste\nsono nella tenda. Buona fortuna!"
+    },
+    "chT": {
+      "title": "雷鳴回應烈火之時",
+      "client": "要塞的老衛兵",
+      "objective": "討伐紅蓮獅子和極吼雷狼龍",
+      "description": "那座舊要塞自圍城後就空著。\n昨晚城牆亮了兩次，\n先是紅光，再是藍光。\n紅蓮獅子燒了城門，\n山上傳來一聲長嚎回應牠。\n打倒第一頭，第二頭就會來。\n帳篷裡有補給，祝你好運！"
+    },
+    "chS": {
+      "title": "雷鸣回应烈火之时",
+      "client": "要塞的老卫兵",
+      "objective": "讨伐红莲狮子和极吼雷狼龙",
+      "description": "那座旧要塞自围城后就空着。\n昨晚城墙亮了两次，\n先是红光，再是蓝光。\n红莲狮子烧了城门，\n山上传来一声长嚎回应它。\n打倒第一头，第二头就会来。\n帐篷里有补给，祝你好运！"
+    }
+  },
+  "11020012": {
+    "eng": {
+      "title": "A Storm of Fire and Thunder",
+      "client": "Nervous Cartographer",
+      "objective": "Slay Voljang and Howling Zinogre",
+      "description": "I only wanted to map the ruins! Two\nmonsters met in the courtyard: one\npunches fire, the other howls thunder.\nNeither will leave, so they turn on\nwhoever walks in. That will be you.\nDon't let them corner you, and bring\nback my map. It's under the big one."
+    },
+    "fre": {
+      "title": "Tempête de feu et de foudre",
+      "client": "Cartographe nerveux",
+      "objective": "Tuer Voljang et Howling Zinogre",
+      "description": "Je voulais juste cartographier les\nruines ! Deux monstres s'y font face :\nl'un frappe le feu, l'autre hurle la\nfoudre. Aucun ne veut partir et ils\ns'en prennent à qui entre : vous. Ne\nvous laissez pas coincer, et rapportez\nma carte. Elle est sous le plus gros."
+    },
+    "spa": {
+      "title": "Tormenta de fuego y trueno",
+      "client": "Cartógrafo nervioso",
+      "objective": "Abate a Voljang y Howling Zinogre",
+      "description": "¡Yo solo quería dibujar el mapa de las\nruinas! Dos monstruos se han juntado en\nel patio: uno golpea fuego y el otro\naúlla truenos. Ninguno se va, y atacan\na quien entre. O sea, a ti. Que no te\nacorralen, y tráeme el mapa. Está\ndebajo del más grande."
+    },
+    "ger": {
+      "title": "Sturm aus Feuer und Donner",
+      "client": "Nervöser Kartograf",
+      "objective": "Erlege Voljang und Howling Zinogre.",
+      "description": "Ich wollte nur die Ruinen zeichnen!\nZwei Monster stehen nun im Hof: Eins\nschlägt Feuer, das andere heult\nDonner. Keins will gehen, und sie\ngreifen jeden an, der kommt. Also dich.\nLass dich nicht einkesseln und bring\nmeine Karte mit. Sie liegt darunter."
+    },
+    "ita": {
+      "title": "Tempesta di fuoco e tuono",
+      "client": "Cartografo nervoso",
+      "objective": "Uccidi Voljang e Howling Zinogre",
+      "description": "Volevo solo disegnare le rovine! Due\nmostri si sono trovati nel cortile: uno\npicchia fuoco, l'altro ulula tuoni.\nNessuno se ne va e attaccano chiunque\nentri. Cioè te. Non farti chiudere\nall'angolo e riportami la mappa. È\nsotto quello più grosso."
+    },
+    "chT": {
+      "title": "烈火與雷霆的風暴",
+      "client": "緊張的地圖師",
+      "objective": "討伐紅蓮獅子和極吼雷狼龍",
+      "description": "我只是想畫張遺跡的地圖啊！\n兩頭怪物在中庭碰上了，\n一頭揮拳生火，\n一頭嚎叫引雷，誰都不肯走，\n還會攻擊踏進去的人，\n也就是你。別被牠們夾擊，\n順便幫我把地圖撿回來。"
+    },
+    "chS": {
+      "title": "烈火与雷霆的风暴",
+      "client": "紧张的地图师",
+      "objective": "讨伐红莲狮子和极吼雷狼龙",
+      "description": "我只是想画张遗迹的地图啊！\n两头怪物在中庭碰上了，\n一头挥拳生火，\n一头嚎叫引雷，谁都不肯走，\n还会攻击踏进去的人，\n也就是你。别被它们夹击，\n顺便帮我把地图捡回来。"
+    }
+  },
+  "11020013": {
+    "eng": {
+      "title": "The Forge Beneath the Clouds",
+      "client": "Curious Blacksmith",
+      "objective": "Slay a Voljang",
+      "description": "No furnace of mine burns this hot. At\nnight I see sparks over the old lava\nfields, and I hear a hammer. It's no\nsmith: it's a Voljang, beating the\nground with its fists! Bring me what\nis left of it, hunter. I want to know\nwhat such a fire can forge."
+    },
+    "fre": {
+      "title": "La forge sous les nuages",
+      "client": "Forgeronne curieuse",
+      "objective": "Tuer 1 Voljang",
+      "description": "Aucun de mes fours ne chauffe autant.\nLa nuit, je vois des étincelles sur les\nchamps de lave et j'entends un marteau.\nCe n'est pas un forgeron : c'est un\nVoljang qui frappe le sol ! Rapportez\nce qu'il en reste. Je veux savoir ce\nqu'un tel feu peut forger."
+    },
+    "spa": {
+      "title": "La forja bajo las nubes",
+      "client": "Herrera curiosa",
+      "objective": "Abate un Voljang",
+      "description": "Ningún horno mío quema tanto. De noche\nveo chispas sobre los viejos campos de\nlava y oigo un martillo. No es ningún\nherrero: ¡es un Voljang que golpea el\nsuelo con los puños! Tráeme lo que\nquede de él. Quiero saber qué se puede\nforjar con un fuego así."
+    },
+    "ger": {
+      "title": "Die Schmiede unter den Wolken",
+      "client": "Neugierige Schmiedin",
+      "objective": "Erlege einen Voljang.",
+      "description": "Keiner meiner Öfen brennt so heiß.\nNachts sehe ich Funken über den alten\nLavafeldern und höre einen Hammer.\nDas ist kein Schmied, sondern ein\nVoljang, der auf den Boden schlägt!\nBring mir, was von ihm übrig bleibt.\nWas so ein Feuer wohl schmieden kann?"
+    },
+    "ita": {
+      "title": "La forgia sotto le nubi",
+      "client": "Fabbra curiosa",
+      "objective": "Uccidi un Voljang",
+      "description": "Nessuno dei miei forni scalda tanto.\nDi notte vedo scintille sui vecchi\ncampi di lava e sento un martello. Non\nè un fabbro: è un Voljang che colpisce\nil suolo coi pugni! Portami ciò che ne\nresta, cacciatore. Voglio sapere cosa\nsi può forgiare con un fuoco simile."
+    },
+    "chT": {
+      "title": "雲下的熔爐",
+      "client": "好奇的鐵匠",
+      "objective": "討伐1頭紅蓮獅子",
+      "description": "我的爐子從沒這麼熱過。\n夜裡，古老的熔岩地上\n火花四濺，還傳來錘聲。\n那不是鐵匠，\n而是用雙拳捶地的紅蓮獅子！\n獵人，把牠的素材帶回來，\n我想看看能打造出什麼。"
+    },
+    "chS": {
+      "title": "云下的熔炉",
+      "client": "好奇的铁匠",
+      "objective": "讨伐1头红莲狮子",
+      "description": "我的炉子从没这么热过。\n夜里，古老的熔岩地上\n火花四溅，还传来锤声。\n那不是铁匠，\n而是用双拳捶地的红莲狮子！\n猎人，把它的素材带回来，\n我想看看能打造出什么。"
     }
   }
 }

@@ -2069,6 +2069,110 @@
           "slots": 2
         }
       ]
+    },
+    {
+      "id": 50170,
+      "rarity": 7,
+      "name": {
+        "default": "Despot's Tusks",
+        "fre": "Crocs du despote",
+        "spa": "Colmillos del déspota",
+        "ger": "Despoten-Hauer",
+        "ita": "Zanne del despota",
+        "chT": "王牙穿龍棍",
+        "chS": "王牙穿龙棍"
+      },
+      "details": {
+        "default": "Twin heads of Zinogre horn and fur.\nThey crackle even at rest.",
+        "fre": "Deux têtes de corne et de fourrure\nde Zinogre. Elles crépitent toujours.",
+        "spa": "Dos cabezas de cuerno y pelo de\nZinogre. Chispean hasta en reposo.",
+        "ger": "Zwei Köpfe aus Zinogre-Horn und Fell.\nSelbst in Ruhe knistern sie.",
+        "ita": "Due teste di corno e pelo di Zinogre.\nCrepitano anche a riposo.",
+        "chT": "以雷狼龍的角與毛製成的雙棍。\n靜置時也電光閃爍。",
+        "chS": "以雷狼龙的角与毛制成的双棍。\n静置时也电光闪烁。"
+      },
+      "price": 20000,
+      "element": 3,
+      "archive": "arc\\weapon\\tf01\\170",
+      "model": "weapon\\tf01\\tf170\\tf_r170",
+      "offhand_model": "weapon\\tf01\\tf170\\tf_l170",
+      "forge_recipe": {
+        "materials": [
+          [1239, 4],
+          [1242, 4],
+          [1256, 1],
+          [464, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 190,
+          "element_value": 28,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [1242, 4],
+              [1245, 2],
+              [1253, 3],
+              [334, 3]
+            ]
+          }
+        },
+        {
+          "attack": 205,
+          "element_value": 30,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1240, 3],
+              [1254, 3],
+              [465, 2],
+              [330, 4]
+            ]
+          }
+        },
+        {
+          "attack": 255,
+          "element_value": 33,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1243, 4],
+              [1246, 2],
+              [1251, 1],
+              [465, 3]
+            ]
+          }
+        },
+        {
+          "attack": 290,
+          "element_value": 36,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1254, 5],
+              [1249, 3],
+              [1257, 1],
+              [338, 2]
+            ]
+          }
+        },
+        {
+          "attack": 315,
+          "element_value": 40,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
     }
   ]
 }

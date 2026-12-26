@@ -66,9 +66,11 @@ You need these files only once: updates reuse the ones already installed, and th
 
 [`player-files.sha256`](installer/player-files.sha256) lists every file and its path. You need [Python](https://www.python.org/downloads/) 3.12 or later and this repository (*Code*, *Download ZIP*); run the commands in its `tools` folder.
 
-- **Weapon types, Extreme styles and Voljang:** the plugins and files of [mhgu-mods](https://github.com/super-wzk/mhgu-mods), commit `bb7437a` (its `docs/build.md`, in Chinese, explains how to build them).
+- **Weapon types, Extreme styles, Voljang and Howling Zinogre:** the plugins and files of [mhgu-mods](https://github.com/super-wzk/mhgu-mods), commit `bb7437a` (its `docs/build.md`, in Chinese, explains how to build them).
 - **Voljang's texts, rewards, health and G Rank attack:** `python prepare_voljang.py <mhgu-mods' nativeNX folder> <player-files nativeNX folder>`.
 - **Tonfa and Magnet Spike models:** 403JT's [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2. Run `python fix_weapon_models.py <403JT's folder> <player-files folder>` once for `arc\weapon\tf01` and once for `arc\weapon\w05`.
+- **Voljang's quests:** the same command also makes the hunts with Howling Zinogre and the one in the volcanic arena.
+- **The two Frontier maps, Volja Kaldera and Howling Boltaxe (0.6.0):** there is no published tool for them yet. For now they come only from the files page.
 - **Voljang's gear:** your own models, turned into game archives with ZZF's [model converter](converter/README.md).
 
 ## 3. ZZF
@@ -100,7 +102,12 @@ If there is no `zzf:` line at all, ZZF did not load: check the folder name and i
 
 Close the game and double-click `UPDATE-ZZF.bat`, which the installer leaves next to `mhgurecomp.exe`. It downloads only ZZF's new version, checks it and installs it. Your save, the game and your player files stay as they are, and the old version is kept in `zzf-backups`. Did you add models of your own to `MHGU-ZZF`? Copy them back from there.
 
-Read the release notes first: they say if the version needs another Recomp or new player files. New player files go in a `player-files` folder next to `mhgurecomp.exe`. You can also update by hand: extract the new zip into a new folder and run its `INSTALL-ZZF.bat`.
+Read the release notes first: they say if the version needs another Recomp or new player files. New player files go in a `player-files` folder next to `mhgurecomp.exe`; if they are missing or old, the updater stops, lists them and changes nothing. If you make your own player files, keep your copies there for every update.
+
+> [!IMPORTANT]
+> **Version 0.6.0 needs new player files** (the maps, the quests and the new weapons). Put the new `player-files` folder in place first, then open `UPDATE-ZZF.bat`.
+
+You can also update by hand: extract the new zip into a new folder and run its `INSTALL-ZZF.bat`.
 
 ## Use another save
 

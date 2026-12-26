@@ -53,8 +53,13 @@ ROADMAP = [
         ("Voljang", "3 weapon types, 6 styles"),
         ("Voljang", "3 tipos de arma, 6 estilos"),
     ),
-    ("0.6.0", NOW, ("First map", "quests, Palico gear"), ("Primer mapa", "misiones y felynes")),
-    ("0.7.0", NEXT, ("Mezeporta", "a base and quests"), ("Mezeporta", "base y misiones")),
+    (
+        "0.6.0",
+        NOW,
+        ("First maps", "new quests, weapons"),
+        ("Primeros mapas", "misiones y armas"),
+    ),
+    ("0.7.0", NEXT, ("Mezeporta", "base, Palico gear"), ("Mezeporta", "base y felynes")),
     ("0.8.0 +", NEXT, ("More monsters", "in packs"), ("Más monstruos", "por grupos")),
     ("1.0.0", NEXT, ("Full journey", "from Low to Zenith"), ("Viaje completo", "de Bajo a Zenith")),
 ]
@@ -62,8 +67,8 @@ ROADMAP = [
 TEXT: dict[str, dict[str, Any]] = {
     "en": {
         "roadmap_alt": "Roadmap. Done: 0.1 to 0.4 foundations, 0.5.0 Voljang with three weapon "
-        "types and six styles. Next: 0.6.0 first map, new quests and Palico gear. Planned: 0.7.0 "
-        "Mezeporta, 0.8.0 and later more monsters, 1.0.0 the full journey",
+        "types and six styles. Next: 0.6.0 first maps, new quests and weapons. Planned: 0.7.0 "
+        "Mezeporta and Palico gear, 0.8.0 and later more monsters, 1.0.0 the full journey",
         "how_alt": "How it works. 1, your files: MHGU 1.4.0, MHGU Recomp and the player files. 2, "
         "INSTALL-ZZF.bat checks them and builds one mod. 3, play. UPDATE-ZZF.bat brings each new "
         "version and never touches your save",
@@ -88,9 +93,9 @@ TEXT: dict[str, dict[str, Any]] = {
     },
     "es": {
         "roadmap_alt": "Hoja de ruta. Hecho: de la 0.1 a la 0.4 los cimientos, 0.5.0 Voljang con "
-        "tres tipos de arma y seis estilos. Siguiente: 0.6.0 primer mapa, misiones nuevas y equipo "
-        "de felyne. Previsto: 0.7.0 Mezeporta, 0.8.0 y siguientes más monstruos, 1.0.0 el viaje "
-        "completo",
+        "tres tipos de arma y seis estilos. Siguiente: 0.6.0 primeros mapas, misiones y "
+        "armas nuevas. Previsto: 0.7.0 Mezeporta y equipo de felyne, 0.8.0 y siguientes más "
+        "monstruos, 1.0.0 el viaje completo",
         "how_alt": "Cómo funciona. 1, tus archivos: MHGU 1.4.0, MHGU Recomp y los archivos del "
         "jugador. 2, INSTALL-ZZF.bat los comprueba y crea un solo mod. 3, a jugar. UPDATE-ZZF.bat "
         "trae cada versión nueva y nunca toca la partida",

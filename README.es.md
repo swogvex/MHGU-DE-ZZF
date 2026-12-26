@@ -39,6 +39,7 @@ Para pasar de la 0.1.0: [Si vienes de Definitive Edition](INSTALL.es.md#si-viene
 <table>
 <tr>
 <td align="center" width="110"><a href="MONSTERS.es.md#voljang"><img src="assets/monsters/voljang.png" width="72" alt=""><br>Voljang</a></td>
+<td align="center" width="110"><a href="MONSTERS.es.md#howling-zinogre"><img src="assets/monsters/howling_zinogre.png" width="72" alt=""><br>Howling Zinogre</a></td>
 </tr>
 </table>
 
@@ -86,7 +87,7 @@ En los dos casos, el juego tiene que ser una copia propia.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/roadmap-dark.es.svg">
-  <img src="assets/readme/roadmap-light.es.svg" width="100%" alt="Hoja de ruta. Hecho: de la 0.1 a la 0.4 los cimientos, 0.5.0 Voljang con tres tipos de arma y seis estilos. Siguiente: 0.6.0 primer mapa, misiones nuevas y equipo de felyne. Previsto: 0.7.0 Mezeporta, 0.8.0 y siguientes más monstruos, 1.0.0 el viaje completo">
+  <img src="assets/readme/roadmap-light.es.svg" width="100%" alt="Hoja de ruta. Hecho: de la 0.1 a la 0.4 los cimientos, 0.5.0 Voljang con tres tipos de arma y seis estilos. Siguiente: 0.6.0 primeros mapas, misiones y armas nuevas. Previsto: 0.7.0 Mezeporta y equipo de felyne, 0.8.0 y siguientes más monstruos, 1.0.0 el viaje completo">
 </picture>
 
 Una versión solo sale después de la prueba en el juego a **30 y 60 FPS**, las comprobaciones automáticas y una revisión que intenta romperla. Lo que trajo cada una está en el [CHANGELOG](CHANGELOG.md) (en inglés).
