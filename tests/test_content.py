@@ -183,6 +183,8 @@ def test_voljang_items_quests_and_rewards_fit_the_game() -> None:
     assert {number: quest["star"] for number, quest in quests.items()} == {
         11000011: 7,
         11000012: 14,
+        11020011: 7,
+        11020012: 14,
     }
     for texts in table("quest_text").values():
         assert set(texts) == languages

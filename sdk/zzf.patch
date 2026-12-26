@@ -1,3 +1,36 @@
+diff --git a/plugins/frontier-maps/src/lib.rs b/plugins/frontier-maps/src/lib.rs
+index 10626d8..1e4e9b4 100644
+--- a/plugins/frontier-maps/src/lib.rs
++++ b/plugins/frontier-maps/src/lib.rs
+@@ -10,18 +10,18 @@ struct Map {
+ }
+ 
+ const MAPS: &[Map] = &[Map {
+-    id: MapId(70),
++    id: MapId(71),
+     areas: 2,
+     names: [
+-        Some(c"古跡"),
+-        Some(c"Historical Site"),
+-        Some(c"Site historique"),
+-        Some(c"Sitio histórico"),
+-        Some(c"Historische Stätte"),
+-        Some(c"Sito storico"),
+-        Some(c"고적"),
+-        Some(c"古跡"),
+-        Some(c"古迹"),
++        Some(c"Fortress Ruins"),
++        Some(c"Fortress Ruins"),
++        Some(c"Ruines de la forteresse"),
++        Some(c"Ruinas de la fortaleza"),
++        Some(c"Festungsruinen"),
++        Some(c"Rovine della fortezza"),
++        Some(c"Fortress Ruins"),
++        Some(c"要塞遺跡"),
++        Some(c"要塞遗迹"),
+     ],
+ }];
+ 
 diff --git a/plugins/mhgu-sdk-runtime/docs/equipment.md b/plugins/mhgu-sdk-runtime/docs/equipment.md
 index e97d7f7..06a639a 100644
 --- a/plugins/mhgu-sdk-runtime/docs/equipment.md
@@ -875,6 +908,50 @@ index c3be13d..3c1e67f 100644
              return result;
          };
          let record = crate::species::player_record(row.kind.get().into()).unwrap_or_default();
+diff --git a/plugins/mhgu-sdk-runtime/src/stage.rs b/plugins/mhgu-sdk-runtime/src/stage.rs
+index b5ed62e..31e27de 100644
+--- a/plugins/mhgu-sdk-runtime/src/stage.rs
++++ b/plugins/mhgu-sdk-runtime/src/stage.rs
+@@ -498,18 +498,28 @@ fn resolve_stage_key(
+             write!(b, "enemy\\area_select\\_map{m:02}")
+         }, 0);
+     }
+-    if key == 55132 + c {
+-        return make(0x22948394, |b, m, _, _| {
+-            write!(b, "eng\\GUI\\01_quest\\map\\m{m:02}\\map{m:02}dn")
+-        }, 0);
+-    }
+-    if let Some(a) = packed_slot(55496, 55369) {
+-        if a >= ac {
+-            return StageLookup::Suppress;
++    // Minimap GUIs: GU has one block of keys per language (27 overviews, 197 areas).
++    // Chinese asks for the English one.
++    for (n, lang) in ["eng", "fre", "spa", "ger", "ita"].into_iter().enumerate() {
++        let n = n as u32;
++        let gui = |crc| StageLookup::Asset {
++            crc,
++            day_fallback_crc: None,
++            kind: 0x22948394,
++        };
++        if key == 55132 + 27 * n + c {
++            return gui(hash_fmt(|b| {
++                write!(b, "{lang}\\GUI\\01_quest\\map\\m{id:02}\\map{id:02}dn")
++            }));
++        }
++        if let Some(a) = packed_slot(55496 + 197 * n, 55369 + 197 * n) {
++            if a >= ac {
++                return StageLookup::Suppress;
++            }
++            return gui(hash_fmt(|b| {
++                write!(b, "{lang}\\GUI\\01_quest\\map\\m{id:02}\\m{id:02}a{a:02}dn")
++            }));
+         }
+-        return make(0x22948394, |b, m, a, _| {
+-            write!(b, "eng\\GUI\\01_quest\\map\\m{m:02}\\m{m:02}a{a:02}dn")
+-        }, a as u8);
+     }
+ 
+     StageLookup::Passthrough
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/guild.rs b/plugins/mhgu-sdk-runtime/src/weapon/guild.rs
 index 97546c9..00cae0b 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/guild.rs

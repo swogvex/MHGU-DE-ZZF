@@ -182,6 +182,7 @@ def test_release_zip_holds_the_plugin_and_title_in_the_install_folder(tmp_path: 
             "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w17/tonfa.json",
             "zzf-files/MHGU-ZZF/romfs/nativeNX/table/equipment/weapon/w18/accel_axe.json",
             "zzf-files/MHGU-ZZF/romfs/nativeNX/table/item/voljang.json",
+            "zzf-files/MHGU-ZZF/romfs/nativeNX/table/monster_reward/howling_zinogre.json",
             "zzf-files/MHGU-ZZF/romfs/nativeNX/table/monster_reward/voljang.json",
             "zzf-files/MHGU-ZZF/romfs/nativeNX/table/quest/voljang.json",
             "zzf-files/MHGU-ZZF/romfs/nativeNX/table/style/text.json",

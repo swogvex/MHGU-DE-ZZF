@@ -1,11 +1,13 @@
-"""Give the player's own Voljang files (mhgu-mods) ZZF's quest texts, rewards, health and attack.
+"""Make ZZF's Voljang files and quests from the player's own files (mhgu-mods).
 
 usage: python prepare_voljang.py <player nativeNX folder> <output folder>
 
 mhgu-mods breaks the head, arms and tail without a reward: this names a reward slot for each, which
 content/monster_reward/voljang.json fills. The texts are in content/quest_text/voljang.json.
 Its G-star 4 quest also hits twice as hard as the game's own, and MHGU Recomp gives both quests
-half as much health again: this brings them to the level of the game's own quests.
+half as much health again: this brings them to the level of the game's own quests. Both are sent
+to the game's volcano island (map 19), with its Cool Drinks. Two new quests join Voljang and Howling
+Zinogre in the Fortress Ruins (map 71), built like the game's own quests with two monsters.
 The files are the player's own: neither folder belongs in this repository.
 """
 
@@ -14,18 +16,32 @@ import struct
 import sys
 from pathlib import Path
 
-from fix_weapon_models import fix_archive
+from fix_weapon_models import ENTRY, fix_archive, stored
 
 TEXTS = Path(__file__).resolve().parent.parent / "content" / "quest_text" / "voljang.json"
-PARTS = 0x1BBC291E  # GU's resource types: a monster's parts table (.dtp) and a text (.gmd)
+PARTS = 0x1BBC291E  # GU's resource types: a monster's parts table (.dtp), a text (.gmd),
 MESSAGE = 0x242BB29A
-QUEST = 0x1BBFD18E
+QUEST = 0x1BBFD18E  # a quest's data (.ext), its links (.qdl), where a monster stands
+LINK = 0x00E0BB1C
+SPOT = 0x2553701D
+SUPPLIES = 0x54539AEE  # and what the blue box holds
 ROWS = 77  # where the break rows of a .dtp start: part, hits, hits, reward slot
 BREAKS = {(0, 2): 1, (2, 1): 2, (1, 1): 2, (6, 2): 3}  # head, one arm, other arm, tail
 LABEL = 40  # where the label of a .gmd starts; the texts follow it
 LINES = 7  # texts of a quest
-QUEST_ID = 12  # in a quest's data
-HEALTH, ATTACK = 105, 106  # its ranks: rows of the game's em_nando_tbl
+QUEST_ID, MAP = 12, 20  # in a quest's data
+BOTH = 29  # 1: both objectives are needed
+FIRST, SECOND = 31, 36  # objectives: kind, monster, how many
+BOSSES, BOSS = 100, 13  # rows: monster, ...
+HEALTH, ATTACK = 105, 106  # the first row's ranks: rows of the game's em_nando_tbl
+ARRIVALS = 179  # rows of 5: when a monster comes (0 there from the start, 2 after a kill)
+VOLJANG, ZINOGRE = 0x6F, 0xB39
+VOLJANG_SPOT, ZINOGRE_SPOT = "em111_00", "b_m70em057_11"  # how their places end
+POSITION = 0x14  # in a place
+SUPPLY_ROWS, SUPPLY_COUNT = 8, 40  # item and quantity
+COOL_DRINK = struct.pack("<2H", 23, 1)
+VOLCANO, VOLCANO_SPOT = 19, (226.0, -23.0, 2647.0)  # where the game's own quests put theirs
+RUINS = 71
 # Rank 122 is x12.8. The game's G-star 4 quests go from 97 (x6.2) to 120, and Voljang's own hits
 # are about 40 % stronger than its monsters': 105 (x7.0) leaves it a little above their Rajang.
 # MHGU Recomp takes a quest number like 11000012 for a village quest and multiplies its health by
@@ -35,6 +51,40 @@ RANKS = {  # quest: rank: mhgu-mods' value, ZZF's
     11000011: {HEALTH: (47, 30)},
     11000012: {HEALTH: (80, 52), ATTACK: (122, 105)},
 }
+# New quest: Voljang's quest and Zinogre's it is made from, whether Zinogre waits for Voljang's
+# death, health and attack. Recomp leaves these numbers alone; the ranks are the middle of the
+# game's own quests with two monsters: 7-star (36 health) and G-star 4 (62 health, 105 attack).
+PAIRS = {
+    11020011: (11000011, 11000002, True, 36, 69),
+    11020012: (11000012, 11000003, False, 62, 105),
+}
+LOOSE = {QUEST: ".ext", LINK: ".qdl", MESSAGE: ".gmd"}  # files that also go outside the archive
+
+
+def entries(archive: bytes) -> list[tuple[str, int, bytes]]:
+    """Name, resource type and contents of all that an archive holds."""
+    found: list[tuple[str, int, bytes]] = []
+
+    def keep(name: str, kind: int, data: bytes) -> bytes:
+        found.append((name, kind, data))
+        return data
+
+    fix_archive(archive, keep)
+    return found
+
+
+def pack(files: dict[str, tuple[int, bytes]]) -> bytes:
+    """A GU archive (version 17, like the game's quests)."""
+    table, body = bytearray(), bytearray()
+    start = -(-(12 + ENTRY * len(files)) // 0x8000) * 0x8000
+    for name, (kind, data) in files.items():
+        blob = stored(data)
+        table += struct.pack(
+            "<64s4I", name.encode(), kind, len(blob), 0x40000000 | len(data), start + len(body)
+        )
+        body += blob
+    head = struct.pack("<4sHHI", b"ARC\0", 17, len(files), 0) + table
+    return head.ljust(start, b"\0") + bytes(body)
 
 
 def reward_breaks(data: bytes) -> bytes:
@@ -68,7 +118,70 @@ def quest_data(data: bytes) -> bytes:
         if data[at] not in (theirs, ours):
             raise ValueError("not the quest data ZZF knows")
         out[at] = ours
+    if quest in RANKS:
+        out[MAP] = VOLCANO
     return bytes(out)
+
+
+def moved(data: bytes, spot: tuple[float, float, float]) -> bytes:
+    return data[:POSITION] + struct.pack("<3f", *spot) + data[POSITION + 12 :]
+
+
+def cool_drinks(data: bytes) -> bytes:
+    """Four Cool Drinks in the first free rows of the blue box, as the game does on that map."""
+    rows = [SUPPLY_ROWS + 4 * i for i in range(SUPPLY_COUNT)]
+    if any(data[at : at + 4] == COOL_DRINK for at in rows):
+        return data
+    out = bytearray(data)
+    for at in [at for at in rows if not any(data[at : at + 4])][:4]:
+        out[at : at + 4] = COOL_DRINK
+    return bytes(out)
+
+
+def pair_data(data: bytes, quest: int, zinogre: bytes) -> bytes:
+    """Voljang's quest with Howling Zinogre's row next to his, both needed."""
+    _, _, waits, health, attack = PAIRS[quest]
+    row = zinogre[BOSSES : BOSSES + BOSS]
+    if data[BOSSES] != VOLJANG or struct.unpack_from("<H", row)[0] != ZINOGRE:
+        raise ValueError("not the quest data ZZF knows")
+    out = bytearray(data)
+    struct.pack_into("<I", out, QUEST_ID, quest)
+    out[MAP], out[BOTH] = RUINS, 1
+    struct.pack_into("<BHB", out, FIRST, 1, VOLJANG, 1)
+    struct.pack_into("<BHB", out, SECOND, 1, ZINOGRE, 1)
+    out[BOSSES + BOSS : BOSSES + 2 * BOSS] = row
+    out[ARRIVALS : ARRIVALS + 10] = bytes(10)
+    if waits:
+        struct.pack_into("<BHB", out, ARRIVALS + 5, 2, VOLJANG, 1)
+    for at in (HEALTH, HEALTH + BOSS):
+        out[at : at + 2] = bytes((health, attack))
+    return bytes(out)
+
+
+def pair_archive(voljang: bytes, zinogre: bytes, quest: int) -> dict[str, tuple[int, bytes]]:
+    """What the archive of a quest with both monsters holds, by name."""
+    theirs = entries(zinogre)
+    data = next(content for _, kind, content in theirs if kind == QUEST)
+    spot = next(x for x in theirs if x[0].endswith(ZINOGRE_SPOT))
+    old, new = str(PAIRS[quest][0]), str(quest)
+    out = {}
+    for source, kind, original in entries(voljang):
+        name, content = source, original
+        if kind in LOOSE:
+            name = name.replace(old, new)
+            content = content.replace(old.encode(), new.encode())
+        if kind == QUEST:
+            content = pair_data(content, quest, data)
+        elif kind == LINK:  # the first row names Voljang's place, the second an empty one
+            content = content[:32] + ZINOGRE_SPOT.encode().ljust(16, b"\0") + content[48:]
+        elif kind == MESSAGE:
+            content = change(name, kind, content)
+        elif name.endswith(VOLJANG_SPOT):
+            content = moved(content, (0, 16, 900))
+        out[name] = (kind, content)
+        if name.endswith(VOLJANG_SPOT):
+            out[spot[0]] = (SPOT, moved(spot[2], (-600, 16, -1100)))
+    return out
 
 
 def change(name: str, kind: int, data: bytes) -> bytes:
@@ -79,6 +192,10 @@ def change(name: str, kind: int, data: bytes) -> bytes:
     if kind == MESSAGE:  # its name ends in questData_<quest>_<language>
         _, quest, language = name.rsplit("_", 2)
         return quest_text(data, json.loads(TEXTS.read_text(encoding="utf-8"))[quest][language])
+    if kind == SPOT and name.endswith(VOLJANG_SPOT):
+        return moved(data, VOLCANO_SPOT)
+    if kind == SUPPLIES:
+        return cool_drinks(data)
     return data
 
 
@@ -103,14 +220,22 @@ def main() -> int:
     quests = json.loads(TEXTS.read_text(encoding="utf-8"))
     files = [source / "arc/enemy/em111_00.arc"]
     files += [source / f"loc/quest/questData/questData_{quest}.ext" for quest in RANKS]
-    for quest, texts in quests.items():
+    for quest in map(str, RANKS):
+        texts = quests[quest]
         files.append(source / f"loc/arc/quest/q{quest}.arc")
         files += [source / f"{x}/quest/questData/questData_{quest}_{x}.gmd" for x in texts]
     done = {file.relative_to(source): prepared(str(file), file.read_bytes()) for file in files}
+    for number, (voljang, zinogre, *_) in PAIRS.items():
+        both = [(source / f"loc/arc/quest/q{x}.arc").read_bytes() for x in (voljang, zinogre)]
+        inside = pair_archive(both[0], both[1], number)
+        done[Path(f"loc/arc/quest/q{number}.arc")] = pack(inside)
+        for entry, (kind, data) in inside.items():
+            if kind in LOOSE:
+                done[Path(entry.replace("\\", "/") + LOOSE[kind])] = data
     for name, data in done.items():  # written only once every file is right
         (target / name).parent.mkdir(parents=True, exist_ok=True)
         (target / name).write_bytes(data)
-    print(f"{len(files)} files prepared")
+    print(f"{len(done)} files prepared")
     return 0
 
 
