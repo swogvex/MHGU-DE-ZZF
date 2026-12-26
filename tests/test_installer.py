@@ -5,6 +5,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import zipfile
 from collections.abc import Iterator
 from functools import partial
@@ -134,6 +135,48 @@ def test_puts_everything_back_when_a_step_fails(tmp_path: Path) -> None:
     before = snapshot(recomp)
     assert run(rel, recomp, "-Yes")[0] == 1
     assert snapshot(recomp) == before
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="only Windows locks open files")
+def test_a_file_in_use_loses_nothing(tmp_path: Path) -> None:
+    rel, recomp = setup(tmp_path)
+    assert run(rel, recomp, "-Yes")[0] == 0
+    before = snapshot(recomp)
+    with (recomp / "mods/MHGU-ZZF/romfs/nativeNX/arc/frontier/tonfa.arc").open("rb"):
+        assert run(rel, recomp, "-Yes")[0] == 1
+    assert snapshot(recomp) == before
+    assert run(rel, recomp, "-Yes")[0] == 0
+
+
+@pytest.mark.parametrize("content", [b"", b"ARC\0\x11\0\1\0" + bytes(4), b"AR"])
+def test_refuses_a_damaged_player_file(tmp_path: Path, content: bytes) -> None:
+    rel, recomp = setup(tmp_path)
+    (rel / "player-files/romfs/nativeNX/arc/frontier/tonfa.arc").write_bytes(content)
+    before = snapshot(recomp)
+    code, out = run(rel, recomp, "-Yes")
+    assert code == 1
+    assert "damaged" in out
+    assert snapshot(recomp) == before
+
+
+def test_an_update_asks_for_the_player_files_that_changed(tmp_path: Path) -> None:
+    rel, recomp = setup(tmp_path)
+    assert run(rel, recomp, "-Yes")[0] == 0
+    table = rel / "zzf-files" / "player-files.sha256"
+    old = hashlib.sha256(f"{PLUGINS}/tonfa.nro".encode()).hexdigest()
+    newer = hashlib.sha256(b"newer").hexdigest()
+    table.write_text(table.read_text(encoding="ascii").replace(old, newer), encoding="ascii")
+    shutil.rmtree(rel / "player-files")
+    before = snapshot(recomp)
+    code, out = run(rel, recomp, "-Yes")
+    assert code == 1
+    assert "tonfa.nro" in out
+    assert snapshot(recomp) == before
+    file = rel / "player-files" / PLUGINS / "tonfa.nro"
+    file.parent.mkdir(parents=True)
+    file.write_bytes(b"newer")
+    assert run(rel, recomp, "-Yes")[0] == 0
+    assert (recomp / "mods/MHGU-ZZF" / PLUGINS / "tonfa.nro").read_bytes() == b"newer"
 
 
 def test_an_update_keeps_the_player_files_already_installed(tmp_path: Path) -> None:

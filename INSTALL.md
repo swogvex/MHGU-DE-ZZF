@@ -102,7 +102,7 @@ If there is no `zzf:` line at all, ZZF did not load: check the folder name and i
 
 Close the game and double-click `UPDATE-ZZF.bat`, which the installer leaves next to `mhgurecomp.exe`. It downloads only ZZF's new version, checks it and installs it. Your save, the game and your player files stay as they are, and the old version is kept in `zzf-backups`. Did you add models of your own to `MHGU-ZZF`? Copy them back from there.
 
-Read the release notes first: they say if the version needs another Recomp or new player files. New player files go in a `player-files` folder next to `mhgurecomp.exe`; if they are missing, the updater stops and changes nothing.
+Read the release notes first: they say if the version needs another Recomp or new player files. New player files go in a `player-files` folder next to `mhgurecomp.exe`; if they are missing or old, the updater stops, lists them and changes nothing. If you make your own player files, keep your copies there for every update.
 
 > [!IMPORTANT]
 > **Version 0.6.0 needs new player files** (the maps, the quests and Volja Kaldera). Put the new `player-files` folder in place first, then open `UPDATE-ZZF.bat`.

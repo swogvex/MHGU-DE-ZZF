@@ -102,7 +102,7 @@ Si no hay ninguna línea `zzf:`, ZZF no se cargó: revisa el nombre de la carpet
 
 Cierra el juego y haz doble clic en `UPDATE-ZZF.bat`, que el instalador deja junto a `mhgurecomp.exe`. Descarga solo la versión nueva de ZZF, la comprueba y la instala. Tu partida, el juego y tus archivos del jugador se quedan como están, y la versión anterior se guarda en `zzf-backups`. ¿Habías añadido modelos propios a `MHGU-ZZF`? Vuelve a copiarlos desde ahí.
 
-Lee antes las notas de la versión: dicen si necesita otro Recomp o archivos del jugador nuevos. Los archivos nuevos van en una carpeta `player-files` junto a `mhgurecomp.exe`; si faltan, el actualizador se detiene y no cambia nada.
+Lee antes las notas de la versión: dicen si necesita otro Recomp o archivos del jugador nuevos. Los archivos nuevos van en una carpeta `player-files` junto a `mhgurecomp.exe`; si faltan o son antiguos, el actualizador se detiene, te dice cuáles son y no cambia nada. Si haces tú los archivos del jugador, deja ahí tus copias en cada actualización.
 
 > [!IMPORTANT]
 > **La versión 0.6.0 necesita archivos del jugador nuevos** (los mapas, las misiones y Volja Kaldera). Pon primero la carpeta `player-files` nueva y después abre `UPDATE-ZZF.bat`.

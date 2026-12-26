@@ -18,6 +18,11 @@ The first maps from Frontier. **This version needs new player files:** put them 
 - Online, everyone needs 0.6.0: Voljang's quests changed place.
 - Voljang's two first quests moved to the game's volcano, Ingle Isle, where he belongs. The blue box brings Cool Drinks.
 
+### Fixed
+
+- **The installer no longer loses files** when another program has a file of the mod open: it stops and leaves everything as it was.
+- The installer refuses damaged player files, and an update asks for the player files that changed instead of keeping the old ones.
+
 ### Fixed in ZZF's SDK
 
 - The quest pages of the menu name Frontier's maps, not a map of the game.
