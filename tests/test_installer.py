@@ -179,6 +179,26 @@ def test_an_update_asks_for_the_player_files_that_changed(tmp_path: Path) -> Non
     assert (recomp / "mods/MHGU-ZZF" / PLUGINS / "tonfa.nro").read_bytes() == b"newer"
 
 
+def test_an_old_player_files_folder_is_refused_and_listed_with_the_missing(tmp_path: Path) -> None:
+    rel, recomp = setup(tmp_path)
+    table = rel / "zzf-files" / "player-files.sha256"
+    old = hashlib.sha256(b"0.5.0").hexdigest()
+    with table.open("a", encoding="ascii") as file:
+        file.write(f"#old {old}  {PLUGINS}/tonfa.nro\n")
+    (rel / "player-files" / PLUGINS / "tonfa.nro").write_bytes(b"0.5.0")
+    arc = rel / "player-files/romfs/nativeNX/arc/frontier/tonfa.arc"
+    content = arc.read_bytes()
+    arc.unlink()
+    before = snapshot(recomp)
+    code, out = run(rel, recomp, "-Yes")
+    assert code == 1
+    assert "tonfa.nro (old" in out
+    assert "tonfa.arc (missing" in out
+    arc.write_bytes(content)
+    assert run(rel, recomp, "-Yes")[0] == 1
+    assert snapshot(recomp) == before
+
+
 def test_an_update_keeps_the_player_files_already_installed(tmp_path: Path) -> None:
     rel, recomp = setup(tmp_path)
     assert run(rel, recomp, "-Yes")[0] == 0
@@ -299,6 +319,10 @@ def test_updater_refuses_a_damaged_download(tmp_path: Path, github: str) -> None
 
 def test_list_names_only_files_inside_the_mod() -> None:
     lines = (ROOT / "installer" / "player-files.sha256").read_text(encoding="ascii").splitlines()
+    old = [line.removeprefix("#old ") for line in lines if line.startswith("#old ")]
+    lines = [line for line in lines if not line.startswith("#old ")]
+    assert not set(old) & set(lines)
+    assert {line[66:] for line in old} <= {line[66:] for line in lines}
     names = [line[66:] for line in lines]
     assert len(names) == len(set(names)) > 0
     for line, name in zip(lines, names, strict=True):

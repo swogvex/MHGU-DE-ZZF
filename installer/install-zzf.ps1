@@ -84,7 +84,9 @@ $kept = Join-Path $RecompDir 'zzf-backups'  # an install cut short left its file
 if (Test-Path -LiteralPath $kept) {
     $sources += @(Get-ChildItem -LiteralPath $kept -Directory | Sort-Object Name -Descending | ForEach-Object { Join-Path $_.FullName $ZZF_FOLDER })
 }
-$list = @([IO.File]::ReadAllLines((Join-Path $here 'player-files.sha256')) | Where-Object { $_ -ne '' } |
+$table = @([IO.File]::ReadAllLines((Join-Path $here 'player-files.sha256')) | Where-Object { $_ -ne '' })
+$known = @($table | Where-Object { $_ -like '#old *' } | ForEach-Object { $_.Substring(5) })  # files of earlier versions
+$list = @($table | Where-Object { $_ -notlike '#*' } |
     ForEach-Object { , @($_.Substring(0, 64), $_.Substring(66)) })  # "<sha-256>  <path>", as sha256sum writes it
 # A file the player did not bring again is taken from the ZZF already installed, so an update only needs the new ones.
 $files = @(foreach ($line in $list) {
@@ -94,25 +96,22 @@ $files = @(foreach ($line in $list) {
         [pscustomobject]@{ Name = $line[1]; Right = $right.Count -gt 0; From = @($right + $found)[0] }
     })
 $missing = @($files | Where-Object { -not $_.From })
-if ($missing.Count -gt 0) {
-    $missing | ForEach-Object { Write-Host "  - $($_.Name)" }
-    Stop-Install "$($missing.Count) of the $($files.Count) player files are missing, those listed above. Put them in '$PlayerFiles' (INSTALL.md, section 2)." `
-        "faltan $($missing.Count) de los $($files.Count) archivos del jugador, los de la lista de arriba. Ponlos en '$PlayerFiles' (INSTALL.es.md, apartado 2)."
-}
-$other = @($files | Where-Object { -not $_.Right })
+$other = @($files | Where-Object { $_.From -and -not $_.Right })
 $cut = @($other | Where-Object { Test-Cut $_.From })
 if ($cut.Count -gt 0) {
     $cut | ForEach-Object { Write-Host "  - $($_.From)" }
     Stop-Install 'the player files above are damaged: empty or cut short. Copy them again.' `
         'los archivos del jugador de arriba estan danados: vacios o cortados. Copialos otra vez.'
 }
-# One that is only in the ZZF already installed is from an older version: playing on with it breaks quests online
+# Old: only in the ZZF already installed, or a known file of an earlier version. Playing on with it breaks quests online
 $brought = (Get-Full $PlayerFiles) + [IO.Path]::DirectorySeparatorChar
-$outdated = @($other | Where-Object { -not (Get-Full $_.From).StartsWith($brought, [StringComparison]::OrdinalIgnoreCase) })
-if ($outdated.Count -gt 0) {
-    $outdated | ForEach-Object { Write-Host "  - $($_.Name)" }
-    Stop-Install "this version needs newer copies of the $($outdated.Count) player files above. Put them in '$PlayerFiles' (are they your own work? Put your copies there)." `
-        "esta version necesita copias mas nuevas de los $($outdated.Count) archivos del jugador de arriba. Ponlas en '$PlayerFiles' (si los has hecho tu, pon ahi los tuyos)."
+$outdated = @($other | Where-Object { -not (Get-Full $_.From).StartsWith($brought, [StringComparison]::OrdinalIgnoreCase) -or
+        $known -contains "$(Get-Sha $_.From)  $($_.Name)" })
+if ($missing.Count + $outdated.Count -gt 0) {
+    $missing | ForEach-Object { Write-Host "  - $($_.Name) (missing / falta)" }
+    $outdated | ForEach-Object { Write-Host "  - $($_.Name) (old / antiguo)" }
+    Stop-Install "of the $($files.Count) player files, $($missing.Count) are missing and $($outdated.Count) are from an older version, those listed above. Put the new ones in '$PlayerFiles' (INSTALL.md, section 2; are they your own work? Put your copies there)." `
+        "de los $($files.Count) archivos del jugador, faltan $($missing.Count) y $($outdated.Count) son de una version anterior, los de la lista de arriba. Pon los nuevos en '$PlayerFiles' (INSTALL.es.md, apartado 2; si los has hecho tu, pon ahi los tuyos)."
 }
 if ($other.Count -gt 0) {
     $other | ForEach-Object { Write-Host "  - $($_.Name)" }
