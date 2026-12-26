@@ -863,5 +863,5 @@ released = false
 space = "sdk_weapon"
 name = "ZZF Accel Axes"
 range = [50400, 50499]
-source = "owner 2026-12-26: ZZF's own designs, one per monster; Voljang 50400"
+source = "owner 2026-12-26: ZZF's own designs, one per monster; Voljang 50400, Howling Zinogre 50401"
 released = false

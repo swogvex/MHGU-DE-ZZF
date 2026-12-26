@@ -1,0 +1,113 @@
+{
+  "weapon": 18,
+  "archive": "arc\\frontier\\zinogre_accel",
+  "equipments": [
+    {
+      "id": 50401,
+      "rarity": 7,
+      "name": {
+        "default": "Howling Boltaxe",
+        "fre": "Foudre hurlante",
+        "spa": "Rayo aullante",
+        "ger": "Heulender Blitz",
+        "ita": "Fulmine ululante",
+        "chT": "咆雷加速斧",
+        "chS": "咆雷加速斧"
+      },
+      "details": {
+        "default": "Five claws hold a thundering blade.\nIts engine howls before it strikes.",
+        "fre": "Cinq griffes tiennent une lame de\nfoudre. Son moteur hurle puis frappe.",
+        "spa": "Cinco garras sujetan una hoja de\ntrueno. Su motor aúlla y golpea.",
+        "ger": "Fünf Krallen halten eine Blitzklinge.\nIhr Motor heult, dann schlägt sie zu.",
+        "ita": "Cinque artigli e una lama di tuono.\nIl motore ulula prima di colpire.",
+        "chT": "五爪緊扣雷光之刃。\n引擎長嘯，隨即劈下。",
+        "chS": "五爪紧扣雷光之刃。\n引擎长啸，随即劈下。"
+      },
+      "price": 20000,
+      "element": 3,
+      "model": "weapon\\zinogre\\accel",
+      "forge_recipe": {
+        "materials": [
+          [1239, 4],
+          [1242, 3],
+          [1248, 2],
+          [464, 2]
+        ]
+      },
+      "levels": [
+        {
+          "attack": 185,
+          "affinity": 5,
+          "element_value": 32,
+          "sharpness": [55, 100, 175, 285, 315, 450, 450],
+          "sharpness_level": 6,
+          "slots": 0,
+          "upgrade_recipe": {
+            "materials": [
+              [1239, 5],
+              [1245, 2],
+              [1253, 3],
+              [334, 3]
+            ]
+          }
+        },
+        {
+          "attack": 200,
+          "affinity": 5,
+          "element_value": 35,
+          "sharpness": [55, 100, 175, 280, 340, 450, 450],
+          "sharpness_level": 7,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1240, 4],
+              [1243, 3],
+              [465, 2],
+              [330, 4]
+            ]
+          }
+        },
+        {
+          "attack": 255,
+          "affinity": 5,
+          "element_value": 38,
+          "sharpness": [50, 95, 160, 260, 360, 390, 450],
+          "sharpness_level": 9,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1240, 5],
+              [1246, 2],
+              [1254, 3],
+              [465, 3]
+            ]
+          }
+        },
+        {
+          "attack": 290,
+          "affinity": 5,
+          "element_value": 41,
+          "sharpness": [50, 95, 165, 265, 370, 415, 450],
+          "sharpness_level": 10,
+          "slots": 1,
+          "upgrade_recipe": {
+            "materials": [
+              [1249, 4],
+              [1251, 2],
+              [1257, 1],
+              [338, 2]
+            ]
+          }
+        },
+        {
+          "attack": 320,
+          "affinity": 5,
+          "element_value": 45,
+          "sharpness": [50, 90, 160, 255, 355, 415, 450],
+          "sharpness_level": 10,
+          "slots": 2
+        }
+      ]
+    }
+  ]
+}

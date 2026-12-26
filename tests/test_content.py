@@ -22,6 +22,13 @@ MAX_QUEST_LINES = 7
 LOW_RANK_RARITY = 3  # these start in Low Rank, where GU has almost no blue
 
 
+ZINOGRE_PARTS = range(1238, 1259)
+TONFA_MODELS = (
+    *(20, 24, 28, 40, 42, 49, 64, 69, 73, 88),
+    *(105, 108, 109, 110, 118, 126, 144, 170),
+)
+
+
 def test_every_weapon_has_its_own_id_and_text_in_every_language() -> None:
     ids: list[int] = []
     for path in sorted((CONTENT / "equipment" / "weapon").rglob("*.json")):
@@ -36,14 +43,11 @@ def test_every_weapon_has_its_own_id_and_text_in_every_language() -> None:
     # the SDK's own numbers for these weapons: a save keeps them, so they never move
     prototypes = [4097, 4098, 4353, 4354, 4609, 4610, 4611, 4865, 4866, 4867]
     # mhgu-mods gives out 10000-49999 (its tools/weapon_ids.py), so ZZF starts at 50000
-    tonfas = [
-        50000 + model
-        for model in (20, 24, 28, 40, 42, 49, 64, 69, 73, 88, 105, 108, 109, 110, 118, 126, 144)
-    ]
+    tonfas = [50000 + model for model in TONFA_MODELS]
     magnet_spikes = [50300 + model for model in (2, 3, 5, 8, 19, 26, 37, 38, 39)]
     # game classes: 10000 + Frontier's number (Heavy Bowgun, Dual Blades, Long Sword, Horn, Axe)
     voljang = [13530, 24735, 24741, 24750, 24756]
-    accel_axes = [50400]  # ZZF's own designs, one per monster
+    accel_axes = [50400, 50401]  # ZZF's own designs, one per monster
     assert sorted(ids) == prototypes + voljang + tonfas + magnet_spikes + accel_axes
 
 
@@ -103,6 +107,17 @@ def test_voljang_weapons_ask_for_the_parts_of_their_rank() -> None:
         recipes = [weapon["forge_recipe"], *(x["upgrade_recipe"] for x in weapon["levels"][:-1])]
         assert used_ranks(recipes[:2]) <= set(HIGH_RANK), path
         assert used_ranks(recipes[2:]) <= set(G_RANK), path
+
+
+def test_zinogre_weapons_ask_for_the_parts_of_their_rank() -> None:
+    high, g_rank = {1239, 1242, 1245, 1248, 1253, 1256}, {1240, 1243, 1246, 1249, 1251, 1254, 1257}
+    for path, number in (("w17/frontier_tonfa.json", 50170), ("w18/zinogre.json", 50401)):
+        table = json.loads((CONTENT / "equipment" / "weapon" / path).read_text(encoding="utf-8"))
+        weapon = next(x for x in table["equipments"] if x["id"] == number)
+        recipes = [weapon["forge_recipe"], *(x["upgrade_recipe"] for x in weapon["levels"][:-1])]
+        parts = [{i for i, _ in x["materials"] if i in ZINOGRE_PARTS} for x in recipes]
+        assert all(p and p <= high for p in parts[:2])
+        assert all(p and p <= g_rank for p in parts[2:])
 
 
 def test_voljang_armour_has_whole_sets_that_reach_g_rank() -> None:
