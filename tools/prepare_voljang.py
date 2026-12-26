@@ -28,6 +28,7 @@ LINK = 0x00E0BB1C
 SPOT = 0x2553701D
 SUPPLIES = 0x54539AEE  # and what the blue box holds
 CARVES = 0x33A84E14  # and what a monster's body and tail give
+REWARDS = 0x5B3C302D  # and what completing a quest gives
 ROWS = 77  # where the break rows of a .dtp start: part, hits, hits, reward slot
 BREAKS = {(0, 2): 1, (2, 1): 2, (1, 1): 2, (6, 2): 3}  # head, one arm, other arm, tail
 LABEL = 40  # where the label of a .gmd starts; the texts follow it
@@ -52,6 +53,10 @@ HIGH_ITEM = {  # Zinogre's G Rank material: its High Rank one
     1254: 1253,
     1257: 1256,
 }
+FIRST_REWARD = 24  # rows of 4: item, how many, chance
+# GU pays the first monster in one row, the second in the other, and in a third what is always given
+MAIN, SECOND_LANE, FIXED_LANE = "rem_7", "rem_8", "rem_9"
+ROLLS, ALWAYS, FIXED = 8, 3, 4  # where a table says how each roll goes; one always given; how many
 SUPPLY_ROWS, SUPPLY_COUNT = 8, 40  # item and quantity
 COOL_DRINK = struct.pack("<2H", 23, 1)
 VOLCANO, VOLCANO_SPOT = 19, (226.0, -23.0, 2647.0)  # where the game's own quests put theirs
@@ -145,9 +150,10 @@ def moved(data: bytes, spot: tuple[float, float, float]) -> bytes:
     return data[:POSITION] + struct.pack("<3f", *spot) + data[POSITION + 12 :]
 
 
-def high_rank_carves(data: bytes) -> bytes:
+def high_rank(data: bytes, first: int) -> bytes:
+    """The table with High Rank items: one every 4 bytes, starting at the first."""
     out = bytearray(data)
-    for at in range(FIRST_CARVE + 2, len(data) - 1, 4):
+    for at in range(first, len(data) - 1, 4):
         (item,) = struct.unpack_from("<H", data, at)
         struct.pack_into("<H", out, at, HIGH_ITEM.get(item, item))
     return bytes(out)
@@ -205,12 +211,30 @@ def alone_archive(voljang: bytes, quest: int) -> dict[str, tuple[int, bytes]]:
     return out
 
 
+def fixed_rewards(table: bytes) -> bytes:
+    """A table that always gives some of the items of another: GU rolls the second row less."""
+    count = table[ROLLS + 1]
+    rows = table[FIRST_REWARD : FIRST_REWARD + 4 * count] + b"\0\0\0\xff"
+    out = table[:ROLLS] + (bytes([ALWAYS, count]) * FIXED).ljust(FIRST_REWARD - ROLLS, b"\0")
+    out += rows * FIXED
+    if not count or len(out) > len(table):
+        raise ValueError("not the rewards ZZF knows")
+    return out.ljust(len(table), b"\0")
+
+
 def pair_archive(voljang: bytes, zinogre: bytes, quest: int) -> dict[str, tuple[int, bytes]]:
     """What the archive of a quest with both monsters holds, by name."""
     theirs = entries(zinogre)
     data = next(content for _, kind, content in theirs if kind == QUEST)
     spot = next(x for x in theirs if x[0].endswith(ZINOGRE_SPOT))
+    pay = next(x[2] for x in theirs if x[1] == REWARDS and MAIN in x[0])
+    if PAIRS[quest][2]:  # the High Rank one: his table has G Rank materials in both
+        pay = high_rank(pay, FIRST_REWARD)
     old, new = str(PAIRS[quest][0]), str(quest)
+    lanes = {  # empty in Voljang's own quest: the new name and what it gives now
+        f"{SECOND_LANE}{old[3:]}": (f"{SECOND_LANE}{new[3:]}", pay),
+        f"{FIXED_LANE}{old[3:]}": (f"{FIXED_LANE}{new[3:]}", fixed_rewards(pay)),
+    }
     out = {}
     for source, kind, original in entries(voljang):
         name, content = source.replace(old, new), original
@@ -220,8 +244,14 @@ def pair_archive(voljang: bytes, zinogre: bytes, quest: int) -> dict[str, tuple[
             content = pair_data(content, quest, data)
         elif kind == LINK:  # the first row names Voljang's place, the second an empty one
             content = content[:32] + ZINOGRE_SPOT.encode().ljust(16, b"\0") + content[48:]
+            for lane, (his_lane, _) in lanes.items():
+                if content.count(lane.encode()) != 1:
+                    raise ValueError("not the quest links ZZF knows")
+                content = content.replace(lane.encode(), his_lane.encode())
         elif kind == MESSAGE:
             content = change(name, kind, content)
+        elif (lane := name.rpartition("\\")[2]) in lanes:
+            name, content = name.replace(lane, lanes[lane][0]), lanes[lane][1]
         elif name.endswith(VOLJANG_SPOT):
             content = moved(content, (0, 16, 900))
         out[name] = (kind, content)
@@ -241,7 +271,7 @@ def change(name: str, kind: int, data: bytes) -> bytes:
     if kind == SPOT and name.endswith(VOLJANG_SPOT):
         return moved(data, VOLCANO_SPOT)
     if kind == CARVES and name.endswith(HIGH_CARVES):
-        data = high_rank_carves(data)
+        data = high_rank(data, FIRST_CARVE + 2)
     if kind == SUPPLIES:
         return cool_drinks(data)
     return data

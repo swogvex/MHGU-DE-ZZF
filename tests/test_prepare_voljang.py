@@ -14,6 +14,7 @@ from prepare_voljang import (
     MESSAGE,
     PARTS,
     QUEST,
+    REWARDS,
     ROWS,
     RUINS,
     SPOT,
@@ -129,11 +130,18 @@ def test_a_quest_with_both_monsters() -> None:
     lines = text("t", "c", "d", "No sub", "o", "Time up", "None").replace(b"questData_1\0", b"")
     lines = lines[:36] + struct.pack("<I", 0) + b"\0" + lines[40:]
     name = "questData_11000011"
+    his = struct.pack("<8x2B14x", 1, 1) + struct.pack("<H2B", 1240, 1, 100)
     voljang = pack(
         {
             "quest\\boss\\setEmMain\\b_m16em111_00": (SPOT, bytes(32)),
             f"loc\\quest\\questData\\{name}": (QUEST, quest(11000011, (VOLJANG, 47, 69))),
-            "loc\\quest\\questLink\\questLink_11000011": (LINK, bytes(308)),
+            "loc\\quest\\questLink\\questLink_11000011": (
+                LINK,
+                bytes(192) + b"rem_800011" + b"rem_900011",
+            ),
+            "quest\\rem\\rem_700011": (REWARDS, b"his"),
+            "quest\\rem\\rem_800011": (REWARDS, bytes(28)),
+            "quest\\rem\\rem_900011": (REWARDS, bytes(28)),
             f"spa\\quest\\questData\\{name}_spa": (MESSAGE, lines),
             "quest\\supp\\supp_11000011": (SUPPLIES, bytes(168)),
         }
@@ -142,6 +150,7 @@ def test_a_quest_with_both_monsters() -> None:
         {
             "quest\\boss\\setEmMain\\b_m70em057_11": (SPOT, bytes(32)),
             "loc\\quest\\questData\\q": (QUEST, quest(11000002, (ZINOGRE, 47, 69))),
+            "quest\\rem\\rem_700002": (REWARDS, his.ljust(184, b"\0")),
         }
     )
     number = 11020011
@@ -149,6 +158,15 @@ def test_a_quest_with_both_monsters() -> None:
     assert not any("11000011" in name for name in files)
     assert "quest\\supp\\supp_11020011" in files
     assert "quest\\boss\\setEmMain\\b_m70em057_11" in files
+    # each monster has its own row of rewards, his with High Rank materials
+    assert files["quest\\rem\\rem_700011"][1] == b"his"
+    row = struct.pack("<H2B", 1239, 1, 100)
+    assert files["quest\\rem\\rem_820011"][1][24:28] == row
+    # and four that are always given, as the game rolls the second row less
+    fixed = files["quest\\rem\\rem_920011"][1]
+    assert (len(fixed), fixed[8:24]) == (184, bytes([3, 1] * 4 + [0] * 8))
+    assert fixed[24:].rstrip(b"\0") == (row + b"\0\0\0\xff") * 4
+    assert files["loc\\quest\\questLink\\questLink_11020011"][1].endswith(b"rem_820011rem_920011")
     data = files["loc\\quest\\questData\\questData_11020011"][1]
     assert struct.unpack_from("<I", data, 12)[0] == number
     # Zinogre waits: a quest with waves, hunt all, one monster at a time
