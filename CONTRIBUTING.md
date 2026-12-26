@@ -58,7 +58,7 @@ needs Rust's nightly toolchain (tested: rustc of 2026-12-22) with `rust-src` and
 PATH. The first build takes about six minutes. CI does not build it:
 
 ```bash
-python tools/build_sdk.py                     # writes build/sdk/mhgu-sdk.nro
+python tools/build_sdk.py                     # writes build/sdk/mhgu-sdk.nro and frontier_maps.nro
 ```
 
 To change the SDK, edit the clone in `build/sdk/mhgu-mods` and run `git add -N . && git diff > ../../../sdk/zzf.patch`
@@ -67,11 +67,11 @@ there before building again: the tool resets the clone.
 To try it, run `python tools/build_plugin.py --package`, extract the zip, put your own `player-files` folder next to its
 `INSTALL-ZZF.bat` and run it ([INSTALL.md](INSTALL.md)). The bench install must not have Definitive Edition.
 
-A release ships the exact `zzf.nro`, `mhgu-sdk.nro` and `title.tex` that were tested in game (the picture needs the
+A release ships the exact `zzf.nro`, `mhgu-sdk.nro`, `frontier_maps.nro` and `title.tex` that were tested in game (the picture needs the
 pinned Pillow and numpy of `requirements-dev.txt`). `python tools/build_plugin.py --package` builds the plugin, the
 picture and the converter, and writes
 `build/plugin/MHGU-ZZF-<version>.zip` (installer, mod and converter), then prints its SHA-256 for
-the release notes. The SDK must be built first. Check that the `zzf.nro`, `mhgu-sdk.nro` and `title.tex` hashes match the ones on the test bench. CI
+the release notes. The SDK must be built first. Check that the `zzf.nro`, `mhgu-sdk.nro`, `frontier_maps.nro` and `title.tex` hashes match the ones on the test bench. CI
 builds the plugin with Ubuntu's LLVM 18 only to check it; that file differs byte for byte and is never released.
 
 Before every commit, run the same checks as CI:

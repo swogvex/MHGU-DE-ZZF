@@ -2,6 +2,26 @@
 
 All notable changes to ZZF are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased] - 0.6.0
+
+The first maps from Frontier. **This version needs new player files:** put them in a `player-files` folder next to `mhgurecomp.exe` before you update, or the updater stops and changes nothing.
+
+### Added
+
+- **Two Frontier maps:** the Fortress Ruins, with its whole camp (tent, bed, both boxes, fire and decoration), and Frontier's volcanic arena.
+- **Howling Zinogre**, beside Voljang in two hunts: "When Thunder Answers Fire" (Hub 7★), one after the other, and "A Storm of Fire and Thunder" (Pub G★4), both at once. Breaking its parts gives the game's Zinogre materials. It has its own icon.
+- **"The Forge Beneath the Clouds"** (Pub G★4), a Voljang hunt in the volcanic arena.
+- **Volja Kaldera**, Voljang's Accel Axe, from High Rank to the end of G Rank. Frontier has none: this one is ZZF's own design.
+
+### Changed
+
+- Online, everyone needs 0.6.0: Voljang's quests changed place.
+- Voljang's two first quests moved to the game's volcano, Ingle Isle, where he belongs. The blue box brings Cool Drinks.
+
+### Fixed in ZZF's SDK
+
+- The quest pages of the menu name Frontier's maps, not a map of the game.
+
 ## [0.5.0] - 2026-12-25
 
 The first version with content. It brings together everything planned from 0.2.0 to 0.5.0, and it stands alone: ZZF no longer needs Definitive Edition and does not run beside it.

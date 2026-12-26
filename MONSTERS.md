@@ -20,6 +20,11 @@ A horned black lion with fire in its blood. **In ZZF since 0.5.0.**
 |---|---|---|---|
 | **Fists of Fire** | Hunters Hub 7★ | Slay a Voljang | At HR 7, with the 7★ Hub quests |
 | **The Lion That Swallowed the Sun** | Hunters' Pub G★4 | Slay a Voljang | At HR 12, with the G★4 quests |
+| **The Forge Beneath the Clouds** | Hunters' Pub G★4 | Slay a Voljang | With the quest above (new in 0.6.0) |
+| **When Thunder Answers Fire** | Hunters Hub 7★ | Slay Voljang and Howling Zinogre, one after the other | At HR 7 (new in 0.6.0) |
+| **A Storm of Fire and Thunder** | Hunters' Pub G★4 | Slay Voljang and Howling Zinogre, both at once | At HR 12 (new in 0.6.0) |
+
+**Where he lives:** the first two quests are in the game's volcano, Ingle Isle; The Forge Beneath the Clouds, in Frontier's volcanic arena; the hunts with two monsters, in Frontier's Fortress Ruins. Like the game's own quests in a single arena, they leave no map in the blue box.
 
 The stars are the **Hub's**, not the Village's: a hunter who finished every Village quest may still have to climb in the Hub.
 
@@ -43,8 +48,21 @@ It also gives Voljang Shell, Fang, Hide and Blood in High Rank, and Heavy Voljan
 | Volja Tenak | Switch Axe |
 | Volja Charla | Heavy Bowgun |
 | Volja Carmeli | Tonfa |
+| Volja Kaldera (new in 0.6.0) | Accel Axe |
+
+Frontier has no Accel Axe of Voljang: Volja Kaldera is ZZF's own design, made to match the others.
 
 | Armour set, for both bodies | Skills |
 |---|---|
 | Voljang (Blademaster) | Attack, Expert, Guts |
 | Voljang (Gunner) | Attack, Expert, Potential |
+
+## Howling Zinogre
+
+<img src="assets/monsters/howling_zinogre.png" width="96" align="right" alt="">
+
+The thunder wolf of Frontier, whose howl calls the lightning. **In ZZF since 0.6.0, as Voljang's rival.**
+
+**Quests:** When Thunder Answers Fire (Hub 7★) and A Storm of Fire and Thunder (Pub G★4), in the tables of [Voljang](#voljang).
+
+**Materials:** breaking its parts and cutting its tail give the materials of the game's Zinogre, each rank its own. Its own quests, materials and gear come with its own version.
