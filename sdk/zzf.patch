@@ -1,5 +1,5 @@
 diff --git a/plugins/frontier-maps/src/lib.rs b/plugins/frontier-maps/src/lib.rs
-index 10626d8..97c3710 100644
+index 10626d8..f8fa79b 100644
 --- a/plugins/frontier-maps/src/lib.rs
 +++ b/plugins/frontier-maps/src/lib.rs
 @@ -10,18 +10,32 @@ struct Map {
@@ -21,10 +21,10 @@ index 10626d8..97c3710 100644
 -        Some(c"古迹"),
 +        Some(c"Fortress Ruins"),
 +        Some(c"Fortress Ruins"),
-+        Some(c"Ruines de la forteresse"),
-+        Some(c"Ruinas de la fortaleza"),
++        Some(c"Ruines du fort"),
++        Some(c"Ruinas del fuerte"),
 +        Some(c"Festungsruinen"),
-+        Some(c"Rovine della fortezza"),
++        Some(c"Rovine del forte"),
 +        Some(c"Fortress Ruins"),
 +        Some(c"要塞遺跡"),
 +        Some(c"要塞遗迹"),
@@ -35,13 +35,13 @@ index 10626d8..97c3710 100644
 +    names: [
 +        Some(c"Volcanic Arena"),
 +        Some(c"Volcanic Arena"),
-+        Some(c"Volcanic Arena"),
++        Some(c"Arène volcanique"),
 +        Some(c"Arena volcánica"),
++        Some(c"Vulkanarena"),
++        Some(c"Arena vulcanica"),
 +        Some(c"Volcanic Arena"),
-+        Some(c"Volcanic Arena"),
-+        Some(c"Volcanic Arena"),
-+        Some(c"Volcanic Arena"),
-+        Some(c"Volcanic Arena"),
++        Some(c"火山競技場"),
++        Some(c"火山竞技场"),
      ],
  }];
  
@@ -923,9 +923,18 @@ index c3be13d..3c1e67f 100644
          };
          let record = crate::species::player_record(row.kind.get().into()).unwrap_or_default();
 diff --git a/plugins/mhgu-sdk-runtime/src/stage.rs b/plugins/mhgu-sdk-runtime/src/stage.rs
-index b5ed62e..31e27de 100644
+index b5ed62e..5805b31 100644
 --- a/plugins/mhgu-sdk-runtime/src/stage.rs
 +++ b/plugins/mhgu-sdk-runtime/src/stage.rs
+@@ -10,7 +10,7 @@ use alloc::{collections::BTreeMap, ffi::CString};
+ use core::{
+     ffi::CStr,
+     fmt::Write,
+-    sync::atomic::{AtomicBool, Ordering},
++    sync::atomic::{AtomicBool, AtomicU8, Ordering},
+ };
+ use mhgu_sdk::{
+     scene::Scene,
 @@ -498,18 +498,28 @@ fn resolve_stage_key(
              write!(b, "enemy\\area_select\\_map{m:02}")
          }, 0);
@@ -966,6 +975,102 @@ index b5ed62e..31e27de 100644
      }
  
      StageLookup::Passthrough
+@@ -659,30 +669,35 @@ pub(crate) fn ensure_board_detail_hook() {
+     }
+ }
+ 
++/// Write the custom map's own name where GU wrote its carrier's.
++unsafe fn set_place(screen: u32, group: u32, pane: u32, id: u8) {
++    let base = forge::mem::text_addr();
++    let sys = unsafe { *((base + 0x188ca48) as *const u32) };
++    let lang = if sys != 0 {
++        unsafe { *((sys + 165) as *const u8) as usize }
++    } else {
++        1
++    };
++    let name_ptr = STAGES.with(|stages| {
++        stages
++            .get(&id)
++            .and_then(|e| e.localized_name(lang))
++            .map(|s| s.as_ptr() as u32)
++    });
++    if let Some(ptr) = name_ptr {
++        let set_text: unsafe extern "C" fn(u32, u32, u32, u32) -> u32 =
++            unsafe { core::mem::transmute(base + 0x56ea08) };
++        unsafe { set_text(screen, group, pane, ptr) };
++    }
++}
++
+ #[forge::hook(offset = 0x613170)]
+ unsafe fn board_detail(a1: u32, a2: u32, desc: u32, a4: u32) -> u32 {
+     let (custom_id, ret) = crate::species::icon::with_quest_icons(&[desc], || {
+         with_carrier_desc(desc, || original!(a1, a2, desc, a4))
+     });
+     if let Some(id) = custom_id {
+-        let base = forge::mem::text_addr();
+-        let sys = unsafe { *((base + 0x188ca48) as *const u32) };
+-        let lang = if sys != 0 {
+-            unsafe { *((sys + 165) as *const u8) as usize }
+-        } else {
+-            1
+-        };
+-        let name_ptr = STAGES.with(|stages| {
+-            stages
+-                .get(&id)
+-                .and_then(|e| e.localized_name(lang))
+-                .map(|s| s.as_ptr() as u32)
+-        });
+-        if let Some(ptr) = name_ptr {
+-            let set_text: unsafe extern "C" fn(u32, u32, u32, u32) -> u32 =
+-                unsafe { core::mem::transmute(base + 0x56ea08) };
+-            unsafe { set_text(a1, 3, 4, ptr) };
+-        }
++        unsafe { set_place(a1, 3, 4, id) };
+     }
+     ret
+ }
+@@ -714,7 +729,31 @@ unsafe fn load_stage_koware_sdls(stage: u32) -> u32 {
+ 
+ #[forge::hook(offset = 0x614778)]
+ unsafe fn board_info(a1: u32, desc: u32) -> u32 {
+-    with_carrier_desc(desc, || original!(a1, desc)).1
++    let (custom_id, ret) = with_carrier_desc(desc, || original!(a1, desc));
++    INFO_MAP.store(custom_id.unwrap_or(0), Ordering::Release);
++    ret
++}
++
++/// Map of the quest on the info pages, 0 when it is one of GU's.
++static INFO_MAP: AtomicU8 = AtomicU8::new(0);
++
++/// The same pages for the quest being played.
++#[forge::hook(offset = 0x614898)]
++unsafe fn current_info(a1: u32) -> u32 {
++    let ret = original!(a1);
++    INFO_MAP.store(active_custom_map().map_or(0, |m| m.0), Ordering::Release);
++    ret
++}
++
++/// Their page with the place.
++#[forge::hook(offset = 0x614d30)]
++unsafe fn info_place(a1: u32) -> u32 {
++    let ret = original!(a1);
++    let id = INFO_MAP.load(Ordering::Acquire);
++    if id != 0 {
++        unsafe { set_place(a1, 7, 13, id) };
++    }
++    ret
+ }
+ 
+ unsafe extern "C" fn register(raw: *const StageRegistration) -> i32 {
+@@ -759,6 +798,8 @@ unsafe extern "C" fn register(raw: *const StageRegistration) -> i32 {
+         ensure_board_detail_hook();
+         forge::install_hook!(base, board_icon);
+         forge::install_hook!(base, board_info);
++        forge::install_hook!(base, current_info);
++        forge::install_hook!(base, info_place);
+         forge::install_hook!(base, load_stage_koware_sdls);
+     }
+     rc
 diff --git a/plugins/mhgu-sdk-runtime/src/weapon/guild.rs b/plugins/mhgu-sdk-runtime/src/weapon/guild.rs
 index 97546c9..00cae0b 100644
 --- a/plugins/mhgu-sdk-runtime/src/weapon/guild.rs
