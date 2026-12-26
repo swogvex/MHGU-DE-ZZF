@@ -43,7 +43,8 @@ def test_every_weapon_has_its_own_id_and_text_in_every_language() -> None:
     magnet_spikes = [50300 + model for model in (2, 3, 5, 8, 19, 26, 37, 38, 39)]
     # game classes: 10000 + Frontier's number (Heavy Bowgun, Dual Blades, Long Sword, Horn, Axe)
     voljang = [13530, 24735, 24741, 24750, 24756]
-    assert sorted(ids) == prototypes + voljang + tonfas + magnet_spikes
+    accel_axes = [50400]  # ZZF's own designs, one per monster
+    assert sorted(ids) == prototypes + voljang + tonfas + magnet_spikes + accel_axes
 
 
 def test_every_weapon_level_costs_materials_and_hits_harder() -> None:
@@ -97,7 +98,7 @@ def used_ranks(recipes: list[dict[str, Any]]) -> set[int]:
 
 
 def test_voljang_weapons_ask_for_the_parts_of_their_rank() -> None:
-    for path in sorted((CONTENT / "equipment" / "weapon").rglob("w[01][0-9]/voljang.json")):
+    for path in sorted((CONTENT / "equipment" / "weapon").rglob("voljang.json")):
         weapon = json.loads(path.read_text(encoding="utf-8"))["equipments"][0]
         recipes = [weapon["forge_recipe"], *(x["upgrade_recipe"] for x in weapon["levels"][:-1])]
         assert used_ranks(recipes[:2]) <= set(HIGH_RANK), path

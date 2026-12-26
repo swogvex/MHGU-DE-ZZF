@@ -858,3 +858,10 @@ name = "ZZF Magnet Spikes"
 range = [50300, 50399]
 source = "owner 2026-12-23: 50300 + the number of 403JT's model"
 released = false
+
+[[zzf]]
+space = "sdk_weapon"
+name = "ZZF Accel Axes"
+range = [50400, 50499]
+source = "owner 2026-12-26: ZZF's own designs, one per monster; Voljang 50400"
+released = false
