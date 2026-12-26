@@ -40,6 +40,7 @@ ZZF stays on these versions on purpose: it moves to a newer one only after testi
 | Tonfa | weapon type 17, weapons 4353 and 4354, and ZZF's own in 50000 to 50299 |
 | Accel Axe | weapon type 18, weapons 4609 to 4611 and 4865 to 4867 |
 | Voljang's gear | weapons 13530, 24735, 24741, 24750 and 24756, and ZZF's own Accel Axe 50400, armour sets 11877 and 11878 |
+| Zinogre's gear | Tonfa 50170 and ZZF's own Accel Axe 50401 |
 | Maps | 71 (Fortress Ruins) and 72 (volcanic arena) |
 | Quests | 11000011 and 11000012, and ZZF's own 11020011 to 11020013 |
 | Extreme styles | styles 10 to 15: Great Sword, Dual Blades, Long Sword, Switch Axe, Sword & Shield, Gunlance |

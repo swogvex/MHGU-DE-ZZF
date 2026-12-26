@@ -65,4 +65,13 @@ The thunder wolf of Frontier, whose howl calls the lightning. **In ZZF since 0.6
 
 **Quests:** When Thunder Answers Fire (Hub 7★) and A Storm of Fire and Thunder (Pub G★4), in the tables of [Voljang](#voljang).
 
-**Materials:** breaking its parts and cutting its tail give the materials of the game's Zinogre, each rank its own. Its own quests, materials and gear come with its own version.
+**Materials:** breaking its parts and cutting its tail give the materials of the game's Zinogre, each rank its own. Both hunts also pay with them at the end, beside Voljang's: at least four every time. Its own quests come with its own version.
+
+**Gear**, forged in High Rank and upgraded up to G Rank, with the materials of the game's Zinogre
+
+| Weapon | Type |
+|---|---|
+| Despot's Tusks (new in 0.6.0) | Tonfa |
+| Howling Boltaxe (new in 0.6.0) | Accel Axe |
+
+Frontier's other Zinogre weapons are the ones the game already has. Frontier has no Zinogre Magnet Spike and no Accel Axe at all: Howling Boltaxe is ZZF's own design.

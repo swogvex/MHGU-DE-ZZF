@@ -40,6 +40,7 @@ ZZF se queda en estas versiones a propósito: solo pasa a una nueva después de 
 | Tonfa | tipo de arma 17, armas 4353 y 4354, y las propias de ZZF entre 50000 y 50299 |
 | Accel Axe | tipo de arma 18, armas 4609 a 4611 y 4865 a 4867 |
 | Equipo de Voljang | armas 13530, 24735, 24741, 24750 y 24756, y la Accel Axe propia de ZZF, 50400; armaduras 11877 y 11878 |
+| Equipo de Zinogre | Tonfa 50170 y la Accel Axe propia de ZZF, 50401 |
 | Mapas | 71 (Ruinas del fuerte) y 72 (arena volcánica) |
 | Misiones | 11000011 y 11000012, y las propias de ZZF, 11020011 a 11020013 |
 | Estilos Extreme | estilos 10 a 15: gran espada, espadas dobles, espada larga, hacha espada, espada y escudo, lanza pistola |

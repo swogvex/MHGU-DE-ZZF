@@ -87,7 +87,7 @@ Either way, the game itself has to be your own copy.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/roadmap-dark.svg">
-  <img src="assets/readme/roadmap-light.svg" width="100%" alt="Roadmap. Done: 0.1 to 0.4 foundations, 0.5.0 Voljang with three weapon types and six styles. Next: 0.6.0 first maps, new quests and an Accel Axe. Planned: 0.7.0 Mezeporta and Palico gear, 0.8.0 and later more monsters, 1.0.0 the full journey">
+  <img src="assets/readme/roadmap-light.svg" width="100%" alt="Roadmap. Done: 0.1 to 0.4 foundations, 0.5.0 Voljang with three weapon types and six styles. Next: 0.6.0 first maps, new quests and weapons. Planned: 0.7.0 Mezeporta and Palico gear, 0.8.0 and later more monsters, 1.0.0 the full journey">
 </picture>
 
 A version ships only after the in-game test at **30 and 60 FPS**, the automatic checks and a review that tries to break it. What each one brought is in the [CHANGELOG](CHANGELOG.md).

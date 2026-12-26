@@ -9,9 +9,10 @@ The first maps from Frontier. **This version needs new player files:** put them 
 ### Added
 
 - **Two Frontier maps:** the Fortress Ruins, with its whole camp (tent, bed, both boxes, fire and decoration), and Frontier's volcanic arena.
-- **Howling Zinogre**, beside Voljang in two hunts: "When Thunder Answers Fire" (Hub 7★), one after the other with a minute to carve in between, and "A Storm of Fire and Thunder" (Pub G★4), both at once. Breaking its parts gives the game's Zinogre materials. It has its own icon.
+- **Howling Zinogre**, beside Voljang in two hunts: "When Thunder Answers Fire" (Hub 7★), one after the other with a minute to carve in between, and "A Storm of Fire and Thunder" (Pub G★4), both at once. Breaking its parts gives the game's Zinogre materials, and both hunts pay with the materials of the two monsters. When both are out at once, they hurt each other as much as the game's own monsters do. It has its own icon.
 - **"The Forge Beneath the Clouds"** (Pub G★4), a Voljang hunt in the volcanic arena.
-- **Volja Kaldera**, Voljang's Accel Axe, from High Rank to the end of G Rank. Frontier has none: this one is ZZF's own design.
+- **Volja Kaldera**, Voljang's Accel Axe, from High Rank to the end of G Rank. Frontier has none: this one is ZZF's own design, from the blade to the grip.
+- **Two weapons of Zinogre**, forged with the game's Zinogre materials from High Rank to the end of G Rank: **Despot's Tusks**, the Tonfa Frontier made for it, and **Howling Boltaxe**, an Accel Axe of ZZF's own design.
 
 ### Changed
 
@@ -25,6 +26,7 @@ The first maps from Frontier. **This version needs new player files:** put them 
 
 ### Fixed in ZZF's SDK
 
+- The body of a slain Frontier monster fades away, after one minute or three as the game's own do.
 - The quest pages of the menu name Frontier's maps, not a map of the game.
 
 ## [0.5.0] - 2026-12-25

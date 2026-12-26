@@ -65,4 +65,13 @@ El lobo del trueno de Frontier, que llama a los rayos con su aullido. **En ZZF d
 
 **Misiones:** Cuando el trueno responde (Campamento 7★) y Tormenta de fuego y trueno (Taberna G★4), en las tablas de [Voljang](#voljang).
 
-**Materiales:** al romper sus partes y cortarle la cola da los materiales del Zinogre del juego, los de cada rango. Sus misiones, materiales y equipo propios llegarán con su propia versión.
+**Materiales:** al romper sus partes y cortarle la cola da los materiales del Zinogre del juego, los de cada rango. Las dos misiones también los dan al terminar, junto a los de Voljang: al menos cuatro cada vez. Sus misiones propias llegarán con su propia versión.
+
+**Equipo**, que se forja en rango alto y se mejora hasta el rango G, con los materiales del Zinogre del juego
+
+| Arma | Tipo |
+|---|---|
+| Colmillos del déspota (nueva en la 0.6.0) | Tonfa |
+| Rayo aullante (nueva en la 0.6.0) | Accel Axe |
+
+Las demás armas de Zinogre de Frontier son las que el juego ya tiene. Frontier no tiene Magnet Spike de Zinogre ni ninguna Accel Axe: Rayo aullante es un diseño propio de ZZF.

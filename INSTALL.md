@@ -70,7 +70,7 @@ You need these files only once: updates reuse the ones already installed, and th
 - **Voljang's texts, rewards, health and G Rank attack:** `python prepare_voljang.py <mhgu-mods' nativeNX folder> <player-files nativeNX folder>`.
 - **Tonfa and Magnet Spike models:** 403JT's [Magnet Spike + Tonfa](https://github.com/403JT/MHGURecomp-Magnet-Spike) v0.5.2. Run `python fix_weapon_models.py <403JT's folder> <player-files folder>` once for `arc\weapon\tf01` and once for `arc\weapon\w05`.
 - **Voljang's quests:** the same command also makes the hunts with Howling Zinogre and the one in the volcanic arena.
-- **The two Frontier maps and Volja Kaldera (0.6.0):** there is no published tool for them yet. For now they come only from the files page.
+- **The two Frontier maps, Volja Kaldera and Howling Boltaxe (0.6.0):** there is no published tool for them yet. For now they come only from the files page.
 - **Voljang's gear:** your own models, turned into game archives with ZZF's [model converter](converter/README.md).
 
 ## 3. ZZF
@@ -105,7 +105,7 @@ Close the game and double-click `UPDATE-ZZF.bat`, which the installer leaves nex
 Read the release notes first: they say if the version needs another Recomp or new player files. New player files go in a `player-files` folder next to `mhgurecomp.exe`; if they are missing or old, the updater stops, lists them and changes nothing. If you make your own player files, keep your copies there for every update.
 
 > [!IMPORTANT]
-> **Version 0.6.0 needs new player files** (the maps, the quests and Volja Kaldera). Put the new `player-files` folder in place first, then open `UPDATE-ZZF.bat`.
+> **Version 0.6.0 needs new player files** (the maps, the quests and the new weapons). Put the new `player-files` folder in place first, then open `UPDATE-ZZF.bat`.
 
 You can also update by hand: extract the new zip into a new folder and run its `INSTALL-ZZF.bat`.
 
